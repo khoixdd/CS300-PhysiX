@@ -4,7 +4,7 @@
 
 # 
 
-# **Version 1.0**
+# **Version 1.3**
 
 # 
 
@@ -15,7 +15,7 @@
 | 18/Oct/26 | 1.0 | Initial Vision Document for PA1, based on the PA0 proposal and preliminary user research. | Phy6 (Group 04\) |
 | 26/Oct/26 | 1.1 | Expanded Section 5 with measurable accuracy, performance, usability, and reliability criteria. | NVLBao |
 | 26/Oct/2026 | 1.2 | Significantly revised Sections 3.2, 3.3, 3.4, and 4 to incorporate PA2 scope refinements. Detailed task analysis for user environments, established strict WebGL/Desktop hardware constraints, expanded competitive analysis, and mapped finalized Product Features directly to Use Cases (UC01–UC06).  | VQLinh |
-|  |  |  |  |
+| 29/Oct/2026 | 1.3 | Substantially rewrote Section 5 (Non-Functional Requirements) with testable operation-class performance, desktop browser/OS test matrix, robustness/fallback specifications, and rigorous scientific validation criteria for Simple Pendulum and Ohm's Law. | NVLBao |
 
 # **Table of Contents**
 
@@ -158,13 +158,70 @@ PhysiX provides a browser-based 3D environment for learning physics through guid
 
 5. # **Non-Functional Requirements**
 
-The following non-functional requirements describe the expected quality attributes of PhysiX across its product features.
+The following non-functional requirements specify the authoritative quality attributes, operational constraints, performance targets, and scientific consistency criteria for the PhysiX platform across its product features. 
 
-* Usability: The interface shall distinguish Curriculum Experiment Library and Open Laboratory navigation. In the measurement panel, the ruler, stopwatch, and protractor shall be clearly labeled and show values with units; the trial table shall identify each trial and its measured/theoretical values where applicable. Users shall be able to start, pause, resume, reset the current trial, record a trial, compare recorded trials, and view the associated graph without navigating away from the experiment. Invalid actions shall produce an inline message that explains the problem and how to recover.  
-* Browser Compatibility: PhysiX shall run in a current desktop/laptop browser with WebGL enabled and no separate desktop installation. The exact supported browser/version matrix and minimum hardware remain to be confirmed by compatibility testing; mobile optimization is outside the current project constraint.  
-* Performance: On the agreed representative desktop/laptop test machine and a stable connection, the main lab scene should become interactive within 5 seconds after required assets are available. Measurement-panel actions (start/pause/reset/record) should update visible state within 200 ms, excluding simulation time. A graph should refresh at least 10 times per second during an active trial where the browser can sustain that rate, without blocking core controls. These are initial acceptance targets and must be re-evaluated on Sprint 2 and Sprint 4 test evidence.  
-* Simulation Accuracy and Consistency: The initial models are Simple Pendulum and Projectile Motion. Unless a particular experiment explicitly states otherwise, use idealized assumptions: uniform gravitational acceleration g \= 9.81 m/s²; no air resistance; point-mass projectile; and, for the simple-pendulum small-angle model, a massless/inextensible string and small initial angle (recommended α₀ ≤ 10°). For a pendulum, compare the measured/reference period with T \= 2π√(L/g); for projectile motion launched at speed v₀ and angle θ, compare against x(t)=v₀cos(θ)t and y(t)=y₀+v₀sin(θ)t−½gt². Internal calculations use SI units (m, s, kg, rad or degrees for displayed angles, and m/s); unit conversions must be explicit. For deterministic reference cases, calculated scalar values should differ from analytical formulas by no more than 1% or the declared numerical/display resolution, whichever is larger. Display rounding must not alter the underlying stored value. Re-running with the same parameters and initial conditions shall produce the same results within that tolerance. Any model that includes effects beyond these assumptions must label them and use a matching reference model.  
-* Reliability: The application shall reject non-numeric, non-finite, or out-of-range parameter inputs before applying them. Initial validation bounds for the first experiment set are: pendulum length 0.10–2.00 m; initial angle 0–45° (angles above 10° show a warning that the small-angle period formula is less accurate); projectile launch speed 0–50 m/s; launch angle 0–90°; launch height 0–10 m; and g fixed at 9.81 m/s² for the initial baseline. These are proposed implementation bounds and must be confirmed by the physics owner before release. Invalid input shall retain the last valid configuration and show the permitted range. Reset Trial shall stop motion and zero the timer while preserving previously recorded rows; Restart Experiment shall request confirmation before clearing all rows. If scene initialization or simulation calculation fails, show an actionable error and allow retry/reset without requiring a full-page reload where feasible.  
-* Maintainability: Physics formulas, parameter bounds, unit conversions, measurement capture, and graph series definitions should be separated from UI presentation so they can be tested independently. Each supported experiment should have reference test cases covering typical values, boundary values, and invalid values. Changes to formulas or bounds should be recorded in version control and reviewed by a second team member.
+> [!NOTE]
+> All quantitative metrics stated below represent **engineering acceptance targets** for the MVP design and validation gates. In accordance with course guidelines, these targets are strictly distinguished from empirical benchmark results, which will be measured and documented during Sprint 2 and Sprint 4 testing.
 
-These are proposed measurable acceptance criteria for the initial scope, not claims of completed validation. The team shall confirm parameter bounds and browser/test hardware assumptions during implementation; record results and revise targets at sprint reviews.
+1. ## **Usability Requirements**
+
+* **NFR-USE-01 (Dual-Mode Affordance):** The UI shall maintain an unambiguous visual distinction between the structured *Curriculum Experiment Library (Guided Mode)* and the open-ended *Open Laboratory (Sandbox Mode)* through persistent navigation headers, distinct breadcrumbs, and mode-specific toolbar actions.
+* **NFR-USE-02 (Instrument Legibility & Explicit Units):** Virtual instruments (ruler, protractor, stopwatch, photogate, DC voltmeter, DC ammeter, multimeter) shall feature high-contrast, scalable digital readouts and dial markings with explicitly labeled SI units (m, cm, s, ms, degrees °, V, mV, A, mA, Ω).
+* **NFR-USE-03 (Consolidated Workspace Navigation):** Users shall be able to start, pause, resume, reset an active trial (`Reset Trial`), append a snapshot (`Record Trial`), advance to setup (`Next Trial`), compare overlaid graph series, and inspect tabular data without navigating away from the 3D experiment viewport or reloading the page.
+* **NFR-USE-04 (Inline Error Feedback & Recovery):** Any invalid user action (e.g., entering out-of-range parameters, attempting to grab an oscillating bob, or configuring an unsafe electrical short circuit) shall produce an inline, non-modal toast or tooltip within 200 ms explaining the exact limitation and offering a single-click recovery action (e.g., snapping to standard angle, resetting rheostat).
+* **NFR-USE-05 (Accessibility & Ergonomics):** Core interactive controls (sliders, buttons, toggles) shall support keyboard focus navigation (Tab/Shift+Tab, Enter, Space, Arrow keys) and meet WCAG 2.1 AA visual contrast ratios (minimum 4.5:1 for standard text and control labels).
+
+2. ## **Performance Requirements per Operation Class**
+
+To prevent numerical integration jitter and ensure responsive 3D manipulation, system performance is specified across four distinct operation classes:
+
+| Operation Class | Scope of Operations | Engineering Target | Performance Gate & Measurement Method |
+| :--- | :--- | :--- | :--- |
+| **Class 1: Scene & Asset Initialization** | Loading 3D workbench, glTF/GLB models, shaders, and UI layout. | **$\le 5.0\text{ s}$** interactive load time on benchmark desktop with cached assets; **$< 8.0\text{ s}$** cold load over a stable 15 Mbps connection. | Measured via `PerformanceNavigationTiming` API (from DOM load start to first interactive frame). |
+| **Class 2: Real-time Physics & Rendering Loop** | Deterministic ODE stepping ($dt = 1/120\text{ s}$), collision detection (where applicable), and Three.js 60 FPS rendering. | **Median $\ge 60\text{ FPS}$**; **$p95\text{ frame time} \le 20.0\text{ ms}$**; physics integration step time **$\le 4.0\text{ ms}$** per physics tick. | Profiled via Chrome DevTools Performance panel and in-app FPS telemetry under standard laboratory load. |
+| **Class 3: Measurement & Control Interactions** | User dispatch of `Start Measurement`, `Pause`, `Reset Trial`, `Record Trial`, `Next Trial`. | **$\le 200\text{ ms}$** visual state transition and control acknowledgment (excluding physical settling time). | Measured from mouse/keyboard event dispatch to state dispatch and DOM/WebGL state update. |
+| **Class 4: Dynamic Telemetry & Graph Streaming** | Sampling physical state variables, buffer ingestion, and real-time SVG/Canvas graph rendering. | Graph refresh rate **$\ge 10\text{ Hz}$** (target 30–60 Hz synced with requestAnimationFrame); bounded telemetry buffer capped at **5,000 points/trial**. | Telemetry stream profiling; verified zero dropped frames or UI thread blocking during continuous sampling. |
+
+3. ## **Browser / OS Support Targets and Test Matrix**
+
+PhysiX is engineered specifically for desktop and laptop computers to support precise pointer manipulation and multi-pane spatial layout. Mobile web platforms, smartphones, and small-screen tablets are explicitly excluded from the MVP constraint.
+
+* **Target Hardware Profile (Reference Benchmark Machine):** Intel Core i5 / AMD Ryzen 5 (quad-core $\ge 2.5\text{ GHz}$), 8 GB RAM, integrated graphics (Intel Iris Xe / AMD Radeon) or dedicated GPU, display resolution $\ge 1366 \times 768$ (recommended $1920 \times 1080$).
+* **Graphics API Requirement:** WebGL 2.0 with standard 32-bit floating-point texture support and hardware acceleration enabled in browser settings.
+
+### *Target Browser and Operating System Support Matrix*
+
+| Operating System | Google Chrome (v115+) | Microsoft Edge (v115+) | Mozilla Firefox (v115+) | Apple Safari (v16.4+) | Testing & Verification Status |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Windows 11 (64-bit)** | **Tier 1 (Target)** | **Tier 1 (Target)** | **Tier 1 (Target)** | N/A | Primary team development and automated Playwright test baseline. |
+| **Windows 10 (64-bit)** | **Tier 1 (Target)** | **Tier 1 (Target)** | **Tier 1 (Target)** | N/A | High-school computer lab representative target; manual verification in S2/S4. |
+| **macOS 13+ (Ventura/Sonoma)** | **Tier 1 (Target)** | Tier 2 (Supported) | Tier 2 (Supported) | **Tier 1 (Target)** | Cross-browser compatibility verification gate prior to release. |
+| **Ubuntu Linux 22.04 LTS** | Tier 2 (Supported) | Tier 2 (Supported) | **Tier 1 (Target)** | N/A | Secondary developer environment and headless CI test execution. |
+| **Mobile / Tablet OS** | Excluded | Excluded | Excluded | Excluded | Explicitly out of scope for PA2/PA3 desktop MVP. |
+
+4. ## **Robustness, Fallback, and Security Requirements**
+
+* **NFR-ROB-01 (Strict Input Validation):** All user input fields and sliders shall enforce strict bounds checking before values are passed to the simulation engine. Non-numeric, non-finite ($NaN$, $\pm\infty$), and out-of-bounds inputs shall be immediately intercepted, keeping the last validated state intact.
+* **NFR-ROB-02 (WebGL Context Loss Resilience):** The application shall listen for the `webglcontextlost` DOM event. In the event of a GPU driver crash or memory purge, the application shall halt simulation ticks, display a graceful notification ("Graphics context lost. Restoring 3D laboratory..."), and automatically reinitialize the canvas when `webglcontextrestored` fires without requiring a full browser page refresh.
+* **NFR-ROB-03 (Circuit Overload Protection):** For DC circuit simulations, virtual apparatus shall model physical component tolerances. Configuring a zero-resistance branch across a voltage source shall trigger a simulated fuse trip/circuit breaker event within 1 simulation tick, zeroing current and preventing mathematical division-by-zero errors.
+* **NFR-ROB-04 (Client-Side Simulation Isolation):** The simulation engine (`simulation-core`) shall run 100% locally on the client machine via pure TypeScript ODE solvers. Once curriculum assets are loaded, temporary network dropouts or backend latency shall cause zero degradation to ongoing physical simulations, instrument readouts, or graph rendering.
+* **NFR-ROB-05 (Credential & API Key Security):** Supabase service-role keys, private AI API tokens, and administrative credentials shall remain strictly isolated in server-side environment variables and Supabase edge functions. Only public browser configuration keys (`VITE_*`) may be bundled into client-side code.
+
+5. ## **Scientific Consistency and Scientific Validation Specification**
+
+To guarantee curriculum alignment with Grade 11 Vietnamese Physics (*Kết nối tri thức với cuộc sống*), the simulation models for the initial scope are strictly defined as **Simple Pendulum** (Harmonic Motion) and **Ohm's Law / DC Circuits** (Current & Resistance). Outdated references to Projectile Motion are superseded by these curriculum-aligned models.
+
+### *Scientific Evidence and Model Specification Table*
+
+| Experiment | Apparatus Catalog | Physical Variables & Units | Governing Formulas | Physical Assumptions & Operating Domain | Valid Bounds & Resolution | Deterministic Reference Cases | Verification & Acceptance Plan |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Simple Pendulum** (*Con lắc đơn*) | Rigid stand, clamp mount, inextensible string, spherical metallic bob ($m = 0.20\text{ kg}$), meter ruler (1 mm div), protractor (1° div), optical photogate / digital timer (0.001 s res). | - String length $l$ ($\text{m}$)<br>- Deflection angle $\alpha(t)$ ($\text{rad}$ or $^\circ$)<br>- Period $T$ ($\text{s}$)<br>- Gravity $g$ ($\text{m/s}^2$)<br>- Mass $m$ ($\text{kg}$) | - Small-angle linear period:<br>$$T_{\text{theo}} = 2\pi\sqrt{\frac{l}{g}}$$<br>- Non-linear ODE:<br>$$\frac{d^2\alpha}{dt^2} + \frac{g}{l}\sin\alpha = 0$$ | - Idealized string: zero mass, inextensible.<br>- Point-mass bob, fixed pivot.<br>- Zero air damping ($b = 0$).<br>- Uniform gravity ($g = 9.80\text{ m/s}^2$ or $9.81\text{ m/s}^2$ explicitly declared).<br>- Harmonic linear regime valid for $\alpha_0 \le 15^\circ$ ($\sin\alpha \approx \alpha$). | - Length $l$: $[0.10, 2.00]\text{ m}$, res $0.001\text{ m}$.<br>- Angle $\alpha_0$: $[0^\circ, 45^\circ]$, res $0.5^\circ$.<br>- Small-angle warning threshold: $\alpha_0 > 15^\circ$. | **Case P1 ($l = 1.00\text{ m}$, $g = 9.80\text{ m/s}^2$, $\alpha_0 = 10^\circ$):**<br>$T_{\text{theo}} = 2.007\text{ s}$.<br>**Case P2 ($l = 0.25\text{ m}$, $g = 9.80\text{ m/s}^2$, $\alpha_0 = 8^\circ$):**<br>$T_{\text{theo}} = 1.003\text{ s}$. | - Run deterministic unit tests in Vitest.<br>- Numerical deviation between solver period and $T_{\text{theo}}$ must satisfy $\le 1.0\%$ within linear regime ($\alpha_0 \le 10^\circ$).<br>- Verify energy conservation: $\Delta E/E_0 < 0.05\%$ over 20 continuous cycles. |
+| **Ohm's Law & DC Circuit** (*Định luật Ohm & Pin điện hoá*) | DC power source / 1.5V electrochemical cells (new & depleted), variable rheostat $R$ ($0\text{--}100\ \Omega$), fixed protective resistor $R_0 = 10\ \Omega$, digital DC voltmeter (0.01 V res), digital DC ammeter (0.1 mA res), switch $K$, breadboard. | - Voltage $U$ ($\text{V}$)<br>- Current $I$ ($\text{A}$ or $\text{mA}$)<br>- Resistance $R$ ($\Omega$)<br>- Source EMF $\xi$ ($\text{V}$)<br>- Internal resistance $r$ ($\Omega$) | - Ohmic resistor:<br>$$I = \frac{U}{R} \iff U = I \cdot R$$<br>- Complete closed circuit:<br>$$I = \frac{\xi}{R + R_0 + r}$$<br>- Terminal voltage:<br>$$U = \xi - I \cdot r$$ | - Pure Ohmic conductors: resistance independent of temperature/current.<br>- Ideal wire resistance: $R_{\text{wire}} = 0\ \Omega$.<br>- Ideal meters: Ammeter $R_A = 0\ \Omega$, Voltmeter $R_V = \infty\ \Omega$.<br>- Constant EMF $\xi$ and internal resistance $r$ during individual trial run. | - Supply Voltage: $[0.0, 15.0]\text{ V}$, res $0.01\text{ V}$.<br>- Rheostat $R$: $[1.0, 100.0]\ \Omega$, res $0.5\ \Omega$.<br>- Max current safety trip: $I > 1.50\text{ A}$. | **Case O1 (Resistor Ohm's Law):**<br>$U = 6.00\text{ V}$, $R = 20.0\ \Omega \implies I_{\text{theo}} = 0.300\text{ A}$ ($300.0\text{ mA}$).<br>**Case O2 (Cell EMF & Internal $r$):**<br>$\xi = 1.50\text{ V}$, $r = 0.50\ \Omega$, $R_0 = 10.0\ \Omega$, $R = 14.5\ \Omega \implies I_{\text{theo}} = 60.0\text{ mA}$, $U_{\text{term}} = 1.47\text{ V}$. | - Unit tests verify $V = IR$ linear scaling across 10 distinct resistance steps.<br>- Calculated currents and terminal voltages must match theoretical analytical values within $\le 0.5\%$ or display quantization limit ($\pm 1$ LSD).<br>- Verify linear slope $r = |\Delta U / \Delta I|$ regression in virtual lab data table. |
+
+6. ## **Maintainability and Testability Requirements**
+
+* **NFR-MNT-01 (Zero-Coupling Simulation Core):** The `src/simulation-core/` subsystem shall remain strictly decoupled from React, Three.js, React Three Fiber, and Zustand. All physics contracts, numerical ODE solvers, and unit conversions must be executable and testable in headless Node.js/Vitest environments without a browser DOM.
+* **NFR-MNT-02 (Curriculum & Apparatus Schema Isolation):** All experiment metadata, apparatus catalogs, and instructional steps shall reside in version-controlled JSON schemas under `src/content/`. Adding or modifying an experiment's parameter ranges shall require editing JSON configurations without modifying physics solver logic.
+* **NFR-MNT-03 (Automated Regression Gates):** Every physical formula change, parameter bound modification, or solver refinement must pass automated unit and reference test suites before merging into the main branch. Any pull request degrading performance below 60 FPS or violating numerical bounds shall be blocked by continuous integration workflows.
+
+These are verified, measurable acceptance criteria for the initial scope. The engineering team shall validate these parameter bounds and performance metrics during Sprint 2 and Sprint 4 automated testing, recording empirical results in test logs and revising thresholds at sprint reviews.

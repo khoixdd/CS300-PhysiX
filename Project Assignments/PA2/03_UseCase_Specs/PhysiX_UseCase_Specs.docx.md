@@ -13,7 +13,7 @@
 | 25/10/2026 | 1.0 | Added use-case model and UC1, UC3. | TTPhuc |
 | 26/10/2026 | 1.1 | Added complete UC04 measurement, trial logging, graph comparison, reset and exception specification. | NVLBao |
 | 26/10/2026 | 1.2 | Added complete specifications for UC05 (Request Contextual AI Guidance) and UC06 (Export or Submit Experiment Results) to align with PA2 requirements.  | VQLin |
-|  |   |  |  |
+| 29/10/2026 | 1.3 | Updated UC04: aligned with Simple Pendulum and Ohm's Law (replacing outdated projectile references); separated Core laboratory workflow from Future export/submission extensions; defined precise reset semantics (Reset Trial vs. Next Trial vs. Restart Experiment); detailed measurement units, user interactions, and robust error handling. | NVLBao |
 
 # **Table of Contents**
 
@@ -247,63 +247,86 @@
 
 1. ## **Use-Case Identification**
 
-   * Use-Case ID: UC04  
-   * Use-Case Name: Measure and Analyze Experiment Results  
-   * Package: Experiment Execution and Results Analysis Subsystem  
-   * Primary Actor: Student  
-   * Secondary Actor: Physics Teacher (for demonstrations or guided review)  
-   * Brief Description: The student uses virtual ruler, stopwatch, and/or protractor tools to capture observations, record trial data, inspect dynamically updated graphs, compare multiple trials, and export results where supported.
+   * **Use-Case ID:** UC04  
+   * **Use-Case Name:** Measure and Analyze Experiment Results  
+   * **Package:** Experiment Execution and Results Analysis Subsystem  
+   * **Primary Actor:** Student (Upper-secondary student performing measurements and data analysis)  
+   * **Secondary Actor:** Physics Teacher (Classroom demonstrations, result verification)  
+   * **Scope & Architectural Boundary:**
+     * **CORE (MVP Scope):** Real-time measurement instrument readouts, telemetry recording into a dynamic measurement table, live continuous graph streaming, and multi-trial comparison (Next Trial, Reset Trial, curve overlays, axis compatibility validation).
+     * **FUTURE (Extension Scope):** Local CSV report export and direct submission to Teacher Class Code. These capabilities are specified under UC06 as optional external extensions; a failure or absence of export/submission does not impede local measurement and trial analysis.
+   * **Brief Description:** Enables students to use virtual apparatus and measurement instruments (ruler, protractor, photogate/stopwatch for Simple Pendulum; voltmeter, ammeter, rheostat for Ohm's Law) to capture live observations, log verified data rows into a structured measurement table, view dynamic real-time graphs, compare multiple consecutive trials, and analyze scientific deviations.
 
-2. ##  **Preconditions**
+2. ## **Preconditions**
 
-* A supported experiment (initial candidates: Simple Pendulum or Projectile Motion) is loaded and its measurement panel is available.  
-* The experiment setup and required parameters have passed validation; parameter values and units are visible.  
-* The simulation is in a state that permits the selected instrument action. For the guided pendulum workflow, the student clicks Start Measurement before dragging and releasing the bob.
+* A supported curriculum experiment (**Simple Pendulum** or **Ohm's Law / DC Circuits**) is actively loaded, and its Measurement Panel is displayed.  
+* Initial physical parameters have passed numerical validation, and parameter labels with standard SI units (m, s, rad/°, V, A/mA, Ω) are clearly displayed.  
+* The simulation is in a validated ready/idle state:
+  * *For Simple Pendulum:* String length $l$ is confirmed, and "Start Measurement" has been armed before deflecting the bob.
+  * *For Ohm's Law:* Circuit topology is verified with protective resistor $R_0$ in place, circuit switch $K$ is in initial open state, and meters are zeroed.
 
 3. ## **Postconditions**
 
-* Success: Valid observations are associated with the current trial, shown in the measurement table and represented in the appropriate graph; recorded rows remain available for comparison and optional CSV export.  
-* Reset Trial: Current motion and timer are reset to the ready state, while previously recorded trial rows and graph series are preserved.  
-* Restart Experiment: After explicit confirmation, the experiment returns to its initial state and all recorded rows/graph series for that experiment are cleared.
+* **Success (Trial Recorded):** Valid empirical observations are captured, derived scientific quantities (e.g., period $T$, resistance $R$, or cell EMF $\xi$) are calculated, a new immutable snapshot row is appended to the Measurement Table, and the corresponding curve is added to the Comparison Graph.
+* **Reset Trial Postcondition (↺):** Active simulation motion and timer/transient readings are halted and zeroed, unrecorded live samples for the current run are discarded, while **all previously recorded trial rows in the Measurement Table and their plotted graph curves are strictly preserved**. The system returns to the armed ready state.
+* **Next Trial Postcondition (▶|):** The current trial is finalized; all existing table rows and graph curves are preserved; the trial index increments ($N \to N+1$); the timer zeroes; and the apparatus resets to parameter setup (e.g., adjusting string length $l$ or rheostat resistance $R$) for the next run.
+* **Restart Whole Experiment Postcondition:** The system displays an explicit confirmation dialog. Only upon student confirmation are all table rows, graph series, and custom parameter modifications permanently cleared, returning the experiment to Step 1.
 
 4. ## **Basic Flow (Main Success Scenario)**
 
-| Step | Actor Action | System Response | UI / Data Outcome |
-| :---- | :---- | :---- | :---- |
-| 1 | Student opens the Measurement Panel for the loaded experiment. | System shows supported instruments, current parameter values/units, trial table, graph area, and available controls. | Panel remains associated with the active experiment; unsupported instruments are not offered. |
-| 2 | Student selects or positions the virtual ruler/protractor, or prepares the stopwatch according to the experiment workflow. | System displays instrument scale/readout and guidance. Values are derived from simulation state. | Use SI-based values; display angles in degrees where appropriate for learners. |
-| 3 | Student starts/arms measurement, then performs the experiment (e.g., releases the pendulum bob or launches the projectile). | System starts the timer at the defined measurement event, updates instrument readings, and streams the configured data series. | For pendulum, plot α(t) where supported; for projectile motion, plot supported position/time or trajectory series. |
-| 4 | Student observes readings and the live graph, then pauses/stops the trial. | System freezes motion and finalizes the measurement interval and sampled values. | Graph stops advancing; Record Trial is enabled only if valid data exists. |
-| 5 | Student clicks Record Trial. | System validates finite, valid observations, calculates derived values where defined (e.g., measured/theoretical period and percentage error), and appends a row. | Row includes trial index, relevant setup parameters, measured/reference result where applicable, and error if calculable. |
-| 6 | Student chooses Next Trial and repeats, or selects recorded trials for comparison. | Next Trial resets only active trial state and preserves existing rows. Comparison overlays selected series when axes/units are compatible. | Legend distinguishes trials; axis labels and units remain visible. Incompatible series are not silently combined. |
-| 7 | Student optionally clicks Export CSV Report. | System exports the recorded table and supported sampled data to CSV and displays success/failure feedback. | CSV contains headers, units, and one row per recorded trial; failed export leaves on-screen data intact. |
+| Step | Step Objective | Actor Action | System Response | UI / Data Outcome |
+| :---: | :--- | :--- | :--- | :--- |
+| **1** | **Initialize Panel & Instruments** | Student opens or focuses the Measurement Panel for the active experiment. | Displays supported virtual instruments, parameter controls with SI units, trial data table, dynamic graph viewport, and primary control buttons. | Unsupported instruments are hidden. Display is configured for the active experiment (e.g., angle/period for Pendulum; voltage/current for Ohm's Law). |
+| **2** | **Configure & Verify Setup** | Student verifies or adjusts the independent variable (e.g., sets string length $l$ via ruler/slider, or adjusts rheostat resistance $R$). | Validates input against physical bounds. Updates 3D visual configuration and displays reference theoretical values where defined. | Status indicators show "Ready to Arm". Inputs outside bounds are rejected with inline hints. |
+| **3** | **Arm Measurement & Trigger Event** | Student clicks **"Start Measurement"** (▶), then initiates the physical event (releases deflected bob $\alpha_0 \le 15^\circ$ for Pendulum, or closes switch $K$ for Ohm's Law). | Arms measurement buffers; zeroes live timer; starts data collection loop at fixed $dt = 1/120\text{ s}$; streams real-time instrument telemetry. Locks direct physical manipulation of active components to prevent tampering. | Button updates to **"Pause"** (II). Virtual meters display live values: stopwatch/photogate $t$ and angle $\alpha(t)$ for Pendulum; Voltmeter $U(t)$ and Ammeter $I(t)$ for Ohm's Law. |
+| **4** | **Observe Dynamic Graph Streaming** | Student observes the real-time physical phenomenon and accompanying live graph over required cycles/duration. | Samples telemetry at defined intervals ($\ge 10\text{ Hz}$); continuously plots the active data series into the graph viewport. | For Pendulum: dynamic $\alpha(t)$ curve streams across time axis. For Ohm's Law: operating point $(I, U)$ tracks along the characteristic $I-U$ curve. |
+| **5** | **Pause Measurement & Finalize Interval** | Student clicks **"Pause"** (II) after sufficient measurement cycles (e.g., 5–10 periods for Pendulum, or stable DC reading for Ohm's Law). | Freezes the physics simulation clock; stops the live timer; locks sampled data interval; calculates derived scientific values from finite observation window. | Graph updates halt at frozen timestamp. **"Record Trial"** button is unlocked; live values remain displayed for inspection. |
+| **6** | **Record Trial Data** | Student clicks **"Record Trial"**. | Validates that recorded data contains finite, non-zero samples. Appends an immutable snapshot row to the Measurement Table. Adds the trial series to the graph legend. Unlocks **"Next Trial"** (▶|) and **"Reset Trial"** (↺). | Row displays: *Trial #, Setup Parameter ($l$ or $R$), Measured Value ($T_{\text{meas}}$ or $I_{\text{meas}}$), Reference/Theoretical Value ($T_{\text{theo}}$ or $I_{\text{theo}}$), Percentage Error (%)*. Toast: *"Trial logged successfully."* |
+| **7** | **Compare Multi-Trial Results or Advance** | Student inspects the cumulative Measurement Table and selects multiple trial checkboxes to overlay curves on the graph, then clicks **"Next Trial"** to test a new parameter value. | Overlays selected trial series on the shared graph with distinct colors and legend entries. Upon clicking "Next Trial", preserves all existing rows, zeroes active timer, and prompts student to configure the next parameter. | Graph displays multi-trial comparison (e.g., $\alpha(t)$ for different lengths $l_1, l_2, l_3$, or $I-U$ curves for different resistances). System is ready for Step 2 of Trial $N+1$. *(Note: Local CSV export or classroom submission may optionally be invoked via UC06).* |
 
 5. ## **Alternative Flows and Exception Handling**
 
-   **A1 — Out-of-range or invalid parameter:** Reject non-numeric, non-finite, or out-of-range input; retain the last valid value and display the permitted range and correction hint. Do not change simulation or recorded data.  
-   **A2 — Measurement before experiment is ready:** Prevent an empty row and explain the required action (e.g., start measurement, release the bob, then pause) if no valid samples exist.  
-   **A3 — Unsupported instrument/quantity:** Explain that the instrument or quantity is unsupported for this experiment; do not create a measurement.  
-   **A4 — Reset current trial:** Stop timer and motion, return apparatus to the ready state, clear unrecorded samples for the active trial, and preserve all recorded rows and comparison series.  
-   **A5 — Restart whole experiment:** Show a confirmation dialog explaining recorded data will be erased. Cancel preserves state; confirmation clears rows and graph series and returns to the initial workflow.  
-   **A6 — Invalid or incomplete sample data:** If calculation yields NaN/infinity or insufficient samples, mark the result unavailable, explain why, and exclude it from derived comparisons; preserve valid prior trials.  
-   **A7 — Graph update/rendering failure:** Report the graph error, preserve the table and valid samples where possible, and offer retry/reset. A graph failure must not crash the lab or silently alter values.  
-   **A8 — CSV export failure:** Show a failure message and keep on-screen rows available for retry. Do not show success unless the export action was initiated.
+* **A1 — Parameter Value Out of Physical Bounds:**  
+  * *Trigger:* Student enters an invalid, negative, or out-of-range value (e.g., $l < 0.10\text{ m}$ or $l > 2.00\text{ m}$; $R \le 0\ \Omega$).  
+  * *System Action:* Rejects the invalid input, reverts to the last known valid configuration, highlights the input border in red, and displays an inline guidance tooltip: *"Value out of range. Permitted range: [Min – Max] [Unit]."*
+* **A2 — Premature Recording Attempt:**  
+  * *Trigger:* Student clicks "Record Trial" while the simulation timer is 0.00 s or no physical event has occurred (e.g., bob not released, switch open).  
+  * *System Action:* Blocks empty row generation and presents an informative toast warning: *"No measurement data captured. Please arm measurement and initiate the experiment before recording."*
+* **A3 — Manipulation During Active Simulation:**  
+  * *Trigger:* Student attempts to grab the bob mid-swing or disconnect circuit wiring while current is flowing.  
+  * *System Action:* Raycasting and drag interactions on active components are disabled during motion. The cursor changes to a prohibited icon (⊘), and a brief toast notification appears: *"Apparatus is in active operation. Click 'Pause' or 'Reset Trial' to adjust setup."*
+* **A4 — Physical Constraint / Safety Limit Exceeded:**  
+  * *Trigger (Pendulum):* Initial deflection angle exceeds small-angle approximation limit ($\alpha_0 > 15^\circ$).  
+    * *System Action:* The virtual protractor flashes an amber caution indicator. A guidance modal appears: *"Large angle detected ($\alpha_0 > 15^\circ$). Harmonic period formula $T = 2\pi\sqrt{l/g}$ assumes small angles ($\sin\alpha \approx \alpha$). Snap to standard $10^\circ$ or proceed with non-linear simulation?"*  
+  * *Trigger (Ohm's Law):* Student configures variable resistance near zero without sufficient circuit resistance, producing an overcurrent condition ($I > I_{\text{safe}}$).  
+    * *System Action:* Virtual circuit breaker trips, opening switch $K$. An alert is displayed: *"Circuit overload detected! Current exceeded maximum meter rating. Protective resistor $R_0$ engaged."*
+* **A5 — Reset Active Trial (`Reset Trial`):**  
+  * *Trigger:* Student clicks "Reset Trial" (↺) during an active or paused trial run.  
+  * *System Action:* Halts active simulation loop; resets elapsed timer to 0.00 s; returns apparatus to ready position; clears uncommitted transient samples. **Strictly preserves all previously committed trial rows in the Measurement Table and their plotted curves.** Restores system to ready state for the current parameter configuration.
+* **A6 — Restart Whole Experiment (`Restart Experiment`):**  
+  * *Trigger:* Student clicks "Restart Experiment" on the header control bar.  
+  * *System Action:* Displays a modal confirmation dialog: *"Are you sure you want to restart? This will permanently clear all recorded trial data and reset the laboratory to Step 1."* If confirmed, wipes table rows, clears graph curves, resets parameters to defaults, and returns to Step 1. If cancelled, state remains completely untouched.
+* **A7 — Non-Finite or Corrupt Sample Detection:**  
+  * *Trigger:* Solver output or mathematical derivation encounters division by zero, NaN, or infinite values.  
+  * *System Action:* Traps the non-finite value immediately, marks the table cell as *"N/A (Indeterminate)"*, prevents mathematical propagation into average/error columns, logs an internal diagnostic warning, and advises the user to perform a Reset Trial. Prior valid rows remain intact.
+* **A8 — Telemetry Graph Rendering Degradation:**  
+  * *Trigger:* Client GPU/browser drops below acceptable frame rate or encounters WebGL buffer pressure during high-frequency graph streaming.  
+  * *System Action:* The system throttles graph refresh down to a safe baseline (10 Hz) and caps buffer history to 5,000 points without dropping authoritative physics calculations or corrupting table snapshots. A discreet notification offers: *"Graph downsampled to maintain simulation performance."*
 
 6. ## **Special Requirements / Acceptance Criteria**
 
-   * All measurements use consistent SI-based internal values; units are visible in instrument readouts, table headers, and graph axes.  
-   * Recorded rows are snapshots of completed trials; resetting a later trial must not overwrite earlier rows.  
-   * Repeated runs with identical valid initial conditions must meet the accuracy/consistency tolerance specified in the Vision Document.  
-   * Graphs require labeled axes, units, and a distinguishable legend for comparisons. Only dimensionally compatible quantities may share axes.  
-   * Use the measurement-panel labels from Huy's prototype where available: Start Measurement, Pause, Reset Trial, Record Trial, Next Trial, Restart Experiment, and Export CSV Report. Align wording with the approved prototype before implementation if it differs.  
-   * Parameter bounds must match those approved in the Vision Document; the physics owner must confirm proposed bounds before release.
+* **Consistent SI Units & Labeling:** All internal simulation calculations must use strict SI units (meters, seconds, kilograms, radians, volts, amperes, ohms). Displayed UI readouts must explicitly show standard learner units (e.g., cm/m, s, degrees °, V, mA/A, Ω).
+* **Snapshot Immutability:** Each recorded row in the Measurement Table represents a frozen empirical trial snapshot. Resetting or running subsequent trials must never overwrite, mutate, or shift previous trial rows.
+* **Deterministic Physics & Accuracy Limits:** Repeated runs with identical initial conditions must yield identical scalar results within the documented solver tolerance ($\le 1\%$ deviation from analytical reference in linear/small-angle regimes).
+* **Graph Dimensional Compatibility:** Multi-trial graph comparisons must strictly enforce dimensional compatibility. Quantities sharing an axis must have identical dimensions and units (e.g., overlaying angle $\alpha(t)$ across trials, or comparing $I-U$ curves across resistances). Incompatible quantities (e.g., Voltage and Angle) must never be plotted on a single unscaled axis.
+* **Standardized Button Semantics:** All UI buttons and tooltips must adhere to approved prototype labels: `Start Measurement` (▶), `Pause` (II), `Reset Trial` (↺), `Record Trial`, `Next Trial` (▶|), and `Restart Experiment`.
 
-7. ##  **Related Use Cases**
+7. ## **Related Use Cases**
 
-   * UC-01 Explore 3D Laboratory;   
-   * UC-03 Adjust Parameters;   
-   * UC02 Conduct Guided Experiment.   
-   * UC04 extends the guided pendulum measurement/table/graph workflow and must remain consistent with its reset and CSV-export behavior.
+* **UC-01 Explore 3D Laboratory:** Provides the 3D WebGL environment in which virtual instruments are situated.
+* **UC02 Conduct Guided Experiment:** Implements the step-by-step procedural curriculum flow for Simple Pendulum.
+* **UC-03 Adjust Parameters:** Manages validated parameter changes applied to the active simulation model.
+* **UC06 Export or Submit Experiment Results:** Consumes the validated Measurement Table rows generated in UC04 to perform local CSV report downloading or remote classroom submission.
 
    # **4\. Request Contextual AI Guidance**
 

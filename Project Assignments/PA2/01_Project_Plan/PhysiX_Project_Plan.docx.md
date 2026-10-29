@@ -12,6 +12,7 @@
 | 16/Oct/26 | 1.1 | Project Organization, Project Plan | Đặng Trần Tuấn Khôi |
 | 18/Oct/26 | 1.2 | Project Monitoring and Control | Đặng Trần Tuấn Khôi |
 | 18/Oct/26 | 1.3 | Update team name, role responsibilities, Reporting, and PA2 target date. | All team members  |
+| 29/Oct/26 | 1.4 | Consolidate Section 4.1 Project Estimates with collaborative member effort hours, WBS breakdown, estimation uncertainty analysis, and critical path dependencies. | NVLBao |
 
 # **Table of Contents**
 
@@ -135,6 +136,56 @@ The following responsibilities define the primary contribution of each team memb
 4. # **Management Process** {#management-process}
 
    1. ## **Project Estimates** {#project-estimates}
+
+To ensure realistic scheduling and avoid reliance on individual, unvalidated guesses, the project estimates for PhysiX were derived through a collaborative **Wideband Delphi / Planning Poker** estimation process conducted during the Sprint 1 retrospective and Sprint 2 planning sessions. All five team members participated in decomposing the product backlog into concrete Work Breakdown Structure (WBS) elements, assessing technical complexity, and establishing individual effort commitments.
+
+### *1.1 Collaborative Effort Estimation Summary by Team Member*
+
+Each team member commits approximately 10 to 12 productive hours per week, corresponding to 20 to 24 hours per two-week sprint, across the 10-week development cycle (5 sprints).
+
+| Team Member | Primary Role | Primary Focus Areas & Deliverables | S1 (h)<br>Incept | S2 (h)<br>Elab 1 | S3 (h)<br>Elab 2 | S4 (h)<br>Const 1 | S5 (h)<br>Const 2 | Total Effort (h) |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Đặng Trần Tuấn Khôi** | Project Manager, QA | Sprint coordination, Jira tracking, course documentation, risk monitoring, release gate reviews. | 22 | 24 | 20 | 22 | 22 | **110** |
+| **Trần Thiên Phúc** | Software Architect, Developer | Architecture definition, Three.js / R3F scene orchestration, 3D apparatus interaction, rendering optimization. | 20 | 26 | 26 | 24 | 20 | **116** |
+| **Võ Quốc Linh** | Backend Developer, Tester | Supabase schema, API interfaces, integration test scripts, automated CI workflows, defect tracking. | 20 | 22 | 22 | 24 | 22 | **110** |
+| **Trần Đặng Lê Huy** | UI/UX Designer, Frontend Developer | UI/UX prototyping, laboratory navigation, Measurement Panel, telemetry graph streaming, responsive layout. | 24 | 24 | 22 | 22 | 20 | **112** |
+| **Nguyễn Văn Lê Bảo** | Developer, Scientific Tester | Authoritative ODE solvers (`simulation-core`), scientific units, validation test suites (Pendulum + Ohm), textbook alignment. | 20 | 24 | 26 | 24 | 22 | **116** |
+| **Total Team Hours** | — | — | **106** | **120** | **116** | **116** | **106** | **564** |
+
+### *1.2 Work Breakdown Structure (WBS) Effort Allocation*
+
+The estimated 564 person-hours are distributed across six primary work breakdown packages:
+
+```mermaid
+pie title WBS Effort Distribution (Total 564 Hours)
+    "WBS 1: Management & QA (105h)" : 105
+    "WBS 2: 3D Workbench & Architecture (115h)" : 115
+    "WBS 3: Authoritative Physics Core (110h)" : 110
+    "WBS 4: UI/UX & Measurement Panel (112h)" : 112
+    "WBS 5: Content & Curriculum (48h)" : 48
+    "WBS 6: Verification & Testing (74h)" : 74
+```
+
+* **WBS 1 — Project Management, Governance & Quality Assurance (105 h, 18.6%):** Sprint planning, Jira sprint synchronization, course deliverables (PA0–PA5), weekly progress reports, and formal milestone reviews.
+* **WBS 2 — System Architecture & 3D WebGL Workbench (115 h, 20.4%):** Component interface definitions, Three.js / React Three Fiber scene setup, apparatus 3D asset pipeline (glTF/GLB), camera controls, and raycasting pointer manipulation.
+* **WBS 3 — Authoritative Physics Simulation Core (110 h, 19.5%):** Pure TypeScript mathematical contracts, deterministic fixed-step numerical integrator ($dt = 1/120\text{ s}$), parameter validation bounds, and experiment modules (Simple Pendulum and Ohm's Law / DC circuits).
+* **WBS 4 — UI/UX, Navigation & Measurement Subsystems (112 h, 19.9%):** Dual-mode laboratory navigation, virtual instrument controls (ruler, protractor, stopwatch, voltmeter, ammeter), dynamic measurement table, real-time graph plotting, and multi-trial comparison overlays.
+* **WBS 5 — Curriculum Content & Catalog Schemas (48 h, 8.5%):** Versioned JSON schemas (`src/content/`), apparatus catalog, worksheet templates, and textbook alignment verification with Grade 11 *Kết nối tri thức*.
+* **WBS 6 — Verification, Automated Testing & Benchmarking (74 h, 13.1%):** Independent scientific reference tests (Vitest), UI component tests, headless Playwright browser smoke tests, cross-browser compatibility matrix verification, and frame/step performance profiling.
+
+### *1.3 Estimation Uncertainty, Risk Analysis, and Contingency Planning*
+
+The team recognizes that estimation uncertainty follows the classic **Cone of Uncertainty**:
+* **Inception Phase (Sprint 1):** Variance was estimated at $\pm 30\%$ due to early exploration of 3D rendering engines and unresolved scope choices.
+* **Elaboration Phase (Sprints 2–3):** With the confirmation of React Three Fiber, decoupling of `simulation-core`, and prioritization of Simple Pendulum and Ohm's Law as the initial MVP, variance has narrowed to $\pm 15\%$.
+* **Construction Phase (Sprints 4–5):** Expected variance will be within $\pm 10\%$, focusing on incremental implementation of tested models and performance tuning.
+
+**Key Technical Dependencies and Risk Contingencies:**
+1. *Physics Solver & UI Decoupling:* UI and chart development depends on freezing the simulation state contract in `src/simulation-core/`. To prevent blocking Huy's frontend tasks in Sprint 2/3, Bao provides mock state generators adhering to the exact mathematical schema.
+2. *WebGL Cross-Browser Performance:* Potential frame drops or shader differences on lower-end high-school lab computers represent a moderate performance risk. A 15% effort buffer is reserved in Sprints 4 and 5 for performance optimization, LOD adjustments, and canvas throttling.
+3. *AI Assistance Decoupling:* Contextual AI guidance (UC05) is explicitly designated as secondary. If backend integration or prompt tuning experiences unexpected delays, it will not jeopardize the delivery of core simulation, measurement, and multi-trial analysis capabilities.
+4. *Team Consensus:* This estimate was collectively reviewed and formally signed off by all five members on October 29, 2026, establishing a shared baseline for Sprint 2 completion and PA2 submission.
+
 
    2. ## **Project Plan** {#project-plan}
 
