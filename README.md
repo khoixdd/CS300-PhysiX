@@ -1,8 +1,8 @@
 # PhysiX
 
-PhysiX is an interactive 3D physics laboratory being developed by **Phy6 (Group 04)** for CS300 — Elements of Software Engineering. It aims to help students operate virtual apparatus, conduct guided experiments or explore supported setups in an Open Laboratory, record measurements, and compare trials. Optional AI assistance provides guidance and proposes equipment preparation with user confirmation.
+PhysiX is an interactive 3D physics laboratory being developed by **Phy6 (Group 04)** for CS300 — Elements of Software Engineering. It aims to help students operate virtual apparatus, conduct guided experiments or explore supported setups in an Open Laboratory, record measurements, and compare trials. The approved final demo requires Level 2 contextual AI assistance (with confirmation before supported changes and a fallback when the AI service is unavailable).
 
-**Status as of 26 October 2026:** the repository contains a working React/Vite starter and a partial architectural scaffold. The folder separation is reasonable, but the setup is **not complete**, and no functioning physics laboratory has been implemented. The roadmap below describes intended work, not shipped capabilities.
+**Repository audit snapshot as of 26 October 2026 (not re-audited here):** the repository contains a working React/Vite starter and a partial architectural scaffold. The folder separation is reasonable, but the setup is **not complete**, and no functioning physics laboratory has been implemented. The roadmap below describes intended work, not shipped capabilities.
 
 ## Run the current starter
 
@@ -69,9 +69,15 @@ Keep `.github/` at the repository root, as it is now, rather than under `physix-
 
 The PA0 instructions prescribe root `/src`, `/docs`, and `/pa`. This repository instead uses `physix-platform/src` and `Project Assignments/`, and names the design category `analysis-and-design`. These serve similar purposes but are not a literal match. Align the structure with course expectations or obtain acceptance of this documented mapping. Keep submitted snapshots separate from living documents and link root course docs to application engineering docs.
 
-## Architecture and intended scope
+## Approved scope and proposed architecture
 
-The proposed stack is React + TypeScript + Vite, Three.js through React Three Fiber/Drei, pure TypeScript scientific solvers, optional Rapier rigid-body behavior, Zustand state coordination, and eventual Supabase persistence/server functions. Those dependencies are declared; integrations are mostly absent. Both Recharts and uPlot are declared, but chart selection remains open. Tailwind's Vite package is declared but its plugin is not configured; shadcn/ui components are not scaffolded.
+**[APPROVED — PHYSIX_PA2_SKILL.md v1.1, 27 October 2026]** PhysiX targets **Grade 11 Physics — Kết nối tri thức với cuộc sống**. PA2 documentation should specify all verified textbook experimental activities once the inventory is approved; the **final runnable demo** is limited to **Simple Pendulum and Ohm's Law**. A separate, pre-arranged 3D **Guided Lab** is the primary experience. A **bounded Open Lab** is secondary and available after completing the Guided flow, with its option at the bottom-right of the experiment UI. Both demos need live measurements, tables, graphs, and multi-trial comparison. **Level 2 contextual AI is mandatory**, with deterministic fallback if the provider fails. Teachers use the same UI; accounts, class management, grading, unrestricted apparatus assembly and CSV export are not current core. English UI first, with localization-ready strings.
+
+**Baseline availability:** The approved `PHYSIX_PA2_SKILL.md` v1.1 is team-provided; its canonical shared URL/path has not yet been confirmed for this repository. For course submission, the official PA2 instructions and RUP templates take precedence over this product baseline.
+
+### Technical direction
+
+**[APPROVED technical direction]** React + TypeScript, Three.js through React Three Fiber (R3F), pure TypeScript experiment-specific scientific solvers independent from rendering, and Rapier only where rigid-body behavior warrants it. **[PROPOSED / NOT YET APPROVED]** Zustand coordination, Supabase persistence/server functions, and selections among chart/UI libraries. The 26 October audit found dependencies declared but integrations largely absent; Recharts and uPlot were both declared, Tailwind's Vite plugin was not configured, and shadcn/ui was not scaffolded. Verify against the latest checkout before asserting those findings are still current.
 
 The central boundary is:
 
@@ -81,9 +87,9 @@ User actions → validated experiment commands → authoritative simulation stat
                                              └→ measurements → charts / trial snapshots
 ```
 
-`simulation-core` must stay independent of React, Three.js, and external services. The proposed simulation timestep is 1/120 s, independent of rendering. Renderers and meters consume solver output. Rapier is reserved for labs needing collisions or joints and should load on demand.
+`simulation-core` must stay independent of React, Three.js, and external services. The **proposed, not yet validated** simulation timestep is 1/120 s, independent of rendering. Renderers and meters consume solver output. Rapier is reserved for labs needing collisions or joints and should load on demand.
 
-The supplied roadmap prioritizes **Ohm's Law and Simple Pendulum**, with **Free Fall and Light Refraction** secondary. Both Guided and Open Lab workflows should share the same scientific model. Real-time readings, multi-trial comparisons, textbook worksheets, and optional contextual hints follow the core experiment implementation. Classroom/assignment management and unrestricted natural-language scenario generation are outside that proposed MVP.
+**[APPROVED]** The demo experiments are **Simple Pendulum and Ohm's Law**. Free Fall and Light Refraction are **[FUTURE / PROPOSED]**, not committed demo scope. Each experiment has a specific Guided workflow, supported interactions, validation, and scientific model; Open Lab may reuse the same model within supported bounds. Measurements, data tables, graphs, multi-trial comparisons, and contextual Level 2 AI are **core requirements**, not optional follow-ups. Worksheets and persistence are unapproved proposals. No classroom/assignment management or unrestricted natural-language experiment generation in the current core.
 
 Proposed engineering targets are <=1% numerical error under documented model assumptions, median >=60 FPS, p95 frame time <=20 ms, and physics step time <=4 ms on recorded target hardware. These are roadmap targets, not measured results or finalized PA2 Vision requirements. Define tolerances near zero, small-angle limits, and benchmark conditions before treating them as release gates.
 
@@ -94,13 +100,13 @@ Proposed engineering targets are <=1% numerical error under documented model ass
 | Frontend tooling | Package/lockfile, TypeScript, Vite, ESLint, React starter | Replace starter with the application; name package appropriately (`name` is currently `src`); pin shared Node/npm versions; decide strict TypeScript settings |
 | Runtime integration | `src/main.tsx` mounts `src/App.tsx` | Router/providers are empty; planned `src/app/` layout must be connected without duplicate entry points |
 | Simulation and 3D | All domain `.ts`/`.tsx` scaffold files are empty | Implement contracts, deterministic solvers, fixed-step loop, validation, scenes, interactions, and tests |
-| Curriculum | Three schema files, two catalogs, two experiment JSON files exist but contain zero bytes | Write valid schemas/content, add the other two lessons, validate references and grade mappings, record actual textbook reviews |
+| Curriculum | Three schema files, two catalogs, two experiment JSON files existed but contained zero bytes at audit | Write validated schemas/content for approved demos; document all verified Grade 11 textbook experiments in the PA2 inventory, without treating additional lesson implementations as committed scope |
 | Scientific testing | Vitest dependency and two empty files | Add test scripts/configuration and meaningful reference tests; isolate scientific, integration, and browser suites |
 | Browser testing | Playwright dependency | Add configuration, browser installation instructions, server startup, WebGL smoke test, and lab flow tests |
 | CI and issue reporting | Three workflow files and two issue templates are empty | Write executable workflows/templates; include build/lint, scientific tests, browser tests, and defined JS/WASM budgets |
 | Performance and ADRs | No tracked ADR or benchmark results; reference log is empty | Record engine decision, comparison methodology, hardware, raw measurements, and scorecard |
 | Assets and localization | Only starter public assets are tracked | Supply GLB models or procedural apparatus, port conventions, loading/error states, and locale resources; validate Rapier loading strategy |
-| Persistence and AI | Supabase/AI dependencies or directories and empty adapters | Resolve account scope, then add config, migrations, authorization/RLS, versioned reports, functions, and network-failure behavior |
+| Persistence and AI | Supabase/AI dependencies or directories and empty adapters at audit | Implement mandatory contextual Level 2 AI with secure server-side keys, confirmation and fallback. Treat persistence/authentication as future proposals requiring approval |
 | Docker and environment | Dockerfile, both Compose files, and both environment examples are empty | Implement if needed; Docker is not needed to run the current Vite starter. Add a `.dockerignore` before building an image |
 | Documentation and handoff | Assignment exports and five PA1 screenshots exist | Populate working docs, reconcile scope, add verification evidence, and update the nested starter README |
 
@@ -110,19 +116,17 @@ Verification during this audit: **`npm run build` and `npm run lint` passed** fo
 
 ## Assignment alignment and unresolved decisions
 
-The [PA2 rubric](<Project Assignments/PA2/PA2.pdf>) is due **1 November 2026**. It requires revised plan and Vision documents with revision history and blue-font changes, a use-case model aligned with the Vision, detailed flows for each modeled use case, UI for at least three key use cases, weekly reports, and collaboration/tracking evidence. The submission directory/archive should follow `PA2-Group04` naming.
+The [PA2 rubric](<Project Assignments/PA2/PA2.pdf>) was reported in the 26 October audit as due **1 November 2026**; verify against the latest LMS announcement. It requires revised plan and Vision documents with revision history and blue-font changes, a use-case model aligned with the Vision, detailed flows for each modeled use case, UI for at least three key use cases, weekly reports, and collaboration/tracking evidence. The submission directory/archive should follow `PA2-Group04` naming.
 
-The following gaps are visible in the local artifacts:
+The **26 October 2026 audit** identified the following document gaps; they are historical findings that must be re-checked against the latest Google Drive/Jira documents, not claims of their current status:
 
-- **Scope conflicts:** the PA2 plan still identifies Pendulum/Projectile Motion and excludes user account management; the pasted roadmap prioritizes Ohm's Law/Pendulum and introduces authentication/roles. The use-case diagram includes classes and administration despite the roadmap's scope exclusion. Reconcile these before implementing or claiming PA2 alignment.
-- **Audience and navigation:** the Vision covers Grades 6–12 while the roadmap focuses on 10–12. The detailed guided use case has a distinct Open Lab entry, whereas the roadmap proposes a mode selector. Record the chosen release scope and navigation.
-- **Use-case consistency:** diagram IDs, the UC-01–UC-22 list, and detailed UC02/UC04 sections use inconsistent mappings. Many listed use cases have headings only. The table of contents still contains shopping-cart/account template titles. Consolidate the model and provide flows for every use case retained in scope.
-- **Pendulum bounds:** the large-angle alternative is titled >15° but its trigger says >20°. Agree one behavior and document the nonlinear model's limits. Preserve the explicit distinction between Reset Trial (keep recorded rows) and Restart Experiment (confirm before clearing rows).
-- **Revision evidence:** the PA2 plan retains an 18 October revision history and the Vision still calls itself an initial PA1 document. Record actual PA2 changes and TA feedback resolutions. Blue-font submission formatting cannot be verified from these Markdown exports.
-- **Reports and prototypes:** Week03/Week04 reports still show 5–11 and 12–18 October, rather than Sprint 2 weeks 19–25 October and 26 October–1 November. No revised PA2 UI files are present; the five tracked screenshots are under PA1. Link or include the revised screens and show their mapping to at least three key use cases.
-- **Interview evidence:** PA0 asks for at least five interviews; the proposal lists four interview participants plus a 25-response survey. A survey is not automatically a fifth interview. Add the missing evidence or record the course staff's accepted alternative.
+- **Scope conflicts:** older PA2 drafts listed Pendulum/Projectile Motion, broad Grade 6–12 audiences, class administration, and account features. The approved baseline instead targets Grade 11 Kết nối tri thức, with Pendulum and Ohm final demos and no administrative core. Update the document owners' current artifacts and revision histories, not the submitted PA1 snapshots.
+- **Use-case coverage:** the old UC01–UC06 and UC-01–UC-22 mappings cannot be treated as the approved registry. Linh and Bao must verify the Grade 11 textbook experiment inventory, and Khoi must approve the candidate list before Phuc freezes IDs and assigns experiment-specific execution UCs. Student is the primary actor; Teacher follows the same flows.
+- **Scientific and UI details:** the earlier pendulum `>15°` versus `>20°` discrepancy, reset semantics, apparatus parameters, UI labels, and exact experiment steps still require evidence or agreement. Do not turn historical drafts into approved physical constraints.
+- **PA2 formatting and evidence:** check exact RUP requirements, blue-font changes, specific revision history, traceability, updated weekly reports, peer review, and UI prototypes against the current official rubric and shared documents. The 26 October checkout cannot prove that newer Drive artifacts remain incomplete.
+- **Interview evidence:** the older PA0 proposal listed four interviews and a survey; check the required interview count and any TA-approved alternative rather than treating the survey as a fifth interview.
 
-These are repository findings. External Jira activity, shared-drive artifacts, TA approval, and submission status were not verified.
+The audit did not verify external Jira updates, current Drive revisions, or final submission acceptance.
 
 ## Roadmap and next steps
 
@@ -131,8 +135,8 @@ The pasted five-phase engineering sequence is useful, but its “Weeks 1–2 / P
 | Course sprint | Dates (2026) | Planned milestone |
 | --- | --- | --- |
 | S1 — Inception | 5–18 October | PA0/PA1: proposal, initial plan/Vision, UI sketches |
-| S2 — Elaboration | 19 October–1 November | PA2: reconcile scope, use cases and UI; implement runnable feasibility prototype and tooling |
-| S3 — Elaboration | 2–15 November | PA3 / Build 1: architecture, first working experiment, controls, measurements, reference tests |
+| S2 — Elaboration | 19 October–1 November | PA2: requirements, approved scope, verified textbook inventory, use cases, UI prototypes, research, architecture comparison, and small feasibility spikes (not official feature implementation) |
+| S3 — Elaboration | 2–15 November | PA3 / Build 1: start official implementation, architecture/interfaces, first Guided experiment, controls, measurements, reference tests |
 | S4 — Construction | 16–29 November | PA4 / Build 2: agreed Guided/Open Lab subset, instruments, graphs, integration tests |
 | S5 — Construction | 30 November–13 December | PA5 / Build 3: regression, usability/performance evidence, stable demo and handoff |
 
@@ -140,10 +144,10 @@ PA3–PA5 descriptions above follow the local project plan; their assignment rub
 
 Recommended execution order:
 
-1. Finish the PA2 scope/ID/UI/report reconciliation and record engine-selection evidence. Treat classroom features and accounts as explicit scope decisions.
+1. Sync repository guidance with the approved baseline; reconcile PA2 scope, approved experiment inventory, UC IDs/UI/report details, and engine-selection spike evidence. Account/classroom features are excluded from the current core unless a newer explicit Product Owner decision supersedes this.
 2. Complete minimum engineering setup: runtime pin, build/lint/test scripts, meaningful scientific tests, Playwright smoke test, and functioning CI. Populate environment examples only for integrations actually used.
-3. Implement one vertical experiment flow: curriculum → validated solver → 3D interaction → measurements → preserved multi-trial data → CSV export. Extend to the second flagship experiment once that works.
-4. Add worksheets, versioned persistence, optional AI, secondary labs, and optimized assets within remaining capacity. Keep already-loaded core experiments usable when AI or network requests fail.
+3. Starting Sprint 3, implement the two approved Guided experiment flows: curriculum → validated solver → 3D interaction → live measurements → data table/graph → preserved multi-trial comparison, with experiment-specific tests. CSV export is future scope.
+4. Integrate **mandatory Level 2 contextual AI** (with confirmation and deterministic fallback) into the final demo; implement only the approved bounded Open Lab subset. Worksheets, persistence, extra experiments, and unrestricted sandbox features require separate approval.
 
 There is no need to reproduce every filename in the proposed tree immediately. Implemented boundaries and demonstrated behavior are stronger completion evidence than empty files.
 
