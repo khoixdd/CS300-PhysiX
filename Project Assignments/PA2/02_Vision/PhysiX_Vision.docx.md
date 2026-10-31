@@ -16,6 +16,7 @@
 | 26/Oct/26 | 1.1 | Expanded Section 5 with measurable accuracy, performance, usability, and reliability criteria. | NVLBao |
 | 26/Oct/2026 | 1.2 | Significantly revised Sections 3.2, 3.3, 3.4, and 4 to incorporate PA2 scope refinements. Detailed task analysis for user environments, established strict WebGL/Desktop hardware constraints, expanded competitive analysis, and mapped finalized Product Features directly to Use Cases (UC01–UC06).  | VQLinh |
 | 30/Oct/26 | 1.3 | Revised Sections 1, 2.1, 2.2, 3.2, 3.3, 3.4, and 4 to clarify target users, student and teacher needs, usage scenarios, user environments, competitor positioning, and proposed product features. Added evidence-based competitor comparison and provisional feature-to-Use-Case traceability. | VQLinh |
+| 01/Nov/26 | 1.4 | Rewrote Section 5 (Non-Functional Requirements) per TA feedback (SCRUM-79): added a verifiable usability acceptance checklist; specified supported operating systems and minimum browser versions with screenshot evidence; defined performance targets per feature group; added verification methods for reliability, maintainability, and physics consistency; moved experiment-specific accuracy requirements to the corresponding features and Guided Use Cases; removed Projectile Motion. | NVLBao |
 
 # **Table of Contents**
 
@@ -224,13 +225,66 @@ The following table summarizes the proposed product features and their prioritie
 
 5. # **Non-Functional Requirements**
 
-The following non-functional requirements describe the expected quality attributes of PhysiX across its product features.
+The following non-functional requirements describe the expected quality attributes of PhysiX across its product features. Each requirement states a target and how the team will verify it, so that a reviewer can accept or reject it from evidence. Targets are proposed acceptance criteria for the current MVP, not measured results; measured results are recorded in the sprint test report and compared with these targets at sprint reviews. Accuracy requirements that depend on a specific physics experiment (formulas, parameter ranges, tolerances, reference cases) shall be specified in the corresponding experiment feature and Guided Use Case, not in this section.
 
-* Usability: The interface shall distinguish Curriculum Experiment Library and Open Laboratory navigation. In the measurement panel, the ruler, stopwatch, and protractor shall be clearly labeled and show values with units; the trial table shall identify each trial and its measured/theoretical values where applicable. Users shall be able to start, pause, resume, reset the current trial, record a trial, compare recorded trials, and view the associated graph without navigating away from the experiment. Invalid actions shall produce an inline message that explains the problem and how to recover.  
-* Browser Compatibility: PhysiX shall run in a current desktop/laptop browser with WebGL enabled and no separate desktop installation. The exact supported browser/version matrix and minimum hardware remain to be confirmed by compatibility testing; mobile optimization is outside the current project constraint.  
-* Performance: On the agreed representative desktop/laptop test machine and a stable connection, the main lab scene should become interactive within 5 seconds after required assets are available. Measurement-panel actions (start/pause/reset/record) should update visible state within 200 ms, excluding simulation time. A graph should refresh at least 10 times per second during an active trial where the browser can sustain that rate, without blocking core controls. These are initial acceptance targets and must be re-evaluated on Sprint 2 and Sprint 4 test evidence.  
-* Simulation Accuracy and Consistency: The initial models are Simple Pendulum and Projectile Motion. Unless a particular experiment explicitly states otherwise, use idealized assumptions: uniform gravitational acceleration g \= 9.81 m/s²; no air resistance; point-mass projectile; and, for the simple-pendulum small-angle model, a massless/inextensible string and small initial angle (recommended α₀ ≤ 10°). For a pendulum, compare the measured/reference period with T \= 2π√(L/g); for projectile motion launched at speed v₀ and angle θ, compare against x(t)=v₀cos(θ)t and y(t)=y₀+v₀sin(θ)t−½gt². Internal calculations use SI units (m, s, kg, rad or degrees for displayed angles, and m/s); unit conversions must be explicit. For deterministic reference cases, calculated scalar values should differ from analytical formulas by no more than 1% or the declared numerical/display resolution, whichever is larger. Display rounding must not alter the underlying stored value. Re-running with the same parameters and initial conditions shall produce the same results within that tolerance. Any model that includes effects beyond these assumptions must label them and use a matching reference model.  
-* Reliability: The application shall reject non-numeric, non-finite, or out-of-range parameter inputs before applying them. Initial validation bounds for the first experiment set are: pendulum length 0.10–2.00 m; initial angle 0–45° (angles above 10° show a warning that the small-angle period formula is less accurate); projectile launch speed 0–50 m/s; launch angle 0–90°; launch height 0–10 m; and g fixed at 9.81 m/s² for the initial baseline. These are proposed implementation bounds and must be confirmed by the physics owner before release. Invalid input shall retain the last valid configuration and show the permitted range. Reset Trial shall stop motion and zero the timer while preserving previously recorded rows; Restart Experiment shall request confirmation before clearing all rows. If scene initialization or simulation calculation fails, show an actionable error and allow retry/reset without requiring a full-page reload where feasible.  
-* Maintainability: Physics formulas, parameter bounds, unit conversions, measurement capture, and graph series definitions should be separated from UI presentation so they can be tested independently. Each supported experiment should have reference test cases covering typical values, boundary values, and invalid values. Changes to formulas or bounds should be recorded in version control and reviewed by a second team member.
+1. ## **Usability**
 
-These are proposed measurable acceptance criteria for the initial scope, not claims of completed validation. The team shall confirm parameter bounds and browser/test hardware assumptions during implementation; record results and revise targets at sprint reviews.
+Usability is accepted through a Usability Acceptance Checklist. The team proposes the checklist template below; the reviewing stakeholder (CS300 course staff: instructor and teaching assistants) confirms it before Sprint 4\. The team then executes the agreed checklist on every supported experiment and records Pass/Fail for each item with a screenshot as evidence. Usability is accepted when every item passes. A survey or test with a group of real users is a later, optional step and is not required for acceptance of the current MVP.
+
+| ID | Requirement | Checklist verification | Evidence |
+| :---- | :---- | :---- | :---- |
+| NFR-U1 | The interface distinguishes Curriculum Experiment Library navigation from Open Laboratory navigation. | The reviewer can name the current mode from the screen without guidance. | Screenshot of both modes |
+| NFR-U2 | Every measured or calculated value is shown with its physical unit. | Every value in instruments, data table and graph axes has a unit. | Screenshot per experiment |
+| NFR-U3 | The trial table identifies each trial and distinguishes measured values from calculated values. | Each row has a trial number; measured and calculated columns are labelled. | Screenshot of a table with at least 2 trials |
+| NFR-U4 | Users can start, pause, resume, reset the current trial, record a trial, compare recorded trials and view the graph without leaving the experiment workspace. | All seven actions are completed from the workspace with no page navigation. | Screen recording or screenshot sequence |
+| NFR-U5 | An invalid action produces an inline message that states the problem and how to recover. | Trigger one invalid input and one out-of-order step; both show such a message. | Screenshot of each message |
+
+2. ## **Browser and Platform Compatibility**
+
+PhysiX runs in a desktop or laptop web browser with hardware-accelerated WebGL 2.0 and requires no separate installation. The supported environments for the current MVP are listed below. Mobile phones and tablets are not an acceptance target for the current MVP.
+
+| Operating system (minimum) | Browser | Minimum browser version |
+| :---- | :---- | :---- |
+| Windows 10 (version 22H2, 64-bit) or Windows 11 | Google Chrome | 120 |
+| Windows 10 (version 22H2, 64-bit) or Windows 11 | Microsoft Edge | 120 |
+| Windows 10 (version 22H2, 64-bit) or Windows 11 | Mozilla Firefox | 128 |
+| macOS 14 Sonoma or later | Apple Safari | 17 |
+| macOS 14 Sonoma or later | Google Chrome | 120 |
+
+**Verification:** for every row of the table, the team runs a compatibility smoke test: open the Experiment Library, complete one Guided experiment, record two trials, and view the graph and the trial comparison. Evidence for each row is a screenshot of the running experiment together with the browser's version page and the operating system version, collected in the compatibility test report. On a browser without WebGL 2.0, the application shall show a message naming the missing capability instead of a blank or broken scene; this is verified by disabling hardware acceleration in one browser and capturing the message.
+
+3. ## **Performance**
+
+Performance targets are defined per feature group, because some operations (such as loading 3D assets or waiting for the AI service) take longer than ordinary interactions. All targets apply on the reference test machine and network recorded in the test report. While an AI request or asset download is in progress, the simulation and measurement controls shall remain usable.
+
+| Feature group | Operation | Target |
+| :---- | :---- | :---- |
+| Curriculum Experiment Library | Show results after a search or filter change | ≤ 1 s |
+| Experiment-Specific 3D Workspaces | Scene becomes interactive after required assets are available | ≤ 5 s |
+| Experiment-Specific 3D Workspaces (long-running) | First download of experiment assets on a new device | ≤ 20 s |
+| Guided Experiment Workflows; Direct Manipulation and Precision Controls | Visible response to a control action or step validation (start, pause, reset, record, slider or numeric input), excluding simulation time | ≤ 200 ms |
+| Virtual Instruments and Live Measurements; Results and Graphs | Live readings and graph refresh rate during an active trial, without blocking core controls | ≥ 10 updates per second |
+| Results, Graphs, and Multi-Trial Comparison | Open the trial comparison view for the trials recorded in the session | ≤ 1 s |
+| Contextual AI Assistance (long-running) | Show a loading indicator after a request | ≤ 200 ms |
+| Contextual AI Assistance (long-running) | Show a response, or a timeout message with a retry option | ≤ 15 s |
+| Bounded Open Laboratory | Show the compatibility validation result for an apparatus configuration | ≤ 500 ms |
+
+**Verification:** each operation is measured with browser developer tools or timing instrumentation in the application; the reported value is the median of repeated runs. Results are recorded per operation in the performance test report at Sprint 4 and Sprint 5 and compared with the targets above.
+
+4. ## **Reliability and Robustness**
+
+The application shall reject non-numeric, non-finite, or out-of-range parameter inputs before applying them; the permitted range for each parameter is defined in the corresponding experiment feature. Invalid input shall retain the last valid configuration and show the permitted range. Reset Trial shall stop motion and zero the timer while preserving previously recorded rows; Restart Experiment shall request confirmation before clearing all rows. If scene initialization or a simulation calculation fails, the application shall show an actionable error and allow retry or reset without requiring a full-page reload where feasible. If the AI service is unavailable, the core experiment workflow shall remain usable.
+
+**Verification:** automated tests feed boundary, out-of-range, non-numeric, and non-finite values to every parameter of each supported experiment; manual test cases cover Reset Trial, Restart Experiment, a simulated scene-loading failure, and a disconnected AI service. Evidence is the test run log and screenshots of the error and recovery messages.
+
+5. ## **Maintainability**
+
+Physics formulas, parameter bounds, unit conversions, measurement capture, and graph series definitions should be separated from UI presentation so they can be tested independently. Each supported experiment should have reference test cases covering typical values, boundary values, and invalid values. Changes to formulas or bounds should be recorded in version control and reviewed by a second team member.
+
+**Verification:** the physics test suite runs without loading the user interface; the repository history shows a reviewed pull request for every change to formulas or bounds.
+
+6. ## **Physics Consistency (all experiments)**
+
+Internal calculations use SI units, and every unit conversion is explicit. Display rounding shall not alter the underlying stored value. Re-running an experiment with the same parameters and initial conditions shall produce the same results. Any modelled effect beyond an experiment's stated assumptions shall be labelled. The formulas, assumptions, valid ranges, reference cases, and tolerances of each experiment are specified in its feature and Guided Use Case.
+
+**Verification:** the reference test cases of each experiment are run twice with identical inputs and must give identical outputs; a test compares stored values with displayed values after rounding.
