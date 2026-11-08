@@ -1,7 +1,7 @@
-import './App.css';
+import PendulumWorkspace from '@/features/pendulum-workspace/PendulumWorkspace';
 
 function App() {
-    return <></>;
+    return <PendulumWorkspace />;
 }
 
 export default App;
