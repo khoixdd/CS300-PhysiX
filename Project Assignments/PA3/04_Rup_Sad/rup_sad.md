@@ -2,91 +2,83 @@
 
 # **Software Architecture Document**
 
-# 
-
 # **Version \<1.0\>**
 
 *\[The texts in blue are guidance for filling in the information for each section. Remove everything in blue when writing the document.*
 
-*This template is a simplified version of the Software Architecture Document from the RUP model. \]* 
-
-# 
+*This template is a simplified version of the Software Architecture Document from the RUP model.\]*
 
 # **Revision History**
 
 | Date | Version | Description | Author |
-| ----- | ----- | ----- | ----- |
+| :--- | :--- | :--- | :--- |
 | \<dd/mmm/yy\> | \<x.x\> | \<details\> | \<name\> |
-|  |  |  |  |
-|  |  |  |  |
-|  |  |  |  |
 
 # **Table of Contents**
 
-1\.	Introduction	[4](#introduction)
+1. [Introduction](#1-introduction)
+2. [Architectural Goals and Constraints](#2-architectural-goals-and-constraints)
+3. [Use-Case Model](#3-use-case-model)
+4. [Logical View](#4-logical-view)
+   - 4.1 [Component: abc](#41-component-abc)
+   - 4.2 [Component: xyz](#42-component-xyz)
+5. [Deployment](#5-deployment)
+6. [Implementation View](#6-implementation-view)
 
-2\.	Architectural Goals and Constraints	[4](#architectural-goals-and-constraints)
+---
 
-3\.	Use-Case Model	[4](#use-case-model)
+# **1. Introduction** {#1-introduction}
 
-4\.	Logical View	[4](#logical-view)
+*\[The introduction of the **Software Architecture Document** provides an overview of the entire **Software Architecture Document**. It includes the purpose, scope, definitions, acronyms, abbreviations, references, and overview of the **Software Architecture Document**.\]*
 
-4.1	Component: abc	[4](#component:-abc)
+---
 
-5\.	Deployment	[4](#deployment)
+# **2. Architectural Goals and Constraints** {#2-architectural-goals-and-constraints}
 
-6\.	Implementation View	[4](#implementation-view)
+*\[This section describes the software requirements and objectives that have some significant impact on the architecture; for example, safety, security, privacy, use of an off-the-shelf product, portability, distribution, and reuse. It also captures the special constraints that may apply: design and implementation strategy, development tools, team structure, schedule, legacy code, and so on.*
 
-# **Software Architecture Document** 
+*Vietnamese: Phần này nêu các mục tiêu và ràng buộc của kiến trúc phần mềm. Các mục tiêu và ràng buộc này lấy từ yêu cầu phi chức năng trong tài liệu Vision. Ví dụ, các ràng buộc/mục tiêu như yêu cầu áp dụng ngôn ngữ lập trình, môi trường của ứng dụng (như web, mobile, hay cả hai), ràng buộc về bảo mật, hiệu năng, v.v…*
 
-1. # **Introduction** {#introduction}
+*Các bạn chỉ cần gạch đầu dòng các mục tiêu và ràng buộc quan trọng ở đây thôi.\]*
 
-   *\[The introduction of the **Software Architecture Document** provides an overview of the entire **Software Architecture Document**. It includes the purpose, scope, definitions, acronyms, abbreviations, references, and overview of the **Software Architecture Document**.\]*
+---
 
-2. # **Architectural Goals and Constraints**  {#architectural-goals-and-constraints}
+# **3. Use-Case Model** {#3-use-case-model}
 
-   *\[This section describes the software requirements and objectives that have some significant impact on the architecture; for example, safety, security, privacy, use of an off-the-shelf product, portability, distribution, and reuse. It also captures the special constraints that may apply: design and implementation strategy, development tools, team structure, schedule, legacy code, and so on.*
+*\[This section includes the use case diagrams that are already modeled and presented in the use-case specification document.\]*
 
-   *Vietnamese: Phần này nêu các mục tiêu và ràng buộc của kiến trúc phần mềm. Các mục tiêu và ràng buộc này lấy từ yêu cầu phi chức năng trong tài liệu Vision. Ví dụ, các ràng buộc/mục tiêu như yêu cầu áp dụng ngôn ngữ lập trình, môi trường của ứng dụng (như web, mobile, hay cả hai), ràng buộc về bảo mật, hiệu năng, v.v…*
+---
 
-   *Các bạn chỉ cần gạch đầu dòng các mục tiêu và ràng buộc quan trọng ở đây thôi.\]*
+# **4. Logical View** {#4-logical-view}
 
-3. # **Use-Case Model**  {#use-case-model}
+*\[This section describes the architecture with components and relationships among them. One or several diagrams showing the architecture are provided here. For each component, describe its responsibilities and/or services that are provided for other components. Each relationship should also indicate the means of communication, such as HTTP, HTTPS, Socket, LAN, Internet, etc.*
 
-   *\[This section includes the use case diagrams that are already modeled and presented in the use-case specification document.\]*
+*The detail of each component is provided using the subsection below.\]*
 
-4. # **Logical View**  {#logical-view}
+## **4.1 Component: abc** {#41-component-abc}
 
-   *\[This section describes the architecture with components and relationships among them. One or several diagrams showing the architecture are provided here. For each component, describe its responsibilities and/or services that are provided for other components. Each relationship should also indicate the means of communication, such as HTTP, HTTPS, Socket, LAN, Internet, etc.*
+*\[This section provides details for the component named "abc". You need to include class diagrams for this component and explain key classes.*
 
-   *The detail of each component is provided using the subsection below.\]*
+*For each component, create a section like this.\]*
 
-   1. ## **Component: abc** {#component:-abc}
+## **4.2 Component: xyz** {#42-component-xyz}
 
-   *\[This section provides details for the component named “abc”. You need to include class diagrams for this component and explain key classes.*
+*\[This section provides details for the component named "xyz". You need to include class diagrams for this component and explain key classes.*
 
-   *For each component, create a section like this.\]*
+*For each component, create a section like this.\]*
 
-   
+---
 
-   2. ## **Component: xyz**
+# **5. Deployment** {#5-deployment}
 
-   *\[This section provides details for the component named “abc”. You need to include class diagrams for this component and explain key classes.*
+*\[Leave this section blank for PA3 if you are writing this document for PA4.*
 
-   *For each component, create a section like this.\]*
+*In this section, describe how the system is deployed by mapping the components in Section 4 to machines running them. For example, your mobile app is running on a mobile device (Android, iOS, etc), your server runs all components on the server side including the database.\]*
 
-   
+---
 
-5. # **Deployment**  {#deployment}
+# **6. Implementation View** {#6-implementation-view}
 
-   *\[Leave this section blank for PA3 if you are writing this document for PA4.*
+*\[Leave this section blank for PA3 if you are writing this document for PA4.*
 
-   *In this section, describe how the system is deployed by mapping the components in Section 4 to machines running them. For example, your mobile app is running on a mobile device (Android, iOS, etc), your server runs all components on the server side including the database\]*
-
-6. # **Implementation View**  {#implementation-view}
-
-   *\[Leave this section blank for PA3 if you are writing this document for PA4.*
-
-   *In this section, provide folder structures for your code for all components described in Section 4\. \]*
-
-   
+*In this section, provide folder structures for your code for all components described in Section 4.\]*

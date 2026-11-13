@@ -19,18 +19,11 @@ Hướng dẫ�n nội b Group 04 — PHộ ẢI PHÊ DUYỆT PRODUCT BASELINE 
 **Nguồn:** Vision v2.1; Use-Case Specs v2.3; Project Plan v2.0; góp ý TA; LN06 pp. 8, 18; LN07 pp. 17, 41–51; RUP SAD template.
 
 ### **Chỉ có 9 lựa chọn cần duyệt**
-
-|**ID**|**Khôi thực sự cần chốt**<br>**điềugì?**|**Phương án đề xuất**<br>**(đọc vàgật/đổi)**|**Nếu đổi, hậu quả trực**<br>**tiếp**|**Người tự chịu trách**<br>**nhiệm sau khi chốt**|
-|---|---|---|---|---|
-|**K1**|**PA3 code bao nhiêu?**|Build 1 làm**Library**<br>**→**<br>**Giới thiệu**<br>**Guided**<br>**→**<br>**Con lắc đơn**<br>**Ghi lần**<br>**→**<br>**đo**<br>**Bảng/đồ thị**<br>**Kết**<br>**→**<br>**→**<br>**quả**. Ohm, Open Lab<br>đầy đủ, live AI chuyển<br>sang Build sau.**PA3 vẫn**<br>**nộp SAD, class design,**<br>**data design, UC, code**<br>**v1, weekly report.**|Thêm Ohm/AI ngay:<br>tăng công, thêm lỗi, cần<br>đổi mốc/kỳ vọng.|Phúc phụ trách tích<br>hợp; các owner thực<br>hiện phần mình.|
+|**K1**|**PA3 code bao nhiêu?**|Build 1 làm **Library → Giới thiệu → Guided Con lắc đơn → Ghi lần đo → Bảng/đồ thị → Kết quả**. Ohm, Open Lab<br>đầy đủ, live AI chuyển<br>sang Build sau.**PA3 vẫn**<br>**nộp SAD, class design,**<br>**data design, UC, code**<br>**v1, weekly report.**|Thêm Ohm/AI ngay:<br>tăng công, thêm lỗi, cần<br>đổi mốc/kỳ vọng.|Phúc phụ trách tích<br>hợp; các owner thực<br>hiện phần mình.|
 |**K2**|**Con lắc đo như thế**<br>**nào?**|Theo UC v2.3:**6 lần đo =**<br>**3 cặp**, mỗi lần người<br>dùng**tự Start/Stop**<br>**đồng hồ**trong 10 dao<br>động; không tự dừng<br>hộ.|Đổi sang tự động/3 lần:<br>sửa UC, UI, solver đo,<br>test.|Bảo chốt quy tắc khoa<br>học; Huy triển khai<br>thao tác; Phúc trạng<br>thái.|
-|**K3**|**Khi nào tính “hoàn**<br>**thành”?**|Theo UC v2.3: xác nhận<br>đủ 6 lần đo, mỗi sai số<br>cá nhân<br>5%, ba sai số<br>≤<br>cặp<br>5%, bốn nhóm kết<br>≤<br>luận đúng;**không đạt**<br>**thì Restart hoặc Exit**.|Cho sửa sau khi trượt:<br>dễ dùng hơn nhưng<br>phải đổi UC, điểm, màn<br>hình lỗi, tests.|Bảo viết công thức và<br>answer key; Phúc logic;<br>Huy UI; Linh test.|
+|**K3**|**Khi nào tính “hoàn**<br>**thành”?**|Theo UC v2.3: xác nhận<br>đủ 6 lần đo, mỗi sai số<br>cá nhân ≤ 5%, ba sai số cặp ≤ 5%, bốn nhóm kết<br>≤<br>luận đúng;**không đạt**<br>**thì Restart hoặc Exit**.|Cho sửa sau khi trượt:<br>dễ dùng hơn nhưng<br>phải đổi UC, điểm, màn<br>hình lỗi, tests.|Bảo viết công thức và<br>answer key; Phúc logic;<br>Huy UI; Linh test.|
 |**K4**|**Không làm login thì**<br>**dữ liệu ra sao?**|Build 1 cho dùng<br>**khách**, giữ kết quả<br>trong phiên làm việc;<br>khôi phục khi reload<br>cùng tab nếu khả thi,<br>**không hứa đồng bộ**<br>**giữa thiết bị**.|Tài khoản + cloud: thêm<br>backend, bảo mật,<br>database, rất nhiều test.|Linh quyết định công<br>nghệ lưu phù hợp với<br>hành vi đã duyệt; Phúc<br>review.|
 
-PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
-
-|**ID**|**Khôi thực sự cần chốt**<br>**điềugì?**|**Phương án đề xuất**<br>**(đọc vàgật/đổi)**|**Nếu đổi, hậu quả trực**<br>**tiếp**|**Người tự chịu trách**<br>**nhiệm sau khi chốt**|
-|---|---|---|---|---|
 |**K5**|**Open Lab khi nào hoạt**<br>**động?**|Guided là mặc định.<br>Trong Build 1 có thể để<br>biểu tượng Open Lab<br>**khóa/Coming soon**;<br>Build sau mới mở**cho**<br>**đúng thí nghiệm**sau<br>khi Guided đạt, chỉ với<br>cấu hình được hỗ trợ.|Mở chế độ lắp ráp tự do<br>từ đầu: kéo theo physics<br>engine, 3D apparatus<br>và lỗi tổ hợp.|Huy UX; Phúc/ Bảo giới<br>hạn kỹ thuật; Linh<br>trạng thái mở khóa.|
 |**K6**|**Thư viện thí nghiệm**<br>**rộng đến đâu?**|Vẫn**Vật lí 11 – Kết nối**<br>**tri thức**là phạm vi<br>triển khai; chỉ hai demo<br>cam kết. Các bài chưa<br>code ghi**Coming soon**,<br>không bấm Start được.|Hiện tất cả 6–12 như đã<br>hoạt động: hứa sai, phải<br>tạo hàng loạt UC, asset,<br>test.|Linh nội dung SGK; Huy<br>giao diện; Phúc route.|
 |**K7**|**AI Level 2 làm thời**<br>**điểm nào?**|Bắt buộc cho demo<br>cuối. Build 1**thiết kế**<br>**contract/context/fallb**<br>**ack**, có thể hiển thị help<br>tĩnh; chưa phụ thuộc<br>nhà cung cấp AI để<br>chạy Con lắc.|Live AI ngay: cần<br>server adapter, khoá<br>API, gọi mạng, lỗi/time-<br>out và test.|Linh contract, Phúc<br>review trust boundary,<br>Huy UI.|
@@ -55,7 +48,6 @@ Changes must be reflected in the affected UC, SAD, UI and tests. Only changes to
 
 - **Không chọn JSON schema, sessionStorage hay IndexedDB từ tên công nghệ.** Linh đề xuất kèm tradeoff, bảo đảm chính sách K4.
 
-PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 - **Không viết hộ SAD/ERD/test/PR.** Chỉ review kết quả và báo lỗi kèm vị trí, người sửa.
 
@@ -92,7 +84,6 @@ Theo **CS300 Syllabus, PA3** , nhóm phải có: **Use-Case Document, Architectu
 |**Working Software v1**|Có luồng chạy được từ chọn<br>bài đến làm Guided Pendulum<br>và xem kết quả|**Phúc tích hợp**, Huy+Bảo+Linh<br>code phần mình|Repo/PR, hướng dẫn run,<br>video/demo, test logs; ghi rõ<br>phần nào chưa xong|
 |**Weekly Report**|Tuần làm gì, ai làm, lỗi nào,<br>giờ công và mục tiêu tiếp|**Khôi**|File báo cáo, link task/PR/tài<br>liệu, giờ thực tế do từng người<br>xác nhận|
 
-PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 **Giới hạn:** PA3 đang có tất cả task Jira ở trạng thái In Progress theo Khôi. Bản hướng dẫn này **không** có quyền xác nhận code mới nhất chạy được, vì chưa kiểm tra GitHub main tại thời điểm viết.
 
@@ -108,7 +99,7 @@ Không được nhìn UI prototype đẹp rồi ghi thành Implemented.
 
 ### **2. Hai slide của thầy thực sự hướng dẫn gì? (Không học thuộc để vẽ cho đủ)**
 
-###### **LN06 – Software Architecture**
+#### **LN06 – Software Architecture**
 
 - **Trang 3–6:** Kiến trúc = _component_ (các bộ phận) + _connector_ (đường giao tiếp) + _structure/topology_ (cách tổ chức). Một hình có hộp mà **không ghi mũi tên truyền gì** là thiếu kiến trúc.
 
@@ -122,11 +113,11 @@ Không được nhìn UI prototype đẹp rồi ghi thành Implemented.
 
 - **Trang 59:** Khi trình bày kiến trúc cần nêu _style, components, chúng chạy ở đâu, languages/frameworks và connections_ .
 
-###### **LN07 – UML and C4**
+#### **LN07 – UML and C4**
 
 - **Trang 16–18:** _Use Case_ mô tả **WHAT (người dùng nhìn thấy)** , không mô tả HOW (class, thuật toán, database).
 
-- • **Trang 25–34:** UML Class Diagram có **class, attribute với kiểu, operation với tham số/kiểu trả về** , quan hệ association/dependency/generalization, multiplicity, composition. Không phải chỉ vẽ tên class.
+- - **Trang 25–34:** UML Class Diagram có **class, attribute với kiểu, operation với tham số/kiểu trả về** , quan hệ association/dependency/generalization, multiplicity, composition. Không phải chỉ vẽ tên class.
 
 - **Trang 38–39:** Tìm class từ trách nhiệm, không tạo hàng trăm class vô nghĩa.
 
@@ -137,9 +128,6 @@ Không được nhìn UI prototype đẹp rồi ghi thành Implemented.
 - **Trang 50–51:** Sequence/State Diagram bổ sung phần chạy thực tế; **C4 + UML kết hợp** , không thay thế nhau.
 
 #### **Dịch thuật ngữ sang lời dễ hiểu**
-
-|**Thuật ngữ**|**Hiểu như thế nào ở PhysiX**|**Ví dụ cụ thể**|
-|---|---|---|
 |**System**|Toàn bộ phần mềm PhysiX|Website thí nghiệm ảo|
 |**Actor**|Vai trò từ bên ngoài hệ thống|Student, Physics Teacher|
 |**Context diagram**|Ai dùng PhysiX? PhysiX liên hệ hệ thống<br>bên ngoài nào?|Học sinh, giáo viên; AI provider nếu được<br>tích hợp (đánh dấu future)|
@@ -147,14 +135,10 @@ Không được nhìn UI prototype đẹp rồi ghi thành Implemented.
 |**Component**|Module có trách nhiệm và interface rõ|Guided Coordinator, Physics Solver,<br>Results Store, 3D Scene|
 |**Class/interface**|Thiết kế code cụ thể cho một component|GuidedSession, PendulumSolver,<br>TrialRecord|
 |**Connector**|Cách hai phần giao tiếp|TypeScript function call, state<br>subscription, HTTPS/JSON (nếu ra server)|
-|**Sequence**|Ai gọi ai theo thứ tự của một thao tác|UI<br>Coordinator<br>Validator<br>State<br>→<br>→<br>→<br>→<br>Solver<br>3D<br>→|
+|**Sequence**|Ai gọi ai theo thứ tự của một thao tác|UI → Coordinator → Validator → State → Solver → 3D|
 
-PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
-
-|**Thuật ngữ**|**Hiểu như thế nào ở PhysiX**|**Ví dụ cụ thể**|
-|---|---|---|
-|**State diagram**|Những trạng thái được phép và điều kiện|READY<br>ARMED<br>RELEASED<br>TIMING<br>→<br>→<br>→|
-||chuyển trạng thái|PROVISIONAL<br>CONFIRMED<br>→<br>→|
+|**State diagram**|Những trạng thái được phép và điều kiện|READY → ARMED → RELEASED → TIMING → PROVISIONAL → CONFIRMED|
+||chuyển trạng thái||
 |**DB/JSON model**|Dữ liệu nào phải lưu và liên hệ với nhau|Session có nhiều TrialRecord, mỗi Trial có<br>l/m/angle/t/T|
 
 **Sai thường gặp:** _Ghi “React_ ↔ _Three.js_ ↔ _TypeScript” là chưa đủ_ , vì ba cái đó là tên công nghệ. Phải nêu component **làm gì** , gọi nhau **bằng dữ liệu nào** , **trạng thái thuộc ai** , và **lỗi xử lý đâu** .
@@ -200,17 +184,10 @@ v
 Nếu sai, đường đi **không cập nhật Simulation State** , UI chỉ nhận lỗi và hiện hướng dẫn. Không tồn tại công thức chiều dài được tính lại riêng trong UI và 3D.
 
 #### **3.3. Mọi người phải cung cấp cho Phúc gì từ ví dụ này?**
-
-|**Người**|**Đầu vào cho SAD**|**Ví dụ chứng cứ**|
-|---|---|---|
 |**Bảo**|Miền l, đơn vị SI, logic xác thực, các công<br>thức/đầu ra solver, giá trị tham chiếu|pendulum-model.md, signatures, 3–5<br>reference tests|
 |**Huy**|Ô số/slider/drag, trạng thái disabled, lỗi,<br>hành động UI<br>command, state dùng để<br>→<br>render|bảng UI action / Command / Response /<br>Error; component diagram|
 |**Linh**|TrialRecord, ExperimentSession schema,<br>quy tắc dữ liệu tạm/xác nhận, cách<br>lưu/khôi phục|Data Dictionary + JSON sample + relation|
 
-PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
-
-|**Người**|**Đầu vào cho SAD**|**Ví dụ chứng cứ**|
-|---|---|---|
 |**Phúc**|Điều phối, command routing,|C4 L3, class/interface diagram, sequence,|
 ||class/controller/state ownership, liên kết|decision rationale|
 ||cả 3 phần||
@@ -218,7 +195,7 @@ PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 #### **3.4. Nếu gặp lỗi thì sao? (Hãy tự xử lý theo bảng, đừng hỏi Khôi)**
 
-|**Tình huống**|**Hành viyêu cầu**|**Owner xử lý / Owner test**|
+|**Tình huống**|**Hành vi yêu cầu**|**Owner xử lý / Owner test**|
 |---|---|---|
 |Nhập 0.5 và 0.50|Coi như**cùng giá trị số**sau khi chuẩn hóa<br>đơn vị|Bảo + Huy / Linh|
 |Nhập chữ, NaN, số âm|Từ chối, giữ giá trị hợp lệ cuối; chỉ rõ<br>input/range|Huy + Bảo / Linh|
@@ -236,26 +213,19 @@ PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 |**Lần**|**Chiều dài (m)**|**Khối lượng (g)**|**Góc thả (°)**|**So sánh**|
 |---|---|---|---|---|
-|1|0.50|100|10|Lần 1<br>2: thay<br>↔<br>chiều dài|
-|2|1.00|100|10|Lần 1<br>2: thay<br>↔<br>chiều dài|
-|3|0.80|50|10|Lần 3<br>4: thay<br>↔<br>khối lượng|
-|4|0.80|200|10|Lần 3<br>4: thay<br>↔<br>khối lượng|
-|5|0.80|100|10|Lần 5<br>6: thay<br>↔<br>góc|
-|6|0.80|100|5|Lần 5<br>6: thay<br>↔<br>góc|
+|1|0.50|100|10|Lần 1 ↔ 2: thay chiều dài|
+|2|1.00|100|10|Lần 1 ↔ 2: thay chiều dài|
+|3|0.80|50|10|Lần 3 ↔ 4: thay khối lượng|
+|4|0.80|200|10|Lần 3 ↔ 4: thay khối lượng|
+|5|0.80|100|10|Lần 5 ↔ 6: thay góc|
+|6|0.80|100|5|Lần 5 ↔ 6: thay góc|
 
 Thông số giới hạn từ Vision v2.1: l 0.20–1.50 m; m 50–200 g; góc thả 1°–10°; g=9.8 m/s². **Không tự sửa mốc nào trong bảng trên khi code** .
 
 #### **Chính xác một lần đo cần chạy thế nào?**
-
-|**Bước**|**Học sinh làmgì?**|**Phần mềmphải làmgì?**|**Phụ trách**|
-|---|---|---|---|
 |1|Mở Con lắc đơn từ Library|Hiển thị giới thiệu, nút Start<br>Guided, trạng thái Open<br>Lab|Linh catalogue; Huy UI|
 |2|Chọn Start Guided|Dựng dụng cụ đã chuẩn bị,<br>hiển thị Trial 1/6 và yêu cầu<br>thông số|Phúc flow; Huy UI|
 
-PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
-
-|**Bước**|**Học sinh làmgì?**|**Phần mềmphải làmgì?**|**Phụ trách**|
-|---|---|---|---|
 |3|Nhập/chỉnh l, m|Kiểm tra**đúng trị số trial**<br>**sau quy đổi**, cho phép Run<br>khi hợp lệ|Bảo validate; Phúc state;<br>Huy controls|
 |4|Chọn Run|**Chuẩn bị thả**, chưa chuyển<br>động, đồng hồ vẫn 0|Phúc state; Huy UI|
 |5|Kéo vật nặng tới góc yêu<br>cầu, thả|Bắt đầu chuyển động,<br>**không tự bật đồng hồ**;<br>khóa các thao tác khác trừ<br>đồng hồ|Phúc 3D/state; Bảo mô hình|
@@ -294,17 +264,10 @@ PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 ### **5. Phúc cần biến yêu cầu thành SAD theo template như thế nào?**
 
 Thầy không chấm theo “có thật nhiều hình” mà quan trọng là **mỗi hình giải thích được điều gì** . Template rup_sad.docx được điền như sau:
-
-|**Mục SAD**|**Bắt buộc làmgì**|**Bằng chứng đạtyêu cầu**|
-|---|---|---|
 |**§1 Introduction**|Nêu mục đích, phạm vi**Build 1 vs future**,|Người chưa biết PhysiX đọc xong biết đây|
 ||thuật ngữ, nguồn phiên bản|là gì và tài liệu thiết kế phần nào|
 ||Vision/UC/SDP/code||
 
-PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
-
-|**Mục SAD**|**Bắt buộc làmgì**|**Bằng chứng đạtyêu cầu**|
-|---|---|---|
 |**§2 Architectural Goals and Constraints**|Chọn NFR có ảnh hưởng kiến trúc:<br>web/WebGL, độ chính xác SI, 3D<br>responsiveness, học sinh không login, AI<br>không quyết định số đo. Nêu**yêu cầu**<br>**→**<br>**quyết định kiến trúc**<br>**cách kiểm**<br>**→**<br>**chứng**|Ma trận Requirement / Design decision /<br>Rationale / Test (LN06 trang 15–18)|
 |**§3 Use-Case Model**|Dùng diagram thật từ UC v2.3; tập trung<br>UC02, UC03.1.1, UC03.1.2, UC03.1.4; để<br>UC03.1.3/UC03.2.x/UC05 là phần chưa<br>implement nếu cần|**Không còn UC03.1 xem như UC chạy**<br>**được và shared UC04 cũ**|
 |**§4 Logical View – Overall**|C4**Context (ai + external systems)**,<br>**Container (browser app/AI adapter**<br>**tương lai/data store có thật)**,<br>**Component**<br>**(UI/Coordinator/Solver/Renderer/Store/**<br>**Content)**; mũi tên có label, legend|Độc giả vẽ lại được các đường kết nối mà<br>không đoán|
@@ -334,16 +297,15 @@ PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 ### **6. Các quyết định kỹ thuật mẫu Phúc phải tự đưa ra (Khôi không chọn hộ)**
 
-|**Issue (vấn đề)**|**Phương án nênphân tích**|**Phương án khác**|**Tiêu chí quyết định + bằng**<br>**chứng**|
+|**Issue (vấn đề)**|**Phương án nên phân tích**|**Phương án khác**|**Tiêu chí quyết định + bằng**<br>**chứng**|
 |---|---|---|---|
 |**Phân chia app**|Client-side modular/layered<br>(UI–workflow–solver–data)|Full 3-tier có API/DB; MVC<br>server-side|Có cần server ở Build 1 không?<br>App có chạy nội bộ/browser<br>không? Tài liệu LN06 p24–35|
 |**Nguồn state**|Một simulation state có thẩm<br>quyền, renderer và UI chỉ đọc|UI và 3D tự giữ state riêng|Không lệch 3D–số đo; test cập<br>nhật tham số và reset|
 |**Tính toán thời gian**|Thời gian mô phỏng và đồng<br>hồ thực hiện đo được lưu tách<br>biệt|Đồng hồ tự lấy T_theory hoặc<br>frame count|UC yêu cầu thao tác bấm giờ<br>thật; Bảo chứng minh logic và<br>boundary|
 |**Lưu dữ liệu**|In-memory + browser session<br>persistence cho Build 1; ERD<br>tương lai vẫn có|PostgreSQL + account ngay|K4 (hành vi) đã duyệt chưa?<br>Dữ liệu có phải lưu xuyên máy<br>hay không?|
 
-PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
-|**Issue (vấn đề)**|**Phương án nênphân tích**|**Phương án khác**|**Tiêu chí quyết định + bằng**<br>**chứng**|
+|**Issue (vấn đề)**|**Phương án nên phân tích**|**Phương án khác**|**Tiêu chí quyết định + bằng**<br>**chứng**|
 |---|---|---|---|
 |**Tích hợp AI**|Phân ranh browser client với<br>future server adapter (không|Browser gọi thẳng AI provider|Phạm vi Build 1 & NFR<br>security; review khi bắt đầu AI|
 ||đưa API key vào JS)|||
@@ -394,7 +356,6 @@ PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 7. Nộp contract cho Phúc để đưa vào SAD §4, nhận review về interface.
 
-PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 **Nghiệm thu:** PR solver độc lập Three.js, test log; bảng giá trị tham chiếu có công thức; không sai SI; Bảo đã xác nhận số liệu UI.
 
@@ -454,7 +415,6 @@ PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 7. Weekly Report lấy PR/commit/document/version/test và **actual hours do chủ task xác nhận** , không tự ghi “đã làm x giờ” từ Fibonacci.
 
-PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 **Nghiệm thu:** Có Build 1 demo theo scope; đủ 6 đầu ra PA3; không còn lỗi P0; các task có reviewer và bằng chứng. Khôi **không viết SAD/solver/ERD thay người khác** .
 
@@ -462,7 +422,7 @@ PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 SDP trước đây đặt mốc nội bộ **15/11/2026** . Cần tự đối chiếu với LMS để biết có phải hạn nộp chính thức không. Nếu thời gian thực đã trễ so với mốc ghi trong Sprint, ưu tiên theo chất lượng đầu ra có bằng chứng, không tuyên bố xong cho đủ số.
 
-|**Ưu tiên**|**Nhóm làmgì ngay**|**Không làmgì**|
+|**Ưu tiên**|**Nhóm làm gì ngay**|**Không làm gì**|
 |---|---|---|
 |**P0-1**|Khôi chốt K1–K9; Phúc công bố interface<br>chung; Bảo/Huy/Linh cung cấp contract 1<br>trang|Không thêm login, sandbox 3D mới hoặc<br>vẽ diagram sai phạm vi|
 |**P0-2**|Tập trung 1 vertical slice: tham số<br>→<br>solver<br>3D<br>bấm giờ<br>record<br>results<br>→<br>→<br>→<br>→|Không chia người làm nhiều feature<br>không kết nối|
@@ -471,7 +431,7 @@ SDP trước đây đặt mốc nội bộ **15/11/2026** . Cần tự đối ch
 
 **Mẫu comment chuẩn của mọi người trên Jira** [PROGRESS – YYYY-MM-DD] Task / Owner: DONE: <đã thực sự viết/file/code phần nào> EVIDENCE: <link doc version / commit / PR / screenshot / test log> NOT YET DONE: <thiếu gì, ngày dự kiến> INTERFACE REVIEW: <ai xác nhận điều gì> ISSUES: <mã lỗi và người xử lý> ACTUAL HOURS: <thành viên tự ghi>
 
-###### **Mẫu hỏi Khôi hợp lệ (chỉ khi thay đổi yêu cầu):**
+#### **Mẫu hỏi Khôi hợp lệ (chỉ khi thay đổi yêu cầu):**
 
 [PRODUCT DECISION REQUIRED – K#]
 
@@ -490,18 +450,11 @@ SDP trước đây đặt mốc nội bộ **15/11/2026** . Cần tự đối ch
 **Nếu chưa điền đủ sáu mục, thành viên phải tự nghiên cứu trước.** Yêu cầu “Khôi viết requirement chi tiết từng dòng để mình thiết kế” là đang đẩy phần trách nhiệm kiến trúc từ người làm sang người nghiệm thu.
 
 ### **9. Thẻ tự nghiệm thu cho từng deliverable**
-
-|**Đầu ra**|**Chỉ được vào In Review khi…**|**Chỉ được vào Done khi…**|
-|---|---|---|
 |UC|Có bản v mới, steps/alternatives đầy đủ,|Huy/Bảo/Linh đối chiếu phần mình, Khôi|
 ||đúng ID|chấp nhận hành vi|
 |SAD|C4 L1/L2/L3, UML class, sequence/state,|Phúc trình bày được đường đi 1 trial và vì<br>f|
 ||matrix, hình rõ và link version|sao chọn kiến trúc; reviewers sign off|
 
-PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
-
-|**Đầu ra**|**Chỉ được vào In Review khi…**|**Chỉ được vào Done khi…**|
-|---|---|---|
 |Class|Có trường/method/kiểu/quan hệ và giải<br>thích class|Phù hợp code hiện tại hoặc đánh dấu<br>Designed; owners xác nhận|
 |Data|Có ERD hoặc JSON schema cùng lý do;<br>trường/loại/đời sống dữ liệu|Không mất record confirmed khi Retry;<br>không hứa lưu qua tài khoản chưa có|
 |Build 1|Có PR + cách chạy, demo một luồng thực|Một thành viên khác tự chạy, test P0 pass,<br>không có số liệu giả|
@@ -523,44 +476,95 @@ Các sơ đồ dưới đây là **ví dụ minh họa** các mức khác nhau t
 
 ### **1. C4 System Context — Nhìn toàn cảnh**
 
-<!-- Start of picture text -->
-vi DU — C4 L1: CONTEXT * khéng phai kién tric dugc phé duyét<br>Hoc[Person]sinh Chon bai, thao tac, xem két qua<br>Physix. cu context TAlprovidermm)<br>[Software System] | - - (kien) __,) [external System]<br>Demo thi nghigm trén lop Web lab 3D ~ FUTURE)<br>Gido vin<br>[Person]<br><!-- End of picture text -->
+```mermaid
+flowchart TD
+    Student["Học sinh (Student)\n[Person]"] -->|"Chọn bài, thao tác, xem kết quả"| PhysiX["PhysiX Web Lab 3D\n[Software System]"]
+    Teacher["Giáo viên (Physics Teacher)\n[Person]"] -->|"Trình chiếu thí nghiệm trên lớp"| PhysiX
+    PhysiX -.->|"Yêu cầu gợi ý (Future)"| AI["External AI Service\n[External System]"]
+```
 
-_C4 L1 Context_
+*C4 L1 Context Diagram (Minh họa tổng quan)*
 
 ### **2. C4 Container — Ứng dụng chạy ở đâu?**
 
-<!-- Start of picture text -->
-Vi DY — C4 L2: CONTAINER * Build 1 va Future<br>Physix Software System<br>(arosehen a datneu diettore)<br><!-- End of picture text -->
+```mermaid
+flowchart TD
+    User["Người dùng (Student / Teacher)"] -->|"HTTPS / Web Browser"| SPA["Browser SPA\n(React + Three.js + Zustand)"]
+    SPA -->|"Lưu phiên làm việc"| Storage["Session Storage\n(In-memory / SessionStorage)"]
+    SPA -.->|"HTTPS / JSON (Future)"| AI_Adapter["Server-side AI Adapter / Gateway"]
+```
 
-_C4 L2 Containers_
+*C4 L2 Container Diagram (Minh họa môi trường thực thi)*
 
-PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 ### **3. C4 Component — Module nào gọi module nào?**
 
-<!-- Start of picture text -->
-vi DY — C4 L3: COMPONENT + duting di cua mot command<br>ssn ‘eign /sover | _sentt rten e, (saan oe<br>aw c———_-S-——_<br><!-- End of picture text -->
+```mermaid
+flowchart LR
+    UI["Lab Workspace UI\n(React)"] -->|"SetLength / Run / Timer Command"| Coord["Guided Coordinator\n(Workflow Engine)"]
+    Coord -->|"Validate step & range"| Validator["Physics Validator"]
+    Validator -->|"Accepted values (SI)"| State["Simulation State Store"]
+    State -->|"Snapshot"| Solver["Authoritative Physics Solver"]
+    State -->|"Snapshot"| Scene["3D Visualization Scene (Three.js)"]
+    State -->|"Snapshot"| Meas["Measurement Panel & Charts"]
+```
 
-_C4 L3 Components_
+*C4 L3 Component Diagram (Minh họa luồng command & trạng thái)*
 
 ### **4. UML State — Bấm nút nào ở trạng thái nào?**
 
-<!-- Start of picture text -->
-Vi DY — UML STATE: Guided Pendulum + chi minh hoa trang thai<br>(co ieee _— (Es) Ga So)]<br><!-- End of picture text -->
+```mermaid
+stateDiagram-v2
+    [*] --> PREPARED: Mở bài thí nghiệm
+    PREPARED --> ARMED: Bấm Run (khi tham số hợp lệ)
+    ARMED --> RELEASED: Kéo & thả vật nặng
+    RELEASED --> TIMING: Nhấn Start Timer (bấm giờ)
+    TIMING --> PROVISIONAL: Nhấn Stop Timer (đủ 10 dao động)
+    PROVISIONAL --> PREPARED: Retry (xóa bản tạm, giữ bản đã confirm)
+    PROVISIONAL --> CONFIRMED: Confirm Trial (lưu kết quả)
+    CONFIRMED --> PREPARED: Sang trial tiếp theo
+    CONFIRMED --> [*]: Đủ 6 lần đo & nộp kết luận
+```
 
-_Guided state_
+*UML State Diagram (Minh họa chu trình trạng thái Guided)*
 
 ### **5. UML Class Diagram — Mỗi class có dữ liệu và method gì?**
 
-<!-- Start of picture text -->
-vi DU — UML CLASS: typed interfaces * Phuc phai déi chiéu code that<br>GuidedCoordinator<br>session: GuidedSession<br>+apply(c: GuidedCommand): ValidationResult<br>+eonfrmiTial(): ConfirmResult<br>fowrast 1ses ~S . ~< gommits<br>1 hay<br>1 ‘Ss<br>-+currentTialNo: number<br>+phase: GuidedPhase<br>+confirmedtrials:“FeanRun0) booleanTrialRecord{] +tstep(p:+periodReference(|_m:ParamsSi, dt_s:number): number}: numberSnapshot -+commit(:+ist(: TialRecordf]TialRecord): ConfirmResult<br>as 0..6 records:<br>TalRecord<br>tid: string<br>length m: number<br>+mass_kg: number<br>elapsed.periods: s:numbernumber<br><!-- End of picture text -->
+```mermaid
+classDiagram
+    class GuidedCoordinator {
+        +session: GuidedSession
+        +apply(c: GuidedCommand): ValidationResult
+        +confirmTrial(): ConfirmResult
+        +resetTrial(): void
+    }
+    class GuidedSession {
+        +currentTrialNo: number
+        +phase: GuidedPhase
+        +confirmedTrials: TrialRecord[]
+        +canRun(): boolean
+    }
+    class TrialRecord {
+        +id: string
+        +length_m: number
+        +mass_kg: number
+        +elapsed_s: number
+        +period_s: number
+        +status: string
+    }
+    class PendulumSolver {
+        +step(params: ParamsSI, dt_s: number): Snapshot
+        +periodReference(l_m: number): number
+    }
+    GuidedCoordinator --> GuidedSession : manages
+    GuidedCoordinator --> PendulumSolver : uses
+    GuidedSession "1" *-- "0..6" TrialRecord : stores
+```
 
-###### _Class diagram_
+*UML Class Diagram (Minh họa cấu trúc class và typed interfaces)*
 
 **Cách đọc sơ đồ:** Context trả lời _ai dùng?_ , Container trả lời _chạy ở đâu?_ , Component trả lời _module nào làm gì?_ , Class trả lời _thuộc tính/phương thức/quan hệ?_ , State trả lời _khi nào chuyển bước?_ . Hình nào không giúp trả lời câu hỏi tương ứng thì phải sửa.
 
-PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 ## **PhysiX / PA3 — 9 JIRA TASKS CẦN SỬA DESCRIPTION (COPY ĐƯỢC NGAY)**
 
@@ -574,7 +578,7 @@ PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 **Đầu vào phải đọc:** RUP SAD template; LN06 p3–8,18,24–35,59; LN07 p25–39,41–51; UC v2.3 UC02/UC03.1.1/2/4; Vision v2.1; code main commit mới nhất.
 
-###### **Làm lần lượt:**
+#### **Làm lần lượt:**
 
 1. Ghi commit/hash, danh sách module hiện có và chia Implemented / Designed / Future.
 
@@ -600,21 +604,20 @@ trade-off verification.
 
 **Bàn giao:** PhysiX_SAD_vNext.docx, file nguồn Mermaid/PlantUML, ảnh diagram, interface matrix, repo commit link, bảng Reviewer / section / pass or fixes.
 
-###### **Definition of Done:**
+#### **Definition of Done:**
 
-- ☐ Người khác giải thích được Context/Container/Component mà không phải đoán “hộp đó làm gì”.
+- [ ] Người khác giải thích được Context/Container/Component mà không phải đoán “hộp đó làm gì”.
 
-- ☐ Class diagrams có fields/methods/types/relationships thật, không phải hộp tên.
+- [ ] Class diagrams có fields/methods/types/relationships thật, không phải hộp tên.
 
-- ☐ Một thao tác SetLength và một ConfirmTrial lần theo được từ UI → component → state/data → test.
+- [ ] Một thao tác SetLength và một ConfirmTrial lần theo được từ UI → component → state/data → test.
 
-- ☐ Sai UC ID cũ được sửa; không tự phát minh UC05/07/08/09 chưa có specs hoàn chỉnh.
+- [ ] Sai UC ID cũ được sửa; không tự phát minh UC05/07/08/09 chưa có specs hoàn chỉnh.
 
-- ☐ Sơ đồ và code-status trung thực; các reviewer chuyên môn xác nhận phần mình.
+- [ ] Sơ đồ và code-status trung thực; các reviewer chuyên môn xác nhận phần mình.
 
-- ☐ File Word đúng RUP, không còn Mermaid text thô, không ghi §5–6 như đã làm PA4.
+- [ ] File Word đúng RUP, không còn Mermaid text thô, không ghi §5–6 như đã làm PA4.
 
-PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 **Nếu tắc:** Kỹ thuật/diagram → Phúc tự phân tích theo LN06 và gửi Huy/Bảo/Linh kiểm tra. **Chỉ đưa Khôi một decision khi đó là thay đổi hành vi sản phẩm** , bằng mẫu 6 trường ở file số 01.
 
@@ -622,7 +625,7 @@ PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 **Mục tiêu:** Scene 3D không chỉ chuyển động đẹp; phải nhận **trạng thái đúng từ solver** và phản ánh mọi tham số đã được chấp nhận.
 
-###### **Làm lần lượt:**
+#### **Làm lần lượt:**
 
 1. Chốt với Bảo SimulationSnapshot, đơn vị rad/m/s và cách tiến thời gian (không phụ thuộc render FPS).
 
@@ -644,7 +647,7 @@ PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 **Mục tiêu:** Một solver TypeScript thuần tính trạng thái vật lý cho Guided Pendulum, không lệ thuộc UI hay Three.js.
 
-###### **Làm lần lượt:**
+#### **Làm lần lượt:**
 
 1. Đọc Vision Feature 3 và UC03.1.2/4; ghi assumptions và phạm vi l=0.2..1.5m, m=50..200g, angle=1..10°, g=9.8 m/s².
 
@@ -674,7 +677,6 @@ PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 5. Gửi expected/actual/pass/fail + screen/video/log; lỗi nào sai do UI thì chỉ rõ ticket Huy; sai solver thì tự sửa.
 
-PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 **Bàn giao:** automated tests, test matrix, run log và physics sign-off cho Phúc/Huy.
 
@@ -684,7 +686,7 @@ PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 **Mục tiêu:** Người không biết code vẫn tự thao tác được từ Library đến kết quả, đúng UC v2.3 và baseline K1–K9.
 
-###### **Làm lần lượt:**
+#### **Làm lần lượt:**
 
 1. Phác bảng màn hình: Library / Intro / Guided Setup / Armed / Released / Timing / Provisional / Results.
 
@@ -728,7 +730,6 @@ PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 **Bàn giao:** PhysiX_Data_Design.md/docx, ERD+legend, JSON schema/data dictionary, PR/mock adapter, test dữ liệu.
 
-PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 **Done khi:** người khác đọc và tạo được record đúng kiểu; dữ liệu bị lỗi được xử lý; có decision rationale về DB; Phúc tích hợp vào architecture.
 
@@ -736,7 +737,7 @@ PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 **Mục tiêu:** Kiểm chứng phần mềm **đã chạy** , không chỉ lấy checklist của Use Case rồi tự đánh Pass.
 
-###### **Làm lần lượt:**
+#### **Làm lần lượt:**
 
 1. Tạo bảng UC step | Input/action | Expected result | Actual result | Pass/Fail/Blocked | Evidence | Jira bug.
 
@@ -786,14 +787,13 @@ PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 **Done khi:** không còn dòng “all members contributed equally”; báo cáo phản ánh cả các vấn đề và rework thực tế.
 
-PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
 
 ### **Ba checkpoint để chạy song song (không chờ Khôi nhắc)**
 
-|**Mốc**|**Mỗi người tự nộp**|**Phúc/Khôi làmgì**|
+|**Mốc**|**Mỗi người tự nộp**|**Phúc/Khôi làm gì**|
 |---|---|---|
 |**Checkpoint 1 — Contracts**|Bảo: solver input/output; Huy: UI<br>commands; Linh: data schema.|Phúc tổng hợp interface matrix và gửi lại<br>mọi người comment; Khôi chỉ duyệt K1–<br>K9.|
-|**Checkpoint 2 — SAD + Running Slice**|Phúc: C4/UML + tích hợp 3D; Bảo:<br>solver/tests; Huy: Guided UI; Linh:<br>storage/test.|Review chéo Huy<br>Phúc<br>↔<br>, Bảo<br>Phúc<br>↔<br>,<br>Linh<br>Huy<br>↔<br>; sửa lỗi đúng owner.|
+|**Checkpoint 2 — SAD + Running Slice**|Phúc: C4/UML + tích hợp 3D; Bảo:<br>solver/tests; Huy: Guided UI; Linh:<br>storage/test.|Review chéo Huy ↔ Phúc, Bảo ↔ Phúc, Linh ↔ Huy; sửa lỗi đúng owner.|
 |**Checkpoint 3 — Acceptance**|Mỗi owner: file/PR/video/test log + known<br>limitations + actual time.|Khôi tự chạy demo và kiểm tra 6 đầu ra<br>PA3; chỉ Done nếu đủ chứng cứ.|
 
 **Đối với hạn PA3 nội bộ 15/11:** Nếu không đủ thời gian, cắt **chức năng ngoài Build 1** , không cắt tài liệu/sơ đồ/độ chính xác một cách âm thầm; ghi rõ tính năng nào Designed/Future thay vì giả Done.
@@ -806,4 +806,3 @@ File / issue / section: <SAD v1.1 §4.3, Fig. 4.5>
 
 Observed: <hình không có mũi tên data/đơn vị, chưa biết ai cập nhật state> Expected: <vẽ rõ From/To/Payload/Protocol/Response, giải thích state owner> Owner to fix: <Phúc> Supporting reviewer: <Bảo for physics, Linh for data> Evidence expected: <new diagram + interface matrix + link commit>
 
-PhysiX PA3 | Hướng dẫn nội bộ — đề xuất chưa duyệt | Group 04
