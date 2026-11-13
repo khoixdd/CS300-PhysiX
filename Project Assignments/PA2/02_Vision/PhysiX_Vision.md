@@ -1,18 +1,12 @@
-# **PhysiX**
-
-# **Vision Document**
-
-# 
+# **PhysiX - Vision Document**
 
 # **Version 2.1**
-
-# 
 
 # **Revision History**
 
 | Date | Version | Description | Author |
 | :---- | :---- | :---- | :---- |
-| 18/Oct/26 | 1.0 | Initial Vision Document for PA1, based on the PA0 proposal and preliminary user research. | Phy6 (Group 04\) |
+| 18/Oct/26 | 1.0 | Initial Vision Document for PA1, based on the PA0 proposal and preliminary user research. | Phy6 (Group 04) |
 | 26/Oct/26 | 1.1 | Expanded Section 5 with measurable accuracy, performance, usability, and reliability criteria. | NVLBao |
 | 26/Oct/2026 | 1.2 | Significantly revised Sections 3.2, 3.3, 3.4, and 4 to incorporate PA2 scope refinements. Detailed task analysis for user environments, established strict WebGL/Desktop hardware constraints, expanded competitive analysis, and mapped finalized Product Features directly to Use Cases (UC01–UC06).  | VQLinh |
 | 30/Oct/26 | 1.3 | Revised Sections 1, 2.1, 2.2, 3.2, 3.3, 3.4, and 4 to clarify target users, student and teacher needs, usage scenarios, user environments, competitor positioning, and proposed product features. Added evidence-based competitor comparison and provisional feature-to-Use-Case traceability. | VQLinh |
@@ -42,7 +36,7 @@
 
 # **Vision**
 
-1. # **Introduction**
+## **1. Introduction** {#1-introduction}
 
 The purpose of this Vision document is to define the high-level needs and features of PhysiX, a web-based 3D virtual physics laboratory for Vietnamese students in Grades 6-12 and their teachers. It explains who uses PhysiX, which problems it solves for them, which features it provides and the quality levels it must meet. How each feature behaves step by step is described in the PhysiX Use-Case Specification.
 
@@ -50,13 +44,13 @@ PhysiX lets students carry out physics experiments in a virtual laboratory on a 
 
 This document is written for schools and physics departments considering PhysiX, for the teachers and students who will use it, for the physics content expert who reviews its scientific content, and for the Phy6 team that builds and operates the product.
 
-2. # **Positioning**
+## **2. Positioning** {#2-positioning}
 
-   1. ## **Problem Statement**
+### **2.1 Problem Statement** {#21-problem-statement}
 
 The following statements summarize the problems PhysiX addresses for students, teachers and schools.
 
-1. **Student-focused Problem Statement**
+**1. Student-focused Problem Statement**
 
 | The problem of | Students rarely carry out physics experiments themselves. School laboratories often lack working apparatus or laboratory time, and an experiment seen in class cannot be repeated at home. |
 | :---- | :---- |
@@ -64,7 +58,7 @@ The following statements summarize the problems PhysiX addresses for students, t
 | the impact of which is | Students memorize formulas without seeing how changing a condition changes the result. In a survey of 25 learners, 84% had done no more than two hands-on physics experiments in their most recent year of physics. Students also get little practice in reading instruments, recording data and drawing conclusions from repeated measurements. |
 | a successful solution would be | A virtual laboratory that students can open in a web browser at school or at home, in which they set up and run textbook experiments, change conditions, read instruments, repeat trials as often as they need and see the results in tables and graphs. |
 
-2. **Teacher-focused Problem Statement**
+**2. Teacher-focused Problem Statement**
 
 | The problem of | Teachers cannot demonstrate or run every experiment in the curriculum, because the apparatus is missing, broken or inaccurate, and preparing a practical lesson takes time. |
 | :---- | :---- |
@@ -72,7 +66,7 @@ The following statements summarize the problems PhysiX addresses for students, t
 | the impact of which is | Some experiments are only explained in words or shown on video. In large classes, not every student can see the apparatus or take part. Teachers we interviewed reported old or broken meters, too few electrical kits, and students connecting ammeters and voltmeters incorrectly, all of which slow down practical lessons. |
 | a successful solution would be | A ready-to-use virtual experiment that the teacher can open in front of the class on a projector, run step by step, repeat with different conditions and explain using live readings, data tables and graphs, without preparing physical apparatus. |
 
-3. **School-focused Problem Statement**
+**3. School-focused Problem Statement**
 
 | The problem of | Equipping and maintaining a physics laboratory for every experiment in the GDPT 2018 curriculum is costly, and the apparatus wears out or breaks. |
 | :---- | :---- |
@@ -80,11 +74,11 @@ The following statements summarize the problems PhysiX addresses for students, t
 | the impact of which is | Schools cannot give every class regular practical work, so the quality of practical physics teaching depends on each school’s budget and facilities. |
 | a successful solution would be | A web-based laboratory that runs on the school’s existing computers without installation, covers textbook experiments, and complements rather than replaces the real experiments the school can provide. |
 
-   2. ## **Product Position Statement**
+### **2.2 Product Position Statement** {#22-product-position-statement}
 
 PhysiX is a web-based 3D physics laboratory organized around the Vietnamese physics textbooks. The statements below describe its position for students, teachers and schools.
 
-1. **Student Product Position**
+**1. Student Product Position**
 
 | For | Students in Grades 6-12 in Vietnam |
 | :---- | :---- |
@@ -94,7 +88,7 @@ PhysiX is a web-based 3D physics laboratory organized around the Vietnamese phys
 | Unlike | textbooks and videos, which only show an experiment, and general simulation websites, which are not organized by the Vietnamese curriculum, |
 | Our product | follows the GDPT 2018 textbooks lesson by lesson, lets students operate realistic 3D apparatus themselves, and keeps their results in their account so they can review and export them later. |
 
-2. # **Teacher Product Position**
+**2. Teacher Product Position**
 
 | For | Physics and Natural Science teachers in lower- and upper-secondary schools |
 | :---- | :---- |
@@ -104,7 +98,7 @@ PhysiX is a web-based 3D physics laboratory organized around the Vietnamese phys
 | Unlike | real demonstrations, which depend on working apparatus and preparation time, and recorded videos, which cannot be changed during the lesson, |
 | Our product | uses the same lessons and apparatus names as the textbooks, and its results are checked against the textbook formulas and reviewed by a physics content expert. |
 
-3. # **School Product Position**
+**3. School Product Position**
 
 | For | Lower- and upper-secondary schools in Vietnam |
 | :---- | :---- |
@@ -114,11 +108,11 @@ PhysiX is a web-based 3D physics laboratory organized around the Vietnamese phys
 | Unlike | buying more physical apparatus, or international virtual-lab products that are not organized around the Vietnamese textbooks, |
 | Our product | complements the school’s real laboratory: students prepare for and repeat experiments in PhysiX, while the school keeps its physical apparatus for the experiments that need it most. |
 
-3. # **Stakeholder and User Descriptions**
+## **3. Stakeholder and User Descriptions** {#3-stakeholder-and-user-descriptions}
 
 This section describes the people and organizations with an interest in PhysiX, the users who work with it directly, the environment in which they use it and the alternatives available to them.
 
-1. ## **Stakeholder Summary**
+### **3.1 Stakeholder Summary** {#31-stakeholder-summary}
 
 The following stakeholders have an interest in PhysiX but do not necessarily use it themselves. Students and teachers, the direct users, are described in Section 3.2.
 
@@ -131,7 +125,7 @@ The following stakeholders have an interest in PhysiX but do not necessarily use
 | National curriculum (Ministry of Education and Training) | The General Education Programme 2018 and its approved textbooks. | Not directly involved; defines the lessons and experiments that the Experiment Library follows. |
 | Phy6 | The company that develops and operates PhysiX. | Builds, tests and maintains PhysiX; keeps experiment content up to date; handles content error reports; provides user support. |
 
-2. ## **User Summary**
+### **3.2 User Summary** {#32-user-summary}
 
 PhysiX has two user groups: students, who are the primary users, and teachers, who are secondary users. Both groups use the same features; teachers do not have a separate interface. Anyone can browse the library, carry out experiments, use Open Lab and ask the AI lab assistant without an account. Signing in is needed to save results, view the experiment history and report content errors.
 
@@ -152,7 +146,7 @@ The typical tasks of each user group are summarized below.
 | Upper-secondary students (Grades 10–12) | Students aged about 15-18 who study Physics as a subject. They are expected to use PhysiX one to three times a week, before or after the related lesson and when preparing practical reports or exams. In our interviews and survey, they wanted to operate 3D apparatus, change parameters, repeat trials and use virtual instruments, and 72% preferred an AI assistant that answers on request or prepares apparatus only after the user confirms. | Same as above, and also use graphs to find relationships between quantities (for example, between voltage and current) and export results for lab reports. | Schools; parents and guardians |
 | Physics Teacher | Teachers of Physics (Grades 10-12) and Natural Science (Grades 6-9), usually teaching several classes of about 40 students. They use PhysiX on a classroom computer connected to a projector during lessons, and on their own computer when preparing lessons. In our interviews, teachers stressed that results must be scientifically accurate and that they want to check AI explanations before relying on them in class. | Demonstrate experiments to the class; explain readings, tables and graphs; check that results agree with the textbook; report content errors. | Schools (physics department heads) |
 
-  3. ## **User Environment**
+### **3.3 User Environment** {#33-user-environment}
 
 This section describes where, how and with what equipment PhysiX is used.
 
@@ -176,7 +170,7 @@ PhysiX needs an internet connection to load the application and experiments, to 
 **Other Applications**  
 Students and teachers already use tools such as Zalo, Google Classroom, Microsoft Teams, Microsoft Office and Google Workspace to communicate and to hand in work. PhysiX does not connect to these tools directly. Instead, exported results use standard formats: the CSV data table opens in Microsoft Excel or Google Sheets, and the PNG graph can be inserted into a lab report in Word or Google Docs.
 
-4. ## **Alternatives and Competition**
+### **3.4 Alternatives and Competition** {#34-alternatives-and-competition}
 
 Students, teachers and schools currently have four main alternatives to PhysiX. Their strengths and weaknesses, as perceived by these users, are summarized below.  
 **Real school laboratory**
@@ -205,7 +199,7 @@ PhysiX combines what users value in these alternatives: the curriculum order of 
  \[2\] PraxiLabs, “All Virtual Labs Features.” Available at: [https\://praxilabs.com/en/virtual-labs](https://praxilabs.com/en/virtual-labs) (Accessed: 30 October 2026).  
  \[3\] PraxiLabs, “Pricing.” Available at: [https\://praxilabs.com/en/pricing](https://praxilabs.com/en/pricing) (Accessed: 1 November 2026).
 
-4. # **Product Features**
+## **4. Product Features** {#4-product-features}
 
 PhysiX provides nine features. Features 2 to 6 form the laboratory itself: users find an experiment, carry it out with guidance or freely in Open Lab, record and compare results, and ask the AI lab assistant for help. Features 1 and 7 to 9 let users keep, review and export their results and report content errors.
 
@@ -227,11 +221,11 @@ The following table summarizes the product features and their priorities.
 | 8 | Export Results | Users download the data table of an experiment as a CSV file and its graph as a PNG image, either from the result summary or from the experiment history. (Use case: UC08 Export experiment results) | Low |
 | 9 | Report a Content Error | Signed-in users report a suspected error in an experiment, in Open Lab or in an AI answer (for example, a wrong formula, unit, reading, instruction or translation) with a short description. PhysiX attaches the experiment, step, settings and readings automatically. Phy6 and the physics content expert review every report within 7 working days and inform the user of the result by email. (Use case: UC09 Report a content error) | Low |
 
-5. # **Non-Functional Requirements**
+## **5. Non-Functional Requirements** {#5-non-functional-requirements}
 
 The following requirements apply to all features. Each requirement states a target and how it is verified, so that the school can accept or reject it based on evidence. Phy6 records the results in a test report that is handed to the school at acceptance. Accuracy requirements that belong to a specific experiment are stated in Feature 3\.
 
-1. ## **Usability**
+### **Usability**
 
 Usability is accepted with a checklist agreed with the customer. Phy6 provides the checklist below; the school’s physics department head confirms or adjusts it before acceptance testing. Phy6 then runs the agreed checklist on every guided experiment and on Open Lab, records Pass or Fail for each item with a screenshot as evidence, and the department head signs the result. Usability is accepted when every item passes.
 
@@ -243,7 +237,7 @@ Usability is accepted with a checklist agreed with the customer. Phy6 provides t
 * **NFR-U6:** An action that is not allowed shows a message next to the control that states the problem and how to fix it. Verification: enter one out-of-range value and attempt one step out of order; both show such a message. Evidence: a screenshot of each message.  
 * **NFR-U7:** The user interface, step instructions, introduction pages, help and AI lab assistant answers are available in Vietnamese and English. Vietnamese is the default, and the user can switch language at any time without losing the current experiment. Verification: the reviewer switches language during a guided experiment and checks that every label, instruction and message changes language and that recorded trials remain. Evidence: a screenshot of the same screen in both languages.
 
-  2. ## **Browser and Platform Compatibility**
+### **Browser and Platform Compatibility**
 
 PhysiX runs in a web browser on desktop and laptop computers with hardware-accelerated WebGL 2.0 graphics and needs no installation. The supported environments are:
 
@@ -253,7 +247,7 @@ PhysiX runs in a web browser on desktop and laptop computers with hardware-accel
 Phones and tablets are not supported.  
 Verification: for each supported operating system and browser, Phy6 opens the Experiment Library, completes one guided experiment, records two trials, views the graph and the trial comparison, and opens Open Lab. The evidence for each environment is a screenshot of the running experiment together with the browser version page and the operating system version. In a browser without WebGL 2.0, PhysiX shows a message naming the missing capability instead of a blank screen; this is verified by turning off hardware acceleration in one browser and capturing the message.
 
-3. ## **Performance**
+### **Performance**
 
 Performance targets are set per feature group, because some operations, such as loading 3D apparatus or waiting for the AI service, naturally take longer than others. The targets apply on a reference computer typical of school computer rooms (Intel Core i3 8th generation or equivalent, 8 GB RAM, integrated graphics) with a 20 Mbps internet connection.
 
@@ -270,25 +264,25 @@ Performance targets are set per feature group, because some operations, such as 
 
 **Verification:** each operation is measured with the browser’s developer tools or timing built into PhysiX on the reference computer. The reported value is the median of 10 runs and is compared with the target in the performance test report.
 
-4. ## **Reliability and Robustness**
+### **Reliability and Robustness**
 
-PhysiX rejects non-numeric, out-of-range or otherwise invalid values before applying them, keeps the last valid value and shows the allowed range; the range of each parameter is stated in Feature 3\. Reset Trial stops the current trial and clears its unrecorded readings but keeps all recorded trials; Restart Experiment asks for confirmation before clearing all trials. If an experiment fails to load or a calculation fails, PhysiX shows a clear error and lets the user retry or restart without reloading the whole page. If the AI service is unavailable, all other features keep working. If saving fails because the connection is lost, recorded trials stay on screen and are saved when the connection returns; no recorded trial of a signed-in user is lost.
+PhysiX rejects non-numeric, out-of-range or otherwise invalid values before applying them, keeps the last valid value and shows the allowed range; the range of each parameter is stated in Feature 3. Reset Trial stops the current trial and clears its unrecorded readings but keeps all recorded trials; Restart Experiment asks for confirmation before clearing all trials. If an experiment fails to load or a calculation fails, PhysiX shows a clear error and lets the user retry or restart without reloading the whole page. If the AI service is unavailable, all other features keep working. If saving fails because the connection is lost, recorded trials stay on screen and are saved when the connection returns; no recorded trial of a signed-in user is lost.
 
 **Verification:** automated tests enter boundary, out-of-range and non-numeric values for every parameter of every experiment; manual tests cover Reset Trial, Restart Experiment, a failed experiment load, a disconnected AI service and a lost connection while saving. Evidence is the test log and screenshots of each error and recovery message.
 
-5. ## **Security and Privacy**
+### **Security and Privacy**
 
 PhysiX stores passwords only in hashed form and sends all data over HTTPS. It collects only the user’s name, email address and grade, and does not share personal data with third parties; the questions and experiment context sent to the AI service contain no personal data. Saved results are kept until the user deletes them or deletes their account; a user can delete their account and all saved results from their profile at any time. Personal data is handled in accordance with applicable Vietnamese personal data protection law.
 
 **Verification:** a database inspection confirms that no password is stored in plain text; a browser check confirms that every page and request uses HTTPS; a test request to the AI service is inspected to confirm it contains no personal data; a test account is deleted and the database is checked to confirm that its data has been removed.
 
-6. ## **Maintainability**
+### **Maintainability**
 
 Each experiment is built as a separate module containing its own formulas, parameter ranges, units and reference tests, so that a new experiment can be added without changing existing ones. Every change to a formula or parameter range is reviewed by a second engineer and approved by the physics content expert before release.
 
 **Verification:** the physics reference tests of every experiment run without the user interface; the release notes list each formula or range change together with its reviewer and approver.
 
-7. ## **Physics Consistency (all experiments)**
+### **Physics Consistency (all experiments)**
 
 All calculations use SI units, and every unit conversion is explicit. Rounding a value for display does not change the stored value. Repeating an experiment with the same settings gives the same results. Any simplifying assumption of an experiment (for example, ideal meters or no air resistance) is stated in the experiment’s introduction page. Each experiment is reviewed by the physics content expert before it is released.
 
