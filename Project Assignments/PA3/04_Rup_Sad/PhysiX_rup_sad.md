@@ -34,6 +34,7 @@
    - [4.1 C4 Level 1: System Context Diagram](#41-c4-level-1-system-context-diagram)
    - [4.2 C4 Level 2: Container Diagram](#42-c4-level-2-container-diagram)
    - [4.3 C4 Level 3: Modular Component Diagrams](#43-c4-level-3-modular-component-diagrams)
+     - [4.3.0 Component Connection, Technology & Programming Language Matrix](#component-connection-technology--programming-language-master-matrix)
      - [4.3.1 Client Application & Lab Workspace Container](#431-client-application--lab-workspace-container)
      - [4.3.2 Authoritative Simulation Core & Solvers](#432-authoritative-simulation-core--solvers)
      - [4.3.3 3D Presentation & Visual Interaction Engine](#433-3d-presentation--visual-interaction-engine)
@@ -126,9 +127,9 @@ All diagrams throughout this document adhere strictly to the notation good pract
 - Faculty of Information Technology - HCMUS, *LN06: Software Architecture*, CS300 Software Engineering, 2026.
 - Faculty of Information Technology - HCMUS, *LN07: UML and C4 Introduction*, CS300 Software Engineering, 2026.
 - [PhysiX PA3 Sổ tay nhóm VI (Internal Engineering Handbook & Baseline Decisions)](file:///C:/Users/Tran%20Thien%20Phuc/orca/workspaces/CS300-PhysiX/main/Project%20Assignments/PA3/PhysiX_PA3_So_Tay_Nhom_VI.md)
-- [PhysiX Vision Document, Version 2.1](file:///C:/Users/Tran%20Thien%20Phuc/orca/workspaces/CS300-PhysiX/main/Project%20Assignments/PA3/PhysiX_Vision.docx.md)
-- [PhysiX Use-Case Specification, Version 2.3](file:///C:/Users/Tran%20Thien%20Phuc/orca/workspaces/CS300-PhysiX/main/Project%20Assignments/PA3/PhysiX_UseCase_Specs.md)
-- [PhysiX Software Development Plan, Version 2.0](file:///C:/Users/Tran%20Thien%20Phuc/orca/workspaces/CS300-PhysiX/main/Project%20Assignments/PA3/PhysiX_Project_Plan.md)
+- [PhysiX Vision Document, Version 2.1](file:///C:/Users/Tran%20Thien%20Phuc/orca/workspaces/CS300-PhysiX/main/Project%20Assignments/PA3/02_Vision/PhysiX_Vision.md)
+- [PhysiX Use-Case Specification, Version 2.3](file:///C:/Users/Tran%20Thien%20Phuc/orca/workspaces/CS300-PhysiX/main/Project%20Assignments/PA3/03_UseCase_Specs/PhysiX_UseCase_Specs.md)
+- [PhysiX Software Development Plan, Version 2.0](file:///C:/Users/Tran%20Thien%20Phuc/orca/workspaces/CS300-PhysiX/main/Project%20Assignments/PA3/01_Project_Plan/PhysiX_Project_Plan.md)
 - [PhysiX Contributor Rules & Baseline (AGENTS.md)](file:///C:/Users/Tran%20Thien%20Phuc/orca/workspaces/CS300-PhysiX/main/AGENTS.md)
 - Simon Brown, *Software Architecture for Developers* & C4 Model Guide ([C4Model.com](https://c4model.com/)).
 
@@ -559,6 +560,31 @@ Zooming into the **Single-Page Web Application** container reveals four speciali
 2. Authoritative Simulation Core & Solvers
 3. 3D Presentation & Visual Interaction Engine
 4. Server-Side Contextual AI Adapter Container
+
+#### Component Connection, Technology & Programming Language Master Matrix
+
+To directly answer the mandatory coursework requirements in `PA3.pdf` (*"How components are connected, which languages are used for each component are two questions that need to be answered in this PA. If AI agents are developed, the architecture needs to specify AI agents and how they can communicate"*), the master architectural matrix below specifies every system component, its execution container, programming language, communication connectors, and implementation status:
+
+| Component Name | Architectural Layer & Container | Programming Language & Standards | Communication Connectors & Protocols | Interconnected Components | Implementation Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Lab Workspace Views** (`AppNavigation`, `ExperimentCatalogView`, `LabWorkspaceLayout`, `GuidedStepTracker`, `DataTablePlotter`) | Presentation Layer<br>*(Client Browser SPA)* | **TypeScript 5.x + TSX**<br>*(React 18, Tailwind CSS, KaTeX)* | • React props & DOM pointer events<br>• Zustand reactive selector subscriptions (`useSimulationStore`, `useWorksheetStore`) | Subscribes to `ExperimentSessionStore`, dispatches actions to `CommandDispatcher` | `[Implemented]` |
+| **3D Lab Viewport & Apparatus Meshes** (`LabViewportCanvas`, `CameraRigController`, `PendulumStandMesh`, `CircuitBreadboardMesh`, `PortWireConnector`) | 3D Presentation Engine<br>*(Client Browser SPA)* | **TypeScript 5.x + TSX**<br>*(Three.js r128+, React Three Fiber, Drei)* | • WebGL 2.0 GPU pipeline<br>• Direct GPU matrix transform in `useFrame()` (RAF 60–144Hz)<br>• Three.js Raycaster for pointer hit-tests | Reads interpolated state $\theta_{\text{render}}$ from `StateInterpolator`; emits pointer events to `DragManipulator` | `[Implemented]` (Pendulum)<br>`[Designed for Build 1]` (Ohm's Law) |
+| **Interaction Manipulators** (`DragManipulator`, `TerminalSnapDetector`) | Gesture Adapter Layer<br>*(Client Browser SPA)* | **TypeScript 5.x**<br>*(Three.js Math, Plane Projection)* | • Synchronous in-memory event dispatching<br>• Bounding-box snapping calculations | Translates 2D pointer coordinates into 3D world deltas; emits `SetParameter` to `CommandDispatcher` | `[Implemented]` |
+| **Digital Readout Instruments** (`DigitalTimerMesh`, `MultimeterLCDMesh`) | Instrument Presentation<br>*(Client Browser SPA)* | **TypeScript 5.x**<br>*(HTML5 2D CanvasTexture projection)* | • Synchronous in-memory state query<br>• Zero visual interpolation (reads un-interpolated authoritative state) | Reads directly from `MeasurementProjector` in `simulation-core` | `[Implemented]` |
+| **Experiment Session & State Hub** (`ExperimentSessionStore`, `useLabModeStore`) | Coordination Layer<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Zustand 4.x state manager)* | • Synchronous in-memory pub-sub<br>• Shallow-equality selector broadcasting | Bridges UI views, guided step machine, and domain simulation models | `[Implemented]` |
+| **Guided Step State Machine** (`GuidedStepStateMachine`, `guidedStepEvaluator`) | Pedagogical Coordination<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Finite State Machine pattern)* | • Synchronous in-memory condition evaluation<br>• Step prerequisite gating | Validates active step rules loaded from `CatalogEngine`; gates student commands | `[Implemented]` |
+| **Central Command Dispatcher** (`CommandDispatcher`) | Gateway & Validation Router<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Pipes-and-Filters pattern)* | • Synchronous typed command invocation<br>• Sequential filter pipeline execution | Receives commands from UI/AI; pipes through `ParameterBoundsValidator` to domain model | `[Implemented]` |
+| **Worksheet & Trial Repository** (`WorksheetStore`, `useWorksheetStore`) | In-Memory Repository<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Immutable data store)* | • In-memory array append<br>• Browser `localStorage` serialization (JSON)<br>• Blob download triggering | Stores confirmed `TrialSnapshot` records; preserves rows across trial resets | `[Implemented]` |
+| **Fixed-Timestep Simulation Runner** (`FixedTimestepRunner`, `StateInterpolator`) | Simulation Clock Loop<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Zero framework dependencies)* | • Invoked via browser `requestAnimationFrame`<br>• Fixed $dt = 1/120\text{ s} \approx 8.333\text{ ms}$ (with $1\text{ ms}$ sub-steps)<br>• Accumulator pattern with temporal remainder $\alpha$ | Advances domain solvers; feeds interpolated pose to 3D scene meshes | `[Implemented]` |
+| **Parameter & Constraint Validators** (`ParameterBoundsValidator`, `PhysicalConstraintChecker`) | Validation Pipeline<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Zero framework dependencies)* | • Pure functional validation algorithms<br>• Floating-point $\epsilon = 10^{-9}$ interval checks | Filters parameters; returns typed `ValidationResult` with diagnostic issues | `[Implemented]` |
+| **Numerical Physical Solvers** (`RungeKutta4Solver`, `EulerCromerSolver`, `NodalCircuitSolver`) | Authoritative Mathematics Core<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Zero framework dependencies)* | • Pure algorithmic function calls<br>• Flat typed vector operations ($\mathcal{O}(dt^4)$ error for RK4) | Evaluates non-linear ODEs ($\theta'' = -\frac{g}{l}\sin\theta$) and nodal Kirchhoff matrices | `[Implemented]` (RK4)<br>`[Designed for Build 1]` (Nodal) |
+| **Domain Experiment Models** (`PendulumExperimentModel`, `OhmsLawExperimentModel`) | Scientific Domain Logic<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Realizes `IExperimentDefinition`)* | • Pure functional state transitions: `step(state, dt) -> state`<br>• SI unit standard calculations | Owns authoritative physics state vector $\mathbf{y}(t)$; projects measurements | `[Implemented]` (Pendulum)<br>`[Designed for Build 1]` (Ohm's Law) |
+| **Curriculum Content Engine** (`CatalogEngine`, `SchemaValidator`) | Curriculum Data Service<br>*(Client Browser SPA)* | **TypeScript 5.x + JSON**<br>*(JSON Schema Draft 2020-12)* | • Static file asset import / HTTP/2 fetch<br>• Ajv JSON Schema validation | Supplies validated experiment rules, bounds, and 3D apparatus registries | `[Implemented]` |
+| **Contextual AI Client & Modal Guard** (`AIAssistantClient`, `ConfirmationModalController`) | AI Adapter Layer<br>*(Client Browser SPA)* | **TypeScript 5.x + TSX**<br>*(Human-in-the-Loop pattern)* | • Asynchronous HTTPS POST (JSON) over TLS 1.3<br>• Modal dialog promise-based user confirmation | Transmits sanitized context to AI proxy; routes confirmed `SuggestedAction` to `CommandDispatcher` | `[Designed for Build 1]` |
+| **Server-Side AI Proxy Adapter** (`ServerSideAIProxy`) | Serverless Backend Container<br>*(Node.js Edge Function)* | **TypeScript 5.x on Node.js 20+**<br>*(Express / Vercel Edge Serverless)* | • Inbound: HTTPS POST (JSON-RPC) on Port 443<br>• Outbound: HTTPS REST (TLS 1.3) to Google Gemini 1.5 Flash API<br>• In-memory token bucket rate limiter | Scrubs PII; binds system prompts; injects private server API secrets; strips raw state mutations | `[Designed for Build 1]` |
+| **Client Storage & File Exporter** (`useWorksheetStore`, `fileExportService`) | Local Storage & File Container<br>*(Browser Sandbox & Disk)* | **TypeScript 5.x**<br>*(Browser Web Storage & File API)* | • Synchronous Web Storage API (`localStorage` / `IndexedDB`)<br>• Browser Blob URL generation for `.physix` JSON and PDF downloads | Persists active session state; generates export files directly on student client disk | `[Implemented]` (JSON)<br>`[Designed for Build 1]` (PDF) |
+
+---
 
 #### 4.3.1 Client Application & Lab Workspace Container
 
@@ -1941,6 +1967,24 @@ erDiagram
         string unitSymbol
     }
 ```
+
+##### Data Entity Dictionary and Relationship Specification
+
+To satisfy requirement **d** of PA3 (*"design ER models for the database of the application. The model should include entities, attributes, and relationships among the entities"*), each entity and association in the ER diagram is formally detailed below:
+
+| Entity Name | Primary Key | Foreign Keys | Key Attributes & Types | Relationship & Multiplicity | Storage Tier & Physical Representation |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`CURRICULUM_TOPIC`** | `topicId` (string) | None | • `title`: string<br>• `gradeLevel`: int (11)<br>• `chapterNumber`: int | 1 topic contains $0..*$ experiment definitions (`1 : N`) | **Tier 1:** Static JSON catalog (`topics-index.json`). |
+| **`EXPERIMENT_DEFINITION`** | `experimentId` (string) | `topicId` $\to$ `CURRICULUM_TOPIC` | • `title`: string<br>• `lessonReference`: string<br>• `theoreticalFormula`: string<br>• `independentVariable`: string<br>• `dependentVariable`: string | Master entity for physics experiments. Has $1..*$ parameter bounds, $1..*$ guided steps, and instantiates $0..*$ worksheet sessions (`1 : N`). | **Tier 1:** Static JSON files (`grade11-oscillations-pendulum.json`). |
+| **`PARAMETER_BOUND`** | `boundId` (string) | `experimentId` $\to$ `EXPERIMENT_DEFINITION` | • `parameterKey`: string<br>• `minValue`: float<br>• `maxValue`: float<br>• `stepValue`: float<br>• `unitSI`: string | Owned by an experiment definition via composition (`N : 1`). | **Tier 1:** Embedded array inside experiment JSON. |
+| **`GUIDED_STEP`** | `stepId` (string) | `experimentId` $\to$ `EXPERIMENT_DEFINITION` | • `stepNumber`: int<br>• `title`: string<br>• `instructionText`: string<br>• `requiredActionType`: string<br>• `verificationRule`: string | Defines the pedagogical sequence for guided lab trials (`N : 1`). | **Tier 1:** Embedded array inside experiment JSON. |
+| **`APPARATUS_REGISTRY`** | `apparatusId` (string) | None | • `modelName`: string<br>• `meshFileUri`: string<br>• `category`: string | Satisfies apparatus requirements for multiple experiments (`1 : N`). | **Tier 1:** Static catalog (`apparatus-registry.json`). |
+| **`APPARATUS_REQUIREMENT`**| `requirementId` (string) | • `experimentId` $\to$ `EXPERIMENT_DEFINITION`<br>• `apparatusId` $\to$ `APPARATUS_REGISTRY` | • `quantity`: int | Junction association specifying apparatus needed per lab setup (`N : 1` to both parents). | **Tier 1:** Embedded inside experiment JSON. |
+| **`WORKSHEET_SESSION`** | `sessionId` (string) | `experimentId` $\to$ `EXPERIMENT_DEFINITION` | • `studentDisplayName`: string<br>• `startedAt`: ISO 8601 string<br>• `completedAt`: ISO 8601 string<br>• `labMode`: string | Represents an active or saved student lab session. Contains $0..*$ trial records (`1 : N`). | **Tier 2:** Client browser `localStorage` (`physix_active_session`). |
+| **`TRIAL_RECORD`** | `trialId` (string) | `sessionId` $\to$ `WORKSHEET_SESSION` | • `trialNumber`: int<br>• `recordedAt`: ISO 8601 string<br>• `theoreticalValue`: float<br>• `experimentalValue`: float<br>• `relativeErrorPercent`: float<br>• `studentNote`: string | Immutable record of one completed trial. Holds $1..*$ measurement samples (`1 : N`). | **Tier 2 & 3:** `localStorage` (`physix_trials_{id}`) & `.physix` JSON export. |
+| **`MEASUREMENT_SAMPLE`** | `sampleId` (string) | `trialId` $\to$ `TRIAL_RECORD` | • `quantityKey`: string<br>• `numericValue`: float<br>• `unitSymbol`: string | Granular measurement point (e.g. $t_{10} = 17.95\text{ s}$, $I = 0.24\text{ A}$). Owned by a trial (`N : 1`). | **Tier 2 & 3:** Embedded in trial snapshot JSON. |
+
+---
 
 #### 4.5.4 Concrete JSON Schemas and Data Formats
 

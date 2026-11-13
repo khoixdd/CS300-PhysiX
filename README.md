@@ -161,9 +161,9 @@ There is no need to reproduce every filename in the proposed tree immediately. I
 | Trần Đặng Lê Huy | UI/UX Designer, Frontend Developer |
 | Nguyễn Văn Lê Bảo | Developer, Tester |
 
-- [PA0 proposal and user research](<Project Assignments/PA0/PA0_PhysiX_Proposal.docx.md>)
-- [PA2 project plan](<Project Assignments/PA2/01_Project_Plan/PhysiX_Project_Plan.docx.md>)
-- [PA2 Vision](<Project Assignments/PA2/02_Vision/PhysiX_Vision.docx.md>)
-- [PA2 use cases](<Project Assignments/PA2/03_UseCase_Specs/PhysiX_UseCase_Specs.docx.md>)
+- [PA0 proposal and user research](<Project Assignments/PA0/PA0_PhysiX_Proposal.md>)
+- [PA2 project plan](<Project Assignments/PA2/01_Project_Plan/PhysiX_Project_Plan.md>)
+- [PA2 Vision](<Project Assignments/PA2/02_Vision/PhysiX_Vision.md>)
+- [PA2 use cases](<Project Assignments/PA2/03_UseCase_Specs/PhysiX_UseCase_Specs.md>)
 - [PA1 UI screenshots](<Project Assignments/PA1/03_UI_Prototyping/screens/>)
 - [Contributor instructions](AGENTS.md)
