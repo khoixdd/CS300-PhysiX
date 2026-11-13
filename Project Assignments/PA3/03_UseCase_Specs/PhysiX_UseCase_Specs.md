@@ -90,7 +90,7 @@ rectangle "PhysiX" {
     usecase "UC02\nBrowse and search experiments" as UC02
     usecase "UC05\nAsk the AI lab assistant" as UC05
     usecase "UC07\nView experiment history" as UC07
-    usecase "UC08\nExport experiment results as DOCX" as UC08
+    usecase "UC08\nExport experiment results as PDF" as UC08
     usecase "UC09\nReport a content error" as UC09
   }
   package "UC03 Experiment workflows (document group)" {

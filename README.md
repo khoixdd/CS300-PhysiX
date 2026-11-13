@@ -165,5 +165,5 @@ There is no need to reproduce every filename in the proposed tree immediately. I
 - [PA2 project plan](<Project Assignments/PA2/01_Project_Plan/PhysiX_Project_Plan.md>)
 - [PA2 Vision](<Project Assignments/PA2/02_Vision/PhysiX_Vision.md>)
 - [PA2 use cases](<Project Assignments/PA2/03_UseCase_Specs/PhysiX_UseCase_Specs.md>)
-- [PA1 UI screenshots](<Project Assignments/PA1/03_UI_Prototyping/screens/>)
+- [PA1 UI screenshots](<Project Assignments/PA1/03_UI_Prototyping/>)
 - [Contributor instructions](AGENTS.md)

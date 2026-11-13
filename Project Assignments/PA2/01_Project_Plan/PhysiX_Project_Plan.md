@@ -59,7 +59,7 @@
 
 # **1. Introduction**
 
-   This Software Development Plan describes how the Phy6 team will build the Minimum Viable Product (MVP) of PhysiX between 05 October and 13 December 2026\. It defines what the project delivers and when, how the five team members are organized, how much effort the work is expected to take, how the work is divided into phases, sprints and builds, and how progress, risks and changes are controlled.
+   This Software Development Plan describes how the Phy6 team will build the Minimum Viable Product (MVP) of PhysiX between 05 October and 13 December 2026. It defines what the project delivers and when, how the five team members are organized, how much effort the work is expected to take, how the work is divided into phases, sprints and builds, and how progress, risks and changes are controlled.
 
    The product itself, including its users, features and quality requirements, is described in the PhysiX Vision document, and the behaviour of each feature is described in the PhysiX Use-Case Specification. This plan is reviewed and updated at the end of every sprint.
 
@@ -89,7 +89,7 @@
 
 **Objectives:** The MVP is accepted when, by 13/Dec/2026:
 
-* both experiments can be completed from the library to the result summary, and their reference tests meet the accuracy stated in the Vision document (pendulum period within 1% of T \= 2π√(l/g); displayed current equal to U/R after rounding);
+* both experiments can be completed from the library to the result summary, and their reference tests meet the accuracy stated in the Vision document (pendulum period within 1% of T = 2π√(l/g); displayed current equal to U/R after rounding);
 * every item of the usability checklist (NFR-U1 to NFR-U7) passes and is signed by the customer representative;
 * the compatibility smoke test passes on all five supported browser and operating-system combinations;
 * the AI lab assistant answers a prepared set of questions for every step of both experiments, and both experiments keep working when the AI service is disconnected;
@@ -103,9 +103,9 @@
 **Assumptions:**
 
 * The five team members can deliver the MVP within the estimated 350 person-hours (Section 4.1) alongside their other courses.
-* The technology comparison carried out in Sprint 2 shows that the planned 3D interactions can run in the browser with Three.js and React Three Fiber. At the end of Sprint 2, the code repository contains only the project setup; feature implementation starts in Sprint 3\.
-* The textbook formulas T \= 2π√(l/g) and I \= U/R are adequate reference models for the two experiments within the ranges stated in the Vision document.
-* An AI service provider with a free usage tier sufficient for development and demonstration is available. The provider is selected in the first week of Sprint 3\.
+* The technology comparison carried out in Sprint 2 shows that the planned 3D interactions can run in the browser with Three.js and React Three Fiber. At the end of Sprint 2, the code repository contains only the project setup; feature implementation starts in Sprint 3.
+* The textbook formulas T = 2π√(l/g) and I = U/R are adequate reference models for the two experiments within the ranges stated in the Vision document.
+* An AI service provider with a free usage tier sufficient for development and demonstration is available. The provider is selected in the first week of Sprint 3.
 * A physics content expert (an experienced physics teacher) is available to review both experiments before Build 3\.
 * Typical school computers are at least as capable as the reference computer defined in Section 5.3 of the Vision document.
 
@@ -235,9 +235,9 @@ Two review authorities sit outside the team. The customer representative, a role
 | :---- | :---- | :---- |
 | Build 1 / 15 Nov | Internal demo (architecture baseline) | Content: Experiment Library with the Grades 6–12 catalogue, in which only Simple Pendulum can be started; Simple Pendulum guided experiment with step list, controls, live readings, data table, T–l graph and trial comparison (UC02, UC03.1, UC04). Testing: pendulum reference tests (period within 1%); manual run of every UC03.1 alternative flow; smoke test in Chrome on Windows. |
 | Build 2 / 29 Nov | Integrated demo (all MVP features) | Content: Build 1 plus the Ohm’s Law guided experiment with wiring and wrong-connection messages (UC03.2), the AI lab assistant with confirmation and fallback (UC05), and Open Lab with the apparatus of both experiments (UC06). Testing: Ohm’s law reference tests; integration tests for moving between experiments and Open Lab; AI disconnection test; test cases from the test plan. |
-| Build 3 / 13 Dec | MVP release (deployed at a public web address) | Content: every MVP feature with known defects fixed; user guide and teacher guide. Testing: full test plan, including the usability checklist NFR-U1 to NFR-U7 signed by the customer representative, browser compatibility on all five combinations, performance on the reference computer, and regression testing of Builds 1 and 2\. |
+| Build 3 / 13 Dec | MVP release (deployed at a public web address) | Content: every MVP feature with known defects fixed; user guide and teacher guide. Testing: full test plan, including the usability checklist NFR-U1 to NFR-U7 signed by the customer representative, browser compatibility on all five combinations, performance on the reference computer, and regression testing of Builds 1 and 2. |
 
-   Each build is tagged in GitHub (build-1, build-2, mvp-1.0) and demonstrated at the sprint review. A change enters a build only after its automated tests pass and another member has reviewed it.
+  Each build is tagged in GitHub (build-1, build-2, mvp-1.0) and demonstrated at the sprint review. A change enters a build only after its automated tests pass and another member has reviewed it.
 
 <a id="project-schedule"></a>
 
