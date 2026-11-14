@@ -2,7 +2,7 @@
 
 # **Software Architecture Document**
 
-# **Version 2.1**
+# **Version 2.2**
 
 # **Revision History**
 
@@ -11,6 +11,7 @@
 | 09/Nov/2026 | 1.0 | Initial PA3 architecture document for the approved PhysiX demo scope. | Phy6 (Group 04) |
 | 12/Nov/2026 | 2.0 | Comprehensive architectural overhaul addressing instructor feedback: restructured Logical View using Simon Brown's C4 Model (Context, Container, Component, Code/Class); unified 15+5 curriculum experiments under a standardized modular Experiment Framework; added detailed internal/external interface protocols; designed a dedicated lightweight File System & JSON Data Architecture (explaining why no heavy RDBMS is required) with ERD and JSON schemas; separated and expanded high-detail modular Class Diagrams with complete attributes, methods, and relationships. | Phy6 (Group 04) |
 | 13/Nov/2026 | 2.1 | Architectural refinement aligning strictly with FIT HCMUS lecture slides LN06 (Architectural styles, formal design decision templates, NFR trade-offs), LN07 (UML standard notations, C4 best practices with diagram titles, typed nodes, protocol-annotated arrows, and diagram legends), Team Handbook VI (K1–K9 decisions, 8-question component checklist, 6-trial manual timing workflow), and Use-Case Specs v2.3. Tagged all components and classes with explicit implementation status ([Implemented], [Designed for Build 1], [Future / Deferred]). Added Guided Lab State Machine Diagram. | Phy6 (Group 04) |
+| 14/Nov/2026 | 2.2 | Full defect resolution and cross-document reconciliation: (1) Replaced Section 3 flowchart with standard UML Use-Case Diagram matching Use-Case Specs v2.3; added Teacher vs Student role differentiation and corrected Open Lab unlock criteria to 6 trials + assessment pass; (2) Redrew C4 Level 1 Context Diagram as a clean single system boundary with human actors, External AI, and Email Notification Service (moving CDN/Client OS boxes strictly to Container Level 2); (3) Synchronized Simple Pendulum parameters (l=0.5/1.0/0.8m, m=100/50/200g, angle=10°/5°, g=9.8, no mid-trial error feedback) and Ohm's Law (Conductors X/Y, 5 points, DC 0-12V, dual realistic/ideal meter model); (4) Extended Section 4.5 Data Architecture with Release 2 server JSON store entities (USER_ACCOUNT, SAVED_EXPERIMENT_HISTORY, CONTENT_ERROR_REPORT, PASSWORD_RESET_TOKEN, GUIDED_COMPLETION_RECORD) and added Section 4.4 classes for Account, History, Report, and Export. | TTPhuc, NVLBao, VQLinh |
 
 # **Table of Contents**
 
@@ -28,6 +29,9 @@
    - [2.5 Technical Constraints and Implementation Baselines](#25-technical-constraints-and-decisions)
 3. [Use-Case Model and Curriculum Framework](#use-case-model-and-curriculum-framework)
    - [3.1 Use-Case Model Overview & Actor Hierarchy](#31-use-case-model-overview)
+     - [3.1.1 Actor Hierarchy and Differentiated Capabilities](#311-actor-hierarchy-and-differentiated-capabilities)
+     - [3.1.2 Modular Use-Case Model Architecture](#312-modular-use-case-model-architecture)
+     - [3.1.3 UML Relationship and Governance Rules](#313-uml-relationship-and-governance-rules)
    - [3.2 Unified Experiment Architecture ("15+5" Reconciliation)](#32-unified-experiment-architecture-155-reconciliation)
    - [3.3 Core Demonstration Workflows & Scientific Protocols](#33-core-demonstration-workflows-simple-pendulum-and-ohms-law)
 4. [Logical View (C4 Architecture & Data Design)](#logical-view)
@@ -56,6 +60,7 @@
      - [4.4.3 Component: 3D Presentation & Visual Interaction](#443-component-3d-presentation--visual-interaction)
      - [4.4.4 Component: Curriculum Content & Catalog Engine](#444-component-curriculum-content--catalog-engine)
      - [4.4.5 Component: Contextual AI Adapter & Proxy](#445-component-contextual-ai-adapter--proxy)
+     - [4.4.6 Component: User Accounts, History, Content Error Reporting & Export Services](#446-component-user-accounts-history-error-reporting--export-services)
    - [4.5 Data Architecture & Database Design (File System & JSON Persistence)](#45-data-architecture--database-design-file-system--json-persistence)
      - [4.5.1 Storage Rationale: Why a Lightweight File/JSON Architecture?](#451-storage-rationale-why-a-lightweight-filejson-architecture)
      - [4.5.2 Data Categories and File-System Hierarchy](#452-data-categories-and-file-system-hierarchy)
@@ -253,15 +258,17 @@ In alignment with the IEEE/RUP architectural design decision template taught in 
   2. *Monolithic React State (Context API):* Triggers massive re-render cascades across the entire component tree during 120Hz physics stepping.
 - **Implications / Trade-offs:** Developers must adhere strictly to import boundaries; UI components must use Zustand selectors rather than subscribing to the full simulation store.
 
-#### Decision K4: Zero-Cloud-Database & Local File System / JSON Architecture
-- **Issue:** How to persist student trial measurements, experiment progress, and exported lab reports securely and cheaply?
-- **Decision:** Eliminate cloud relational database management systems (RDBMS like PostgreSQL/MySQL/Supabase). All persistent storage is handled locally via browser Web Storage (IndexedDB/LocalStorage) and client-side file export (`.physix` JSON and PDF).
-- **Assumptions:** Lab sessions are conducted within single browser sessions or transported via exported files; cloud multi-user collaboration is out of scope for the core MVP.
-- **Rationale:** A full experiment session generates only $15\text{–}50\text{ KB}$ of data; cloud RDBMS introduces hosting costs, security liabilities, and requires strict compliance with Vietnamese Decree 13/2023/ND-CP on Personal Data Protection. Local storage provides 100% offline reliability for schools.
+#### Decision K4: Two-Tier Lightweight Data Architecture (Local Browser Storage & Server JSON Store)
+- **Issue:** How to persist student trial measurements, experiment progress, user accounts, and content defect reports securely, cheaply, and robustly without introducing bloated cloud database overhead?
+- **Decision:** Adopt a lightweight two-tier storage model:
+  1. *Client-Side Local Storage & File System (Phase 1 / MVP):* Zero-cloud-database architecture for all core simulation and laboratory workflows. Guest users can run all experiments, record trials in browser Web Storage (IndexedDB/LocalStorage), and export portable `.physix` JSON workspace files, CSV data, and PDF reports.
+  2. *Server-Side Lightweight JSON File Store (Release 2 / Platform Services):* For registered user accounts, 30-minute password reset tokens, cloud experiment history synchronization, and content error reporting (`R-2026-xxxx`), PhysiX utilizes a minimal serverless backend persisting to flat, structured JSON files (as recommended by the course instructor/TA: small application footprint, no need for heavy enterprise RDBMS like PostgreSQL/MySQL).
+- **Assumptions:** MVP experiments run 100% offline once loaded; Release 2 features require network access for account authentication, history sync, and email notifications.
+- **Rationale:** A full experiment session generates only $15\text{–}50\text{ KB}$ of data; commercial cloud RDBMS introduces hosting costs, security liabilities, connection pool starvation, and compliance complexities under Vietnamese Decree 13/2023/ND-CP on Personal Data Protection. Local storage provides instantaneous read/writes and 100% offline reliability for schools, while atomic server JSON file persistence satisfies registered account and error reporting needs with zero operational overhead.
 - **Alternatives Considered:**
-  1. *Cloud Supabase / Firebase Backend:* Rejected due to operational complexity, authentication overhead, and network dependency in low-bandwidth classrooms.
+  1. *Commercial Cloud RDBMS (PostgreSQL / MySQL / Supabase):* Rejected due to high infrastructure cost, connection overhead in low-bandwidth school networks, and administrative maintenance complexity.
   2. *SQLite in Browser (Wasm-SQLite):* Rejected as unnecessary overhead for storing simple key-value trial snapshot arrays.
-- **Implications / Trade-offs:** Students must explicitly export `.physix` JSON files if they wish to transfer their laboratory data to another physical machine.
+- **Implications / Trade-offs:** Server JSON file storage utilizes atomic file write locks (`fs.writeFile` to temp file followed by atomic `fs.rename`) on the Node.js backend; Guest users must export `.physix` JSON files to transfer data between distinct physical machines.
 
 #### Decision K5: Non-Agentic Contextual AI with Human Confirmation Guard
 - **Issue:** How to incorporate mandatory Level 2 AI assistance without risking hallucinated physics values or accidental corruption of experimental workflows?
@@ -313,62 +320,379 @@ In system architecture design, satisfying one quality attribute often requires a
 
 ### 3.1 Use-Case Model Overview & Actor Hierarchy {#31-use-case-model-overview}
 
-The PhysiX actor model defines two primary human user roles and one external supporting software actor:
-- **User (Generalization):** Represents any human user interacting with PhysiX.
-  - **Student (Specialization):** Primary learner conducting guided experiments, testing hypotheses in Open Lab, reading instruments, and asking AI for conceptual explanations.
-  - **Physics Teacher (Specialization):** Educator using the exact same laboratory interface for live classroom demonstrations, setting up experiment scenarios on a projector without physical lab equipment.
-- **AI Service (Supporting System Actor):** External large language model service providing contextual hints and troubleshooting guidance.
+In accordance with RUP architecture standards and FIT HCMUS CS300 coursework guidelines, the **Use-Case Model** establishes the behavioral boundaries of PhysiX by mapping user capabilities directly to the system features defined in the Vision document and specified in `PhysiX_UseCase_Specs.md` v2.3.
 
-```mermaid
-flowchart TD
-    subgraph Actors["System Actors (UML Hierarchy)"]
-        User["fa:fa-user User\n[Generalization: Shared Lab UI]"]
-        Student["fa:fa-user-graduate Student\n[Specialization: Learner]"]
-        Teacher["fa:fa-chalkboard-teacher Physics Teacher\n[Specialization: Educator]"]
-        AIService["fa:fa-robot External AI Service\n[Supporting System Actor]"]
-    end
+#### 3.1.1 Actor Hierarchy and Differentiated Capabilities
 
-    subgraph PlatformUC["Common Platform Use Cases (5 Infrastructure Services)"]
-        UC01(["UC01: Manage Session & Local State\n[Implemented in Build 1]"])
-        UC02(["UC02: Browse Experiment Library\n[Implemented in Build 1]"])
-        UC05(["UC05: Request Contextual AI Guidance\n[Designed for Build 1]"])
-        UC07(["UC07: Manage Trial History & Local Data\n[Implemented in Build 1]"])
-        UC08(["UC08: Export Results (PDF and JSON)\n[Designed for Build 1]"])
-    end
+The system defines two human user roles (specializing an abstract `User`) and two external supporting software actors:
 
-    subgraph ExperimentFramework["Unified Experiment Framework (UC03.x - Modular Pipeline)"]
-        UC03_1(["UC03.x.1: View Experiment Introduction\n[Implemented in Build 1]"])
-        UC03_2(["UC03.x.2: Conduct Guided Experiment\n[Implemented in Build 1]"])
-        UC03_3(["UC03.x.3: Explore in Open Lab\n[Designed for Build 1 - Locked by default]"])
-        UC03_4(["UC03.x.4: Analyze & Compare Results\n[Implemented in Build 1]"])
-    end
+- **`User` (Abstract Actor / Generalization):** Represents any human user interacting with the unified laboratory workbench. Both Students and Teachers share the identical primary experiment workspace.
+  - **`Student` (Specialization / Learner):** Primary user who performs step-by-step guided physics experiments, records manual instrument measurements into structured data tables, observes dynamic graph plotting, answers hypothesis and conclusion checks, explores virtual apparatus in Open Lab once earned, and queries the AI assistant for contextual hints.
+  - **`Physics Teacher` (Specialization / Educator):** In addition to inheriting all Student capabilities, the Teacher role possesses dedicated **Classroom Demonstration Capabilities**:
+    - *Projector Presentation View:* High-contrast visual theme with enlarged digital instrument typography and scalable 3D canvas optimized for classroom projection screens.
+    - *Demonstration Parameter Presets:* Fast-loading pedagogical configurations (e.g. instantly demonstrating the $\sqrt{l}$ effect comparing $l = 0.50\text{ m}$ against $l = 1.00\text{ m}$) without requiring live manual slider adjustment during lectures.
+    - *Free-Run Demonstration Mode:* Ability to bypass student-guided step checkpoints for live lecture demonstrations (e.g., intentionally showing an electrical short-circuit breaker trip or high-amplitude pendulum damping).
+- **`External AI Service` (Supporting System Actor):** External large language model API (Google Gemini / OpenAI) providing contextual conceptual explanations and troubleshooting suggestions. It operates as an advisory service and is strictly prohibited from altering authoritative simulation physics.
+- **`Email Notification Service` (Supporting System Actor):** External transactional email delivery system (SMTP / SendGrid API) responsible for dispatching single-use password reset tokens (valid for 30 minutes) and transmitting official resolution feedback for content error reports within 7 working days.
 
-    Student -->|Generalization / Inherits| User
-    Teacher -->|Generalization / Inherits| User
+#### 3.1.2 Modular Use-Case Model Architecture
 
-    User -->|Executes| UC01
-    User -->|Executes| UC02
-    User -->|Executes| UC05
-    User -->|Executes| UC07
-    User -->|Executes| UC08
+In direct response to pedagogical evaluation and in compliance with UML software architecture guidelines (*LN07: UML and C4 Introduction*), the monolithic use-case model has been systematically decomposed into **5 dedicated functional modules** preceded by a **System-Level Functional Modules Overview Diagram**. This modular structure eliminates visual clutter, prevents cognitive overload, establishes unambiguous package boundaries, and clearly demonstrates how primary human actors (`Student` and `Physics Teacher`, specializing `User`) and external system actors (`External AI Service` and `Email Notification Service`) collaborate with the software.
 
-    User -->|Initiates| UC03_1
-    UC03_1 -->|Advances to| UC03_2
-    UC03_2 -->|Advances to| UC03_4
-    UC03_2 -.->|«extend» Unlocks after >=3 valid trials| UC03_3
-    UC03_3 -->|Appends data to| UC03_4
+##### 3.1.2.1 Diagram 3.1: System-Level Functional Modules Overview
 
-    UC05 -.->|«include» Requires API Secret| AIService
-    UC03_2 -.->|«extend» Contextual Queries| UC05
-    UC03_3 -.->|«extend» Contextual Queries| UC05
+The high-level diagram captures the interactions between system actors and the 5 functional subsystems:
+- **Module 1 (User Accounts & History):** Session synchronization, authentication, password recovery, and past trial exploration (`UC01.1`, `UC01.2`, `UC07`).
+- **Module 2 (Experiment Library & Catalog):** Grade/topic catalog navigation, apparatus preview, and contextual Level 2 AI guidance (`UC02`, `UC03.x.1`, `UC05`).
+- **Module 3 (Virtual Laboratory & Simulation):** Core 3D laboratory bench, parameter controls, instrument measurement, and data tables (`UC03.1`, `UC03.2`).
+- **Module 4 (Results Export & Quality Feedback):** Academic worksheet generation (PDF, JSON, CSV/PNG) and formal content defect reporting (`UC08`, `UC09`).
+- **Module 5 (Unified GDPT 2018 Experiment Framework):** Standardized 4-facet execution pipeline across 17 secondary school experiments.
 
-    classDef actor fill:#e1f5fe,stroke:#0288d1,stroke-width:2px;
-    classDef platform fill:#f3e5f5,stroke:#7b1fa2,stroke-width:1.5px;
-    classDef exp fill:#e8f5e9,stroke:#388e3c,stroke-width:1.5px;
-    class Student,Teacher,User,AIService actor;
-    class UC01,UC02,UC05,UC07,UC08 platform;
-    class UC03_1,UC03_2,UC03_3,UC03_4 exp;
+```plantuml
+@startuml PhysiX_System_Modules_Overview
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam usecase {
+  BackgroundColor White
+  BorderColor Black
+}
+
+actor "Student" as Student
+actor "Physics Teacher" as Teacher
+actor "User" as User
+Student -up-|> User
+Teacher -up-|> User
+
+actor "External AI Service" as AI <<System>>
+actor "Email Notification Service" as Email <<System>>
+
+rectangle "PhysiX Virtual Laboratory - System Boundary" {
+  package "Module 1: User Accounts & History" as ModAccount {
+    usecase "UC01 / UC07\nManage User Accounts\n& Experiment History" as UC_Mod1
+  }
+  package "Module 2: Experiment Library & Catalog" as ModCatalog {
+    usecase "UC02\nBrowse & Search\nExperiment Catalog" as UC_Mod2
+  }
+  package "Module 3: Virtual Laboratory & Simulation" as ModLab {
+    usecase "UC03\nConduct Virtual Experiment\n(Guided & Open Lab)" as UC_Mod3
+  }
+  package "Module 4: Contextual AI Assistance" as ModAI {
+    usecase "UC05\nRequest Contextual AI\nGuidance & Explanation" as UC_Mod4
+  }
+  package "Module 5: Export & Quality Feedback" as ModExport {
+    usecase "UC08 / UC09\nExport Lab Results &\nReport Content Issues" as UC_Mod5
+  }
+}
+
+User -- UC_Mod1
+User -- UC_Mod2
+User -- UC_Mod3
+User -- UC_Mod4
+User -- UC_Mod5
+
+UC_Mod4 -- AI
+UC_Mod1 -- Email
+UC_Mod5 -- Email
+@enduml
 ```
+
+##### 3.1.2.2 Diagram 3.2: Module 1 - User Accounts, Authentication & History Management
+
+Module 1 handles user account lifecycle, authentication, password recovery, session state synchronization, and historical trial review (`UC01.1`, `UC01.2`, `UC07`).
+- **Guest Mode Synchronization:** Unregistered students run experiments freely; creating an account (`UC01.1`) automatically includes syncing active in-memory trial data into the new profile.
+- **Credential Recovery:** `UC01.2` is extended by password reset, which interfaces with `Email Notification Service` to transmit a 30-minute time-limited cryptographic token.
+- **Historical Analysis:** `UC07` includes inspecting frozen parameter snapshots and graphs from past trials, with optional chapter filtering.
+
+```plantuml
+@startuml Module1_Accounts_History
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam usecase {
+  BackgroundColor White
+  BorderColor Black
+}
+
+actor "User\n(Student / Teacher)" as User
+actor "Email Notification Service" as Email <<System>>
+
+rectangle "PhysiX - Module 1: User Accounts & History Management" {
+  usecase "UC01.1\nSign up for an account" as UC01_1
+  usecase "UC01.2\nSign in to account" as UC01_2
+  usecase "UC07\nView experiment history" as UC07
+
+  usecase "Sync active guest\ntrial data to account" as SyncData
+  usecase "Request password reset token\n(30-minute validity via email)" as PwdReset
+  usecase "Sign out of active session" as SignOut
+  usecase "Inspect historical trial\nsnapshot & graphs" as ViewSnapshot
+  usecase "Filter history by\ncurriculum chapter & date" as FilterHistory
+
+  UC01_1 ..> SyncData : <<include>>
+  PwdReset ..> UC01_2 : <<extend>>
+  SignOut ..> UC01_2 : <<extend>>
+
+  UC07 ..> ViewSnapshot : <<include>>
+  FilterHistory ..> UC07 : <<extend>>
+}
+
+User -- UC01_1
+User -- UC01_2
+User -- UC07
+
+PwdReset -- Email
+@enduml
+```
+
+##### 3.1.2.3 Diagram 3.3: Module 2 - Experiment Library & Contextual AI Guidance
+
+Module 2 governs curriculum exploration (`UC02`), pre-lab preparation (`UC03.x.1`), and non-agentic AI assistance (`UC05`).
+- **Catalog Filtering:** `UC02` is extended by Grade (10/11/12) and thematic topic filters, as well as keyword search for specific apparatus.
+- **Pre-Lab Orientation:** `UC03.x.1` includes inspecting 3D apparatus models with technical tolerances and reviewing physical formulas.
+- **Level 2 AI Human Confirmation Guard:** `UC05` communicates with `External AI Service` for procedural hints and physical anomaly explanations. Crucially, any parameter modification suggested by the AI must be confirmed by the student (`<<include>> Confirm apparatus parameter adjustment`), preventing the AI from bypassing deterministic physics validation.
+
+```plantuml
+@startuml Module2_Catalog_AI
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam usecase {
+  BackgroundColor White
+  BorderColor Black
+}
+
+actor "User\n(Student / Teacher)" as User
+actor "External AI Service" as AI <<System>>
+
+rectangle "PhysiX - Module 2: Experiment Library & Contextual AI Guidance" {
+  usecase "UC02\nBrowse and search experiments" as UC02
+  usecase "Filter by Grade\n(10, 11, 12) & Topic" as FilterTopic
+  usecase "Search by apparatus keyword\nor experiment title" as SearchKeyword
+
+  usecase "UC03.x.1\nView experiment introduction" as UC03_Intro
+  usecase "Inspect virtual apparatus kit\n& 3D component specs" as InspectKit
+  usecase "Review theoretical formulas\n& pedagogical objectives" as ReviewTheory
+
+  usecase "UC05\nAsk the AI lab assistant" as UC05
+  usecase "Request step-by-step\nprocedure hint" as RequestHint
+  usecase "Explain physical anomaly\nor formula derivation" as ExplainTheory
+  usecase "Confirm apparatus\nparameter adjustment" as ConfirmParam
+
+  FilterTopic ..> UC02 : <<extend>>
+  SearchKeyword ..> UC02 : <<extend>>
+
+  UC03_Intro ..> InspectKit : <<include>>
+  UC03_Intro ..> ReviewTheory : <<include>>
+
+  RequestHint ..> UC05 : <<extend>>
+  ExplainTheory ..> UC05 : <<extend>>
+  UC05 ..> ConfirmParam : <<include>>
+}
+
+User -- UC02
+User -- UC03_Intro
+User -- UC05
+
+UC05 -- AI
+@enduml
+```
+
+##### 3.1.2.4 Diagram 3.4: Module 3 - Virtual Laboratory & Core Demonstration Workflows
+
+Module 3 models the committed flagship experiments: **Simple Pendulum (`UC03.1`)** and **Ohm’s Law (`UC03.2`)**.
+- **Simple Pendulum Workflow:**
+  - `UC03.1.2` includes parameter setup ($l = 0.50/1.00\text{ m}$, $m = 50/200\text{ g}$), bob displacement to small angles ($1^\circ\text{–}10^\circ$), and multi-period timing.
+  - Precedes `UC03.1.4` where all 6 trials are evaluated for percentage deviation, ratio consistency ($\sqrt{l}$ law), and gravimetry ($g \approx 9.8\text{ m/s}^2$).
+  - Open Lab (`UC03.1.3`) is unlocked only after a passing evaluation in `UC03.1.4`.
+- **Ohm's Law Workflow:**
+  - `UC03.2.2` includes terminal wiring, voltage adjustment ($0\text{–}12\text{ V}$ across 5 points for Conductors X and Y), and recording meter telemetry.
+  - Precedes `UC03.2.4` for $I\text{-}U$ graph plotting and regression slope analysis ($R = U/I$).
+  - Open Lab (`UC03.2.3`) is unlocked only after passing Guided evaluation.
+- **Teacher Demonstration Mode:** Educators can extend both workflows to bypass student step gates and present magnified 3D instrument views on classroom projectors.
+
+```plantuml
+@startuml Module3_Virtual_Laboratory_Workflows
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam usecase {
+  BackgroundColor White
+  BorderColor Black
+}
+
+actor "Student" as Student
+actor "Physics Teacher" as Teacher
+actor "User" as User
+Student -up-|> User
+Teacher -up-|> User
+
+rectangle "PhysiX - Module 3: Virtual Laboratory & Core Demonstration Workflows" {
+  package "UC03.1 Simple Pendulum Workflow" {
+    usecase "UC03.1.2\nPerform Guided Simple Pendulum" as PendulumGuided
+    usecase "Adjust string length (0.50/1.00m)\n& bob mass (50/200g)" as PendulumParams
+    usecase "Displace bob to release angle\n(1°–10° small-angle domain)" as PendulumRelease
+    usecase "Measure multi-period duration\nvia photogate / stopwatch" as PendulumTime
+    usecase "UC03.1.4\nView & compare Pendulum results" as PendulumResults
+    usecase "UC03.1.3\nPerform Pendulum in Open Lab\n(Unlocked after Guided passed)" as PendulumOpen
+
+    PendulumGuided ..> PendulumParams : <<include>>
+    PendulumGuided ..> PendulumRelease : <<include>>
+    PendulumGuided ..> PendulumTime : <<include>>
+    PendulumGuided .> PendulumResults : <<precedes>>
+  }
+
+  package "UC03.2 Ohm's Law Workflow" {
+    usecase "UC03.2.2\nPerform Guided Ohm's Law" as OhmGuided
+    usecase "Connect circuit wiring\n(Power, Resistor, Ammeter, Voltmeter)" as OhmWire
+    usecase "Adjust DC voltage supply\n(0–12V, 5 measurement points)" as OhmVoltage
+    usecase "Record voltmeter (V) &\nammeter (mA) telemetry" as OhmRecord
+    usecase "UC03.2.4\nView & compare Ohm's Law results" as OhmResults
+    usecase "UC03.2.3\nPerform Ohm's Law in Open Lab\n(Unlocked after Guided passed)" as OhmOpen
+
+    OhmGuided ..> OhmWire : <<include>>
+    OhmGuided ..> OhmVoltage : <<include>>
+    OhmGuided ..> OhmRecord : <<include>>
+    OhmGuided .> OhmResults : <<precedes>>
+  }
+
+  usecase "Toggle Teacher Demo Mode\n(Step override & high-contrast display)" as DemoMode
+  DemoMode ..> PendulumGuided : <<extend>>
+  DemoMode ..> OhmGuided : <<extend>>
+}
+
+User -- PendulumGuided
+User -- PendulumResults
+User -- PendulumOpen
+
+User -- OhmGuided
+User -- OhmResults
+User -- OhmOpen
+
+Teacher -- DemoMode
+@enduml
+```
+
+##### 3.1.2.5 Diagram 3.5: Module 4 - Results Export & Quality Feedback Subsystem
+
+Module 4 encapsulates academic worksheet export (`UC08`) and defect tracking (`UC09`).
+- **Export Options:** `UC08` is extended by PDF laboratory reports (standardized MOET reporting format), `.physix` JSON workspace archives (for cross-device session portability), and raw CSV/PNG files for spreadsheet analysis.
+- **Content Defect Reporting:** `UC09` includes automated capture of active simulation telemetry, generating a unique tracking code (format: `R-2026-xxxx`), and sending an email confirmation via `Email Notification Service`.
+
+```plantuml
+@startuml Module4_Export_Feedback
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam usecase {
+  BackgroundColor White
+  BorderColor Black
+}
+
+actor "User\n(Student / Teacher)" as User
+actor "Email Notification Service" as Email <<System>>
+
+rectangle "PhysiX - Module 4: Results Export & Quality Feedback Subsystem" {
+  usecase "UC08\nExport experiment results" as UC08
+  usecase "Export PDF Lab Report\n(Formatted report with tables & graphs)" as ExportPDF
+  usecase "Export .physix JSON Workspace Archive\n(Full state reproducible session)" as ExportJSON
+  usecase "Export CSV Data Table\n& High-Res PNG Chart" as ExportCSV_PNG
+
+  usecase "UC09\nReport a content error" as UC09
+  usecase "Capture active simulation\ntelemetry & configuration snapshot" as CaptureTelemetry
+  usecase "Generate unique tracking code\n(Format: R-2026-xxxx)" as GenTrackingCode
+  usecase "Dispatch email confirmation\nwith tracking ID within 7 days" as SendEmailConfirm
+
+  ExportPDF ..> UC08 : <<extend>>
+  ExportJSON ..> UC08 : <<extend>>
+  ExportCSV_PNG ..> UC08 : <<extend>>
+
+  UC09 ..> CaptureTelemetry : <<include>>
+  UC09 ..> GenTrackingCode : <<include>>
+  UC09 ..> SendEmailConfirm : <<include>>
+}
+
+User -- UC08
+User -- UC09
+
+SendEmailConfirm -- Email
+@enduml
+```
+
+##### 3.1.2.6 Diagram 3.6: Module 5 - Unified GDPT 2018 Experiment Framework
+
+Module 5 reconciles the comprehensive inventory of 17 Grade 11 GDPT 2018 physics experiments with the core application architecture (the "15+5" design model). Every experiment across Mechanics, Oscillations, Electricity, and Thermodynamics inherits and realizes a standardized **4-Facet Lifecycle Interface**:
+1. `UC03.x.1 View Introduction & Theory`: Pedagogical briefing, apparatus specifications, safety rules, and governing mathematical equations.
+2. `UC03.x.2 Perform Guided Experiment`: Step-gated procedural workflow with real-time parameter validation and trial data recording.
+3. `UC03.x.3 Perform in Open Lab`: Exploratory freeform sandbox with bounded physical rules, unlocked exclusively after completing guided trials.
+4. `UC03.x.4 View & Compare Results`: Statistical analysis, ratio testing, deviation evaluation, and hypothesis verification.
+
+```plantuml
+@startuml Module5_Unified_Curriculum_Framework
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam usecase {
+  BackgroundColor White
+  BorderColor Black
+}
+
+actor "User\n(Student / Teacher)" as User
+
+rectangle "PhysiX - Module 5: Standardized 4-Facet Experiment Architecture" {
+  package "Standardized 4-Facet Lifecycle Interface" as Template {
+    usecase "UC03.x.1\nView Introduction & Theory" as IntroTmpl
+    usecase "UC03.x.2\nPerform Guided Experiment" as GuidedTmpl
+    usecase "UC03.x.3\nPerform in Open Lab\n(Gated: Requires Guided pass)" as OpenTmpl
+    usecase "UC03.x.4\nView & Compare Results" as ResultsTmpl
+
+    GuidedTmpl .> ResultsTmpl : <<precedes>>
+  }
+
+  package "Grade 11 GDPT 2018 Experiment Packages (17 Experiments)" as Packages {
+    usecase "Oscillations & Mechanical Waves\n(UC03.1 Simple Pendulum, Spring Oscillator,\nWave Speed, Sound Speed in Air)" as PkgWaves
+    usecase "Direct Current & Electromagnetism\n(UC03.2 Ohm's Law, Battery Internal Resistance,\nMagnetic Field, Magnetic Force, Flux Density)" as PkgElectromag
+    usecase "Mechanics, Motion & Forces\n(Measurement Uncertainty, Speed, Acceleration,\nFree Fall, Newton's II Law, Torque & Moments)" as PkgMechanics
+    usecase "Thermal Physics & Gas Laws\n(Thermal Expansion, Boyle's Law,\nCharles's Law)" as PkgThermo
+  }
+
+  PkgWaves .up.> Template : <<realizes>>
+  PkgElectromag .up.> Template : <<realizes>>
+  PkgMechanics .up.> Template : <<realizes>>
+  PkgThermo .up.> Template : <<realizes>>
+}
+
+User -- IntroTmpl
+User -- GuidedTmpl
+User -- OpenTmpl
+User -- ResultsTmpl
+@enduml
+```
+
+#### 3.1.3 UML Relationship and Governance Rules
+1. **Generalization:** `Student` and `Physics Teacher` specialize `User`. They inherit all common workbench interactions while Teacher gains presentation overlays.
+2. **Actor Associations:** Direct communication associations connect actors to use cases. Supporting system actors (`External AI Service` and `Email Notification Service`) connect directly to their respective use cases (`UC05`, `UC01.2`, `UC09`). In strict compliance with UML standards, no `«include»` or `«extend»` relationship connects directly to an actor.
+3. **Inclusion (`«include»`):** Represents mandatory sub-routines executed whenever the base use case runs:
+   - `UC01.1` includes `Sync active guest trial data to account`.
+   - `UC03.x.1` includes `Inspect virtual apparatus kit & 3D component specs` and `Review theoretical formulas & pedagogical objectives`.
+   - `UC03.1.2` includes `Adjust string length & bob mass`, `Displace bob to release angle`, and `Measure multi-period duration`.
+   - `UC03.2.2` includes `Connect circuit wiring`, `Adjust DC voltage supply`, and `Record voltmeter & ammeter telemetry`.
+   - `UC05` includes `Confirm apparatus parameter adjustment` before executing any AI-recommended change.
+   - `UC07` includes `Inspect historical trial snapshot & graphs`.
+   - `UC09` includes `Capture active simulation telemetry snapshot`, `Generate unique tracking code`, and `Dispatch email confirmation`.
+4. **Extension (`«extend»`):** Represents optional or conditional capabilities triggered under specific operational flows:
+   - `Request password reset token` and `Sign out` extend `UC01.2`.
+   - `Filter by Grade & Topic` and `Search by apparatus keyword` extend `UC02`.
+   - `Request procedure hint` and `Explain physical anomaly` extend `UC05`.
+   - `Filter history by chapter & date` extends `UC07`.
+   - `Export PDF Lab Report`, `Export .physix JSON Archive`, and `Export CSV & PNG` extend `UC08`.
+   - `Toggle Teacher Demo Mode` extends `UC03.1.2` and `UC03.2.2`.
+5. **Open Lab Access Constraint:** `UC03.n.3 Open Lab` is initially locked. In strict alignment with `PhysiX_UseCase_Specs.md` v2.3, unlocking Open Lab requires the student to complete all required Guided trials (6 trials for Simple Pendulum; 2 five-point series for Ohm's Law) and achieve a passing evaluation on individual deviation, pair ratio, and scientific conclusions in `UC03.n.4`.
 
 ### 3.2 Unified Experiment Architecture ("15+5" Reconciliation) {#32-unified-experiment-architecture-155-reconciliation}
 
@@ -376,18 +700,18 @@ A central requirement from the instructor is to clarify the relationship between
 
 The system architecture cleanly separates **5 Platform Infrastructure Capabilities** from the **Standardized Modular Experiment Subsystem**:
 1. **The 5 Platform Capabilities ("+5"):**
-   - `UC01`: User Session & Local Profile State (`[Implemented in Build 1]`, guest mode by default, zero mandatory cloud login).
-   - `UC02`: Experiment Library Catalog & Search Engine (`[Implemented in Build 1]`).
-   - `UC05`: Contextual Level 2 AI Assistant Adapter (`[Designed for Build 1]`, stateless proxy with human confirmation guard).
-   - `UC07`: Local Experiment History & Worksheet Manager (`[Implemented in Build 1]`, local data preservation invariant).
-   - `UC08`: Results Data Export Engine (`[Designed for Build 1]`, client-side `.physix` JSON and PDF download).
+   - `UC01` (`UC01.1` & `UC01.2`): User Accounts (Guest mode by default for MVP; cloud synchronization, password reset, and session persistence in Release 2).
+   - `UC02`: Experiment Library Catalog & Search Engine (hierarchical Grade → Chapter → Lesson taxonomy).
+   - `UC05`: Contextual Level 2 AI Assistant Adapter (stateless server proxy with human confirmation guard).
+   - `UC07`: Experiment History Manager (multi-session trial review and report archiving).
+   - `UC08`: Results Export Engine (official summary PDF report, portable `.physix` JSON workspace archive, and CSV/PNG raw data).
 2. **The Unified Experiment Framework ("15-17 Experiments"):**
    - In GDPT 2018, there are 17 experimental activities identified across the textbook curriculum (Simple Pendulum, Ohm's Law, Measurement Uncertainty, Free Fall, Collisions, Resonance, Refraction, etc.).
    - Rather than designing 17 separate and disconnected architectures, PhysiX groups and unifies them into a **single, reusable, modular Experiment Pipeline (`UC03.x`)**.
    - Every single experiment $x \in [1..17]$ implements the exact same 4 lifecycle facets:
      1. `UC03.x.1 - Introduction:` Theory, learning objectives, apparatus list, and safety warnings.
      2. `UC03.x.2 - Guided Execution:` Step-by-step state machine with validation and automated apparatus assembly.
-     3. `UC03.x.3 - Open Lab Exploration:` Freeform parameter adjustment and wiring with real-time feedback (unlocked only after completing guided trials).
+     3. `UC03.x.3 - Open Lab Exploration:` Freeform parameter adjustment and wiring with real-time feedback (unlocked only after completing guided trials and passing evaluation).
      4. `UC03.x.4 - Results & Analysis:` Multi-trial data table, automated graph plotting, error calculation, and comparison.
    - Any new curriculum experiment is simply a content definition and solver plugin that implements the standardized `IExperimentDefinition` interface without altering core platform logic.
 
@@ -398,41 +722,53 @@ The two committed flagship experiments exemplify this unified architecture:
 #### 3.3.1 Simple Pendulum Investigation (`UC03.1`) — 6-Trial Scientific Protocol
 - **Pedagogical Objective:** Investigate the relationship governing the period of a simple pendulum:
   $$T = 2\pi\sqrt{\frac{l}{g}}$$
-  Students systematically test the hypotheses: Does period depend on string length $l$? On bob mass $m$? On initial release angle $\theta_0$?
+  Students systematically test the hypotheses: Does period depend on string length $l$? On bob mass $m$? On initial release angle $\alpha_0$?
 - **Controlled Variable Methodology (3 Pairs = 6 Trials):**
-  To satisfy the scientific inquiry standards of GDPT 2018 and `PhysiX_UseCase_Specs.md` v2.3, the guided workflow enforces a rigorous 6-trial protocol structured into 3 controlled pairs:
+  In strict alignment with `PhysiX_UseCase_Specs.md` v2.3 (UC03.1.2), the guided workflow enforces a rigorous 6-trial protocol structured into 3 controlled pairs where $g = 9.8\text{ m/s}^2$ (standard GDPT 2018 gravitational acceleration) and all angles remain within the small-angle domain ($\alpha_0 \in [1^\circ, 10^\circ]$):
 
-| Trial # | Pair Group | Length $l$ ($\text{m}$) | Mass $m$ ($\text{kg}$) | Initial Angle $\theta_0$ | Expected Period $T_{\text{theo}}$ ($\text{s}$) | Scientific Inquiry Purpose & Verification Rule |
+| Trial # | Pair Group | Length $l$ ($\text{m}$) | Mass $m$ ($\text{g}$) | Release Angle $\alpha_0$ | Reference Period $T_{\text{ref}}$ ($\text{s}$) | Scientific Inquiry Purpose & Verification Rule |
 | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Trial 1** | **Pair 1: Vary Length** | **$0.80$** | $0.05$ | $5^\circ$ | **$1.794$** | Baseline trial with standard length. |
-| **Trial 2** | **Pair 1: Vary Length** | **$0.40$** | $0.05$ | $5^\circ$ | **$1.268$** | Length halved: verifies $T \propto \sqrt{l}$. Expected period drop $\approx 29.3\%$. |
-| **Trial 3** | **Pair 2: Vary Mass** | $0.80$ | **$0.05$** | $5^\circ$ | **$1.794$** | Baseline trial with standard mass. |
-| **Trial 4** | **Pair 2: Vary Mass** | $0.80$ | **$0.10$** | $5^\circ$ | **$1.794$** | Mass doubled: verifies period is **independent** of mass ($|\Delta T| \le 5\%$). |
-| **Trial 5** | **Pair 3: Vary Angle** | $0.80$ | $0.05$ | **$5^\circ$** | **$1.794$** | Baseline trial with small release angle. |
-| **Trial 6** | **Pair 3: Vary Angle** | $0.80$ | $0.05$ | **$8^\circ$** | **$1.794$** | Angle increased within small-angle domain ($\le 10^\circ$): period remains invariant ($|\Delta T| \le 5\%$). |
+| **Trial 1** | **Pair 1: Vary Length** | **$0.50$** | $100$ | $10^\circ$ | **$1.420$** | Baseline trial with shorter length. |
+| **Trial 2** | **Pair 1: Vary Length** | **$1.00$** | $100$ | $10^\circ$ | **$2.007$** | Length doubled: verifies $T \propto \sqrt{l}$. Expected ratio $R_{\text{req}} = \sqrt{2} \approx 1.414$. |
+| **Trial 3** | **Pair 2: Vary Mass** | $0.80$ | **$50$** | $10^\circ$ | **$1.795$** | Baseline trial with standard length and small mass. |
+| **Trial 4** | **Pair 2: Vary Mass** | $0.80$ | **$200$** | $10^\circ$ | **$1.795$** | Mass quadrupled: verifies period is **independent** of mass ($R_{\text{req}} = 1.0$). |
+| **Trial 5** | **Pair 3: Vary Angle** | $0.80$ | $100$ | **$10^\circ$** | **$1.795$** | Baseline trial with larger small-angle displacement. |
+| **Trial 6** | **Pair 3: Vary Angle** | $0.80$ | $100$ | **$5^\circ$** | **$1.795$** | Angle halved: verifies period is **independent** of angle within small-angle domain ($R_{\text{req}} = 1.0$). |
 
 - **Authentic Manual Timing Workflow:**
-  1. The student sets parameters via sliders or 3D manipulators and clicks **"Thả con lắc"** (Release Bob).
-  2. The bob begins swinging. The digital chronometer displays `00:00.00`.
-  3. The student clicks **"Bắt đầu đo"** (Start Timing) on their chosen cycle crossing, mentally counts 10 full oscillations, and clicks **"Dừng đo"** (Stop Timing).
-  4. **No Auto-Stop Invariant:** The system deliberately does *not* auto-stop the chronometer. Counting cycles and manual timing are core pedagogical learning goals in Vietnamese high schools.
-  5. **Validation & Tolerance:** The system calculates:
-     $$T_{\text{meas}} = \frac{t_{10}}{10},\quad \text{Error} = \frac{|T_{\text{meas}} - T_{\text{theo}}|}{T_{\text{theo}}} \times 100\%$$
-     If $\text{Error} \le 5\%$, the trial is flagged as valid and confirmed into the data table. If $\text{Error} > 5\%$ (e.g., student counted 9 or 11 cycles), the system issues a helpful diagnostic prompt: *"Thời gian đo lệch quá 5% so với lý thuyết. Có thể bạn đã đếm nhầm số chu kỳ dao động (cần đếm đúng 10 chu kỳ). Hãy bấm 'Làm lại lượt đo' để thử lại."*
-  6. **Data Preservation:** Clicking *"Làm lại lượt đo"* resets the clock and bob position but strictly preserves all previously recorded rows in the data table!
+  1. The student sets parameters via sliders or 3D manipulators. The **"Run"** button remains disabled until length and mass match the active trial requirements.
+  2. The student clicks **"Run"**, locking apparatus controls and enabling bob dragging.
+  3. The student drags the bob to the required initial angle $\alpha_0$ and releases it. Oscillation begins; the chronometer remains at `00:00.00`.
+  4. The student clicks **"Start timer"** (or presses hotkey **'T'**) at their chosen cycle transit point, mentally counts 10 complete oscillations, and clicks **"Stop timer"** (or presses **'T'**).
+  5. **No Auto-Stop Invariant:** The system deliberately does *not* auto-stop the chronometer. Counting cycles and manual timing are core pedagogical learning goals in Vietnamese high schools.
+  6. **Data Collection Invariant:** During data collection, the system populates a provisional row in the data table showing trial settings, $N = 10$, measured elapsed time $t$, and $T_{\text{meas}} = t/10$. **The system deliberately does not show Pass/Fail flags, theoretical periods, or percentage errors during data collection**, allowing authentic student measurement.
+  7. **Data Preservation:** Clicking *"Retry"* clears only the provisional reading and resets the timer, strictly preserving all previously confirmed trial rows. Clicking *"Next trial"* confirms the measurement and advances to the next setup.
+  8. **Comprehensive Evaluation in UC03.1.4:** After trial 6, the user enters the results view where the system calculates:
+     - Individual deviations: $\frac{|T_{\text{meas}} - T_{\text{ref}}|}{T_{\text{ref}}} \times 100\% \le 5\%$ for all 6 trials.
+     - Pair ratio deviations: $|R_{\text{meas}} - R_{\text{req}}| / R_{\text{req}} \times 100\% \le 5\%$ for all 3 pairs.
+     - Four conclusion groups answered correctly (Effect of length, Effect of mass, Effect of angle, Period formula).
+     - **Only upon passing all individual, pair, and conclusion checks does the system award Guided completion and unlock Pendulum Open Lab for the account.**
 
 #### 3.3.2 Ohm's Law DC Circuit Investigation (`UC03.2`)
 - **Pedagogical Objective:** Investigate the relationship between current, voltage, and electrical resistance in a DC circuit:
   $$I = \frac{U}{R}$$
+  Students compare the $I-U$ characteristics of two distinct conductors (Conductor X and Conductor Y) to verify Ohm's law and determine resistance from the slope of the $I-U$ line.
 - **Virtual Apparatus Setup:**
-  - Adjustable DC Power Supply: $U \in [0.0, 12.0]\text{ V}$ (Step $0.5\text{ V}$).
-  - Resistor Board: Standard resistors $R \in \{10\,\Omega, 20\,\Omega, 50\,\Omega, 100\,\Omega\}$.
-  - DC Voltmeter (connected in parallel across the resistor, internal resistance $R_V = 10\text{ M}\Omega$).
-  - DC Ammeter (connected in series with the resistor, internal resistance $R_A = 0.05\,\Omega$).
+  - Adjustable DC Power Supply: $U \in [0.0, 12.0]\text{ V}$ (variable in increments of $0.5\text{ V}$).
+  - Conductor Test Board: Conductor X ($R_X = 10\,\Omega$ or $20\,\Omega$) and Conductor Y ($R_Y = 50\,\Omega$ or $100\,\Omega$).
+  - DC Voltmeter: Connected in parallel across the conductor ($R_V = 10\text{ M}\Omega$).
+  - DC Ammeter: Connected in series with the conductor ($R_A = 0.05\,\Omega$).
   - Knife Switch: Controls circuit continuity.
   - Flexible Terminal Wires: Red (positive) and Black (negative/ground) with snapping ports.
-- **Circuit Safety & Breaker Protection:**
-  - If a student connects the power supply directly across the ammeter without a load resistor ($R \approx R_A = 0.05\,\Omega \implies I = 12 / 0.05 = 240\text{ A}$), the system trips the virtual circuit breaker (`CIRCUIT_SHORT_CIRCUIT`), opens the knife switch, and presents an educational alert explaining the hazard of short circuits.
+- **Dual Meter Shunt/Input Modeling & Circuit Protection:**
+  - *Realistic Modeling:* In the physical simulation, the system models real-world meter resistances ($R_A = 0.05\,\Omega$, $R_V = 10\text{ M}\Omega$). If a student connects the power supply directly across the ammeter without a load resistor, the virtual circuit breaker trips (`CIRCUIT_SHORT_CIRCUIT`), opens the knife switch, and presents an educational alert explaining the hazard of short circuits.
+  - *Display Conformance:* On display readouts, voltage is shown to $0.1\text{ V}$ and current to $1\text{ mA}$ ($0.001\text{ A}$), perfectly conforming to $I = U/R$ within rounding precision.
+- **5-Point Measurement Series Protocol:**
+  1. The student connects the circuit for Conductor X with the switch open.
+  2. The circuit validation engine validates correct meter polarity and series/parallel topology before permitting switch closure.
+  3. The student closes the switch, adjusts voltage across 5 distinct nonzero targets (e.g., $2\text{ V}, 4\text{ V}, 6\text{ V}, 8\text{ V}, 10\text{ V}$), and records each $(U, I)$ snapshot.
+  4. The student opens the switch, replaces Conductor X with Conductor Y, revalidates connections, and collects 5 distinct snapshots for Conductor Y.
+  5. In UC03.2.4, the system plots the two linear $I-U$ series, calculates slopes $k = 1/R$, verifies proportionality, and unlocks Ohm Open Lab upon passing conclusions.
 
 ---
 
@@ -440,38 +776,36 @@ The two committed flagship experiments exemplify this unified architecture:
 
 ### 4.1 C4 Level 1: System Context Diagram
 
-The **System Context Diagram** establishes the boundary of PhysiX in relation to human users, client operating systems, and external cloud infrastructure, formatted according to LN07 slide 49 notation standards.
+The **System Context Diagram** establishes the boundary of PhysiX in relation to human users and external cloud infrastructure, formatted according to LN07 slide 49 notation standards. In strict accordance with Simon Brown's C4 model, Level 1 treats PhysiX as a single black-box software system:
 
 ```mermaid
 flowchart TB
     %% Title: C4 Level 1: System Context Diagram - PhysiX Virtual Physics Laboratory
     subgraph Users["Human Actors (GDPT 2018 Environment)"]
-        Student["fa:fa-user-graduate Student\n[Person]\nSecondary student conducting guided physics experiments,\nanalyzing graphs, and asking AI for conceptual guidance\n[Role: Learner]"]
-        Teacher["fa:fa-chalkboard-teacher Physics Teacher\n[Person]\nEducator projecting live 3D experiments on classroom displays\nand demonstrating physics principles\n[Role: Educator]"]
+        Student["fa:fa-user-graduate Student\n[Person]\nSecondary student conducting guided physics experiments,\nanalyzing graphs, testing hypotheses, and asking AI for conceptual guidance\n[Role: Learner]"]
+        Teacher["fa:fa-chalkboard-teacher Physics Teacher\n[Person]\nEducator projecting live 3D experiments on classroom displays,\nconfiguring demonstration presets, and demonstrating physical laws\n[Role: Educator]"]
     end
 
     subgraph Boundaries["PhysiX System Boundary"]
-        PhysiX["fa:fa-atom PhysiX Web Platform\n[Software System: Web Application]\nInteractive 3D physics laboratory providing deterministic simulation,\nguided step state machines, local worksheet persistence, & contextual AI\n[Status: Core System]"]
+        PhysiX["fa:fa-atom PhysiX Virtual Physics Laboratory\n[Software System: Web Application]\nAuthoritative, browser-based interactive 3D physics laboratory providing\ndeterministic simulation, guided step state machines, local worksheet persistence, & contextual AI\n[Status: Core System]"]
     end
 
-    subgraph ExternalSystems["External Infrastructure & User Environment"]
+    subgraph ExternalSystems["External Cloud Systems"]
         AIService["fa:fa-brain External AI Provider\n[External Cloud System: Google Gemini / OpenAI API]\nGenerates contextual pedagogical explanations & troubleshooting suggestions\n[Status: Cloud Service / Stateless]"]
-        StaticCDN["fa:fa-cloud Static Web Host / CDN\n[External Infrastructure: Vercel / GitHub Pages / Cloudflare]\nDelivers static HTML5, JavaScript chunks, 3D glTF models, & JSON catalogs\n[Status: Edge Hosting]"]
-        ClientOS["fa:fa-laptop Client OS & Local Storage\n[User Environment: Browser Web Storage & Disk File System]\nStores session tokens, recorded trial JSON files, and exported PDF reports\n[Status: Client-Side Storage]"]
+        EmailService["fa:fa-envelope Email Notification Service\n[External Cloud System: SMTP / SendGrid API]\nDispatches single-use password reset tokens & content error report status updates\n[Status: Cloud Service / Asynchronous]"]
     end
 
-    Student -->|Interacts via 3D canvas, parameter sliders, & tables\n[Protocol: HTTPS / WebGL 2.0 / Pointer Events]| PhysiX
-    Teacher -->|Presents classroom demonstrations & configures lab setups\n[Protocol: HTTPS / WebGL 2.0 / Video Out]| PhysiX
+    Student -->|Interacts via 3D canvas, parameter sliders, digital instruments, & tables\n[Protocol: HTTPS / WebGL 2.0 / Pointer Events]| PhysiX
+    Teacher -->|Presents classroom demonstrations, configures presets, & projects display\n[Protocol: HTTPS / WebGL 2.0 / Video Out]| PhysiX
 
-    PhysiX -->|Transmits sanitized experiment context & questions\n[Protocol: HTTPS REST / TLS 1.3 / Port 443]| AIService
-    StaticCDN -->|Serves SPA bundle, 3D meshes, & curriculum schemas\n[Protocol: HTTP/2 over TLS / Port 443]| PhysiX
-    PhysiX -->|Persists trial snapshots & triggers .physix/PDF downloads\n[Protocol: Web Storage API / File System API]| ClientOS
+    PhysiX -->|Transmits sanitized experiment context & conceptual questions\n[Protocol: HTTPS REST / TLS 1.3 / Port 443]| AIService
+    PhysiX -->|Dispatches password reset tokens & report notification triggers\n[Protocol: HTTPS REST / Port 443]| EmailService
 
     %% Legend
     subgraph Legend["Diagram Legend (LN07 Notation)"]
         L_Person["Person\n(Human User)"]:::person
         L_System["Software System\n(PhysiX Boundary)"]:::system
-        L_ExtSystem["External System\n(Third-Party / Cloud)"]:::ext
+        L_ExtSystem["External System\n(Third-Party Cloud)"]:::ext
     end
 
     classDef person fill:#0d47a1,stroke:#01579b,stroke-width:2px,color:#ffffff;
@@ -479,23 +813,23 @@ flowchart TB
     classDef ext fill:#455a64,stroke:#263238,stroke-width:2px,color:#ffffff;
     class Student,Teacher,L_Person person;
     class PhysiX,L_System system;
-    class AIService,StaticCDN,ClientOS,L_ExtSystem ext;
+    class AIService,EmailService,L_ExtSystem ext;
 ```
 
 #### System Boundaries and Interfaces Table
 
 | Interface Name | Source | Destination | Protocol / Connector | Data Payload | Security & Privacy Controls | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **User Interaction** | Student / Teacher | PhysiX Web App | DOM Events, Pointer Events, WebGL 2.0 | Apparatus drag coordinates, slider values, UI clicks | Client-side input bounds checking, sanitization of user text input | `[Implemented]` |
-| **Contextual AI Query** | PhysiX Web App | Server AI Proxy / External AI | HTTPS POST (JSON) | Experiment ID, step index, verified state summary, student query | **Strict Privacy Boundary:** PII stripped; zero personal student data; server holds secret API key | `[Designed for Build 1]` |
-| **Curriculum Delivery** | Static CDN | PhysiX Web App | HTTPS GET (JSON / GLB) | Pre-packaged curriculum JSON schemas, 3D mesh files | Static read-only asset caching; subresource integrity verification | `[Implemented]` |
-| **Local Persistence** | PhysiX Web App | Client Browser Storage | Web Storage API / File API | Confirmed trial snapshots, student worksheet responses, settings | Confined entirely to student's local browser domain; zero cloud leakage | `[Implemented]` |
+| **Student Workbench Interaction** | Student | PhysiX Web App | DOM Events, Pointer Events, WebGL 2.0 | Apparatus drag coordinates, slider values, chronometer keystrokes (`T`), UI clicks | Client-side input bounds checking, sanitization of user text inputs | `[Implemented]` |
+| **Teacher Demonstration & Projection** | Physics Teacher | PhysiX Web App | DOM Events, WebGL 2.0, Display Out | Preset selection, projector layout toggle, demonstration parameter overrides | Teacher session authentication, presentation display scaling | `[Designed for Build 1]` |
+| **Contextual AI Query** | PhysiX Web App | External AI Provider | HTTPS POST (JSON / TLS 1.3) | Experiment ID, active step index, verified state summary, student query text | **Strict Privacy Boundary:** PII stripped; zero student personal data; server-side proxy holds secret API key | `[Designed for Build 1]` |
+| **Transactional Email Notification** | PhysiX Web App | Email Notification Service | HTTPS POST (REST / SMTP API) | Recipient email, single-use password reset link (valid 30 min), error report acknowledgment | Ephemeral cryptographic token; rate-limited (max 10/day per IP); zero plaintext storage | `[Designed for Release 2]` |
 
 ---
 
 ### 4.2 C4 Level 2: Container Diagram
 
-The **Container Diagram** zooms into the PhysiX software boundary, illustrating the high-level executable and storage containers, technology choices, and inter-container communication channels.
+The **Container Diagram** zooms into the PhysiX software boundary, illustrating the high-level executable and storage containers, technology choices, and inter-container communication channels:
 
 ```mermaid
 flowchart TB
@@ -514,10 +848,14 @@ flowchart TB
         StaticHost["fa:fa-server Static Content Delivery Network\n[Container: Nginx / Vercel Edge CDN]\nServes compiled static bundles, 3D glTF/GLB models, textures, and JSON catalogs\n[Status: Implemented]"]
         
         AIProxy["fa:fa-shield-halved Server-Side AI Proxy Adapter\n[Container: Node.js / Serverless Edge Function]\nSecurely proxies AI requests, injects provider secrets,\nrate limits queries, and scrubs telemetry\n[Status: Designed for Build 1]"]
+
+        ServerBackend["fa:fa-server Server Backend & JSON File Store\n[Container: Node.js / Serverless REST API + JSON Files]\nHandles user authentication, password reset tokens,\ncloud experiment history sync, and content error reports\n[Status: Designed for Release 2]"]
     end
 
     subgraph ThirdParty["External Cloud Services"]
-        LLMProvider["fa:fa-robot AI Cloud Provider\n[Container: Google Gemini API / OpenAI API]\nProcesses contextual physics prompts and returns streaming/text responses\n[Status: External Cloud]"]
+        LLMProvider["fa:fa-robot External AI Cloud Provider\n[Container: Google Gemini API / OpenAI API]\nProcesses contextual physics prompts and returns streaming/text responses\n[Status: External Cloud]"]
+
+        EmailService["fa:fa-envelope Email Delivery Service\n[Container: SMTP / SendGrid API]\nDelivers transactional password reset and error report emails\n[Status: External Cloud]"]
     end
 
     User -->|Opens browser and navigates to PhysiX URL\n[Protocol: HTTPS / Port 443]| StaticHost
@@ -525,17 +863,20 @@ flowchart TB
     User -->|Interacts with 3D canvas and lab dashboard\n[Protocol: Mouse / Keyboard / Touch Events]| SPA
 
     SPA <-->|Reads/writes trial snapshots & worksheet state\n[Protocol: In-Memory / Web Storage API]| LocalStorage
-    SPA -->|Triggers portable data export (.physix / PDF)\n[Protocol: Blob / Browser File System API]| LocalStorage
+    SPA -->|Triggers portable data export (.physix / PDF / CSV)\n[Protocol: Blob / Browser File System API]| LocalStorage
 
     SPA -->|Sends sanitized context & question\n[Protocol: HTTPS POST / JSON-RPC / Port 443]| AIProxy
     AIProxy -->|Forwards authorized prompt with server secret key\n[Protocol: HTTPS POST / REST API / Port 443]| LLMProvider
 
+    SPA -->|Submits account credentials, history sync, & error reports\n[Protocol: HTTPS REST / Port 443]| ServerBackend
+    ServerBackend -->|Triggers transactional email dispatch\n[Protocol: HTTPS REST / Port 443]| EmailService
+
     %% Legend
     subgraph Legend2["Diagram Legend (LN07 Notation)"]
         L_Client["Client Container\n(Browser Runtime)"]:::clientContainer
-        L_Storage["Storage Container\n(Client-Side DB / Files)"]:::storageContainer
-        L_Infra["Hosting / Server Container\n(Edge Proxy / CDN)"]:::infraContainer
-        L_Ext["External Cloud Container\n(Third-Party AI)"]:::externalNode
+        L_Storage["Storage Container\n(Client-Side Storage)"]:::storageContainer
+        L_Infra["Hosting / Server Container\n(Edge Proxy / CDN / Backend)"]:::infraContainer
+        L_Ext["External Cloud Container\n(Third-Party Services)"]:::externalNode
     end
 
     classDef userNode fill:#0d47a1,stroke:#01579b,stroke-width:2px,color:#ffffff;
@@ -547,9 +888,21 @@ flowchart TB
     class User userNode;
     class SPA,L_Client clientContainer;
     class LocalStorage,L_Storage storageContainer;
-    class StaticHost,AIProxy,L_Infra infraContainer;
-    class LLMProvider,L_Ext externalNode;
+    class StaticHost,AIProxy,ServerBackend,L_Infra infraContainer;
+    class LLMProvider,EmailService,L_Ext externalNode;
 ```
+
+#### Container Specification Table
+
+| Container Name | Type & Execution Technology | Primary Responsibility & Contents | Communication Protocols | Implementation Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Single-Page Application (SPA)** | Client Browser Web Application *(React 18, TypeScript, Three.js, R3F, Zustand)* | Renders interactive 3D lab workbench, runs authoritative 120Hz physics simulation loop, handles user interactions, and renders charts/tables. | In-memory calls, WebGL 2.0 GPU pipeline, HTTPS outbound to AI proxy and static CDN. | `[Implemented]` (Pendulum)<br>`[Designed for Build 1]` (Ohm) |
+| **Client Storage & File System** | Browser Client Storage *(LocalStorage, IndexedDB, File System Access API)* | Stores active session state, recorded trial snapshots, and generates client-side `.physix` JSON archives, CSV files, and PDF lab reports. | Web Storage API, HTML5 Blob API, direct memory serialization. | `[Implemented]` |
+| **Static Host / Edge CDN** | Edge Web Server / CDN *(Vercel Edge, GitHub Pages, Cloudflare)* | Delivers compiled HTML/JS/CSS assets, optimized 3D glTF/GLB models, texture maps, and curriculum definition JSON catalogs. | HTTPS / HTTP/2 over TLS 1.3 (Port 443). | `[Implemented]` |
+| **Server-Side AI Proxy Adapter** | Serverless Edge Function *(Node.js / Express / Cloudflare Worker)* | Securely proxies AI requests, injects private API keys, validates rate limits (max 30 req/h), strips telemetry PII, and returns pedagogical hints. | HTTPS POST JSON-RPC from SPA; HTTPS REST outbound to external LLM provider. | `[Designed for Build 1]` |
+| **Server Backend & JSON File Store** | Lightweight Serverless REST API & File Storage *(Node.js, Flat JSON Files)* | Handles user registration/sign-in, bcrypt password hashing, 30-minute password reset tokens, multi-session history sync, and error report tracking. | HTTPS REST (JSON) from SPA; dispatches email triggers to SMTP/SendGrid. | `[Designed for Release 2]` |
+| **External AI Provider** | Cloud AI Service *(Google Gemini 1.5 Pro/Flash, OpenAI API)* | Generates context-aware conceptual explanations and pedagogical guidance based on verified lab state summaries. | HTTPS REST API over TLS 1.3 (Port 443). | `[External Cloud]` |
+| **Email Notification Service** | Transactional Email Service *(SendGrid API / Postmark / SMTP)* | Dispatches password reset emails and official email acknowledgments for content error reports. | HTTPS REST API over TLS 1.3 (Port 443). | `[External Cloud]` |
 
 ---
 
@@ -918,7 +1271,7 @@ When `SetParameter` passes validation:
 3. The model constructs the canonical state vector $\mathbf{y}_0$ for numerical integration:
    $$\mathbf{y}_0 = \begin{bmatrix} \theta(0) \\ \omega(0) \end{bmatrix} = \begin{bmatrix} \theta_0 \\ 0 \end{bmatrix}$$
 4. The solver precomputes physical constant ratios:
-   $$\frac{g}{l} = \frac{9.80665\text{ m/s}^2}{0.80\text{ m}} = 12.2583\text{ s}^{-2}$$
+   $$\frac{g}{l} = \frac{9.8\text{ m/s}^2}{0.80\text{ m}} = 12.25\text{ s}^{-2}$$
 5. The `FixedTimestepAccumulator` is reset ($t_{\text{accumulated}} = 0$). The simulation status is updated to `'armed'`, ready for release.
 
 ##### 4.3.5.5 End-to-End Pipeline: From Solver to 3D Scene, Digital Instruments, and Graphs
@@ -1303,7 +1656,7 @@ classDiagram
 - **Attributes:**
   - `lengthM: number` (SI: `m`, bounds: $[0.2, 1.5]$): Suspension string length.
   - `massKg: number` (SI: `kg`, bounds: $[0.05, 0.2]$): Bob mass.
-  - `gravityG: number` (SI: `m/s²`, default: $9.80665$): Local gravitational acceleration.
+  - `gravityG: number` (SI: `m/s²`, default: $9.8$): Standard GDPT 2018 gravitational acceleration.
   - `status: PendulumRunStatus`: State machine (`'setup' | 'armed' | 'swinging' | 'frozen' | 'error'`).
   - `state: PendulumState`: Vector $[\theta(t), \omega(t)]$.
 - **Methods:**
@@ -1832,25 +2185,175 @@ classDiagram
 
 ---
 
+#### 4.4.6 Component: User Accounts, History, Content Error Reporting & Export Services {#446-component-user-accounts-history-error-reporting--export-services}
+
+##### Architectural Role & Responsibilities
+The **Platform Services & Account Management** subsystem (`src/services/`) manages user identity, session authentication, cross-device experiment history archiving, content defect reporting, and multi-format lab report generation. It operates across two tiers: a client-side adapter for offline Guest sessions, and a serverless REST adapter connected to the lightweight Server JSON File Store for registered accounts.
+
+```mermaid
+classDiagram
+    %% Title: UML Class Diagram - Platform Services & Account Management (LN07 Standard)
+    class IUserAccountService {
+        <<interface>>
+        +signUp(SignUpDTO dto) Promise~AuthResult~
+        +signIn(SignInDTO dto) Promise~AuthResult~
+        +requestPasswordReset(String email) Promise~void~
+        +resetPassword(String token, String newPassword) Promise~Boolean~
+        +signOut() void
+        +getActiveUser() UserProfile
+        +isAuthenticated() Boolean
+    }
+
+    class UserAccountService {
+        -String apiEndpoint
+        -UserProfile currentUser
+        -String sessionToken
+        +signUp(SignUpDTO dto) Promise~AuthResult~
+        +signIn(SignInDTO dto) Promise~AuthResult~
+        +requestPasswordReset(String email) Promise~void~
+        +resetPassword(String token, String newPassword) Promise~Boolean~
+        +signOut() void
+        +getActiveUser() UserProfile
+        +isAuthenticated() Boolean
+    }
+
+    class UserAccount {
+        +String userId
+        +String email
+        +String passwordHash
+        +String fullName
+        +String gradeLevel
+        +String createdAt
+        +String lastLoginAt
+        +validatePassword(String plainPassword) Boolean
+    }
+
+    class PasswordResetToken {
+        +String tokenId
+        +String userId
+        +String tokenHash
+        +String expiresAt
+        +Boolean isUsed
+        +isValid() Boolean
+    }
+
+    class IExperimentHistoryManager {
+        <<interface>>
+        +saveSession(WorksheetSession session) Promise~String~
+        +getUserHistory(String userId) Promise~List~SavedHistoryItem~~
+        +getHistoryItem(String historyId) Promise~SavedHistoryItem~
+        +deleteHistoryItem(String historyId) Promise~Boolean~
+        +getCompletionStatus(String userId, String experimentId) Promise~GuidedCompletionRecord~
+    }
+
+    class ExperimentHistoryManager {
+        -IStorageAdapter localStore
+        -IStorageAdapter remoteStore
+        +saveSession(WorksheetSession session) Promise~String~
+        +getUserHistory(String userId) Promise~List~SavedHistoryItem~~
+        +getHistoryItem(String historyId) Promise~SavedHistoryItem~
+        +deleteHistoryItem(String historyId) Promise~Boolean~
+        +getCompletionStatus(String userId, String experimentId) Promise~GuidedCompletionRecord~
+        +syncLocalTrialsToAccount(String userId) Promise~void~
+    }
+
+    class SavedHistoryItem {
+        +String historyId
+        +String userId
+        +String experimentId
+        +String experimentTitle
+        +String savedAt
+        +Number trialCount
+        +String completionStatus
+        +WorksheetSession sessionSnapshot
+    }
+
+    class GuidedCompletionRecord {
+        +String completionId
+        +String userId
+        +String experimentId
+        +String completedAt
+        +Boolean openLabUnlocked
+        +Number finalScore
+    }
+
+    class IContentErrorReportService {
+        <<interface>>
+        +submitReport(ErrorReportDTO dto) Promise~ReportResult~
+        +getUserReports(String userId) Promise~List~ContentErrorReport~~
+    }
+
+    class ContentErrorReportService {
+        -String apiEndpoint
+        +submitReport(ErrorReportDTO dto) Promise~ReportResult~
+        +getUserReports(String userId) Promise~List~ContentErrorReport~~
+        -generateReportCode() String
+    }
+
+    class ContentErrorReport {
+        +String reportId
+        +String userId
+        +String experimentId
+        +Number stepIndex
+        +String errorCategory
+        +String description
+        +String systemSnapshotJson
+        +String reportedAt
+        +String status
+        +String responseFeedback
+    }
+
+    class ReportExportEngine {
+        +generatePdfReport(WorksheetSession session, String chartSvg) Promise~Blob~
+        +generatePhysixArchive(WorksheetSession session) Promise~Blob~
+        +generateCsvData(List~TrialRecord~ trials) String
+        +generatePngChart(String chartSvgId) Promise~Blob~
+    }
+
+    IUserAccountService <|.. UserAccountService
+    UserAccountService --> UserAccount : manages
+    UserAccountService --> PasswordResetToken : validates
+
+    IExperimentHistoryManager <|.. ExperimentHistoryManager
+    ExperimentHistoryManager --> SavedHistoryItem : archives
+    ExperimentHistoryManager --> GuidedCompletionRecord : tracks
+
+    IContentErrorReportService <|.. ContentErrorReportService
+    ContentErrorReportService --> ContentErrorReport : creates
+
+    UserAccount "1" -- "0..*" SavedHistoryItem : owns
+    UserAccount "1" -- "0..*" GuidedCompletionRecord : achieves
+    UserAccount "1" -- "0..*" ContentErrorReport : files
+```
+
+##### Key Class Specifications
+1. **`UserAccountService`:** Manages user authentication lifecycle. When offline, seamlessly falls back to Guest session handling. In Release 2, transmits hashed credentials over TLS 1.3 to the Server Backend.
+2. **`ExperimentHistoryManager`:** Handles persistence and retrieval of completed student experiment sessions. Enforces the *Data Preservation Invariant* by ensuring local trials are synchronized to the user account upon sign-in without overwriting previous sessions.
+3. **`ContentErrorReportService`:** Formats and transmits student/teacher bug and scientific error reports. Automatically gathers active laboratory telemetry (active experiment ID, step number, apparatus coordinates, instrument readings), generates a formatted report tracking ID (`R-2026-xxxx`), and dispatches email notification triggers.
+4. **`ReportExportEngine`:** Client-side document synthesizer. Produces structured, printable lab reports in PDF format (using PDFKit/jsPDF), portable `.physix` JSON archives, and CSV raw data tables for spreadsheet analysis.
+
+---
+
 ### 4.5 Data Architecture & Database Design (File System & JSON Persistence) {#45-data-architecture--database-design-file-system--json-persistence}
 
 #### 4.5.1 Storage Rationale: Why a Lightweight File/JSON Architecture?
 
-A fundamental architectural requirement from the instructor is to explicitly describe the data that the software must persist and articulate why **PhysiX does not require a traditional Database Management System (RDBMS like PostgreSQL or MySQL)**.
+A fundamental architectural requirement from the instructor is to explicitly describe the data that the software must persist and articulate why **PhysiX does not require a traditional Relational Database Management System (RDBMS like PostgreSQL or MySQL)**.
 
-The persistence layer for PhysiX is deliberately designed as a **Client-Side File System and Structured JSON Document Architecture** based on four rigorous engineering justifications:
-1. **Application Scale and Data Volume:** A student conducting a standard physics lab records between 3 and 10 trials per session. A complete set of 10 trial snapshots with full high-frequency telemetry aggregates to approximately **$15\text{ KB} - 50\text{ KB}$ of structured JSON data**. Running an enterprise cloud database instance (RDBMS) to persist kilobyte-scale session records represents massive architectural over-engineering and unnecessary cost.
-2. **Student Privacy & Regulatory Compliance:** Under Vietnamese law (Decree 13/2023/ND-CP on Personal Data Protection) and international educational standards, collecting, storing, and managing school student accounts, names, and emails in an external cloud database requires stringent data auditing, parental consent mechanisms, and cryptographic infrastructure. By retaining trial records entirely in the client's local browser file system / Web Storage, PhysiX collects **zero student PII**, achieving privacy-by-design.
-3. **Infrastructure Resilience for Secondary Schools:** Secondary school computer laboratories in Vietnam frequently suffer from intermittent or low-bandwidth internet connectivity (as low as 10-20 Mbps shared across 40 workstations). A cloud database dependency would cause lab sessions to stall or fail during network drops. A local file-system model guarantees **100% offline survivability**: once the web application bundle is loaded, students can conduct experiments, record trials, analyze graphs, and export reports with zero network connection.
-4. **Pedagogical Workflow and Portability:** In secondary education, students submit lab reports either as exported digital worksheet files (`.physix` JSON or `.pdf` documents) to their school learning platform (Google Classroom, MS Teams, Zalo) or by handing a printed sheet to the teacher. Local file generation and export directly aligns with actual classroom teaching practice.
+The persistence layer for PhysiX is deliberately designed as a **Two-Tier Lightweight Architecture: Local-First Browser Web Storage (MVP) & Lightweight Server JSON File Store (Release 2)** based on five rigorous engineering justifications:
+1. **Application Scale and Kilobyte Data Volume:** A student conducting a standard physics lab records between 3 and 10 trials per session. A complete set of 10 trial snapshots with full high-frequency telemetry aggregates to approximately **$15\text{ KB} - 50\text{ KB}$ of structured JSON data**. Running an enterprise cloud database instance (RDBMS) to persist kilobyte-scale session records represents massive architectural over-engineering, unnecessary operational overhead, and high hosting costs.
+2. **Student Privacy & Regulatory Compliance:** Under Vietnamese law (Decree 13/2023/ND-CP on Personal Data Protection) and international educational guidelines, storing student identities, school affiliations, and telemetry in an external cloud database requires stringent data protection officers, third-party audits, and parental consent infrastructure. By prioritizing client-side storage for the MVP and storing only minimal hashed credentials (`name`, `email`, `grade`) in isolated server JSON files, PhysiX achieves privacy-by-design.
+3. **Infrastructure Resilience for Secondary Schools:** Secondary school computer laboratories in Vietnam frequently suffer from intermittent or low-bandwidth internet connectivity (as low as 10–20 Mbps shared across 40 workstations). A cloud database dependency would cause lab sessions to freeze or fail during network drops. A local-first file-system model guarantees **100% offline survivability**: once loaded, students can conduct experiments, record trials, plot graphs, and export reports with zero network connection.
+4. **Teacher Recommendation Alignment:** As directly observed by the instructor and teaching assistants (*"app của em nhỏ, không cần phải lưu trong DB System -> file system / JSON store"*), a lightweight file system and JSON document architecture perfectly satisfies all educational and data preservation requirements without the bloat of relational database management systems.
+5. **Atomic File-System Persistence on Serverless Backend:** For Release 2 features (user accounts, password reset tokens, cross-device history, and content error reports), the backend utilizes a lightweight Node.js serverless REST API persisting to flat, structured JSON files. Concurrency is handled cleanly via atomic file-write patterns (`fs.writeFile` to a temporary file followed by an atomic `fs.rename`), providing sub-millisecond query performance, zero database connection pool starvation, and zero monthly maintenance costs.
 
 #### 4.5.2 Data Categories and File-System Hierarchy
 
-The application partitions data into three distinct tiers:
+The application partitions data into four distinct tiers:
 
 ```
 physix-platform/
-├── src/content/                               <-- Tier 1: Static Read-Only Curriculum Data (File System)
+├── src/content/                               <-- Tier 1: Static Read-Only Curriculum Data (Pre-packaged JSON)
 │   ├── catalog/
 │   │   ├── topics-index.json                  <-- Curriculum hierarchy (Grades, Chapters, Lessons)
 │   │   └── apparatus-registry.json            <-- 3D apparatus hardware specs & anchor points
@@ -1862,19 +2365,28 @@ physix-platform/
 │       ├── grade11-oscillations-pendulum.json <-- Guided steps, bounds, formulas for Pendulum
 │       └── grade11-electricity-ohmslaw.json   <-- Guided steps, bounds, formulas for Ohm's Law
 │
-├── Client Web Storage / IndexedDB             <-- Tier 2: Active Session & Trial Data (Client Browser)
+├── Client Web Storage / IndexedDB             <-- Tier 2: Active Session & Local Trial Data (Client Browser)
 │   ├── "physix_active_session"                <-- Active experiment ID, mode, current step
 │   ├── "physix_trials_{experimentId}"         <-- Array of confirmed trial snapshot JSON records
+│   ├── "physix_guest_history"                 <-- Local history records for guest users
 │   └── "physix_user_preferences"              <-- UI theme, sound FX toggle, camera sensitivity
 │
-└── User Local File System                     <-- Tier 3: Portable Export Files (Student Disk)
-    ├── "PhysiX_Pendulum_Report_20261112.pdf"  <-- Printable lab report with tables & graphs
-    └── "PhysiX_Pendulum_Run.physix"           <-- Raw portable JSON archive of all trial data
+├── User Local File System                     <-- Tier 3: Portable Export Files (Student Disk)
+│   ├── "PhysiX_Pendulum_Report_20261112.pdf"  <-- Official printable lab report with tables & graphs
+│   ├── "PhysiX_Pendulum_Run.physix"           <-- Raw portable JSON archive of all trial data
+│   └── "PhysiX_Pendulum_Data.csv"             <-- Tabular trial data for Excel/Google Sheets
+│
+└── Server JSON Data Store (Release 2 Backend) <-- Tier 4: Server-Side JSON File Store (Node.js Flat Files)
+    ├── data/users.json                        <-- Registered accounts, hashed passwords, grade levels
+    ├── data/password_tokens.json              <-- Ephemeral 30-min password reset tokens
+    ├── data/experiment_history.json           <-- Multi-session saved student worksheets
+    ├── data/completion_records.json           <-- Guided experiment completions & Open Lab unlocks
+    └── data/error_reports.json                <-- User-submitted content error reports (R-2026-xxxx)
 ```
 
 #### 4.5.3 Entity-Relationship & Data Object Diagram
 
-The logical structure of the persistent data entities is modeled below:
+The complete logical structure of all persistent data entities across both client and server tiers is modeled below:
 
 ```mermaid
 erDiagram
@@ -1887,6 +2399,15 @@ erDiagram
     EXPERIMENT_DEFINITION ||--o{ WORKSHEET_SESSION : instantiates
     WORKSHEET_SESSION ||--o{ TRIAL_RECORD : records
     TRIAL_RECORD ||--o{ MEASUREMENT_SAMPLE : captures
+
+    USER_ACCOUNT ||--o{ PASSWORD_RESET_TOKEN : requests
+    USER_ACCOUNT ||--o{ GUIDED_COMPLETION_RECORD : achieves
+    USER_ACCOUNT ||--o{ SAVED_EXPERIMENT_HISTORY : owns
+    USER_ACCOUNT ||--o{ CONTENT_ERROR_REPORT : files
+
+    EXPERIMENT_DEFINITION ||--o{ GUIDED_COMPLETION_RECORD : evaluates
+    EXPERIMENT_DEFINITION ||--o{ SAVED_EXPERIMENT_HISTORY : categorizes
+    EXPERIMENT_DEFINITION ||--o{ CONTENT_ERROR_REPORT : concerns
 
     CURRICULUM_TOPIC {
         string topicId PK
@@ -1966,6 +2487,55 @@ erDiagram
         float numericValue
         string unitSymbol
     }
+
+    USER_ACCOUNT {
+        string userId PK
+        string email
+        string passwordHash
+        string fullName
+        string gradeLevel
+        string createdAt
+        string lastLoginAt
+    }
+
+    PASSWORD_RESET_TOKEN {
+        string tokenId PK
+        string userId FK
+        string tokenHash
+        string expiresAt
+        boolean isUsed
+    }
+
+    GUIDED_COMPLETION_RECORD {
+        string completionId PK
+        string userId FK
+        string experimentId FK
+        string completedAt
+        float finalScore
+        boolean openLabUnlocked
+    }
+
+    SAVED_EXPERIMENT_HISTORY {
+        string historyId PK
+        string userId FK
+        string experimentId FK
+        string sessionId FK
+        string savedAt
+        int trialCount
+        string completionStatus
+    }
+
+    CONTENT_ERROR_REPORT {
+        string reportId PK
+        string userId FK
+        string experimentId FK
+        int stepIndex
+        string errorCategory
+        string description
+        string systemSnapshotJson
+        string reportedAt
+        string status
+    }
 ```
 
 ##### Data Entity Dictionary and Relationship Specification
@@ -1974,8 +2544,8 @@ To satisfy requirement **d** of PA3 (*"design ER models for the database of the 
 
 | Entity Name | Primary Key | Foreign Keys | Key Attributes & Types | Relationship & Multiplicity | Storage Tier & Physical Representation |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`CURRICULUM_TOPIC`** | `topicId` (string) | None | • `title`: string<br>• `gradeLevel`: int (11)<br>• `chapterNumber`: int | 1 topic contains $0..*$ experiment definitions (`1 : N`) | **Tier 1:** Static JSON catalog (`topics-index.json`). |
-| **`EXPERIMENT_DEFINITION`** | `experimentId` (string) | `topicId` $\to$ `CURRICULUM_TOPIC` | • `title`: string<br>• `lessonReference`: string<br>• `theoreticalFormula`: string<br>• `independentVariable`: string<br>• `dependentVariable`: string | Master entity for physics experiments. Has $1..*$ parameter bounds, $1..*$ guided steps, and instantiates $0..*$ worksheet sessions (`1 : N`). | **Tier 1:** Static JSON files (`grade11-oscillations-pendulum.json`). |
+| **`CURRICULUM_TOPIC`** | `topicId` (string) | None | • `title`: string<br>• `gradeLevel`: int (11)<br>• `chapterNumber`: int | 1 topic contains $0..*$ experiment definitions (`1 : N`). | **Tier 1:** Static JSON catalog (`topics-index.json`). |
+| **`EXPERIMENT_DEFINITION`** | `experimentId` (string) | `topicId` $\to$ `CURRICULUM_TOPIC` | • `title`: string<br>• `lessonReference`: string<br>• `theoreticalFormula`: string<br>• `independentVariable`: string<br>• `dependentVariable`: string | Master entity for physics experiments. Has $1..*$ bounds, $1..*$ steps, and $0..*$ sessions (`1 : N`). | **Tier 1:** Static JSON files (`grade11-oscillations-pendulum.json`). |
 | **`PARAMETER_BOUND`** | `boundId` (string) | `experimentId` $\to$ `EXPERIMENT_DEFINITION` | • `parameterKey`: string<br>• `minValue`: float<br>• `maxValue`: float<br>• `stepValue`: float<br>• `unitSI`: string | Owned by an experiment definition via composition (`N : 1`). | **Tier 1:** Embedded array inside experiment JSON. |
 | **`GUIDED_STEP`** | `stepId` (string) | `experimentId` $\to$ `EXPERIMENT_DEFINITION` | • `stepNumber`: int<br>• `title`: string<br>• `instructionText`: string<br>• `requiredActionType`: string<br>• `verificationRule`: string | Defines the pedagogical sequence for guided lab trials (`N : 1`). | **Tier 1:** Embedded array inside experiment JSON. |
 | **`APPARATUS_REGISTRY`** | `apparatusId` (string) | None | • `modelName`: string<br>• `meshFileUri`: string<br>• `category`: string | Satisfies apparatus requirements for multiple experiments (`1 : N`). | **Tier 1:** Static catalog (`apparatus-registry.json`). |
@@ -1983,6 +2553,11 @@ To satisfy requirement **d** of PA3 (*"design ER models for the database of the 
 | **`WORKSHEET_SESSION`** | `sessionId` (string) | `experimentId` $\to$ `EXPERIMENT_DEFINITION` | • `studentDisplayName`: string<br>• `startedAt`: ISO 8601 string<br>• `completedAt`: ISO 8601 string<br>• `labMode`: string | Represents an active or saved student lab session. Contains $0..*$ trial records (`1 : N`). | **Tier 2:** Client browser `localStorage` (`physix_active_session`). |
 | **`TRIAL_RECORD`** | `trialId` (string) | `sessionId` $\to$ `WORKSHEET_SESSION` | • `trialNumber`: int<br>• `recordedAt`: ISO 8601 string<br>• `theoreticalValue`: float<br>• `experimentalValue`: float<br>• `relativeErrorPercent`: float<br>• `studentNote`: string | Immutable record of one completed trial. Holds $1..*$ measurement samples (`1 : N`). | **Tier 2 & 3:** `localStorage` (`physix_trials_{id}`) & `.physix` JSON export. |
 | **`MEASUREMENT_SAMPLE`** | `sampleId` (string) | `trialId` $\to$ `TRIAL_RECORD` | • `quantityKey`: string<br>• `numericValue`: float<br>• `unitSymbol`: string | Granular measurement point (e.g. $t_{10} = 17.95\text{ s}$, $I = 0.24\text{ A}$). Owned by a trial (`N : 1`). | **Tier 2 & 3:** Embedded in trial snapshot JSON. |
+| **`USER_ACCOUNT`** | `userId` (string) | None | • `email`: string<br>• `passwordHash`: string (bcrypt)<br>• `fullName`: string<br>• `gradeLevel`: string<br>• `createdAt`: ISO 8601 string<br>• `lastLoginAt`: ISO 8601 string | Registered user profile. Owns $0..*$ histories, reports, and completions (`1 : N`). | **Tier 4 (Server JSON Store):** `data/users.json`. |
+| **`PASSWORD_RESET_TOKEN`** | `tokenId` (string) | `userId` $\to$ `USER_ACCOUNT` | • `tokenHash`: string<br>• `expiresAt`: ISO 8601 string (30 min)<br>• `isUsed`: boolean | Ephemeral single-use token for password recovery (`N : 1`). | **Tier 4 (Server JSON Store):** `data/password_tokens.json`. |
+| **`GUIDED_COMPLETION_RECORD`** | `completionId` (string) | • `userId` $\to$ `USER_ACCOUNT`<br>• `experimentId` $\to$ `EXPERIMENT_DEFINITION` | • `completedAt`: ISO 8601 string<br>• `finalScore`: float<br>• `openLabUnlocked`: boolean | Persists completion status and Open Lab unlock authorization (`N : 1` to both parents). | **Tier 4 (Server JSON Store):** `data/completion_records.json`. |
+| **`SAVED_EXPERIMENT_HISTORY`** | `historyId` (string) | • `userId` $\to$ `USER_ACCOUNT`<br>• `experimentId` $\to$ `EXPERIMENT_DEFINITION`<br>• `sessionId` $\to$ `WORKSHEET_SESSION` | • `savedAt`: ISO 8601 string<br>• `trialCount`: int<br>• `completionStatus`: string | Read-only archive of completed lab sessions for student review (`N : 1` to User & Experiment). | **Tier 4 (Server JSON Store):** `data/experiment_history.json`. |
+| **`CONTENT_ERROR_REPORT`** | `reportId` (string) | • `userId` $\to$ `USER_ACCOUNT`<br>• `experimentId` $\to$ `EXPERIMENT_DEFINITION` | • `stepIndex`: int<br>• `errorCategory`: string<br>• `description`: string<br>• `systemSnapshotJson`: string<br>• `reportedAt`: ISO 8601 string<br>• `status`: string (`SUBMITTED`, `IN_REVIEW`, `RESOLVED`) | Tracks user-reported scientific and UI defects (`N : 1` to User & Experiment). Primary key format: `R-2026-xxxx`. | **Tier 4 (Server JSON Store):** `data/error_reports.json`. |
 
 ---
 
@@ -2002,13 +2577,13 @@ To satisfy requirement **d** of PA3 (*"design ER models for the database of the 
   },
   "physicsModel": {
     "governingEquation": "T = 2 * pi * sqrt(l / g)",
-    "gravityDefault": 9.80665,
+    "gravityDefault": 9.8,
     "smallAngleThresholdDeg": 10.0
   },
   "parameterBounds": [
-    { "key": "lengthM", "min": 0.2, "max": 1.2, "step": 0.05, "unit": "m", "default": 0.8 },
-    { "key": "massKg", "min": 0.05, "max": 0.5, "step": 0.05, "unit": "kg", "default": 0.1 },
-    { "key": "initialAngleDeg", "min": 1.0, "max": 10.0, "step": 1.0, "unit": "deg", "default": 5.0 }
+    { "key": "lengthM", "min": 0.20, "max": 1.50, "step": 0.05, "unit": "m", "default": 0.80 },
+    { "key": "massKg", "min": 0.05, "max": 0.20, "step": 0.05, "unit": "kg", "default": 0.10 },
+    { "key": "initialAngleDeg", "min": 1.0, "max": 10.0, "step": 1.0, "unit": "deg", "default": 10.0 }
   ],
   "guidedSteps": [
     {
@@ -2088,6 +2663,52 @@ To satisfy requirement **d** of PA3 (*"design ER models for the database of the 
     }
   ]
 }
+```
+
+##### 3. Server User Accounts Store (`data/users.json`)
+```json
+[
+  {
+    "userId": "usr_9b1c-8f3a-4e21",
+    "email": "student11a@highschool.edu.vn",
+    "passwordHash": "$2b$12$e8Y7zQ5V2K9m... (bcrypt hash)",
+    "fullName": "Nguyen Van A",
+    "gradeLevel": "Grade 11",
+    "createdAt": "2026-11-01T08:00:00.000Z",
+    "lastLoginAt": "2026-11-14T14:30:00.000Z"
+  }
+]
+```
+
+##### 4. Content Error Report Store (`data/error_reports.json`)
+```json
+[
+  {
+    "reportId": "R-2026-0142",
+    "userId": "usr_9b1c-8f3a-4e21",
+    "experimentId": "grade11-oscillations-pendulum",
+    "stepIndex": 5,
+    "errorCategory": "INCORRECT_INSTRUCTION",
+    "description": "The instruction on step 5 says bob can be released at 15 degrees, but small-angle domain is strictly 10 degrees.",
+    "systemSnapshotJson": "{\"lengthM\":0.80,\"massKg\":0.10,\"activeTrial\":5}",
+    "reportedAt": "2026-11-14T09:15:22.000Z",
+    "status": "IN_REVIEW",
+    "responseFeedback": null
+  }
+]
+```
+
+##### 5. Ephemeral Password Reset Token Store (`data/password_tokens.json`)
+```json
+[
+  {
+    "tokenId": "tok_4f9a-11bc-992a",
+    "userId": "usr_9b1c-8f3a-4e21",
+    "tokenHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "expiresAt": "2026-11-14T15:00:00.000Z",
+    "isUsed": false
+  }
+]
 ```
 
 ---
