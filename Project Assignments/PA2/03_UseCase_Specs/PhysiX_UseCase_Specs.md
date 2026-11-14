@@ -22,11 +22,23 @@
 
 [**1\. Use-case Model**](#use-case-model)
 
+- [1.1 System-Level Architecture: Functional Modules Overview](#11-system-level-architecture-functional-modules-overview)
+- [1.2 Module 1: User Accounts, Authentication & History Management](#12-module-1-user-accounts-authentication--history-management)
+- [1.3 Module 2: Experiment Library & Contextual AI Guidance](#13-module-2-experiment-library--contextual-ai-guidance)
+- [1.4 Module 3: Virtual Laboratory & Core Demonstration Workflows](#14-module-3-virtual-laboratory--core-demonstration-workflows)
+- [1.5 Module 4: Results Export & Quality Feedback Subsystem](#15-module-4-results-export--quality-feedback-subsystem)
+- [1.6 Module 5: Unified GDPT 2018 Experiment Framework](#16-module-5-unified-gdpt-2018-experiment-framework)
+- [1.7 Actors, Relationships, and Feature Traceability](#17-actors-relationships-and-feature-traceability)
+
 [**2\. Use-case Specifications**](#use-case-specifications)
 
-[2.1 Use-case: UC01 Sign up and sign in](#use-case:-uc01-sign-up-and-sign-in)
+[2.1 Use-case: UC01 User Accounts](#use-case:-uc01-user-accounts)
 
-[2.2 Use-case: UC02 Browse and search experiment](#use-case:-uc02-browse-and-search-experiments)
+- [2.1.1 UC01.1 Sign up for an account](#use-case:-uc011-sign-up-for-an-account)
+
+- [2.1.2 UC01.2 Sign in to account](#use-case:-uc012-sign-in-to-account)
+
+[2.2 Use-case: UC02 Browse and search experiments](#use-case:-uc02-browse-and-search-experiments)
 
 2.3 Use-case : Simple Pendulum
 
@@ -72,8 +84,21 @@
 
 # **1. Use-case Model** {#use-case-model}
 
+The PhysiX **Use-Case Model** defines the behavioral boundaries, actor interactions, and functional capabilities of the interactive 3D virtual physics laboratory. Rather than packing the entire system into a single monolithic, illegible diagram containing over 75 interconnected use cases, the model is architecturally decomposed into **5 distinct functional modules** and an overarching **System-Level Overview Diagram**. Each diagram adheres strictly to the UML standards specified in FIT HCMUS CS300 (*LN07: UML and C4 Introduction*), featuring clear actor stick figures, rectangular system boundaries, standardized use-case ovals, unambiguous dependency stereotypes (`«include»`, `«extend»`, `«precedes»`), and explicit protocol annotations.
+
+---
+
+## **1.1 System-Level Architecture: Functional Modules Overview** {#11-system-level-architecture-functional-modules-overview}
+
+The system-level overview diagram illustrates how primary human actors (`Student` and `Physics Teacher`, generalizing an abstract `User`) and external system actors (`External AI Service` and `Email Notification Service`) interface with the 5 high-level functional subsystems comprising PhysiX:
+1. **Module 1 (User Accounts & History Management):** Manages account lifecycle, local-to-cloud session synchronization, authentication, and past experiment trial exploration.
+2. **Module 2 (Experiment Library & Catalog):** Provides hierarchical curriculum browsing, topic search, apparatus kit inspection, and contextual Level 2 AI guidance.
+3. **Module 3 (Virtual Laboratory & Simulation Core):** Delivers the interactive 3D laboratory bench, physical parameter controls, instrument measurement, and trial data tables for both Guided Lab and Open Lab.
+4. **Module 4 (Results Export & Quality Feedback):** Enables laboratory report generation (PDF, JSON, CSV/PNG) and formal content defect reporting.
+5. **Module 5 (Unified GDPT 2018 Experiment Framework):** Standardizes the 4-facet experiment execution lifecycle across all 17 curriculum activities.
+
 ```plantuml
-@startuml PhysiX_All_Use_Cases
+@startuml PhysiX_System_Modules_Overview
 left to right direction
 skinparam packageStyle rectangle
 skinparam shadowing false
@@ -82,239 +107,408 @@ skinparam usecase {
   BackgroundColor White
   BorderColor Black
 }
-actor "User\nStudent / Physics Teacher" as User
-actor "External AI Service" as AI
-rectangle "PhysiX" {
-  package "Shared use cases" {
-    usecase "UC01\nSign up and sign in" as UC01
-    usecase "UC02\nBrowse and search experiments" as UC02
-    usecase "UC05\nAsk the AI lab assistant" as UC05
-    usecase "UC07\nView experiment history" as UC07
-    usecase "UC08\nExport experiment results as PDF" as UC08
-    usecase "UC09\nReport a content error" as UC09
+
+actor "Student" as Student
+actor "Physics Teacher" as Teacher
+actor "User" as User
+Student -up-|> User
+Teacher -up-|> User
+
+actor "External AI Service" as AI <<System>>
+actor "Email Notification Service" as Email <<System>>
+
+rectangle "PhysiX Virtual Laboratory - System Boundary" {
+  package "Module 1: User Accounts & History" as ModAccount {
+    usecase "UC01 / UC07\nManage User Accounts\n& Experiment History" as UC_Mod1
   }
-  package "UC03 Experiment workflows (document group)" {
-    package "UC03.1 Simple Pendulum" as Group01 {
-      usecase "UC03.1.1\nView introduction" as E01_1
-      usecase "UC03.1.2\nPerform Guided experiment" as E01_2
-      usecase "UC03.1.3\nPerform experiment in Open Lab" as E01_3
-      usecase "UC03.1.4\nView and compare results" as E01_4
-    }
-    package "UC03.2 Ohm's Law" as Group02 {
-      usecase "UC03.2.1\nView introduction" as E02_1
-      usecase "UC03.2.2\nPerform Guided experiment" as E02_2
-      usecase "UC03.2.3\nPerform experiment in Open Lab" as E02_3
-      usecase "UC03.2.4\nView and compare results" as E02_4
-    }
-    package "UC03.3 Measurement Uncertainty" as Group03 {
-      usecase "UC03.3.1\nView introduction" as E03_1
-      usecase "UC03.3.2\nPerform Guided experiment" as E03_2
-      usecase "UC03.3.3\nPerform experiment in Open Lab" as E03_3
-      usecase "UC03.3.4\nView and compare results" as E03_4
-    }
-    package "UC03.4 Average and Instantaneous Speed" as Group04 {
-      usecase "UC03.4.1\nView introduction" as E04_1
-      usecase "UC03.4.2\nPerform Guided experiment" as E04_2
-      usecase "UC03.4.3\nPerform experiment in Open Lab" as E04_3
-      usecase "UC03.4.4\nView and compare results" as E04_4
-    }
-    package "UC03.5 Free Fall Acceleration" as Group05 {
-      usecase "UC03.5.1\nView introduction" as E05_1
-      usecase "UC03.5.2\nPerform Guided experiment" as E05_2
-      usecase "UC03.5.3\nPerform experiment in Open Lab" as E05_3
-      usecase "UC03.5.4\nView and compare results" as E05_4
-    }
-    package "UC03.6 Resultant of Forces" as Group06 {
-      usecase "UC03.6.1\nView introduction" as E06_1
-      usecase "UC03.6.2\nPerform Guided experiment" as E06_2
-      usecase "UC03.6.3\nPerform experiment in Open Lab" as E06_3
-      usecase "UC03.6.4\nView and compare results" as E06_4
-    }
-    package "UC03.7 Momentum in Collisions" as Group07 {
-      usecase "UC03.7.1\nView introduction" as E07_1
-      usecase "UC03.7.2\nPerform Guided experiment" as E07_2
-      usecase "UC03.7.3\nPerform experiment in Open Lab" as E07_3
-      usecase "UC03.7.4\nView and compare results" as E07_4
-    }
-    package "UC03.8 Sound Frequency" as Group08 {
-      usecase "UC03.8.1\nView introduction" as E08_1
-      usecase "UC03.8.2\nPerform Guided experiment" as E08_2
-      usecase "UC03.8.3\nPerform experiment in Open Lab" as E08_3
-      usecase "UC03.8.4\nView and compare results" as E08_4
-    }
-    package "UC03.9 Speed of Sound by Resonance" as Group09 {
-      usecase "UC03.9.1\nView introduction" as E09_1
-      usecase "UC03.9.2\nPerform Guided experiment" as E09_2
-      usecase "UC03.9.3\nPerform experiment in Open Lab" as E09_3
-      usecase "UC03.9.4\nView and compare results" as E09_4
-    }
-    package "UC03.10 Battery EMF and Internal Resistance" as Group10 {
-      usecase "UC03.10.1\nView introduction" as E10_1
-      usecase "UC03.10.2\nPerform Guided experiment" as E10_2
-      usecase "UC03.10.3\nPerform experiment in Open Lab" as E10_3
-      usecase "UC03.10.4\nView and compare results" as E10_4
-    }
-    package "UC03.11 Specific Heat Capacity of Water" as Group11 {
-      usecase "UC03.11.1\nView introduction" as E11_1
-      usecase "UC03.11.2\nPerform Guided experiment" as E11_2
-      usecase "UC03.11.3\nPerform experiment in Open Lab" as E11_3
-      usecase "UC03.11.4\nView and compare results" as E11_4
-    }
-    package "UC03.12 Specific Latent Heat of Fusion of Ice" as Group12 {
-      usecase "UC03.12.1\nView introduction" as E12_1
-      usecase "UC03.12.2\nPerform Guided experiment" as E12_2
-      usecase "UC03.12.3\nPerform experiment in Open Lab" as E12_3
-      usecase "UC03.12.4\nView and compare results" as E12_4
-    }
-    package "UC03.13 Specific Latent Heat of Vaporization of Water" as Group13 {
-      usecase "UC03.13.1\nView introduction" as E13_1
-      usecase "UC03.13.2\nPerform Guided experiment" as E13_2
-      usecase "UC03.13.3\nPerform experiment in Open Lab" as E13_3
-      usecase "UC03.13.4\nView and compare results" as E13_4
-    }
-    package "UC03.14 Boyle Law" as Group14 {
-      usecase "UC03.14.1\nView introduction" as E14_1
-      usecase "UC03.14.2\nPerform Guided experiment" as E14_2
-      usecase "UC03.14.3\nPerform experiment in Open Lab" as E14_3
-      usecase "UC03.14.4\nView and compare results" as E14_4
-    }
-    package "UC03.15 Charles Law" as Group15 {
-      usecase "UC03.15.1\nView introduction" as E15_1
-      usecase "UC03.15.2\nPerform Guided experiment" as E15_2
-      usecase "UC03.15.3\nPerform experiment in Open Lab" as E15_3
-      usecase "UC03.15.4\nView and compare results" as E15_4
-    }
-    package "UC03.16 Magnetic Flux Density from Force" as Group16 {
-      usecase "UC03.16.1\nView introduction" as E16_1
-      usecase "UC03.16.2\nPerform Guided experiment" as E16_2
-      usecase "UC03.16.3\nPerform experiment in Open Lab" as E16_3
-      usecase "UC03.16.4\nView and compare results" as E16_4
-    }
-    package "UC03.17 Electromagnetic Induction" as Group17 {
-      usecase "UC03.17.1\nView introduction" as E17_1
-      usecase "UC03.17.2\nPerform Guided experiment" as E17_2
-      usecase "UC03.17.3\nPerform experiment in Open Lab" as E17_3
-      usecase "UC03.17.4\nView and compare results" as E17_4
-    }
+  package "Module 2: Experiment Library & Catalog" as ModCatalog {
+    usecase "UC02\nBrowse & Search\nExperiment Catalog" as UC_Mod2
+  }
+  package "Module 3: Virtual Laboratory & Simulation" as ModLab {
+    usecase "UC03\nConduct Virtual Experiment\n(Guided & Open Lab)" as UC_Mod3
+  }
+  package "Module 4: Contextual AI Assistance" as ModAI {
+    usecase "UC05\nRequest Contextual AI\nGuidance & Explanation" as UC_Mod4
+  }
+  package "Module 5: Export & Quality Feedback" as ModExport {
+    usecase "UC08 / UC09\nExport Lab Results &\nReport Content Issues" as UC_Mod5
   }
 }
-User -- UC01
-User -- UC02
-User -- UC05
-User -- UC07
-User -- UC08
-User -- UC09
-User -- E01_1
-User -- E01_2
-User -- E01_3
-User -- E01_4
-User -- E02_1
-User -- E02_2
-User -- E02_3
-User -- E02_4
-User -- E03_1
-User -- E03_2
-User -- E03_3
-User -- E03_4
-User -- E04_1
-User -- E04_2
-User -- E04_3
-User -- E04_4
-User -- E05_1
-User -- E05_2
-User -- E05_3
-User -- E05_4
-User -- E06_1
-User -- E06_2
-User -- E06_3
-User -- E06_4
-User -- E07_1
-User -- E07_2
-User -- E07_3
-User -- E07_4
-User -- E08_1
-User -- E08_2
-User -- E08_3
-User -- E08_4
-User -- E09_1
-User -- E09_2
-User -- E09_3
-User -- E09_4
-User -- E10_1
-User -- E10_2
-User -- E10_3
-User -- E10_4
-User -- E11_1
-User -- E11_2
-User -- E11_3
-User -- E11_4
-User -- E12_1
-User -- E12_2
-User -- E12_3
-User -- E12_4
-User -- E13_1
-User -- E13_2
-User -- E13_3
-User -- E13_4
-User -- E14_1
-User -- E14_2
-User -- E14_3
-User -- E14_4
-User -- E15_1
-User -- E15_2
-User -- E15_3
-User -- E15_4
-User -- E16_1
-User -- E16_2
-User -- E16_3
-User -- E16_4
-User -- E17_1
-User -- E17_2
-User -- E17_3
-User -- E17_4
-AI -- UC05
+
+User -- UC_Mod1
+User -- UC_Mod2
+User -- UC_Mod3
+User -- UC_Mod4
+User -- UC_Mod5
+
+UC_Mod4 -- AI
+UC_Mod1 -- Email
+UC_Mod5 -- Email
 @enduml
 ```
 
-The use-case model shows how users interact with PhysiX. Each use case corresponds to one feature in the PhysiX Vision document.
-**Actors**
+---
 
-* **User**: a Student or Physics Teacher using the same laboratory UI. Teachers use these experiment workflows for demonstrations; no separate teacher portal is implied.
+## **1.2 Module 1: User Accounts, Authentication & History Management** {#12-module-1-user-accounts-authentication--history-management}
 
-* **AI Service:** an external system that generates the answers of the AI lab assistant. It does not calculate or change any measured value.
+Module 1 encompasses user account registration, authentication, password recovery, session state synchronization, and long-term experiment history exploration (`UC01.1`, `UC01.2`, and `UC07`).
+- **Zero-Friction Guest Mode:** PhysiX is fully accessible without an account. Local trial runs and worksheet progress are cached in the browser's local storage.
+- **Account Creation (`UC01.1`):** When registering, the system automatically synchronizes active in-memory trial snapshots and completed progress into the newly created account.
+- **Authentication & Recovery (`UC01.2`):** Users sign in via email and password. If a password is forgotten, an alternative flow triggers a 30-minute time-limited cryptographic token dispatched by the `Email Notification Service`.
+- **History Exploration (`UC07`):** Authenticated users review historical experiment records, inspect parameter snapshots, and filter past trials by curriculum chapter or date.
 
-**Relationships**
+```plantuml
+@startuml Module1_Accounts_History
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam usecase {
+  BackgroundColor White
+  BorderColor Black
+}
 
-* **Generalization between actors:** Student and Physics Teacher specialize User and inherit User’s use-case associations. Both roles use the same experiment UI.
-* **Use-case organization:** UC03 and UC03.1–UC03.17 are document groups, not executable use cases. Each experiment group contains four separate use cases: UC03.n.1 View introduction, UC03.n.2 Perform the Guided experiment, UC03.n.3 Perform the experiment in Open Lab, and UC03.n.4 View and compare results. These grouping relationships do not represent UML generalization.
-* **Include:** The former inclusion of shared UC04 is removed. Measurement, recording and comparison behavior is specified in each experiment’s Guided and Results use cases. Navigation between these use cases or access to shared trial data does not automatically establish an «include» relationship.
-* **Association:** User participates in UC01, UC02, UC05, UC07, UC08, UC09 and all four experiment-specific use cases in each group. AI Service participates in UC05 as a supporting actor.
-* **Access constraint:** UC03.n.3 Open Lab requires the same account to have successfully completed UC03.n.2 Guided for that experiment at least once. This is an access condition, not an «include» or generalization relationship.
+actor "User\n(Student / Teacher)" as User
+actor "Email Notification Service" as Email <<System>>
 
-**Use cases and product features**
+rectangle "PhysiX - Module 1: User Accounts & History Management" {
+  usecase "UC01.1\nSign up for an account" as UC01_1
+  usecase "UC01.2\nSign in to account" as UC01_2
+  usecase "UC07\nView experiment history" as UC07
 
-* UC01 Sign up and sign in – Feature 1 User Accounts
-* UC02 Browse and search experiments, together with UC03.n.1 View experiment introduction – Feature 2 Experiment Library
-* UC03.n.2 Perform the Guided experiment – Feature 3 Guided Experiments
-* UC03.n.4 View and compare experiment results – Feature 4 Measurements and Results
-* UC05 Ask the AI lab assistant – Feature 5 AI Lab Assistant
-* UC03.n.3 Perform the experiment in Open Lab – Feature 6 Open Lab
-* UC07 View experiment history – Feature 7 Experiment History
-* UC08 Export experiment results – Feature 8 Export Results
-* UC09 Report a content error – Feature 9 Report a Content Error
+  usecase "Sync active guest\ntrial data to account" as SyncData
+  usecase "Request password reset token\n(30-minute validity via email)" as PwdReset
+  usecase "Sign out of active session" as SignOut
+  usecase "Inspect historical trial\nsnapshot & graphs" as ViewSnapshot
+  usecase "Filter history by\ncurriculum chapter & date" as FilterHistory
+
+  UC01_1 ..> SyncData : <<include>>
+  PwdReset ..> UC01_2 : <<extend>>
+  SignOut ..> UC01_2 : <<extend>>
+
+  UC07 ..> ViewSnapshot : <<include>>
+  FilterHistory ..> UC07 : <<extend>>
+}
+
+User -- UC01_1
+User -- UC01_2
+User -- UC07
+
+PwdReset -- Email
+@enduml
+```
+
+---
+
+## **1.3 Module 2: Experiment Library & Contextual AI Guidance** {#13-module-2-experiment-library--contextual-ai-guidance}
+
+Module 2 governs curriculum catalog discovery (`UC02`), pre-laboratory theoretical preparation (`UC03.x.1`), and real-time intelligent pedagogical scaffolding (`UC05`).
+- **Catalog Navigation (`UC02`):** Experiments are indexed against the Vietnamese GDPT 2018 Grade 11 physics curriculum. Users search by apparatus keyword or filter by thematic unit (Oscillations, Waves, Electricity, Magnetism, Thermodynamics).
+- **Pre-Lab Introduction (`UC03.x.1`):** Displays pedagogical learning goals, 3D apparatus previews with technical specifications, safety protocols, and theoretical equations before launching the bench.
+- **Contextual Level 2 AI Guidance (`UC05`):** Students query the AI assistant for step explanations, physical formula derivations, or troubleshooting assistance. Crucially, any parameter alteration proposed by the AI must be explicitly confirmed by the student (`<<include>> Confirm apparatus parameter adjustment`), preventing accidental or automated tampering with the deterministic simulation.
+
+```plantuml
+@startuml Module2_Catalog_AI
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam usecase {
+  BackgroundColor White
+  BorderColor Black
+}
+
+actor "User\n(Student / Teacher)" as User
+actor "External AI Service" as AI <<System>>
+
+rectangle "PhysiX - Module 2: Experiment Library & Contextual AI Guidance" {
+  usecase "UC02\nBrowse and search experiments" as UC02
+  usecase "Filter by Grade\n(10, 11, 12) & Topic" as FilterTopic
+  usecase "Search by apparatus keyword\nor experiment title" as SearchKeyword
+
+  usecase "UC03.x.1\nView experiment introduction" as UC03_Intro
+  usecase "Inspect virtual apparatus kit\n& 3D component specs" as InspectKit
+  usecase "Review theoretical formulas\n& pedagogical objectives" as ReviewTheory
+
+  usecase "UC05\nAsk the AI lab assistant" as UC05
+  usecase "Request step-by-step\nprocedure hint" as RequestHint
+  usecase "Explain physical anomaly\nor formula derivation" as ExplainTheory
+  usecase "Confirm apparatus\nparameter adjustment" as ConfirmParam
+
+  FilterTopic ..> UC02 : <<extend>>
+  SearchKeyword ..> UC02 : <<extend>>
+
+  UC03_Intro ..> InspectKit : <<include>>
+  UC03_Intro ..> ReviewTheory : <<include>>
+
+  RequestHint ..> UC05 : <<extend>>
+  ExplainTheory ..> UC05 : <<extend>>
+  UC05 ..> ConfirmParam : <<include>>
+}
+
+User -- UC02
+User -- UC03_Intro
+User -- UC05
+
+UC05 -- AI
+@enduml
+```
+
+---
+
+## **1.4 Module 3: Virtual Laboratory & Core Demonstration Workflows** {#14-module-3-virtual-laboratory--core-demonstration-workflows}
+
+Module 3 represents the core simulation and measurement engine, detailing the committed flagship demonstration experiments: **Simple Pendulum (`UC03.1`)** and **Ohm’s Law (`UC03.2`)**.
+- **Guided Experiment Execution (`UC03.1.2`, `UC03.2.2`):** Step-by-step verified procedures where the user configures parameters within authorized physical domains, executes runs, records telemetry, and populates data tables.
+- **Measurements & Results Evaluation (`UC03.1.4`, `UC03.2.4`):** Aggregates multiple trial snapshots, performs linear regressions or ratio analyses, calculates percentage deviations, and validates physical laws.
+- **Open Laboratory Access (`UC03.1.3`, `UC03.2.3`):** Bounded exploratory sandbox unlocked only after successful evaluation of all required guided trials.
+- **Teacher Demonstration Mode:** An extension allowing educators to bypass step gating, toggle instant parameter presets, and enlarge 3D viewports for classroom projection.
+
+```plantuml
+@startuml Module3_Virtual_Laboratory_Workflows
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam usecase {
+  BackgroundColor White
+  BorderColor Black
+}
+
+actor "Student" as Student
+actor "Physics Teacher" as Teacher
+actor "User" as User
+Student -up-|> User
+Teacher -up-|> User
+
+rectangle "PhysiX - Module 3: Virtual Laboratory & Core Demonstration Workflows" {
+  package "UC03.1 Simple Pendulum Workflow" {
+    usecase "UC03.1.2\nPerform Guided Simple Pendulum" as PendulumGuided
+    usecase "Adjust string length (0.50/1.00m)\n& bob mass (50/200g)" as PendulumParams
+    usecase "Displace bob to release angle\n(1°–10° small-angle domain)" as PendulumRelease
+    usecase "Measure multi-period duration\nvia photogate / stopwatch" as PendulumTime
+    usecase "UC03.1.4\nView & compare Pendulum results" as PendulumResults
+    usecase "UC03.1.3\nPerform Pendulum in Open Lab\n(Unlocked after Guided passed)" as PendulumOpen
+
+    PendulumGuided ..> PendulumParams : <<include>>
+    PendulumGuided ..> PendulumRelease : <<include>>
+    PendulumGuided ..> PendulumTime : <<include>>
+    PendulumGuided .> PendulumResults : <<precedes>>
+  }
+
+  package "UC03.2 Ohm's Law Workflow" {
+    usecase "UC03.2.2\nPerform Guided Ohm's Law" as OhmGuided
+    usecase "Connect circuit wiring\n(Power, Resistor, Ammeter, Voltmeter)" as OhmWire
+    usecase "Adjust DC voltage supply\n(0–12V, 5 measurement points)" as OhmVoltage
+    usecase "Record voltmeter (V) &\nammeter (mA) telemetry" as OhmRecord
+    usecase "UC03.2.4\nView & compare Ohm's Law results" as OhmResults
+    usecase "UC03.2.3\nPerform Ohm's Law in Open Lab\n(Unlocked after Guided passed)" as OhmOpen
+
+    OhmGuided ..> OhmWire : <<include>>
+    OhmGuided ..> OhmVoltage : <<include>>
+    OhmGuided ..> OhmRecord : <<include>>
+    OhmGuided .> OhmResults : <<precedes>>
+  }
+
+  usecase "Toggle Teacher Demo Mode\n(Step override & high-contrast display)" as DemoMode
+  DemoMode ..> PendulumGuided : <<extend>>
+  DemoMode ..> OhmGuided : <<extend>>
+}
+
+User -- PendulumGuided
+User -- PendulumResults
+User -- PendulumOpen
+
+User -- OhmGuided
+User -- OhmResults
+User -- OhmOpen
+
+Teacher -- DemoMode
+@enduml
+```
+
+---
+
+## **1.5 Module 4: Results Export & Quality Feedback Subsystem** {#15-module-4-results-export--quality-feedback-subsystem}
+
+Module 4 provides academic reporting mechanisms (`UC08`) and continuous content quality assurance (`UC09`).
+- **Multi-Format Export (`UC08`):** Students can generate structured PDF laboratory worksheets formatted according to MOET secondary school reporting standards, export raw trial data to CSV for external spreadsheet analysis, export high-resolution PNG graph plots, or download `.physix` JSON workspace archives for 100% reproducible session restoration.
+- **Defect Reporting Subsystem (`UC09`):** Users encountering pedagogical inaccuracies or software defects submit formal error tickets. The system captures an automated diagnostic snapshot of active simulation parameters, issues a persistent tracking code (format: `R-2026-xxxx`), enforces a rate limit of 10 reports/day/user, and dispatches an email confirmation with an investigation commitment within 7 working days.
+
+```plantuml
+@startuml Module4_Export_Feedback
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam usecase {
+  BackgroundColor White
+  BorderColor Black
+}
+
+actor "User\n(Student / Teacher)" as User
+actor "Email Notification Service" as Email <<System>>
+
+rectangle "PhysiX - Module 4: Results Export & Quality Feedback Subsystem" {
+  usecase "UC08\nExport experiment results" as UC08
+  usecase "Export PDF Lab Report\n(Formatted report with tables & graphs)" as ExportPDF
+  usecase "Export .physix JSON Workspace Archive\n(Full state reproducible session)" as ExportJSON
+  usecase "Export CSV Data Table\n& High-Res PNG Chart" as ExportCSV_PNG
+
+  usecase "UC09\nReport a content error" as UC09
+  usecase "Capture active simulation\ntelemetry & configuration snapshot" as CaptureTelemetry
+  usecase "Generate unique tracking code\n(Format: R-2026-xxxx)" as GenTrackingCode
+  usecase "Dispatch email confirmation\nwith tracking ID within 7 days" as SendEmailConfirm
+
+  ExportPDF ..> UC08 : <<extend>>
+  ExportJSON ..> UC08 : <<extend>>
+  ExportCSV_PNG ..> UC08 : <<extend>>
+
+  UC09 ..> CaptureTelemetry : <<include>>
+  UC09 ..> GenTrackingCode : <<include>>
+  UC09 ..> SendEmailConfirm : <<include>>
+}
+
+User -- UC08
+User -- UC09
+
+SendEmailConfirm -- Email
+@enduml
+```
+
+---
+
+## **1.6 Module 5: Unified GDPT 2018 Experiment Framework** {#16-module-5-unified-gdpt-2018-experiment-framework}
+
+Module 5 reconciles the comprehensive inventory of 17 Grade 11 GDPT 2018 physics experiments with the core application architecture (the "15+5" design model). Every experiment across Mechanics, Oscillations, Electricity, and Thermodynamics inherits and implements a standardized **4-Facet Lifecycle Interface**:
+1. `UC03.x.1 View Introduction & Theory`: Pedagogical briefing, apparatus specifications, safety rules, and governing mathematical equations.
+2. `UC03.x.2 Perform Guided Experiment`: Step-gated procedural workflow with real-time parameter validation and trial data recording.
+3. `UC03.x.3 Perform in Open Lab`: Exploratory freeform sandbox with bounded physical rules, unlocked exclusively after completing guided trials.
+4. `UC03.x.4 View & Compare Results`: Statistical analysis, ratio testing, deviation evaluation, and hypothesis verification.
+
+```plantuml
+@startuml Module5_Unified_Curriculum_Framework
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam usecase {
+  BackgroundColor White
+  BorderColor Black
+}
+
+actor "User\n(Student / Teacher)" as User
+
+rectangle "PhysiX - Module 5: Standardized 4-Facet Experiment Architecture" {
+  package "Standardized 4-Facet Lifecycle Interface" as Template {
+    usecase "UC03.x.1\nView Introduction & Theory" as IntroTmpl
+    usecase "UC03.x.2\nPerform Guided Experiment" as GuidedTmpl
+    usecase "UC03.x.3\nPerform in Open Lab\n(Gated: Requires Guided pass)" as OpenTmpl
+    usecase "UC03.x.4\nView & Compare Results" as ResultsTmpl
+
+    GuidedTmpl .> ResultsTmpl : <<precedes>>
+  }
+
+  package "Grade 11 GDPT 2018 Experiment Packages (17 Experiments)" as Packages {
+    usecase "Oscillations & Mechanical Waves\n(UC03.1 Simple Pendulum, Spring Oscillator,\nWave Speed, Sound Speed in Air)" as PkgWaves
+    usecase "Direct Current & Electromagnetism\n(UC03.2 Ohm's Law, Battery Internal Resistance,\nMagnetic Field, Magnetic Force, Flux Density)" as PkgElectromag
+    usecase "Mechanics, Motion & Forces\n(Measurement Uncertainty, Speed, Acceleration,\nFree Fall, Newton's II Law, Torque & Moments)" as PkgMechanics
+    usecase "Thermal Physics & Gas Laws\n(Thermal Expansion, Boyle's Law,\nCharles's Law)" as PkgThermo
+  }
+
+  PkgWaves .up.> Template : <<realizes>>
+  PkgElectromag .up.> Template : <<realizes>>
+  PkgMechanics .up.> Template : <<realizes>>
+  PkgThermo .up.> Template : <<realizes>>
+}
+
+User -- IntroTmpl
+User -- GuidedTmpl
+User -- OpenTmpl
+User -- ResultsTmpl
+@enduml
+```
+
+---
+
+## **1.7 Actors, Relationships, and Feature Traceability** {#17-actors-relationships-and-feature-traceability}
+
+### 1.7.1 Actor Definitions and Hierarchy
+
+| Actor Name | UML Stereotype | Role & Operational Scope | Associated Use Cases |
+| :--- | :--- | :--- | :--- |
+| **`User`** | `«actor»` (Abstract) | Any human user operating the PhysiX laboratory interface. Provides foundational session and interaction capabilities. | `UC01.1`, `UC01.2`, `UC02`, `UC03.x.1`, `UC03.x.2`, `UC03.x.3`, `UC03.x.4`, `UC05`, `UC07`, `UC08`, `UC09` |
+| **`Student`** | `«actor»` | Primary learner conducting experiments according to curriculum guidelines, recording data, analyzing results, and asking AI for conceptual hints. | Inherits all `User` use cases. |
+| **`Physics Teacher`** | `«actor»` | Secondary educator role using the laboratory for live classroom demonstrations. Uses the same experiment engine but gains presentation tools. | Inherits all `User` use cases; extends `UC03.1.2` and `UC03.2.2` with Demo Mode. |
+| **`External AI Service`** | `«actor»` `«System»` | Remote Large Language Model API (Google Gemini / OpenAI) providing step-by-step guidance and theoretical explanations. Strictly advisory; cannot alter physics state directly. | `UC05` |
+| **`Email Notification Service`** | `«actor»` `«System»` | Transactional email delivery infrastructure (SMTP / SendGrid API) transmitting password reset tokens and error resolution updates. | `UC01.2`, `UC09` |
+
+### 1.7.2 Formal UML Relationship Semantics
+
+1. **Generalization (`Student -|> User`, `Teacher -|> User`):** Both `Student` and `Teacher` specialize `User`. They share the identical 3D workbench, parameter controls, and data tables. Teachers gain a non-disruptive presentation mode without requiring an isolated portal.
+2. **Direct Association (`Actor -- UseCase`):** Solid lines indicate direct two-way communication between an actor and a use case. Supporting systems (`External AI Service` and `Email Notification Service`) connect only to the use cases they support.
+3. **Inclusion (`«include»`):** Represents mandatory sub-routines executed whenever the base use case runs:
+   - `UC01.1` includes `Sync active guest trial data to account`.
+   - `UC03.x.1` includes `Inspect virtual apparatus kit & 3D component specs` and `Review theoretical formulas & pedagogical objectives`.
+   - `UC03.1.2` includes `Adjust string length & bob mass`, `Displace bob to release angle`, and `Measure multi-period duration`.
+   - `UC03.2.2` includes `Connect circuit wiring`, `Adjust DC voltage supply`, and `Record voltmeter & ammeter telemetry`.
+   - `UC05` includes `Confirm apparatus parameter adjustment` before executing any AI-recommended change.
+   - `UC07` includes `Inspect historical trial snapshot & graphs`.
+   - `UC09` includes `Capture active simulation telemetry snapshot`, `Generate unique tracking code`, and `Dispatch email confirmation`.
+4. **Extension (`«extend»`):** Represents optional or conditional capabilities triggered under specific operational flows:
+   - `Request password reset token` and `Sign out` extend `UC01.2`.
+   - `Filter by Grade & Topic` and `Search by apparatus keyword` extend `UC02`.
+   - `Request procedure hint` and `Explain physical anomaly` extend `UC05`.
+   - `Filter history by chapter & date` extends `UC07`.
+   - `Export PDF Lab Report`, `Export .physix JSON Archive`, and `Export CSV & PNG` extend `UC08`.
+   - `Toggle Teacher Demo Mode` extends `UC03.1.2` and `UC03.2.2`.
+5. **Precedence & Access Gating Constraints:**
+   - `UC03.x.2 Guided` precedes `UC03.x.4 Results`: Guided trials produce the immutable trial records evaluated in Results.
+   - `UC03.x.3 Open Lab` is gated by `UC03.x.4 Results`: Open Lab is unlocked only after the user achieves a passing evaluation on all required guided trials (e.g. 6 trials for Simple Pendulum; 2 five-point series for Ohm's Law).
+
+### 1.7.3 Traceability Matrix: Use Cases to Product Features
+
+| Use Case ID | Use Case Name | Primary Actor | Target Feature (Vision Doc) | Architecture Module |
+| :--- | :--- | :--- | :--- | :--- |
+| **UC01.1** | Sign up for an account | User (Student / Teacher) | Feature 1: User Accounts | Module 1: Accounts & History |
+| **UC01.2** | Sign in to account | User (Student / Teacher) | Feature 1: User Accounts | Module 1: Accounts & History |
+| **UC02** | Browse and search experiments | User (Student / Teacher) | Feature 2: Experiment Library | Module 2: Catalog & AI |
+| **UC03.x.1** | View experiment introduction | User (Student / Teacher) | Feature 2: Experiment Library | Module 2: Catalog & AI |
+| **UC03.x.2** | Perform Guided experiment | Student, Teacher | Feature 3: Guided Experiments | Module 3: Virtual Laboratory |
+| **UC03.x.3** | Perform in Open Lab | Student, Teacher | Feature 6: Open Laboratory | Module 3: Virtual Laboratory |
+| **UC03.x.4** | View and compare results | Student, Teacher | Feature 4: Measurements & Results | Module 3: Virtual Laboratory |
+| **UC05** | Ask the AI lab assistant | Student, Teacher | Feature 5: Contextual AI Assistant | Module 2: Catalog & AI |
+| **UC07** | View experiment history | User (Student / Teacher) | Feature 7: Experiment History | Module 1: Accounts & History |
+| **UC08** | Export experiment results | User (Student / Teacher) | Feature 8: Export Results | Module 4: Export & Feedback |
+| **UC09** | Report a content error | User (Student / Teacher) | Feature 9: Content Error Reporting | Module 4: Export & Feedback |
+
+---
 
 # **2. Use-case Specifications** {#use-case-specifications}
 
-## **2.1 Use-case: UC01 Sign up and sign in** {#use-case:-uc01-sign-up-and-sign-in}
+## **2.1 Use-case: UC01 User Accounts** {#use-case:-uc01-user-accounts}
 
-| Use case Name | UC01 – Sign up and sign in |
+### **2.1.1 Use-case: UC01.1 Sign up for an account** {#use-case:-uc011-sign-up-for-an-account}
+
+| Use case Name | UC01.1 – Sign up for an account |
 | :---- | :---- |
-| Brief description | This use case describes how a user signs in to PhysiX with an email address and password, or creates a new account, so that their experiment results are saved, their experiment history can be viewed and content errors can be reported. It also covers resetting a forgotten password and signing out. Account requirements are defined in each use case. Access to experiment history, content-error reporting and unlocked Open Lab requires a signed-in account |
+| Brief description | This use case describes how a new user creates an account in PhysiX with their name, email address, password, and grade level, so that their experiment trial data, progress history, and report submissions can be persisted across sessions. |
 | Actors | User (Student or Physics Teacher) |
-| Basic Flow | On any screen, the user clicks the ‘Sign in’ button in the top-right corner. The system displays the Sign in form with the fields ‘Email’ and ‘Password’, the button ‘Sign in’, and the links ‘Create an account’ and ‘Forgot password?’. The user enters their email address and password and clicks ‘Sign in’. The system checks that the email address and password match a registered account. The system signs the user in, closes the form and returns the user to the screen they were on. An experiment in progress is not interrupted. The system displays the user’s name in the top-right corner in place of the ‘Sign in’ button. Clicking the name opens a menu with ‘History’ and ‘Sign out’. If an experiment is open and the user has already recorded trials, the system saves those trials to the user’s account. |
-| Alternative Flows | **Alternative flow 1: The user does not have an account** From step 2 of the basic flow, the user clicks ‘Create an account’. The system displays the Sign up form with the fields ‘Full name’, ‘Email’, ‘Password’, ‘Confirm password’ and ‘Grade’ (a list with Grade 6 to Grade 12 and ‘Teacher’), the check box ‘I agree to the Terms of Use and Privacy Policy’, and the button ‘Create account’. The user fills in all fields, ticks the check box and clicks ‘Create account’. The system checks that every field is filled in, the email address has a valid format and is not already registered, the password has at least 8 characters including at least one letter and one digit, the two passwords match, and the check box is ticked. The system creates the account with the user’s name, email address and grade, and continues at step 5 of the basic flow. **Alternative flow 2: Incorrect email or password** From step 4 of the basic flow, if no account matches, the system displays the message “The email or password is incorrect.” under the form, keeps the email address and clears the password. The user corrects the information; continue at step 3 of the basic flow. After 5 failed attempts with the same email address within 15 minutes, the system blocks sign-in for that email address for 15 minutes and displays the time at which the user can try again. **Alternative flow 3: Sign-up information is not valid** From step 4 of alternative flow 1, if any check fails, the system highlights each incorrect field and shows what is wrong next to it, for example “This email is already registered. Sign in or use another email.”, “Password must have at least 8 characters, including a letter and a digit.” or “Passwords do not match.” The system keeps the information entered, except the passwords. The user corrects the fields; continue at step 3 of alternative flow 1\. **Alternative flow 4: The user forgot the password** From step 2 of the basic flow, the user clicks ‘Forgot password?’. The system asks for the email address; the user enters it and clicks ‘Send reset link’. The system displays “If this email is registered, we have sent you a password reset link.” and, if the email is registered, sends an email with a reset link that is valid for 30 minutes. The same message is shown whether or not the email is registered, so that nobody can find out which emails have accounts. The user opens the link, enters a new password twice and clicks ‘Reset password’. The system checks the password rules in step 4 of alternative flow 1, saves the new password and displays the Sign in form; continue at step 3 of the basic flow. If the link has expired, the system displays “This link has expired.” and the button ‘Send a new link’; continue at step 2 of this flow. **Alternative flow 5: The user signs out** After step 6 of the basic flow, the user clicks their name and then ‘Sign out’. If all recorded trials have been saved, the system signs the user out, shows the ‘Sign in’ button again and hides ‘History’. If some recorded trials have not been saved yet (for example, because the connection was lost), the system displays “Some results have not been saved yet. Sign out anyway?” with the buttons ‘Cancel’ and ‘Sign out’. ‘Cancel’ keeps the user signed in; ‘Sign out’ continues at step 2 of this flow. **Alternative flow 6: No internet connection** From step 4 of the basic flow or step 4 of alternative flow 1, if the system cannot connect to the PhysiX server, it displays “Cannot connect to PhysiX. Check your internet connection and try again.” with the button ‘Try again’, and keeps the information entered. An experiment in progress continues to work. The user clicks ‘Try again’ when the connection returns; continue at the same step. |
-| Pre-conditions | PhysiX is open in a supported browser and the user is not signed in. For signing up, the user has an email address they can access. For resetting a password, the user has a registered account. |
-| Post-conditions | If successful, the user is signed in, their name is shown in the top-right corner, and every trial they record from now on is saved to their account. After signing up, a new account exists that stores only the user’s name, email address and grade. After signing out, the user’s saved results remain in their account. If signing in fails, the user remains a guest and can continue to use every feature that does not require an account. |
+| Basic Flow | 1. On any screen, the user clicks the ‘Sign in’ button in the top-right corner, then selects ‘Create an account’ (or clicks ‘Sign up’).<br>2. The system displays the Sign up form with fields ‘Full name’, ‘Email’, ‘Password’, ‘Confirm password’, ‘Grade’ (dropdown: Grade 6 to Grade 12, or ‘Teacher’), and a checkbox ‘I agree to the Terms of Use and Privacy Policy’.<br>3. The user enters their full name, valid email address, chooses a password, confirms the password, selects their grade, checks the agreement box, and clicks ‘Create account’.<br>4. The system validates that all fields are filled, the email has a valid format and is not already registered, the password contains at least 8 characters with at least one letter and one number, the two passwords match, and the policy agreement is checked.<br>5. The system creates the account, hashes the password, automatically authenticates the user, and closes the form.<br>6. The system displays the user’s name in the top-right corner. If the user was running an active experiment with recorded trials, those trial records are automatically associated with the new account. |
+| Alternative Flows | **Alternative flow 1: Invalid registration data**<br>- From step 4 of the basic flow, if validation fails (e.g., email already registered, password too weak, passwords do not match, or agreement not checked), the system highlights the erroneous fields with descriptive error messages.<br>- The system preserves all entered values except passwords.<br>- The user corrects the invalid fields and clicks ‘Create account’ again; continue at step 4.<br><br>**Alternative flow 2: Network failure during account creation**<br>- From step 4 of the basic flow, if the system cannot reach the authentication server, it displays: “Cannot connect to PhysiX authentication server. Please check your network connection. You can continue experimenting as a Guest or try again.”<br>- The system preserves the entered form data and active experiment session.<br>- The user clicks ‘Try again’ when network connectivity is restored, or closes the dialog to remain in local Guest mode. |
+| Pre-conditions | PhysiX is open in a supported browser, the user is not currently signed in, and the user has access to a valid email address. |
+| Post-conditions | A new user account is registered in the system storing the user’s name, email, and grade. The user is signed in, their name is displayed in the navigation header, and active experiment trials are linked to the account. If registration fails or is cancelled, the user remains an unauthenticated Guest with local session functionality intact. |
+
+### **2.1.2 Use-case: UC01.2 Sign in to account** {#use-case:-uc012-sign-in-to-account}
+
+| Use case Name | UC01.2 – Sign in to account |
+| :---- | :---- |
+| Brief description | This use case describes how an existing registered user authenticates into PhysiX using their email and password to access their saved experiment history, continue unlocked Open Lab activities, and submit content error reports. It also describes signing out and requesting a password reset link. |
+| Actors | User (Student or Physics Teacher) |
+| Basic Flow | 1. On any screen, the user clicks the ‘Sign in’ button in the top-right corner.<br>2. The system displays the Sign in form with fields ‘Email’ and ‘Password’, the button ‘Sign in’, and links ‘Create an account’ and ‘Forgot password?’.<br>3. The user enters their registered email address and password, then clicks ‘Sign in’.<br>4. The system verifies that the email and hashed password match an existing registered account.<br>5. The system signs the user in, closes the form, and updates the top-right header to display the user’s name.<br>6. The system synchronizes any trials recorded during the active session to the user’s account without interrupting the active experiment.<br>7. Clicking the user’s name opens a dropdown menu with options: ‘Experiment History’ and ‘Sign out’. |
+| Alternative Flows | **Alternative flow 1: Incorrect email or password**<br>- From step 4 of the basic flow, if credentials do not match, the system displays: “The email or password is incorrect.”<br>- The system preserves the email field and clears the password field.<br>- If 5 consecutive failed attempts occur on the same email within 15 minutes, the system temporarily locks sign-in for that email for 15 minutes and displays the remaining cooldown time.<br>- The user corrects the credentials; continue at step 3.<br><br>**Alternative flow 2: Forgot password**<br>- From step 2 of the basic flow, the user clicks ‘Forgot password?’.<br>- The system prompts for the user’s email address.<br>- The user enters the email and clicks ‘Send reset link’.<br>- The system displays: “If this email is registered, we have sent you a password reset link.” To prevent account enumeration, the identical message is displayed whether or not the email exists.<br>- If registered, the system dispatches an email containing a secure, single-use token valid for 30 minutes.<br>- The user opens the reset link in their browser, enters a new password twice, and submits.<br>- The system validates password complexity rules, updates the hashed password, and presents the Sign in form; continue at step 3.<br>- If the link has expired, the system displays “This reset link has expired.” with a button ‘Request a new link’.<br><br>**Alternative flow 3: The user signs out**<br>- While signed in, the user clicks their name in the top-right header and selects ‘Sign out’.<br>- If all recorded experiment trials have synced successfully, the system signs the user out, reverts the top-right display to the ‘Sign in’ button, and hides ‘History’.<br>- If un-synced local trials exist (e.g., due to temporary network loss), the system prompts: “Some recent results have not synced to the server yet. Sign out anyway?” with options ‘Cancel’ and ‘Sign out’.<br>- If ‘Cancel’ is selected, the user remains signed in. If ‘Sign out’ is selected, the session is cleared and the user returns to Guest mode.<br><br>**Alternative flow 4: Network failure during sign-in**<br>- From step 4 of the basic flow, if the authentication service is unreachable, the system displays: “Cannot connect to PhysiX authentication server. Check your network connection. You may continue experimenting in Guest mode or try again.”<br>- The active experiment remains fully usable with local browser storage. |
+| Pre-conditions | PhysiX is open in a supported browser, the user possesses a registered account, and is not currently signed in. |
+| Post-conditions | The user is authenticated, their profile name is shown in the top header, and subsequent trial records are attached to their account. If sign-in fails or is aborted, the user continues uninterrupted as a Guest. |
 
 ## **2.2 Use-case: UC02 Browse and search experiments** {#use-case:-uc02-browse-and-search-experiments}
 
@@ -322,8 +516,8 @@ The use-case model shows how users interact with PhysiX. Each use case correspon
 | :---- | :---- |
 | Brief description | This use case describes how a user finds an experiment in the Experiment Library, either by grade, chapter and lesson or by searching. The library follows the GDPT 2018 curriculum and the Kết nối tri thức textbooks for Grades 6–12. |
 | Actors | User (Student or Physics Teacher) |
-| Basic Flow | The user opens PhysiX, or clicks ‘Library’ in the top menu. The system displays the Experiment Library with the grade tabs ‘Grade 6’ to ‘Grade 12’ and a search box at the top. The selected grade is the grade the user viewed last, the signed-in user’s grade, or Grade 6 on the first visit. The user clicks a grade tab. The system displays the chapters of that grade in textbook order. Each chapter expands to show its lessons, and each lesson shows its experiment cards. A card shows the experiment name, the lesson number and title, the expected duration and a status label: ‘Available’ or ‘Coming soon’. The user clicks an experiment card with the status ‘Available’.. |
-| Alternative Flows | A1. No match: show No experiments found and Clear filters; let the user revise the query. A2. Planned experiment: allow available introduction content to be read, but keep unavailable interactive actions disabled with a reason. A3. Loading fails: keep the query and offer Try again.  |
+| Basic Flow | 1. The user opens PhysiX, or clicks ‘Library’ in the top menu.<br>2. The system displays the Experiment Library with the grade tabs ‘Grade 6’ to ‘Grade 12’ and a search box at the top. The selected grade is the grade the user viewed last, the signed-in user’s grade, or Grade 6 on the first visit.<br>3. The user clicks a grade tab. The system displays the chapters of that grade in textbook order. Each chapter expands to show its lessons, and each lesson shows its experiment cards.<br>4. A card shows the experiment name, the lesson number and title, the expected duration and a status label: ‘Available’ or ‘Coming soon’.<br>5. The user clicks an experiment card with the status ‘Available’ to open its introduction page. |
+| Alternative Flows | **Alternative flow 1: No matching experiment found**<br>- From step 2 of the basic flow, if no experiments match the search keyword or filter, the system displays “No experiments found matching your criteria” along with a ‘Clear filters’ button.<br>- The user clears filters or revises the search query; continue at step 2.<br><br>**Alternative flow 2: Planned experiment selected**<br>- From step 4 of the basic flow, if the user selects an experiment card with status ‘Coming soon’, the system displays its introduction, objectives, and theoretical background, but disables ‘Start Guided’ and ‘Open Lab’ buttons with the label “Interactive simulation currently in development for subsequent releases.”<br>- The user reviews the theoretical introduction or clicks ‘Back to library’ to return to the catalog.<br><br>**Alternative flow 3: Catalog loading error**<br>- From step 1 of the basic flow, if curriculum catalog JSON fails to load, the system displays: “Failed to load experiment catalog. Please check your connection and try again.” along with a ‘Retry’ button.<br>- The user clicks ‘Retry’; continue at step 1. |
 | Pre-conditions | PhysiX is open in a browser and the computer is connected to the internet. Signing in is not required. |
 | Post-conditions | The selected introduction is open, or the library remains usable with the user's search state preserved.  |
 
@@ -333,10 +527,10 @@ The use-case model shows how users interact with PhysiX. Each use case correspon
 
 | Use case Name | UC03.1.1 \- View Simple Pendulum introduction |
 | :---- | :---- |
-| Brief description | The user reviews Simple Pendulum before choosing its Guided or unlocked Open Lab workspace. The page structure may be shared; scientific content is experiment-specific. |
+| Brief description | The user reviews the learning objectives, apparatus kit, theoretical principles, model assumptions, and operating rules of the Simple Pendulum experiment before choosing to start the Guided experiment or enter the unlocked Open Lab workspace. |
 | Actors | User (Student or Physics Teacher) |
-| Basic Flow | 1\. From UC02 or History, the user opens this introduction. 2\. The system displays the title, learning objectives, reference lesson if verified, apparatus, principles, assumptions, units and experiment-specific overview. State that l runs from the suspension point to the bob centre; g is fixed at 9.8 m/s²; the release angle is limited to 1°–10°. State the model assumptions: the string is inextensible and massless, the bob is a point mass and air resistance is neglected. The simulation solves the full pendulum equation and is compared with the small-angle reference T \= 2π√(l/g), from which it differs by less than 0.2% within this angle range. Explain the six required trials in three controlled pairs and manual timing of ten complete oscillations per trial.  3\. The system displays Back to library, Start Guided and Open Lab at the bottom-right. Guided is primary. 4\. The system reads the account's successful completion state for this experiment. Open Lab remains visible but disabled until unlocked. 5\. Start Guided opens UC03.1.2. An enabled Open Lab option opens UC03.1.3. Back to library restores the previous library state. |
-| Alternative Flows | A1. Open Lab locked: show Complete this Guided experiment once to unlock Open Lab. Do not enter the workspace through a direct link either. A2. Assets or content fail to load: show the failed content and offer retry without claiming the experiment is ready. A3. A signed-in user has already passed this Guided flow: enable its Open Lab option without requiring another pass. A4. Guest unlock handling remains \[NEEDS-VERIFICATION\]; do not invent account-persistence behavior. |
+| Basic Flow | 1. From UC02 (Library) or UC07 (History), the user selects Simple Pendulum.<br>2. The system displays the experiment title, curriculum mapping (Grade 11, Chapter I), learning objectives, required apparatus list, physical principles, and model assumptions.<br>3. The system presents key physical constraints: string length $l \in [0.20, 1.50]\text{ m}$, bob mass $m \in [50, 200]\text{ g}$, release angle $\alpha_0 \in [1^\circ, 10^\circ]$ (small-angle approximation domain), fixed gravitational acceleration $g = 9.8\text{ m/s}^2$, and manual timing protocol of 10 oscillations.<br>4. The system presents navigation options: ‘Back to library’, primary ‘Start Guided’ button, and ‘Open Lab’ button.<br>5. The system verifies whether the current account/session has completed the Guided experiment. If not completed, the ‘Open Lab’ button remains visible but disabled with an explanatory tooltip.<br>6. Clicking ‘Start Guided’ opens UC03.1.2. If unlocked, clicking ‘Open Lab’ opens UC03.1.3. Clicking ‘Back to library’ returns to UC02. |
+| Alternative Flows | **Alternative flow 1: Open Lab locked**<br>- From step 4 of the basic flow, if the user hovers over or clicks the disabled ‘Open Lab’ button, the system displays: “Complete all 6 trials of the Guided experiment and pass the evaluation to unlock Open Lab.”<br>- Direct URL navigation to Open Lab without completion also redirects to the introduction with this explanation.<br><br>**Alternative flow 2: 3D apparatus assets fail to load**<br>- From step 2 of the basic flow, if 3D apparatus models or curriculum JSON fail to load, the system displays an error banner with a ‘Retry loading’ button while keeping readable text available.<br>- The user clicks ‘Retry loading’; continue at step 2.<br><br>**Alternative flow 3: Previously completed Guided experiment**<br>- From step 5 of the basic flow, if the user has previously completed Guided Simple Pendulum, the ‘Open Lab’ button is enabled immediately without requiring a repeated pass. |
 | Pre-conditions | The user selected this experiment. Interactive entry also requires supported graphics and loaded apparatus. |
 | Post-conditions | The user stays on the introduction, returns to the library or enters an allowed workspace. Viewing the introduction alone never unlocks Open Lab. |
 
@@ -344,12 +538,12 @@ The use-case model shows how users interact with PhysiX. Each use case correspon
 
 | Use case Name | UC03.1.2 \- Perform the Guided Simple Pendulum experiment |
 | :---- | :---- |
-| Brief description | The user performs six manually timed trials to investigate length, mass and initial angle. Measurements are shown without correctness feedback during collection. Final success is evaluated through UC03.1.4. |
+| Brief description | The user performs the 6-trial guided investigation of string length, bob mass, and initial release angle on pendulum period using manual stopwatch timing. Measurements are collected without correctness indicators during execution, followed by comprehensive multi-criteria assessment in UC03.1.4. |
 | Actors | User (Student or Physics Teacher) |
-| Basic Flow | 1\. From UC03.1.1, the user selects Start Guided. The system loads the prepared stand, string, bob, ruler, angle reference and stopwatch, and displays trial 1 of 6 and its required settings. 2\. The user sets the mass and pendulum length using the available apparatus controls and precise inputs. Run stays disabled until both numeric values exactly match the current trial's requirements after unit conversion. 3\. The six required settings are: trial 1: l=0.50 m, m=100 g, angle=10°; trial 2: 1.00 m, 100 g, 10°; trial 3: 0.80 m, 50 g, 10°; trial 4: 0.80 m, 200 g, 10°; trial 5: 0.80 m, 100 g, 10°; trial 6: 0.80 m, 100 g, 5°. Within each pair only the named variable changes. 4\. The user clicks Run. The stopwatch remains at zero. Only the bob can now be dragged to prepare release; other experiment controls are locked. 5\. The user holds and drags the bob to the requested initial angle and releases it. Motion starts, but the stopwatch does not. From release until Stop timer, all in-experiment interaction is blocked except the stopwatch button and T key. A visual reference may mark the released string and bob position. \[NEEDS-VERIFICATION: angle tolerance and release validation.\] 6\. The user clicks Start timer or presses T. The stopwatch starts at that actual input time. It is not backdated or aligned automatically to the release. 7\. The user observes and counts ten complete oscillations, then clicks Stop timer or presses T again. The system freezes both the stopwatch and pendulum at that instant; it never auto-stops at ten oscillations. 8\. The system fills a provisional row with the actual settings, required N=10, measured elapsed time t and Tmeasured=t/10. It does not show theoretical answers, error percentages or Pass/Fail during collection. 9\. For trials 1-5, Next trial confirms this provisional measurement and advances the progress count. The system returns the apparatus and stopwatch to preparation for the next required settings, which the user adjusts. Retry instead discards only the unconfirmed measurement and repeats the same trial. 10\. At trial 6, Confirm measurements confirms the final row and opens UC03.1.4. An automatically filled row does not itself count as confirmed. 11\. In UC03.1.4 the user compares the three pairs, selects correct statements/formulas in four conclusion groups and submits the conclusions. Only a passing result completes Guided and unlocks this account's Pendulum Open Lab. |
-| Alternative Flows | A1. Wrong preparation: keep Run disabled; identify the incorrect length or mass and the exact required value. Equivalent values such as 0.5 m and 0.50 m are equal. A2. Out-of-order input: ignore timer input before release; after release allow Start only; while timing allow Stop only; after Stop do not restart that measurement with T. Holding T must not generate repeated start/stop actions. A3. Interaction while moving: do not change parameters, drag the bob again, move the camera, open AI or switch steps between release and Stop. Preserve the scene and show the relevant timing instruction. A4. Retry before final assessment: clear only the provisional reading, reset the stopwatch to zero and return the current trial to preparation. Keep all confirmed trials. A5. Invalid numerical sample or rendering/calculation failure: stop the current measurement, explain the problem and allow recovery of that measurement while keeping confirmed trials. Do not fabricate a sample. A6. Failed final assessment: the attempt fails. Offer Restart experiment or Exit experiment only; do not permit repairing a single trial/pair or resubmitting conclusions within the failed attempt. Restart requires confirmation before clearing the attempt's working data and starts again at trial 1\. Previously saved sessions are not deleted. A7. Leave before completion: do not record a successful completion or new unlock. Warn before abandoning recorded working data. Browser/OS controls are outside the in-experiment interaction lock. A8. AI guidance: UC05 may be used when the workspace is not in its release-to-Stop locked interval. AI cannot run the stopwatch, confirm data or bypass validation on the user's behalf. A9. Release angle outside the allowed range: the bob cannot be dragged beyond 10°, and a release below 1° is not accepted. The system keeps the bob at the last valid position and shows “Allowed release angle: 1°–10°”.  |
-| Pre-conditions | UC03.1.1 is open; the prepared apparatus is loaded. l means suspension point to bob centre. g=9.8 m/s² is fixed. Successful account-based completion requires an identifiable account; guest association remains pending. |
-| Post-conditions | Success: six trials are confirmed, all six individual errors and all three pair errors are at most 5%, and all four conclusion groups are correct. Mark Guided completed and unlock only Pendulum Open Lab for that account. Failure/exit: do not create a successful completion; preserve any unlock earned by an earlier successful attempt. |
+| Basic Flow | 1. From UC03.1.1, the user selects ‘Start Guided’. The system loads the prepared apparatus on the virtual lab bench (support stand, string, bob, ruler, angular protractor, and digital chronometer) and displays the guided step list with Trial 1 of 6 active.<br>2. The user sets mass and string length via apparatus controls or precise numeric inputs. The ‘Run’ button remains disabled until both parameters match the active trial requirements.<br>3. The six required settings across three controlled pairs are:<br>   - Trial 1: $l = 0.50\text{ m}$, $m = 100\text{ g}$, $\alpha_0 = 10^\circ$<br>   - Trial 2: $l = 1.00\text{ m}$, $m = 100\text{ g}$, $\alpha_0 = 10^\circ$ (Pair 1: Vary length $l$)<br>   - Trial 3: $l = 0.80\text{ m}$, $m = 50\text{ g}$, $\alpha_0 = 10^\circ$<br>   - Trial 4: $l = 0.80\text{ m}$, $m = 200\text{ g}$, $\alpha_0 = 10^\circ$ (Pair 2: Vary mass $m$)<br>   - Trial 5: $l = 0.80\text{ m}$, $m = 100\text{ g}$, $\alpha_0 = 10^\circ$<br>   - Trial 6: $l = 0.80\text{ m}$, $m = 100\text{ g}$, $\alpha_0 = 5^\circ$ (Pair 3: Vary release angle $\alpha_0$)<br>4. The user clicks ‘Run’. Apparatus adjustment controls are locked, and the bob becomes draggable to the initial release angle.<br>5. The user drags the bob to the required angle and releases it. Oscillation begins, but the chronometer remains at zero.<br>6. The user clicks ‘Start timer’ (or presses hotkey ‘T’) at their chosen transit point to begin timing.<br>7. The user mentally counts 10 complete oscillations, then clicks ‘Stop timer’ (or presses ‘T’). The system freezes both the timer and the pendulum at that exact instant (no auto-stop).<br>8. The system populates a provisional row in the data table showing trial parameters, oscillation count $N = 10$, measured elapsed time $t$, and calculated period $T_{\text{meas}} = t/10$. The system does not show theoretical values, percentage error, or pass/fail flags during data collection.<br>9. For trials 1 through 5, clicking ‘Next trial’ confirms the provisional measurement snapshot, appends it to the table, and resets the apparatus and timer for the next trial settings. Clicking ‘Retry’ discards only the provisional row and allows repeating the current trial.<br>10. At trial 6, clicking ‘Confirm measurements’ commits the final row and advances directly to the results evaluation view (UC03.1.4).<br>11. In UC03.1.4, the user compares the three experimental pairs and submits conclusion selections. Only a passing evaluation completes the Guided experiment and unlocks Open Lab. |
+| Alternative Flows | **Alternative flow 1: Incorrect parameter setup**<br>- From step 2 of the basic flow, if string length or mass does not match the active trial's specification, the system keeps ‘Run’ disabled and highlights the mismatched field with the exact expected value.<br><br>**Alternative flow 2: Out-of-order interaction or timing input**<br>- From step 5–7 of the basic flow, timer input before bob release is ignored. Once timing is active, only ‘Stop timer’ (or key ‘T’) is accepted. Rapid key repeat on ‘T’ is debounced.<br><br>**Alternative flow 3: Disallowed interaction during active oscillation**<br>- From release until ‘Stop timer’, parameter adjustments, dragging the bob, camera panning, and navigating away are locked to ensure timing integrity.<br><br>**Alternative flow 4: Retry current trial before confirmation**<br>- From step 8 of the basic flow, if the user suspects a miscount, clicking ‘Retry’ clears only the unconfirmed provisional row, resets the chronometer to zero, and returns the apparatus to preparation. All previously confirmed trial snapshots are preserved.<br><br>**Alternative flow 5: Numerical simulation or WebGL exception**<br>- If a rendering or numerical integration anomaly occurs, the system halts the current trial safely, notifies the user with diagnostic advice, and allows retrying the trial without losing previously confirmed rows.<br><br>**Alternative flow 6: Failed final assessment**<br>- In UC03.1.4, if any individual deviation exceeds 5%, any pair ratio deviation exceeds 5%, or conclusion answers are incorrect, the guided attempt fails. The system displays explanatory feedback and offers ‘Restart experiment’ or ‘Exit experiment’. Restarting requires confirmation before resetting the attempt's working data back to trial 1.<br><br>**Alternative flow 7: Early exit from experiment**<br>- If the user navigates away before completing all 6 trials and assessment, the system warns: “Your experiment progress is incomplete. Leaving now will not record a completed Guided pass.” Unsaved working data is preserved locally in the active session.<br><br>**Alternative flow 8: Contextual AI assistance**<br>- The user may invoke UC05 (AI Lab Assistant) during setup or review phases (disabled during the active release-to-stop timing interval). The assistant explains physical concepts and procedural steps, but cannot operate the timer or bypass validation.<br><br>**Alternative flow 9: Release angle out of bounds**<br>- From step 5 of the basic flow, if the user attempts to drag the bob beyond $10^\circ$ or release below $1^\circ$, the system snaps the bob to the nearest allowed bound ($1^\circ - 10^\circ$) and displays: “Allowed release angle: 1°–10° (small-angle oscillation domain).” |
+| Pre-conditions | UC03.1.1 is open; the prepared apparatus is loaded. $l$ is measured from suspension point to bob centre. $g = 9.8\text{ m/s}^2$ is fixed. Completion requires an identifiable user account or valid local session. |
+| Post-conditions | Success: Six trials are confirmed, all six individual errors and all three pair ratio errors are at most 5%, and all four conclusion groups are answered correctly. The system records Guided completion and unlocks Pendulum Open Lab. Failure/exit: Guided completion is not granted; existing unlocks earned from previous sessions are preserved. |
 
 ### **Use-case: UC03.1.3 Perform the Simple Pendulum experiment in Open Lab**
 

@@ -2,7 +2,7 @@
 
 # **Software Development Plan**
 
-# **Version 2.0**
+# **Version 2.1**
 
 # **Revision History**
 
@@ -14,6 +14,7 @@
 | 18/Oct/26 | 1.3 | Update team name, role responsibilities, Reporting, and PA2 target date. | All team members  |
 | 26/Oct/26 | 1.4 | Added Section 4.1 project effort, sprint estimates, zero-budget assumptions and re-estimation controls. | NVLBao |
 | 01/Nov/26 | 2.0 | Revised the plan for the MVP scope: replaced Projectile Motion with Ohm's Law and made the AI lab assistant mandatory. Updated Sections 1, 2.1 (scope, roadmap, objectives), 2.2 (assumptions, technology stack), 2.3 (milestones PA1–PA5), 3 (review authorities, roles table restored to template), 4.1 (estimate review), 4.2 (phases, WBS, builds, schedule, Gantt chart) and 4.3 (reporting, 14-risk register, change control). | VQLinh, DTTKhoi  |
+| 14/Nov/26 | 2.1 | Clarified developer role specializations for Bảo (Core Simulation & Numerical Solvers) and Phúc (Lead Software Architect & Full-stack System Integration); detailed 70h/member effort derivation (7h/week x 10 weeks = 70h; 350h total) and added WBS activity effort allocation table; balanced sprint schedule distribution; reduced R12 risk impact to Moderate (50) with updated exposure and priority. | TTPhuc, NVLBao |
 
 # **Table of Contents**
 
@@ -152,10 +153,10 @@ Two review authorities sit outside the team. The customer representative, a role
 | Person | Role |
 | :---- | :---- |
 | Đặng Trần Tuấn Khôi | Project Manager, Business Analyst. Plans sprints and maintains Jira; tracks progress, effort and risks; writes the weekly reports and the decision log; owns the requirement scope and acceptance criteria; runs milestone reviews and the final presentation; approves scope changes. |
-| Trần Thiên Phúc | Software Architect, 3D Developer. Writes the Software Architecture Document; builds the 3D scenes and apparatus interactions (pendulum, circuit wiring, Open Lab); integrates components into each build; sets up the repository, continuous integration and deployment. |
+| Trần Thiên Phúc | Lead Software Architect & Full-stack System Integration Developer. Owns the overall system architecture (C4 Level 1–4 and SAD), repository structure, CI/CD pipeline, state management integration, Three.js 3D workbench scene graph and lighting, apparatus interaction controls (drag, snaps, wiring), and build assembly across Sprints 1–5. |
 | Võ Quốc Linh | Backend and AI Developer, Quality Assurance. Builds the AI lab assistant and its server-side adapter; prepares the experiment catalogue data; maintains traceability between the Vision, the use cases and the tests; writes the test plan and the test report and coordinates system testing. |
 | Trần Đặng Lê Huy | UI/UX Designer, Frontend Developer. Designs the user interface; builds the Experiment Library, step list, controls, data table, graph and comparison view; runs the usability checklist; writes the user guide and the teacher guide. |
-| Nguyễn Văn Lê Bảo | Physics Developer, Tester. Builds the physics solver and reference tests of each experiment; defines units, ranges and accuracy; validates readings and graphs against reference cases; consolidates the team’s effort estimates. |
+| Nguyễn Văn Lê Bảo | Core Simulation & Numerical Solvers Developer, Physics Validation Lead. Owns the authoritative pure TypeScript physics solvers (analytical and RK4/Verlet numerical integration), physical constants, SI unit conversions, textbook reference accuracy benchmarks, scientific error bounds (≤1% domain verification), and automated physics test suites. |
 
 <a id="management-process"></a>
 
@@ -165,26 +166,47 @@ Two review authorities sit outside the team. The customer representative, a role
 
 ## **4.1 Project Estimates**
 
-   **Estimation basis:** The estimate covers all project work for the MVP over the fixed 10-week schedule (05/Oct/2026 – 13/Dec/2026): requirements, architecture, implementation, testing, integration, documentation and project management. It is expressed in person-hours and was prepared bottom-up by the team from the work breakdown structure in Section 4.2.1. Because every member also attends other courses, the figures are planning targets and are re-estimated at the end of every sprint.
+**Estimation basis and calculation:**
+The baseline estimate covers all project activities required to deliver the PhysiX MVP across the fixed 10-week academic timeframe (05/Oct/2026 – 13/Dec/2026, comprising five 2-week sprints): requirements, architecture, implementation, testing, integration, documentation, and project governance.
+- **Per-Member Weekly Commitment:** Each of the 5 team members commits an average of **7.0 productive person-hours per week** (~14.0 person-hours per 2-week sprint) dedicated to PhysiX. This allocation conforms to standard university guidelines for a 3-credit senior software engineering capstone course taken concurrently with 3–4 other final-year academic subjects:
+  $$\text{Individual Effort} = 7.0\text{ hours/week} \times 10\text{ weeks} = 70.0\text{ person-hours per member}$$
+- **Total Team Effort:**
+  $$\text{Total Project Effort} = 5\text{ members} \times 70.0\text{ person-hours} = 350.0\text{ person-hours}$$
+
+The bottom-up estimation was synthesized from the Work Breakdown Structure (WBS) in Section 4.2.1, reviewed during Sprint 2 planning poker sessions, and validated against early spikes.
+
+**Effort distribution by WBS activity:**
+
+| WBS Activity Group | Scope and Key Deliverables | Total Effort (h) | Share (%) | Avg / Member (h) |
+| :--- | :--- | :---: | :---: | :---: |
+| **WBS 1: Project Management & Governance** | Sprint planning, daily Jira maintenance, weekly progress reports, risk/decision logs, milestone reviews | 30 | 8.6% | 6.0 |
+| **WBS 2: Requirements & Pedagogical Analysis** | User interviews, survey analysis, Vision, Use-Case Specifications, GDPT 2018 experiment inventory, UI prototyping | 50 | 14.3% | 10.0 |
+| **WBS 3: Architecture & System Design** | C4 Level 1–4 architecture, 3D technology spikes, RUP SAD documentation, data & solver contracts | 55 | 15.7% | 11.0 |
+| **WBS 4: Core Implementation & 3D Integration** | Physics solvers (Pendulum & Ohm), Three.js workbench scenes, interaction controls, UI components, AI adapter | 130 | 37.1% | 26.0 |
+| **WBS 5: Quality Assurance & Physics Testing** | Unit tests, numerical reference verification, integration testing, usability checklist, test plan & report | 65 | 18.6% | 13.0 |
+| **WBS 6: Deployment, Documentation & Handover** | Public cloud deployment, CI/CD pipelines, user guide, teacher guide, final presentation & demo rehearsal | 20 | 5.7% | 4.0 |
+| **Total Project Effort** | **Full 10-week lifecycle across all 5 team members** | **350** | **100%** | **70.0** |
+
+**Effort allocation by team member:**
 
 | Team member / role | Primary estimate focus | Effort (person-hours) | Share |
 | :---- | :---- | :---- | :---- |
 | Đặng Trần Tuấn Khôi \- Project Manager / Business Analyst | Sprint planning, Jira, weekly reports and decision log, requirement scope and acceptance criteria, milestone reviews, final presentation | 70 | 20.0% |
-| Trần Thiên Phúc \- Software Architect / 3D Developer | Software Architecture Document, project setup and deployment, pendulum and circuit 3D scenes, apparatus interactions, Open Lab, build integration | 70 | 20.0% |
+| Trần Thiên Phúc \- Lead Software Architect / Full-stack Developer | Software Architecture Document, project setup and deployment, pendulum and circuit 3D scenes, apparatus interactions, Open Lab, build integration | 70 | 20.0% |
 | Võ Quốc Linh \- Backend and AI Developer / QA | Experiment catalogue data, AI lab assistant and server-side adapter, traceability, test plan, system testing, test report | 70 | 20.0% |
 | Trần Đặng Lê Huy — UI/UX Designer / Frontend Developer | UI design, Experiment Library, step list, controls, data table, graph and comparison, usability checklist, user guide and teacher guide | 70 | 20.0% |
-| Nguyễn Văn Lê Bảo — Physics Developer / Tester | Pendulum and Ohm’s law solvers, reference tests, units, ranges and accuracy, physics validation of readings and graphs | 70 | 20.0% |
+| Nguyễn Văn Lê Bảo — Core Simulation Developer / Physics Lead | Pendulum and Ohm’s law solvers, reference tests, units, ranges and accuracy, physics validation of readings and graphs | 70 | 20.0% |
 | Total | Five members; reviews and shared testing included | 350 | 100% |
 
 **Sprint effort allocation (person-hours):**
 
-| Sprint / dates | Planned effort | Re-estimation checkpoint |
-| :---- | :---- | :---- |
-| S1 – 05-18 Oct | 55 | Baseline scope, initial documents and UI sketches, task ownership and first risks. |
-| S2 – 19 Oct-01 Nov | 70 | Requirements baseline and technology selection; estimate reviewed at the end of the sprint (see below). |
-| S3 – 02-15 Nov | 75 | After Build 1: compare actual and estimated effort for the pendulum and adjust the Ohm’s law and Open Lab estimates. |
-| S4 – 16-29 Nov | 80 | After Build 2: re-estimate the remaining testing and defect fixing; protect the MVP scope. |
-| S5 – 30 Nov-13 Dec | 70 | Regression testing, defect fixing, documentation and handover only; no new scope. |
+| Sprint / dates | Planned effort | Avg / Member | Re-estimation checkpoint & Focus |
+| :---- | :---: | :---: | :--- |
+| S1 – 05-18 Oct | 55 | 11.0 h | Inception: baseline scope, initial documents and UI sketches, task ownership and first risks. |
+| S2 – 19 Oct-01 Nov | 70 | 14.0 h | Elaboration: requirements baseline, 3D tech spike, inventory; estimate reviewed at sprint end. |
+| S3 – 02-15 Nov | 75 | 15.0 h | Elaboration / Build 1: architecture baseline, Simple Pendulum end-to-end, core UI pipeline. |
+| S4 – 16-29 Nov | 80 | 16.0 h | Construction / Build 2: Ohm’s Law, AI adapter, Open Lab, integration tests; protect MVP scope. |
+| S5 – 30 Nov-13 Dec | 70 | 14.0 h | Transition / Handover: regression testing, usability checklist sign-off, user/teacher guides, deployment. |
 
 **Estimate review at the end of Sprint 2 (01/Nov/2026):** During Sprint 2 the scope changed. Projectile Motion was replaced by Ohm’s Law, the AI lab assistant became mandatory instead of optional, and Open Lab was limited to the apparatus of the two experiments. Ohm’s Law replaces an experiment rather than adding one, and limiting Open Lab reduces its effort, so this plan keeps the total at 350 person-hours. Because the AI lab assistant is now mandatory, its work starts in Sprint 3 instead of being left until the end (Section 4.2.3). The team confirms or adjusts these figures at Sprint 3 planning on 02/Nov/2026. From Sprint 3, actual hours are recorded in Jira for every task and compared with this estimate at every sprint review.
 
@@ -288,8 +310,8 @@ Project status is reported and controlled through the following channels and art
 | R09 | A supported browser, especially Safari on macOS, shows the 3D scene or graphs incorrectly. | Occasional (50) | Moderate (50) | 2500 | 9 | Mitigation: run the compatibility smoke test on every build, not only in Sprint 5; use only WebGL 2.0 features supported by all listed browsers; arrange access to a Mac before Build 1\. |
 | R10 | The physics content expert is not available in time to review the experiments. | Occasional (50) | Moderate (50) | 2500 | 10 | Mitigation: contact the expert in Sprint 3 and agree on review dates before Build 2; Bảo prepares a short review pack. Contingency: ask the physics teachers interviewed in PA0 to review. |
 | R11 | Simulated results do not match the textbook because of a formula, unit or rounding error. | Seldom (25) | Serious (75) | 1875 | 11 | Mitigation: solvers independent of the 3D display, with reference tests run in continuous integration; every formula change reviewed by a second member and the physics content expert. |
-| R12 | A key member becomes unavailable (for example, through illness) just before a build. | Seldom (25) | Serious (75) | 1875 | 12 | Mitigation: every work area has a backup who reviews its code; documentation and setup instructions are kept in the repository. |
-| R13 | Preparing the Grades 6-12 catalogue data (chapters, lessons and experiments) takes longer than planned. | Likely (75) | Insignificant (25) | 1875 | 13 | Mitigation: complete Grade 11 first and list other grades at chapter and lesson level; fill in experiments gradually and mark them “Coming soon”. |
+| R12 | Preparing the Grades 6-12 catalogue data (chapters, lessons and experiments) takes longer than planned. | Likely (75) | Insignificant (25) | 1875 | 12 | Mitigation: complete Grade 11 first and list other grades at chapter and lesson level; fill in experiments gradually and mark them “Coming soon”. |
+| R13 | A key member becomes unavailable (for example, through illness or exam crunch) temporarily just before a build. | Seldom (25) | Moderate (50) | 1250 | 13 | Mitigation: every work area has a designated backup who reviews its code; comprehensive architecture and setup docs are kept in the repository; modular task decoupling allows members to assist. |
 | R14 | Limits of the free hosting service (bandwidth, request limits, slow start-up) affect the demo. | Seldom (25) | Moderate (50) | 1250 | 14 | Mitigation: deploy early, at Build 2; keep 3D assets small. Contingency: run the final demo from a local build. |
 
 <a id="configuration-management"></a>
