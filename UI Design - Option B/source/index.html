@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PhysiX · UI Design · Option B</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="#library" aria-label="PhysiX, về thư viện"
+        ><span class="brand-mark">✳</span>PhysiX<span
+          class="brand-divider"
+        ></span
+        ><span class="brand-caption">PHÒNG THỰC HÀNH VẬT LÍ</span></a
+      >
+      <nav aria-label="Các màn hình">
+        <button data-nav="library" class="active">Thư viện</button
+        ><button data-nav="guided">Thực hành</button
+        ><button data-nav="results">Kết quả</button>
+      </nav>
+      <div class="header-tools">
+        <span class="desktop-label">Học từ những điều bạn quan sát.</span
+        ><span class="language">Tiếng Việt <span>⌄</span></span
+        ><span class="help-icon" title="Hướng dẫn">?</span>
+      </div>
+    </header>
+
+    <main id="library-screen" class="screen library-layout">
+      <aside class="topic-sidebar">
+        <div class="sidebar-title">
+          <span class="kicker">KHÁM PHÁ</span>
+          <h2>Thư viện<br />thí nghiệm<span>.</span></h2>
+          <p>Một câu hỏi mới.<br />Một khám phá mới.</p>
+        </div>
+        <div class="sidebar-label">CHỦ ĐỀ</div>
+        <div id="topic-list" class="topic-list"></div>
+        <div class="sidebar-note">
+          <span class="mini-icon">↗</span><strong>Bắt đầu từ Guided Lab</strong>
+          <p>Hoàn thành có hướng dẫn để mở thí nghiệm tự do tương ứng.</p>
+          <span class="small-pill">Quan sát → Đo → Kết luận</span>
+        </div>
+        <div class="sidebar-footer">PhysiX · Learn by doing</div>
+      </aside>
+      <section class="library-content">
+        <div class="page-heading">
+          <div>
+            <span class="kicker">THƯ VIỆN THÍ NGHIỆM</span>
+            <h1>Hôm nay, bạn muốn tìm hiểu điều gì?</h1>
+            <p>Chọn một thí nghiệm và tự tìm lời giải qua từng phép đo.</p>
+          </div>
+          <span class="collection-count"><b>17</b>thí nghiệm</span>
+        </div>
+        <section class="collection-frame" aria-label="Bộ sưu tập thí nghiệm">
+          <div class="collection-toolbar">
+            <label class="search"
+              ><span data-icon="search"></span
+              ><input
+                aria-label="Tìm thí nghiệm"
+                placeholder="Tìm tên thí nghiệm, chủ đề hoặc mã UC…"
+              /><span class="search-key">Tìm kiếm</span></label
+            ><label class="available-only"
+              ><input type="checkbox" id="available-only" /> Chỉ hiện thí nghiệm
+              sẵn sàng</label
+            >
+          </div>
+          <div class="collection-heading">
+            <div>
+              <span class="count-dot"></span>
+              <h2 id="category-heading">Tất cả thí nghiệm</h2>
+              <span id="visible-count">17</span>
+            </div>
+            <span class="muted">Danh sách thí nghiệm</span>
+          </div>
+          <div class="cards-scroll">
+            <div id="cards" class="cards"></div>
+            <div id="empty-state" hidden>
+              Không tìm thấy thí nghiệm. Hãy thử từ khóa khác.
+            </div>
+          </div>
+          <div class="collection-footer">
+            <span
+              ><span class="status-dot"></span> 01 mô phỏng sẵn sàng · Các thí
+              nghiệm khác đang được chuẩn bị</span
+            ><span>Cuộn trong danh sách để xem thêm <b>↓</b></span>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <main id="guided-screen" class="screen guided-layout" hidden>
+      <div class="lab-heading">
+        <div class="breadcrumb">
+          <button data-go="library">← Thư viện</button><span>/</span
+          ><b>Con lắc đơn</b><span class="badge indigo">Có hướng dẫn</span>
+        </div>
+        <div class="lab-heading-right">
+          <span>g = 9,8 m/s² · Miền góc nhỏ</span
+          ><button class="assistant-button" data-assistant>
+            <span data-icon="spark"></span>Trợ lý thí nghiệm
+          </button>
+        </div>
+      </div>
+      <div class="trial-strip">
+        <div class="trial-label">
+          <span class="kicker">KẾ HOẠCH THỰC HÀNH</span
+          ><b>Lượt đo 1 <span>/ 6</span></b>
+        </div>
+        <div class="trial-track">
+          <span class="trial-circle active">1</span
+          ><span class="trial-circle">2</span>
+          <div class="trial-group">Chiều dài dây</div>
+          <span class="trial-circle">3</span><span class="trial-circle">4</span>
+          <div class="trial-group">Khối lượng</div>
+          <span class="trial-circle">5</span><span class="trial-circle">6</span>
+          <div class="trial-group">Góc ban đầu</div>
+        </div>
+        <span class="progress-caption">Thay đổi một yếu tố mỗi cặp đo</span>
+      </div>
+      <section class="scene-frame" aria-label="Không gian thực hành con lắc">
+        <img
+          src="assets/lab-room.png"
+          alt="Bộ con lắc trên bàn trong phòng thực hành 3D của PhysiX"
+        />
+        <div class="scene-caption">
+          <span class="status-dot"></span><b id="scene-state">Đang đo</b
+          ><span>Chỉ thao tác với đồng hồ trong khi đo</span>
+        </div>
+        <div class="scene-detail">
+          <span>CON LẮC ĐƠN</span
+          ><b>Quan sát chuyển động.<br />Tự tay đo thời gian.</b>
+        </div>
+        <div class="instrument-tray">
+          <span>DỤNG CỤ</span
+          ><button id="ruler-tool">
+            <span data-icon="ruler"></span>Thước đo</button
+          ><button class="selected" id="timer-tool">
+            <span data-icon="timer"></span>Đồng hồ</button
+          ><span class="tray-lock" data-icon="lock"></span>
+        </div>
+        <div id="ruler-note" class="ruler-note" hidden>
+          Chiều dài l được đo từ điểm treo đến tâm quả nặng.<br /><b
+            >l = 0,50 m</b
+          >
+        </div>
+        <button class="open-lab-option" disabled>
+          <span data-icon="lock"></span
+          ><span
+            ><b>Thí nghiệm tự do</b
+            ><small>Hoàn thành Guided để mở khóa</small></span
+          ><span>↗</span>
+        </button>
+      </section>
+      <section class="workbench" aria-label="Bàn thao tác thí nghiệm">
+        <div class="bench-guide">
+          <div class="bench-title">
+            <span class="section-number">01</span>
+            <h2>Hướng dẫn lượt đo</h2>
+            <span class="badge quiet">Bước 4 / 5</span>
+          </div>
+          <div class="guide-line">
+            <span class="guide-check">✓</span><span>Đặt thông số</span
+            ><span>→</span><span>Thả quả nặng</span><span>→</span
+            ><b>Quan sát & dừng</b>
+          </div>
+          <h3>Đếm đủ 10 dao động toàn phần.</h3>
+          <p>
+            Mỗi lần quả nặng qua vị trí cân bằng
+            <strong>từ trái sang phải</strong>, đếm thêm 1. Nhấn <kbd>T</kbd> ở
+            lần trở lại thứ 10.
+          </p>
+          <div class="guide-callout">
+            <span data-icon="info"></span>Lần qua mốc theo chiều ngược lại chỉ
+            là nửa dao động.
+          </div>
+        </div>
+        <div class="bench-controls">
+          <div class="bench-title">
+            <span class="section-number">02</span>
+            <h2>Điều kiện thí nghiệm</h2>
+            <span class="control-lock"
+              ><span data-icon="lock"></span>Đang khóa</span
+            >
+          </div>
+          <div class="control-pair">
+            <label
+              >Chiều dài dây l
+              <div class="input-display">
+                <input
+                  aria-label="Chiều dài dây l"
+                  type="number"
+                  value="0.50"
+                  step="0.01"
+                  min="0.2"
+                  max="1.5"
+                  disabled
+                /><span>m</span>
+              </div>
+              <div class="fake-range"><i style="width: 24%"></i></div>
+              <small>Yêu cầu: 0,50 m <span>✓</span></small></label
+            ><label
+              >Khối lượng m
+              <div class="input-display">
+                <input
+                  aria-label="Khối lượng m"
+                  type="number"
+                  value="100"
+                  min="50"
+                  max="200"
+                  disabled
+                /><span>g</span>
+              </div>
+              <div class="fake-range"><i style="width: 33%"></i></div>
+              <small>Yêu cầu: 100 g <span>✓</span></small></label
+            >
+          </div>
+          <div class="angle-row">
+            <span>Góc thả ban đầu θ₀</span><b>10,0°</b
+            ><span class="angle-note">Đặt bằng cách kéo quả nặng</span>
+          </div>
+          <p class="control-footnote">Thông số giữ nguyên trong lượt đo này.</p>
+        </div>
+        <div class="bench-timer">
+          <div class="bench-title">
+            <span class="section-number">03</span>
+            <h2>Đồng hồ bấm giờ</h2>
+            <kbd>T</kbd>
+          </div>
+          <div class="timer-main">
+            <output aria-label="Số chỉ đồng hồ"
+              >01<span>.</span>20<small>s</small></output
+            ><span
+              ><i class="status-dot"></i><b id="timer-state">Đang đo</b
+              ><small>N = 10 dao động</small></span
+            >
+          </div>
+          <button id="stop-timer" class="stop-button">
+            <span data-icon="timer"></span>Dừng đo <kbd>T</kbd>
+          </button>
+          <p id="timer-hint">Đồng hồ và con lắc cùng dừng khi bạn nhấn T.</p>
+        </div>
+      </section>
+      <footer class="lab-footer">
+        <span>01 lượt hiện tại · 00 lượt đã ghi</span
+        ><span>Chỉ ghi số liệu sau khi xác nhận lượt đo.</span
+        ><button data-go="library">Thoát thí nghiệm ↗</button>
+      </footer>
+    </main>
+
+    <main id="results-screen" class="screen results-layout" hidden>
+      <div class="results-heading">
+        <div>
+          <div class="breadcrumb">
+            <button data-go="library">Thư viện</button><span>/</span
+            ><span>Con lắc đơn</span><span>/</span><b>Kết quả</b>
+          </div>
+          <h1>Từ số liệu đến kết luận<span>.</span></h1>
+          <p>
+            Đối chiếu từng cặp đo để tìm ra điều gì quyết định chu kì con lắc.
+          </p>
+        </div>
+        <div class="results-heading-meta">
+          <span class="badge indigo">Guided · 6 lượt đo đã ghi</span
+          ><span>g = 9,8 m/s² · N = 10 mỗi lượt</span
+          ><button class="outline-button" id="export-button">
+            <span data-icon="download"></span>Xuất PDF
+          </button>
+        </div>
+      </div>
+      <div class="results-columns">
+        <section class="results-main">
+          <div
+            class="result-tabs"
+            role="tablist"
+            aria-label="Nội dung khảo sát"
+          >
+            <button role="tab" data-tab="overview">Tổng quan</button
+            ><button
+              role="tab"
+              data-tab="length"
+              class="active"
+              aria-selected="true"
+            >
+              Chiều dài</button
+            ><button role="tab" data-tab="mass">Khối lượng</button
+            ><button role="tab" data-tab="angle">Góc ban đầu</button
+            ><button role="tab" data-tab="formula">Công thức</button>
+          </div>
+          <div class="result-content">
+            <section id="view-overview" class="result-view" hidden>
+              <div class="investigation-heading">
+                <div>
+                  <span class="kicker">TOÀN BỘ PHÉP ĐO</span>
+                  <h2>Sáu lượt, ba câu hỏi vật lí.</h2>
+                </div>
+                <span class="badge quiet">Các hàng là số liệu đã ghi</span>
+              </div>
+              <div id="overview-table"></div>
+              <div class="overview-bottom">
+                <div class="observation-note">
+                  <h3>Điều kiện mô hình</h3>
+                  <p>
+                    Chiều dài từ điểm treo đến tâm quả nặng. Miền góc nhỏ
+                    1°–10°, không lực cản; g = 9,8 m/s².
+                  </p>
+                </div>
+                <div class="observation-note">
+                  <h3>Cách tính chu kì đo được</h3>
+                  <p>
+                    T = t / N với N = 10. Thời gian t do người học tự bấm đồng
+                    hồ, không phải thời gian tự động.
+                  </p>
+                </div>
+              </div>
+              <p class="source-note">
+                Chọn từng tab để đối chiếu bằng chứng và đưa ra kết luận.
+              </p>
+            </section>
+            <section id="view-length" class="result-view"></section>
+            <section id="view-mass" class="result-view" hidden></section>
+            <section id="view-angle" class="result-view" hidden></section>
+            <section id="view-formula" class="result-view" hidden>
+              <div class="investigation-heading">
+                <div>
+                  <span class="kicker">04 / TỔNG HỢP</span>
+                  <h2>Công thức nào phù hợp với bằng chứng?</h2>
+                  <p>
+                    Nhóm này sử dụng toàn bộ sáu lượt đo, không có cặp đo thứ
+                    tư.
+                  </p>
+                </div>
+                <span class="variable-icon">T</span>
+              </div>
+              <div class="formula-evidence">
+                <span>Chiều dài</span><b>T ∝ √l</b><span>Khối lượng</span
+                ><b>Gần như độc lập</b><span>Góc thả nhỏ</span
+                ><b>T gần bằng nhau</b>
+              </div>
+              <h3 class="answer-title">
+                Chọn công thức chu kì trong mô hình góc nhỏ
+              </h3>
+              <div class="formula-choices">
+                <label
+                  ><input type="radio" name="formula" value="pendulum" /><span
+                    >T = 2π√(l/g)</span
+                  ></label
+                ><label
+                  ><input type="radio" name="formula" value="inverted" /><span
+                    >T = 2π√(g/l)</span
+                  ></label
+                ><label
+                  ><input type="radio" name="formula" value="spring" /><span
+                    >T = 2π√(m/k)</span
+                  ></label
+                >
+              </div>
+              <div class="model-caution">
+                <span data-icon="info"></span>Kết luận chỉ áp dụng trong các giả
+                định đã nêu; sáu lượt đo không chứng minh quy luật đúng ở mọi
+                góc thả.
+              </div>
+            </section>
+          </div>
+          <footer class="result-content-footer">
+            <span id="result-position"
+              >Nội dung 1 / 4 · Ảnh hưởng của chiều dài</span
+            ><button id="next-result">Tiếp: Khối lượng <span>→</span></button>
+          </footer>
+        </section>
+        <aside class="conclusion-sidebar">
+          <div class="sidebar-assessment-top">
+            <span class="kicker">KẾT LUẬN CỦA BẠN</span>
+            <h2>Hoàn thiện bằng chứng.</h2>
+            <p>Trả lời đủ bốn nhóm trước khi nộp.</p>
+          </div>
+          <div class="answer-progress">
+            <b id="answer-count">0 / 4</b><span>nhóm đã trả lời</span>
+            <div class="answer-progress-bar"><i id="answer-bar"></i></div>
+          </div>
+          <div id="conclusion-checklist"></div>
+          <div class="assessment-note">
+            <span data-icon="info"></span>
+            <p>
+              Khi nộp, kết quả đánh giá sẽ kiểm tra từng lượt đo, ba cặp so sánh
+              và cả bốn nhóm kết luận.
+            </p>
+          </div>
+          <button id="submit-results" class="primary-button" disabled>
+            Nộp kết luận <span>→</span>
+          </button>
+          <p class="submit-hint">Hoàn thành các nhóm còn lại để tiếp tục.</p>
+          <div class="locked-open">
+            <span data-icon="lock"></span>
+            <div>
+              <b>Thí nghiệm tự do</b>
+              <p>Mở sau khi Guided đạt yêu cầu.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script src="catalog-data.js"></script>
+    <script src="prototype.js"></script>
+  </body>
+</html>
