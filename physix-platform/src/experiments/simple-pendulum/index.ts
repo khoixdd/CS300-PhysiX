@@ -5,5 +5,6 @@
 
 export * from './pendulumAnalysis';
 export * from './PendulumExperiment';
+export * from './pendulumGuidedSteps';
 export * from './pendulumModel';
 export * from './pendulumSolver';
