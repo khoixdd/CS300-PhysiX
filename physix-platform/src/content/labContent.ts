@@ -1,3 +1,5 @@
+import { LIBRARY_ONLY_EXPERIMENTS } from './plannedExperiments';
+
 /** Stable IDs and English source keys; the visible UI defaults to Vietnamese. */
 export const UI = {
     brand: 'PhysiX',
@@ -31,6 +33,8 @@ export const UI = {
 export const CATALOG = [
     {
         id: 'simple-pendulum',
+        useCaseId: 'UC03.1',
+        introductionAvailable: true,
         title: 'Simple Pendulum',
         category: 'Mechanics',
         grade: 11,
@@ -49,6 +53,8 @@ export const CATALOG = [
     },
     {
         id: 'ohms-law',
+        useCaseId: 'UC03.2',
+        introductionAvailable: true,
         title: 'Ohm’s Law',
         category: 'Electricity',
         grade: 11,
@@ -67,6 +73,8 @@ export const CATALOG = [
     },
     {
         id: 'sound-frequency',
+        useCaseId: 'UC03.8',
+        introductionAvailable: true,
         title: 'Sound Frequency',
         category: 'Waves',
         grade: 11,
@@ -83,6 +91,16 @@ export const CATALOG = [
         ],
         formula: 'f = 1/T',
     },
+    ...LIBRARY_ONLY_EXPERIMENTS,
+] as const;
+export const EXPERIMENT_CATEGORIES = [
+    'All experiments',
+    'Measurement',
+    'Mechanics',
+    'Waves',
+    'Electricity',
+    'Thermodynamics',
+    'Magnetism',
 ] as const;
 export type CatalogExperiment = (typeof CATALOG)[number];
 

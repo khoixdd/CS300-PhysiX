@@ -57,7 +57,7 @@ function LaboratoryApp() {
                             <LanguageSwitcher />
                             <span className="header-grade">
                                 <FlaskConical size={15} />
-                                Grade 11 Physics
+                                Physics laboratory
                             </span>
                             <button
                                 className="icon-button"

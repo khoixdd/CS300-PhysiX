@@ -7,6 +7,46 @@
 | A.1 | 2026-11-15 | One English-first implementation of Library → Introduction → Guided Pendulum → Results, plus bounded Pendulum Open Lab and PDF preview/export. Four conclusion groups share one evidence table. | Draft for Huy's review; physics/units: Bao; traceability: Linh; UX direction: Khoi. No approval is claimed. |
 | A.2 | 2026-11-15 | Owner requested a laboratory-room scene based on the supplied image, Vietnamese as default, and a Vietnamese/English selector. Added a procedural classroom, compact tool panels, an expandable stopwatch, remembered language preference, translated UI and 3D labels, and bilingual search. | Implements the owner's explicit language decision, superseding A.1's English-first visible default. Team review remains pending. |
 | A.3 | 2026-11-15 | Added phase-specific manual stopwatch instructions in Vietnamese and English: start at a left-to-right equilibrium crossing with count 0, count subsequent same-direction returns, and stop at return 10. Displayed a static 0 → 1…9 → 10 guide and the half-cycle warning. Locked parameter inputs collapse to a value summary during motion so the timing guidance stays visible. | Owner requested clearer start/stop guidance; physical timing remains user-operated. |
+| A.4 | 2026-11-15 | Completed library cards for the 17 UC experiment groups, with 14 additional apparatus illustrations, topic filters, bilingual search and explicit availability. Clarified which evaluation logic originates from Bao and which conclusion checks remain a draft. Results uses the returned assessment measurements after submission. | Based on the owner's review feedback; no new experiment solver or approval is claimed. |
+
+### A.4 — Danh mục đủ 17 thí nghiệm và nguồn kết quả đánh giá
+
+Màn Library hiện hiển thị đủ 17 nhóm UC03.1–UC03.17 trong [Use-Case Specification v2.3](../../Project%20Assignments/PA3/03_UseCase_Specs/PhysiX_UseCase_Specs.md), theo thứ tự mã UC. Mỗi thẻ có tên Việt/Anh, chủ đề, mô tả và hình dụng cụ. Có bộ lọc Phép đo / Cơ học / Sóng / Điện học / Nhiệt học / Từ học, tìm kiếm không dấu và tùy chọn chỉ xem thí nghiệm có thể thực hiện. [Ảnh đầy đủ 17 thẻ](ui-build1/catalogue-17-vi.png).
+
+Chỉ Con lắc đơn đang có workspace chạy được. Giới thiệu Ohm và Tần số âm đã có từ bản trước; 14 mục bổ sung chỉ xuất hiện ngoài thư viện với trạng thái “Mô phỏng sắp ra mắt”, không tạo màn thí nghiệm/giới thiệu dùng nhầm mô hình. Không thêm thời lượng, lớp, chương hay số bài cho những mục chưa có metadata được xác minh. Các phân loại chủ đề phục vụ lọc UI, không phải xác nhận ánh xạ SGK. Mâu thuẫn trong UC giữa phạm vi lớp 6–12 và mô tả toàn bộ 17 nhóm là lớp 11 vẫn cần Linh/Bao rà soát.
+
+| UC | Tên trên thư viện |
+| --- | --- |
+| UC03.1 | Con lắc đơn |
+| UC03.2 | Định luật Ohm |
+| UC03.3 | Sai số phép đo |
+| UC03.4 | Tốc độ trung bình và tức thời |
+| UC03.5 | Gia tốc rơi tự do |
+| UC03.6 | Tổng hợp lực |
+| UC03.7 | Động lượng trong va chạm |
+| UC03.8 | Tần số âm |
+| UC03.9 | Tốc độ truyền âm bằng cộng hưởng |
+| UC03.10 | Suất điện động và điện trở trong của pin |
+| UC03.11 | Nhiệt dung riêng của nước |
+| UC03.12 | Nhiệt nóng chảy riêng của nước đá |
+| UC03.13 | Nhiệt hóa hơi riêng của nước |
+| UC03.14 | Định luật Boyle |
+| UC03.15 | Định luật Charles |
+| UC03.16 | Đo cảm ứng từ bằng lực từ |
+| UC03.17 | Cảm ứng điện từ |
+
+**Kết quả đánh giá đã được nối ở mức hàm nội bộ, không phải API backend:**
+
+| Lớp xử lý | Nguồn và trách nhiệm |
+| --- | --- |
+| Đánh giá số liệu của Bao | [pendulumAnalysis.ts](../../physix-platform/src/experiments/simple-pendulum/pendulumAnalysis.ts), có trong commit `199bd39` của `LeBao-06`: tính chu kì đo/tham chiếu, sai lệch từng lượt, tỉ số và sai lệch từng cặp; trả về `GuidedMeasurementAssessment`. |
+| Ghép đánh giá của lần thực hành | [pendulumGuidedSteps.ts](../../physix-platform/src/experiments/simple-pendulum/pendulumGuidedSteps.ts): kiểm tra kế hoạch sáu lượt, gọi `assessGuidedMeasurements` của Bao, chấm bốn nhóm kết luận theo đáp án nháp và tạo `FinalAssessment`. **Đáp án và quy tắc chấm kết luận là phần bổ sung cho prototype, chưa có xác nhận review của Bao.** |
+| Lưu kết quả và điều phối | [useWorksheetStore.ts](../../physix-platform/src/store/useWorksheetStore.ts): nhận `FinalAssessment`, giữ kết quả và điều kiện mở Open Lab. |
+| Hiển thị | [PendulumResults.tsx](../../physix-platform/src/features/worksheet/PendulumResults.tsx): hiển thị kết quả đã trả về, số mục đạt và thông báo hoàn thành/thất bại. Sau khi nộp dùng trực tiếp `assessment.measurements`; trước khi nộp lấy dữ liệu so sánh từ cùng module của Bao. Không có công thức vật lí riêng trong component. |
+
+Kiểm tra danh mục đọc trực tiếp 17 mã `.1 View ... introduction` từ file UC rồi so với từng `data-use-case` trên các thẻ. Vì vậy thiếu/thừa nhóm UC hoặc đổi thứ tự ngoài dự kiến sẽ bị phát hiện. Xem [catalog.spec.ts](../../physix-platform/tests/e2e/catalog.spec.ts).
+
+Kiểm tra A.4: build và lint đạt; 36 kiểm tra scientific/workflow đạt, bộ Ohm TODO vẫn bỏ qua; cả 6 bài kiểm tra trình duyệt đạt (danh mục, ngôn ngữ và luồng con lắc). Đã xem ảnh toàn bộ danh mục; kiểm tra khung laptop 1366 px không có tràn ngang. Đây là kiểm tra kỹ thuật của prototype, không thay thế review của Bao/Linh/Khoi.
 
 ### A.3 — Khi nào bấm T?
 

@@ -2297,3 +2297,54 @@ kbd {
     line-height: 1.7;
     margin-bottom: 13px;
 }
+.catalogue-artwork {
+    position: absolute;
+    inset: 38px 14px 27px;
+    width: calc(100% - 28px);
+    height: calc(100% - 65px);
+}
+.art-open-link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+.experiment-card {
+    display: flex;
+    flex-direction: column;
+}
+.experiment-art {
+    flex-shrink: 0;
+}
+.experiment-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.experiment-card-body h3 {
+    font-size: 18px;
+    line-height: 1.4;
+    min-height: 50px;
+}
+.experiment-card-body > p {
+    flex: 1;
+}
+.card-foot {
+    margin-top: auto;
+    min-height: 36px;
+}
+.card-foot > .planned-experiment-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #94a2b7;
+    font-size: 11px;
+}
+.experiment-card[data-category='Thermodynamics'] .experiment-art {
+    background: radial-gradient(ellipse at center, #fffdfb, #f3eee7);
+}
+.experiment-card[data-category='Magnetism'] .experiment-art {
+    background: radial-gradient(ellipse at center, #fdfcfe, #efedf5);
+}
+.experiment-card[data-category='Measurement'] .experiment-art {
+    background: radial-gradient(ellipse at center, #fcfefd, #eaf2ee);
+}

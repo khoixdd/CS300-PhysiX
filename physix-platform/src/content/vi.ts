@@ -1,5 +1,54 @@
 /** English source copy is the stable key; a missing translation stays readable. */
 export const VI: Readonly<Record<string, string>> = {
+    'Physics laboratory': 'Phòng thí nghiệm vật lí',
+    'Experiment collection': 'Bộ sưu tập thí nghiệm',
+    'Explore the full experiment collection': 'Khám phá toàn bộ danh mục thí nghiệm',
+    'Simulation coming soon': 'Mô phỏng sắp ra mắt',
+    Measurement: 'Phép đo',
+    Thermodynamics: 'Nhiệt học',
+    Magnetism: 'Từ học',
+    'Measurement Uncertainty': 'Sai số phép đo',
+    'Average and Instantaneous Speed': 'Tốc độ trung bình và tức thời',
+    'Free Fall Acceleration': 'Gia tốc rơi tự do',
+    'Resultant of Forces': 'Tổng hợp lực',
+    'Momentum in Collisions': 'Động lượng trong va chạm',
+    'Speed of Sound by Resonance': 'Tốc độ truyền âm bằng cộng hưởng',
+    'Battery EMF and Internal Resistance': 'Suất điện động và điện trở trong của pin',
+    'Specific Heat Capacity of Water': 'Nhiệt dung riêng của nước',
+    'Specific Latent Heat of Fusion of Ice': 'Nhiệt nóng chảy riêng của nước đá',
+    'Specific Latent Heat of Vaporization of Water': 'Nhiệt hóa hơi riêng của nước',
+    'Boyle Law': 'Định luật Boyle',
+    'Charles Law': 'Định luật Charles',
+    'Magnetic Flux Density from Force': 'Đo cảm ứng từ bằng lực từ',
+    'Electromagnetic Induction': 'Cảm ứng điện từ',
+    'Repeat distance and travel-time measurements with a toy car; compare average speed and measurement uncertainty.':
+        'Đo lặp lại quãng đường và thời gian chuyển động của xe đồ chơi; khảo sát tốc độ trung bình và sai số phép đo.',
+    'Use two photogates and the ball diameter to distinguish average speed from approximate instantaneous speed.':
+        'Dùng hai cổng quang điện và đường kính viên bi để phân biệt tốc độ trung bình với tốc độ tức thời gần đúng.',
+    'Release a body from rest, measure its fall time at different heights, and investigate free-fall acceleration.':
+        'Thả vật từ trạng thái nghỉ, đo thời gian rơi ở các độ cao khác nhau và khảo sát gia tốc rơi tự do.',
+    'Explore the resultant of concurrent forces and of two parallel forces acting in the same direction.':
+        'Khảo sát hợp lực của các lực đồng quy và của hai lực song song cùng chiều.',
+    'Measure signed cart velocities before and after a collision, then compare the total momentum.':
+        'Đo vận tốc có xét chiều của xe trước và sau va chạm, rồi so sánh tổng động lượng.',
+    'Find adjacent resonant air-column lengths at a known frequency to estimate the speed of sound.':
+        'Tìm hai chiều dài cột khí cộng hưởng liên tiếp ở tần số đã biết để xác định tốc độ truyền âm.',
+    'Compare old and new cells using terminal voltage–current graphs to estimate EMF and internal resistance.':
+        'Dùng đồ thị hiệu điện thế–dòng điện của pin cũ và pin mới để xác định suất điện động và điện trở trong.',
+    'Heat a measured mass of water electrically and use its temperature change to estimate specific heat capacity.':
+        'Đun một khối lượng nước xác định bằng điện, theo dõi độ tăng nhiệt độ để xác định nhiệt dung riêng.',
+    'Identify the melting interval of ice and estimate the energy required per unit mass for fusion.':
+        'Xác định khoảng thời gian nước đá nóng chảy và năng lượng cần cho mỗi đơn vị khối lượng.',
+    'Measure mass loss during steady boiling and relate it to electrical energy supplied to the water.':
+        'Đo độ giảm khối lượng khi nước sôi ổn định và đối chiếu với điện năng cung cấp.',
+    'Change a fixed gas volume with a piston and investigate pressure–volume dependence at constant temperature.':
+        'Dùng pít-tông thay đổi thể tích của một lượng khí cố định, khảo sát áp suất–thể tích ở nhiệt độ không đổi.',
+    'Compare gas volume in water baths at different temperatures while keeping pressure approximately constant.':
+        'So sánh thể tích khí trong các bể nước có nhiệt độ khác nhau khi áp suất gần như không đổi.',
+    'Measure the force on a current-carrying conductor in a magnetic field to infer magnetic flux density.':
+        'Đo lực tác dụng lên dây dẫn có dòng điện trong từ trường để xác định cảm ứng từ.',
+    'Move a magnet through a coil or switch an electromagnet and observe the direction of the induced current.':
+        'Di chuyển nam châm qua cuộn dây hoặc đóng ngắt nam châm điện, quan sát chiều dòng điện cảm ứng.',
     'Wait for the bob to pass the vertical equilibrium line from left to right. Press T at that crossing and start counting from 0.':
         'Chờ quả nặng đi qua mốc cân bằng (đường thẳng đứng) từ trái sang phải. Nhấn T đúng lúc qua mốc và bắt đầu đếm từ 0.',
     'Count 1 each time the bob returns through equilibrium from left to right. Press T on the 10th return. Do not count the right-to-left crossing.':

@@ -2,8 +2,10 @@ import { ArrowRight, Clock3, FlaskConical, LockKeyhole, Search, Sparkles } from 
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import { CATALOG, UI } from '@/content/labContent';
+import { CATALOG, EXPERIMENT_CATEGORIES, UI } from '@/content/labContent';
 import { useLocale } from '@/content/localize';
+
+import ExperimentArtwork from './ExperimentArtwork';
 
 export default function ExperimentGrid() {
     const { localize, t } = useLocale();
@@ -20,11 +22,11 @@ export default function ExperimentGrid() {
     const visible = CATALOG.filter(
         (experiment) =>
             normalize(
-                `${experiment.title} ${experiment.description} ${experiment.chapter} ${t(experiment.title)} ${t(experiment.description)} ${t(experiment.chapter)}`,
+                `${experiment.title} ${experiment.description} ${experiment.category} ${experiment.useCaseId} ${t(experiment.title)} ${t(experiment.description)} ${t(experiment.category)} ${experiment.introductionAvailable ? t(experiment.chapter) : ''}`,
             ).includes(normalize(query.trim())) &&
             (category === 'All experiments' || experiment.category === category) &&
             (!availableOnly || experiment.available),
-    );
+    ).sort((a, b) => Number(a.useCaseId.split('.')[1]) - Number(b.useCaseId.split('.')[1]));
     return localize(
         <main className="library-page page-container">
             <div className="library-heading">
@@ -44,9 +46,9 @@ export default function ExperimentGrid() {
             </div>
             <div className="library-meta">
                 <span className="grade-pill">
-                    Grade 11 <span>·</span> Physics
+                    Physics <span>·</span> Experiment collection
                 </span>
-                <span>Kết nối tri thức · Curriculum collection</span>
+                <span>Explore the full experiment collection</span>
             </div>
             <section aria-label="Search and filter experiments" className="library-toolbar">
                 <label className="search-field">
@@ -60,7 +62,7 @@ export default function ExperimentGrid() {
                     <kbd>Search</kbd>
                 </label>
                 <div className="library-filters" role="group" aria-label="Experiment category">
-                    {['All experiments', 'Mechanics', 'Electricity', 'Waves'].map((label) => (
+                    {EXPERIMENT_CATEGORIES.map((label) => (
                         <button
                             key={label}
                             className={category === label ? 'filter-chip active' : 'filter-chip'}
@@ -91,19 +93,19 @@ export default function ExperimentGrid() {
                     <article
                         className={`experiment-card ${!experiment.available ? 'planned-card' : ''}`}
                         key={experiment.id}
+                        data-use-case={experiment.useCaseId}
+                        data-category={experiment.category}
                     >
-                        <Link
-                            to={`/experiments/${experiment.id}`}
-                            className={`experiment-art art-${experiment.id}`}
-                            aria-label={`View ${experiment.title} introduction`}
-                        >
+                        <div className={`experiment-art art-${experiment.id}`}>
                             <span
                                 className={`availability ${experiment.available ? 'is-available' : ''}`}
                             >
                                 <i />
                                 {experiment.available ? UI.available : UI.comingSoon}
                             </span>
-                            {experiment.id === 'simple-pendulum' ? (
+                            {!experiment.introductionAvailable ? (
+                                <ExperimentArtwork kind={experiment.artwork} />
+                            ) : experiment.id === 'simple-pendulum' ? (
                                 <div className="pendulum-illustration" aria-hidden="true">
                                     <span className="art-base" />
                                     <span className="art-stand" />
@@ -140,21 +142,47 @@ export default function ExperimentGrid() {
                                     ? 'Observe. Measure. Discover.'
                                     : 'A new investigation is on its way.'}
                             </span>
-                        </Link>
+                            {experiment.introductionAvailable && (
+                                <Link
+                                    className="art-open-link"
+                                    tabIndex={-1}
+                                    to={`/experiments/${experiment.id}`}
+                                    aria-label={`View ${experiment.title} introduction`}
+                                />
+                            )}
+                        </div>
                         <div className="experiment-card-body">
                             <span className="eyebrow">{experiment.category}</span>
                             <h3>
-                                <Link to={`/experiments/${experiment.id}`}>{experiment.title}</Link>
+                                {experiment.introductionAvailable ? (
+                                    <Link to={`/experiments/${experiment.id}`}>
+                                        {experiment.title}
+                                    </Link>
+                                ) : (
+                                    experiment.title
+                                )}
                             </h3>
                             <p>{experiment.description}</p>
                             <div className="card-foot">
-                                <Link className="text-link" to={`/experiments/${experiment.id}`}>
-                                    Explore experiment <ArrowRight size={16} />
-                                </Link>
-                                <span>
-                                    <Clock3 size={14} />
-                                    {experiment.duration}
-                                </span>
+                                {experiment.introductionAvailable ? (
+                                    <Link
+                                        className="text-link"
+                                        to={`/experiments/${experiment.id}`}
+                                    >
+                                        Explore experiment <ArrowRight size={16} />
+                                    </Link>
+                                ) : (
+                                    <span className="planned-experiment-label">
+                                        <LockKeyhole size={13} />
+                                        Simulation coming soon
+                                    </span>
+                                )}
+                                {experiment.duration && (
+                                    <span>
+                                        <Clock3 size={14} />
+                                        {experiment.duration}
+                                    </span>
+                                )}
                             </div>
                         </div>
                     </article>
