@@ -84,8 +84,11 @@ export default function PendulumResults() {
     const [error, setError] = useState('');
     const selected = selection ?? records.map((record) => record.trial);
     const complete = mode === 'guided' && records.length === GUIDED_TRIAL_PLAN.length;
-    const measurements = complete ? assessGuidedMeasurements(records) : null;
     const assessment = mode === 'guided' ? store.assessment : null;
+    // Display the returned domain assessment after submission. Before submission,
+    // the same measurement module supplies comparison data, without UI formulas.
+    const measurements =
+        assessment?.measurements ?? (complete ? assessGuidedMeasurements(records) : null);
     const failed = assessment !== null && !assessment.passed;
     const missing = missingConclusionAnswers(store.answers);
     const choose = (trial: number) =>

@@ -23,7 +23,8 @@ export default function ExperimentIntroduction({ onStart }: { onStart: () => voi
     const unlocked = useWorksheetStore((state) => state.openLabUnlocked);
     const records = useWorksheetStore((state) => state.guidedRecords);
     const assessment = useWorksheetStore((state) => state.assessment);
-    if (!experiment) return localize(<Navigate to="/" replace />);
+    if (!experiment || !experiment.introductionAvailable)
+        return localize(<Navigate to="/" replace />);
     return localize(
         <main className="intro-page page-container">
             <Link className="back-link" to="/">
