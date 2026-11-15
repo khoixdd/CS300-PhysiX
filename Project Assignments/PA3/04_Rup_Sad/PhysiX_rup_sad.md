@@ -2,7 +2,7 @@
 
 # **Software Architecture Document**
 
-# **Version 2.2**
+# **Version 2.4**
 
 # **Revision History**
 
@@ -12,6 +12,11 @@
 | 12/Nov/2026 | 2.0 | Comprehensive architectural overhaul addressing instructor feedback: restructured Logical View using Simon Brown's C4 Model (Context, Container, Component, Code/Class); unified 15+5 curriculum experiments under a standardized modular Experiment Framework; added detailed internal/external interface protocols; designed a dedicated lightweight File System & JSON Data Architecture (explaining why no heavy RDBMS is required) with ERD and JSON schemas; separated and expanded high-detail modular Class Diagrams with complete attributes, methods, and relationships. | Phy6 (Group 04) |
 | 13/Nov/2026 | 2.1 | Architectural refinement aligning strictly with FIT HCMUS lecture slides LN06 (Architectural styles, formal design decision templates, NFR trade-offs), LN07 (UML standard notations, C4 best practices with diagram titles, typed nodes, protocol-annotated arrows, and diagram legends), Team Handbook VI (K1–K9 decisions, 8-question component checklist, 6-trial manual timing workflow), and Use-Case Specs v2.3. Tagged all components and classes with explicit implementation status ([Implemented], [Designed for Build 1], [Future / Deferred]). Added Guided Lab State Machine Diagram. | Phy6 (Group 04) |
 | 14/Nov/2026 | 2.2 | Full defect resolution and cross-document reconciliation: (1) Replaced Section 3 flowchart with standard UML Use-Case Diagram matching Use-Case Specs v2.3; added Teacher vs Student role differentiation and corrected Open Lab unlock criteria to 6 trials + assessment pass; (2) Redrew C4 Level 1 Context Diagram as a clean single system boundary with human actors, External AI, and Email Notification Service (moving CDN/Client OS boxes strictly to Container Level 2); (3) Synchronized Simple Pendulum parameters (l=0.5/1.0/0.8m, m=100/50/200g, angle=10°/5°, g=9.8, no mid-trial error feedback) and Ohm's Law (Conductors X/Y, 5 points, DC 0-12V, dual realistic/ideal meter model); (4) Extended Section 4.5 Data Architecture with Release 2 server JSON store entities (USER_ACCOUNT, SAVED_EXPERIMENT_HISTORY, CONTENT_ERROR_REPORT, PASSWORD_RESET_TOKEN, GUIDED_COMPLETION_RECORD) and added Section 4.4 classes for Account, History, Report, and Export. | TTPhuc, NVLBao, VQLinh |
+| 15/Nov/2026 | 2.3 | Consistency fixes after the Product Owner decisions of 15/Nov/2026: (1) re-baselined all implementation status tags against the `main` branch and added the [Prototype] status and the mapping table in §1.4.1; design elements without code were changed from [Implemented] to [Designed for Build 1]; (2) removed photogate and automatic cycle counting: the period is measured only with the manual stopwatch (UC03.1.2); (3) removed Teacher Demo Mode: teachers use the same interface and use cases as students; (4) Open Lab is unlocked per experiment for the current browser session, guests included; (5) reduced export scope to the PDF lab report (UC08, Release 2); CSV, PNG and .physix moved to proposed future scope; (6) corrected the storage wording against Decision K4, the React/Zustand versions, the reference links, the module numbering of Diagram 3.1, and replaced «precedes» with notes; (7) left Sections 5 and 6 blank for PA3 as required by the template. | Phy6 (Group 04) |
+| 15/Nov/2026 | 2.3.1 | Section 4.5.4: replaced the photogate/automatic cycle-count example with the six-trial plan and the manual Start timer → Stop timer → confirm-row flow; Section 4.4.2: replaced `deleteTrial()` with `discardPendingTrial()` so confirmed Guided rows cannot be deleted; Diagram 3.3 and Section 3.1.3: the AI confirmation step is an «extend» of UC05 that occurs only when the AI proposes a setting change. | Phy6 (Group 04) |
+| 15/Nov/2026 | 2.3.2 | Section 2.2 and Decision K3: stated one primary style (Layered, n-tier, client–server); the repository, publish–subscribe and pipes-and-filters patterns are described as tactics inside layers, and microservices was added as a rejected alternative. Section 4.3.5.7: redrew the Guided state machine without the 5% error gate (Retry, Next trial and Confirm measurements as in UC03.1.2); Sequence Diagram 3: corrected the trial 1 values and removed error display during collection. Section 4.5 renamed as the DB component. Module 5 diagram: experiment groups drawn as rectangles instead of use cases. | Phy6 (Group 04) |
+| 15/Nov/2026 | 2.3.3 | Section 3: aligned three use-case labels with the Use-Case Specification v2.5 and referenced its Section 2.24 for the included and extending use cases. Section 4: fixed Mermaid syntax so that all 18 diagrams render (quoted edge labels, line breaks as <br/>, no semicolons in sequence messages). | Phy6 (Group 04) |
+| 15/Nov/2026 | 2.4 | Data persistence (Section 4.5): Tier 2 limited to the browser session (no guest history); ERD and dictionary extended with SAVED_TRIAL_SNAPSHOT and the relationships WORKSHEET_SESSION–SAVED_EXPERIMENT_HISTORY and TRIAL_RECORD–SAVED_TRIAL_SNAPSHOT; removed studentDisplayName and the cross-session Open Lab unlock; added the History read-back path with an example; moved the .physix format to proposed scope and removed exportToJson(). AI adapter (Sections 2.5, 4.3, 4.4.5): timeout aligned with UC05 (15 s), provider selection marked as pending, one rate limit (20 req/min/IP), added the request/response contract and three AI test scenarios. Ohm's law (Section 3.3.2): fixed X = 20 Ω and Y = 100 Ω, the five source settings, a reference table of displayed readings and the assessment rule. | Phy6 (Group 04) |
 
 # **Table of Contents**
 
@@ -26,6 +31,7 @@
     - [1.2 Scope](#12-scope)
     - [1.3 Architectural Approach (C4 Model \& UML Standards)](#13-architectural-approach-c4-model--uml-standards)
     - [1.4 Definitions, Abbreviations and Status Conventions](#14-definitions-abbreviations-and-status-conventions)
+      - [1.4.1 Implementation Status Baseline (verified 15/Nov/2026)](#141-implementation-status-baseline-verified-15nov2026)
     - [1.5 References and Traceability](#15-references-and-traceability)
   - [2. **Architectural Goals, Styles, and Decisions** {#architectural-goals-and-constraints}](#2-architectural-goals-styles-and-decisions-architectural-goals-and-constraints)
     - [2.1 Architectural Goals](#21-architectural-goals)
@@ -33,7 +39,7 @@
     - [2.3 Formal Architectural Design Decisions (K1–K6) {#23-formal-architectural-design-decisions}](#23-formal-architectural-design-decisions-k1k6-23-formal-architectural-design-decisions)
       - [Decision K1: Pure TypeScript In-Browser Authoritative Physics Solvers](#decision-k1-pure-typescript-in-browser-authoritative-physics-solvers)
       - [Decision K2: In-Memory Repository \& Fixed-Timestep Accumulator Loop](#decision-k2-in-memory-repository--fixed-timestep-accumulator-loop)
-      - [Decision K3: Hybrid Multi-Style System Architecture](#decision-k3-hybrid-multi-style-system-architecture)
+      - [Decision K3: Layered (n-tier) Primary Style with Local Patterns](#decision-k3-layered-n-tier-primary-style-with-local-patterns)
       - [Decision K4: Two-Tier Lightweight Data Architecture (Local Browser Storage \& Server JSON Store)](#decision-k4-two-tier-lightweight-data-architecture-local-browser-storage--server-json-store)
       - [Decision K5: Non-Agentic Contextual AI with Human Confirmation Guard](#decision-k5-non-agentic-contextual-ai-with-human-confirmation-guard)
       - [Decision K6: Unified Modular Experiment Pipeline for "15+5" Reconciliation](#decision-k6-unified-modular-experiment-pipeline-for-155-reconciliation)
@@ -79,7 +85,7 @@
     - [4.4 C4 Level 4: Code \& Detailed Class Diagrams (8-Question Compliance) {#44-c4-level-4-code--detailed-class-diagrams}](#44-c4-level-4-code--detailed-class-diagrams-8-question-compliance-44-c4-level-4-code--detailed-class-diagrams)
       - [4.4.1 Component: Authoritative Simulation Core \& Solvers {#441-component-authoritative-simulation-core--solvers}](#441-component-authoritative-simulation-core--solvers-441-component-authoritative-simulation-core--solvers)
         - [Architectural Role \& Responsibilities](#architectural-role--responsibilities)
-          - [8-Question Architectural Alignment Summary (Handbook Section 5)](#8-question-architectural-alignment-summary-handbook-section-5)
+          - [8-Question Architectural Alignment Summary](#8-question-architectural-alignment-summary)
         - [Detailed Class Specifications](#detailed-class-specifications)
           - [1. `IExperimentDefinition` (Interface)](#1-iexperimentdefinition-interface)
           - [2. `FixedTimestepAccumulator` (Class)](#2-fixedtimestepaccumulator-class)
@@ -89,7 +95,7 @@
           - [6. `NodalCircuitSolver` (Class)](#6-nodalcircuitsolver-class)
       - [4.4.2 Component: Experiment Coordination \& State Engine {#442-component-experiment-coordination--state-engine}](#442-component-experiment-coordination--state-engine-442-component-experiment-coordination--state-engine)
         - [Architectural Role \& Responsibilities](#architectural-role--responsibilities-1)
-          - [8-Question Architectural Alignment Summary (Handbook Section 5)](#8-question-architectural-alignment-summary-handbook-section-5-1)
+          - [8-Question Architectural Alignment Summary](#8-question-architectural-alignment-summary-1)
         - [Detailed Class Specifications](#detailed-class-specifications-1)
           - [1. `ExperimentSessionStore` (Zustand Store)](#1-experimentsessionstore-zustand-store)
           - [2. `GuidedStepStateMachine` (Class)](#2-guidedstepstatemachine-class)
@@ -99,7 +105,7 @@
           - [6. `TrialSnapshot` (Value Object)](#6-trialsnapshot-value-object)
       - [4.4.3 Component: 3D Presentation \& Visual Interaction {#443-component-3d-presentation--visual-interaction}](#443-component-3d-presentation--visual-interaction-443-component-3d-presentation--visual-interaction)
         - [Architectural Role \& Responsibilities](#architectural-role--responsibilities-2)
-          - [8-Question Architectural Alignment Summary (Handbook Section 5)](#8-question-architectural-alignment-summary-handbook-section-5-2)
+          - [8-Question Architectural Alignment Summary](#8-question-architectural-alignment-summary-2)
         - [Detailed Class Specifications](#detailed-class-specifications-2)
           - [1. `LabViewportCanvas` (Component)](#1-labviewportcanvas-component)
           - [2. `PendulumStandMesh` (Class extending `AbstractApparatusMesh`)](#2-pendulumstandmesh-class-extending-abstractapparatusmesh)
@@ -108,12 +114,12 @@
           - [5. `DigitalInstrument3D` (Class extending `AbstractApparatusMesh`)](#5-digitalinstrument3d-class-extending-abstractapparatusmesh)
       - [4.4.4 Component: Curriculum Content \& Catalog Engine {#444-component-curriculum-content--catalog-engine}](#444-component-curriculum-content--catalog-engine-444-component-curriculum-content--catalog-engine)
         - [Architectural Role \& Responsibilities](#architectural-role--responsibilities-3)
-          - [8-Question Architectural Alignment Summary (Handbook Section 5)](#8-question-architectural-alignment-summary-handbook-section-5-3)
+          - [8-Question Architectural Alignment Summary](#8-question-architectural-alignment-summary-3)
         - [Detailed Class Specifications](#detailed-class-specifications-3)
           - [1. `CatalogEngine` (Singleton Service)](#1-catalogengine-singleton-service)
       - [4.4.5 Component: Contextual AI Adapter \& Proxy {#445-component-contextual-ai-adapter--proxy}](#445-component-contextual-ai-adapter--proxy-445-component-contextual-ai-adapter--proxy)
         - [Architectural Role \& Responsibilities](#architectural-role--responsibilities-4)
-          - [8-Question Architectural Alignment Summary (Handbook Section 5)](#8-question-architectural-alignment-summary-handbook-section-5-4)
+          - [8-Question Architectural Alignment Summary](#8-question-architectural-alignment-summary-4)
         - [Detailed Class Specifications](#detailed-class-specifications-4)
           - [1. `AIAssistantClient` (Service)](#1-aiassistantclient-service)
           - [2. `ConfirmationModalController` (Controller)](#2-confirmationmodalcontroller-controller)
@@ -122,23 +128,19 @@
       - [4.4.6 Component: User Accounts, History, Content Error Reporting \& Export Services {#446-component-user-accounts-history-error-reporting--export-services}](#446-component-user-accounts-history-content-error-reporting--export-services-446-component-user-accounts-history-error-reporting--export-services)
         - [Architectural Role \& Responsibilities](#architectural-role--responsibilities-5)
         - [Key Class Specifications](#key-class-specifications)
-    - [4.5 Data Architecture \& Database Design (File System \& JSON Persistence) {#45-data-architecture--database-design-file-system--json-persistence}](#45-data-architecture--database-design-file-system--json-persistence-45-data-architecture--database-design-file-system--json-persistence)
+    - [4.5 Component: Data Persistence — Database Design (ER Model, File System \& JSON Store) {#45-data-architecture--database-design-file-system--json-persistence}](#45-data-architecture--database-design-file-system--json-persistence-45-data-architecture--database-design-file-system--json-persistence)
       - [4.5.1 Storage Rationale: Why a Lightweight File/JSON Architecture?](#451-storage-rationale-why-a-lightweight-filejson-architecture)
       - [4.5.2 Data Categories and File-System Hierarchy](#452-data-categories-and-file-system-hierarchy)
       - [4.5.3 Entity-Relationship \& Data Object Diagram](#453-entity-relationship--data-object-diagram)
         - [Data Entity Dictionary and Relationship Specification](#data-entity-dictionary-and-relationship-specification)
       - [4.5.4 Concrete JSON Schemas and Data Formats](#454-concrete-json-schemas-and-data-formats)
         - [1. Curriculum Experiment Definition Schema (`grade11-oscillations-pendulum.json`)](#1-curriculum-experiment-definition-schema-grade11-oscillations-pendulumjson)
-        - [2. Portable Trial Export File (`.physix` JSON Archive)](#2-portable-trial-export-file-physix-json-archive)
+        - [2. Proposed Future Format: Workspace Archive (`.physix`)](#2-proposed-future-format-workspace-archive-physix)
         - [3. Server User Accounts Store (`data/users.json`)](#3-server-user-accounts-store-datausersjson)
         - [4. Content Error Report Store (`data/error_reports.json`)](#4-content-error-report-store-dataerror_reportsjson)
         - [5. Ephemeral Password Reset Token Store (`data/password_tokens.json`)](#5-ephemeral-password-reset-token-store-datapassword_tokensjson)
   - [5. **Deployment View** {#deployment}](#5-deployment-view-deployment)
-    - [5.1 Physical and Cloud Topology](#51-physical-and-cloud-topology)
-    - [5.2 Runtime Infrastructure and Network Security](#52-runtime-infrastructure-and-network-security)
   - [6. **Implementation View** {#implementation-view}](#6-implementation-view-implementation-view)
-    - [6.1 Repository Package Structure](#61-repository-package-structure)
-    - [6.2 Module Dependency and Architectural Boundaries](#62-module-dependency-and-architectural-boundaries)
 
 ---
 
@@ -159,7 +161,7 @@ Key operational characteristics of PhysiX include:
 - **Open Laboratory (Secondary Lab Mode):** A bounded exploratory environment unlocked following successful guided trials, enabling students to configure supported apparatus freely within physical constraints.
 - **Approved Demonstration Experiments:** The committed executable demonstrations are **Simple Pendulum** (*Con lắc đơn*) and **Ohm’s Law** (*Định luật Ohm*).
 - **Mandatory Level 2 Contextual AI Assistant:** An integrated intelligent pedagogical assistant that observes the selected experiment and active guided step, provides explanations, suggests corrective actions, and requires explicit user confirmation before applying adjustments. The laboratory maintains 100% deterministic functionality when the AI service is disconnected.
-- **Architectural Footprint:** The application is engineered as a zero-installation, zero-server-database, privacy-first single-page application. High-overhead relational database management systems (RDBMS) are deliberately eliminated in favor of a clean, robust, and portable **File-based and JSON Persistence Architecture**.
+- **Architectural Footprint:** The application is engineered as a zero-installation, privacy-first single-page application. Release 1 keeps all laboratory data in the browser and uses no server-side storage; Release 2 adds a lightweight server-side JSON file store for accounts, experiment history and content error reports (Decision K4). No relational database management system (RDBMS) is used in either release.
 
 ### 1.3 Architectural Approach (C4 Model & UML Standards)
 
@@ -174,7 +176,7 @@ All diagrams throughout this document adhere strictly to the notation good pract
 - **Structured Node Labels:** `[Name] \n [Type: Technology] \n [Short Description]`.
 - **One-Directional Protocol-Annotated Arrows:** Indicating the exact communication mechanism and direction of data flow (e.g., `[In-Memory / Direct Call]`, `[Zustand Selector]`, `[WebGL 2.0 / GPU]`, `[HTTPS / TLS 1.3 JSON]`).
 - **Diagram Legends:** Explicit visual keys explaining shape, color, and line semantics.
-- **Explicit Status Tags:** Every component, container, and class is marked with its implementation status: `[Implemented]`, `[Designed for Build 1]`, or `[Future / Deferred]`.
+- **Explicit Status Tags:** Every component, container, and class is marked with its implementation status: `[Implemented]`, `[Prototype]`, `[Designed for Build 1]`, or `[Future / Deferred]` (see §1.4.1).
 
 ### 1.4 Definitions, Abbreviations and Status Conventions
 
@@ -190,19 +192,34 @@ All diagrams throughout this document adhere strictly to the notation good pract
 | **R3F / Drei** | React Three Fiber (React reconciler for Three.js) and Drei (helper library). |
 | **Fixed Timestep ($dt$)** | Numerical physics integration step fixed at $1/120\text{ s}$ ($8.33\text{ ms}$) or $1\text{ ms}$ independent of display refresh rate. |
 | **SI Units** | International System of Units (meters, kilograms, seconds, amperes, volts, ohms, radians). |
-| **`[Implemented]`** | Fully coded and unit-tested in the repository for Build 1. |
+| **`[Implemented]`** | Code exists on the `main` branch and is covered by automated tests in `physix-platform/tests/scientific` (re-verified on 15/Nov/2026: 26 tests passing). Design names may differ from code identifiers; see §1.4.1. |
+| **`[Prototype]`** | Code exists on the `main` branch and runs in the browser, but has no automated test yet. |
 | **`[Designed for Build 1]`** | Architecturally specified and scheduled for integration during Build 1 / Sprint 3. |
 | **`[Future / Deferred]`** | Formally planned for future releases (Sprint 4+ / PA4). |
+
+#### 1.4.1 Implementation Status Baseline (verified 15/Nov/2026)
+
+This table is the reference for every status tag in this document. Sections 4.3 and 4.4 describe the target structure; where code already exists, it may use a different identifier from the design name.
+
+| Design element in this SAD | Code on `main` | Evidence | Status |
+| :--- | :--- | :--- | :--- |
+| `PendulumExperimentModel` (domain model, run lifecycle, stopwatch) | `PendulumSimulation` in `src/experiments/simple-pendulum/PendulumExperiment.ts` (`setParameters`, `arm`, `setDragAngle`, `release`, `advance`, `startTimer`, `stopTimer`, `resetTrial`) | `tests/scientific/pendulumOde.test.ts`, group "run lifecycle (UC03.1.2)" | `[Implemented]` |
+| `RungeKutta4Solver` | `rk4Step` in `src/simulation-core/solvers/ode/rk4Solver.ts`; `stepPendulum` in `src/experiments/simple-pendulum/pendulumSolver.ts` | groups "simulated period" and "integrator quality" | `[Implemented]` |
+| `FixedTimestepRunner`, `StateInterpolator` | `FixedTimestepAccumulator` in `src/simulation-core/loop/FixedTimestepAccumulator.ts`; `lerp` in `src/simulation-core/loop/StateInterpolator.ts` | group "frame loop"; frame-rate independence test | `[Implemented]` |
+| `ParameterBoundsValidator` | `checkBound`, `validateAgainstBounds` in `src/simulation-core/validation/parameterBounds.ts` | group "input validation" | `[Implemented]` |
+| Guided measurement assessment (part of the `WorksheetStore` design) | `evaluateTrial`, `evaluatePair`, `assessGuidedMeasurements` in `src/experiments/simple-pendulum/pendulumAnalysis.ts`; `GUIDED_TRIAL_PLAN` in `pendulumModel.ts` | group "Guided measurement assessment (UC03.1.4)" | `[Implemented]` |
+| 3D viewport, orbit camera, pendulum apparatus mesh, bob drag, parameter sliders, pause | `src/features/pendulum-workspace/PendulumWorkspace.tsx` (React Three Fiber `Canvas`, Drei `OrbitControls`) | manual run only; no automated test | `[Prototype]` |
+| All other components and classes in Sections 4.3–4.4 (catalog, session store, guided step machine, command dispatcher, trial table, graph, AI adapter, storage, export, accounts) | not on `main` (empty scaffold files or absent) | — | `[Designed for Build 1]` or `[Future / Deferred]` |
+
+The Ohm's Law test file contains only a `describe.todo` placeholder (planned for Sprint 4) and is not counted as a passing test. A Guided Pendulum user interface (library, step list, trial table, results and PDF preview) exists on the branch `Huy/ui-guided-pendulum` and is under review; it is not counted as implemented until it is merged into `main`.
 
 ### 1.5 References and Traceability
 
 - Faculty of Information Technology - HCMUS, *LN06: Software Architecture*, CS300 Software Engineering, 2026.
 - Faculty of Information Technology - HCMUS, *LN07: UML and C4 Introduction*, CS300 Software Engineering, 2026.
-- [PhysiX PA3 Sổ tay nhóm VI (Internal Engineering Handbook & Baseline Decisions)](file:///C:/Users/Tran%20Thien%20Phuc/orca/workspaces/CS300-PhysiX/main/Project%20Assignments/PA3/PhysiX_PA3_So_Tay_Nhom_VI.md)
-- [PhysiX Vision Document, Version 2.1](file:///C:/Users/Tran%20Thien%20Phuc/orca/workspaces/CS300-PhysiX/main/Project%20Assignments/PA3/02_Vision/PhysiX_Vision.md)
-- [PhysiX Use-Case Specification, Version 2.3](file:///C:/Users/Tran%20Thien%20Phuc/orca/workspaces/CS300-PhysiX/main/Project%20Assignments/PA3/03_UseCase_Specs/PhysiX_UseCase_Specs.md)
-- [PhysiX Software Development Plan, Version 2.0](file:///C:/Users/Tran%20Thien%20Phuc/orca/workspaces/CS300-PhysiX/main/Project%20Assignments/PA3/01_Project_Plan/PhysiX_Project_Plan.md)
-- [PhysiX Contributor Rules & Baseline (AGENTS.md)](file:///C:/Users/Tran%20Thien%20Phuc/orca/workspaces/CS300-PhysiX/main/AGENTS.md)
+- [PhysiX Vision Document, Version 2.3](../02_Vision/PhysiX_Vision.md)
+- [PhysiX Use-Case Specification, Version 2.4](../03_UseCase_Specs/PhysiX_UseCase_Specs.md)
+- [PhysiX Software Development Plan, Version 2.1](../01_Project_Plan/PhysiX_Project_Plan.md)
 - Simon Brown, *Software Architecture for Developers* & C4 Model Guide ([C4Model.com](https://c4model.com/)).
 
 ---
@@ -217,21 +234,21 @@ All diagrams throughout this document adhere strictly to the notation good pract
 4. **Resilient & Recoverable Interaction:** Every user interaction (slider movement, apparatus drag, cable connection) is modeled as a typed command that must pass through an authoritative validation pipeline. Invalid actions (e.g., negative length, short circuits) are rejected with constructive feedback, preserving the last known valid state.
 5. **Data Preservation Invariant:** Resetting a current trial run (`Reset Current Trial`) restores the initial apparatus setup but strictly preserves all previously confirmed and recorded trial snapshots.
 6. **Graceful Degradation & Network Independence:** If network connectivity drops or the external AI service encounters outages, the laboratory remains fully functional using built-in deterministic step guides and local validation.
-7. **Zero-Database Lightweight Architecture:** Eliminates the security hazards, operational overhead, and maintenance costs of cloud RDBMS. All student trial records, worksheet states, and curriculum content are managed via structured local JSON files, Web Storage, and client-side downloads.
+7. **Lightweight Data Architecture without an RDBMS:** Avoids the operational overhead and maintenance cost of a relational database. In Release 1, trial records and session state stay in the browser; in Release 2, a minimal server-side JSON file store holds accounts, experiment history and content error reports (Decision K4). Curriculum content is shipped as versioned JSON files.
 
 ### 2.2 Architectural Style Classification (LN06 Alignment) {#22-architectural-style-classification}
 
-In accordance with FIT HCMUS software architecture foundations (*LN06 - Software Architecture*, slides 28–56), an architectural style defines a family of systems in terms of a pattern of structural organization—specifically a vocabulary of computational components, communication connectors, and topological constraints. Rather than relying on a single monolithic paradigm, PhysiX synthesizes a cohesive **Hybrid Architectural Style** composed of four established patterns and an explicit non-agentic AI boundary:
+In accordance with FIT HCMUS software architecture foundations (*LN06 - Software Architecture*, slides 28–56), an architectural style defines a family of systems in terms of a pattern of structural organization—specifically a vocabulary of computational components, communication connectors, and topological constraints. PhysiX follows **one primary style: a Layered (n-tier) architecture**, deployed as a client–server system. The browser application is organized in four strict layers (Presentation, Application Coordination, Domain/Physics Core, and Data/Content), and each layer depends only on the layer below it. A thin server tier hosts the AI proxy and, in Release 2, the account and history JSON store. Inside individual layers, well-known patterns are used as local tactics rather than as additional architecture styles: an in-memory repository with publish–subscribe notifications in the Coordination layer, a pipes-and-filters validation chain at the entry of the Domain layer, and a non-agentic request–response connector to the AI proxy. The diagram below shows the layers and where each pattern is used:
 
 ```mermaid
 flowchart TD
-    subgraph PresentationTier["1. Presentation Tier (React 18 & Three.js / R3F)"]
-        UIElements["2D Dashboard, Sliders, Tables, Graphs, AI Drawer\n[Component: React / Tailwind CSS]"]
-        WebGLScene["3D Interactive Workbench, Meshes, Cameras, Lighting\n[Component: R3F / Three.js / WebGL 2.0]"]
+    subgraph PresentationTier["1. Presentation Tier (React 19 & Three.js / R3F)"]
+        UIElements["2D Dashboard, Sliders, Tables, Graphs, AI Drawer<br/>[Component: React / Tailwind CSS]"]
+        WebGLScene["3D Interactive Workbench, Meshes, Cameras, Lighting<br/>[Component: R3F / Three.js / WebGL 2.0]"]
     end
 
     subgraph CoordinationTier["2. Coordination & Repository Tier (Zustand Stores)"]
-        StateRepo["fa:fa-database Central In-Memory State Repository\n(useSimulationStore, useWorksheetStore, useLabModeStore)\n[Style: In-Memory Repository & Selective Broadcasting]"]
+        StateRepo["fa:fa-database Central In-Memory State Repository<br/>(useSimulationStore, useWorksheetStore, useLabModeStore)<br/>[Style: In-Memory Repository & Selective Broadcasting]"]
     end
 
     subgraph ValidationTier["3. Parameter Validation Pipeline (Pipes-and-Filters)"]
@@ -247,7 +264,7 @@ flowchart TD
     end
 
     subgraph ExternalAITier["5. Contextual AI Boundary (Non-Agentic Assistant)"]
-        AIProxy["Stateless AI Proxy & Human Confirmation Guard\n[Style: Client-Server / Non-Agentic Prompt-Response]"]
+        AIProxy["Stateless AI Proxy & Human Confirmation Guard<br/>[Style: Client-Server / Non-Agentic Prompt-Response]"]
     end
 
     UIElements -->|Dispatches Command| ValidationTier
@@ -272,21 +289,21 @@ flowchart TD
     class AIProxy ai;
 ```
 
-1. **Layered Architecture (LN06 slides 30–33):**
+1. **Primary style — Layered (n-tier) Architecture (LN06 slides 30–33):**
    - The system is organized into four hierarchical layers with strict downward-only dependencies:
      $$\text{Presentation Layer} \longrightarrow \text{Coordination Layer} \longrightarrow \text{Domain Solver Layer} \longrightarrow \text{Data / Content Layer}$$
    - **Constraint:** Low-level calculation modules in `src/simulation-core/` never import or reference higher-level UI, React, Three.js, or Zustand components. This ensures complete unit-testability of the physics engine in isolated headless environments (`vitest`).
-2. **In-Memory Repository Style (LN06 slides 34–37):**
+2. **Pattern inside the Coordination layer — In-Memory Repository (LN06 slides 34–37):**
    - The simulation state vector $\mathbf{y}(t) = [\theta(t), \omega(t)]$ and active session data reside in a central in-memory repository (`useSimulationStore`).
    - The 3D scene meshes, digital chronometer readouts, data tables, and graph canvases operate as passive data accessors/observers of this repository. They do not compute independent physics trajectories, preventing visual desynchronization.
-3. **Event-Driven & Selective Broadcasting Connectors (LN06 slides 46–48):**
+3. **Pattern inside the Coordination layer — Publish–Subscribe (Selective Broadcasting) Connectors (LN06 slides 46–48):**
    - Zustand selector hooks (`useSimulationStore(s => s.parameter)`) serve as reactive event connectors.
    - When the numerical solver writes a new state, only components subscribed to changed slices are notified, preventing unnecessary React re-renders during 120Hz physics stepping.
-4. **Pipes and Filters Style (LN06 slides 41–44):**
+4. **Pattern at the entry of the Domain layer — Pipes and Filters (LN06 slides 41–44):**
    - Every physical parameter alteration undergoes a sequential data transformation pipeline:
      $$\text{Raw Input} \longrightarrow \text{[Sanitize Filter]} \longrightarrow \text{[Bounds Filter]} \longrightarrow \text{[Constraint Filter]} \longrightarrow \text{[Step Gating Filter]} \longrightarrow \text{Committed Value}$$
    - If any filter rejects the data, execution terminates immediately, generating a typed diagnostic issue without mutating state.
-5. **Non-Agentic vs. Agentic AI Classification (LN06 slides 49–56):**
+5. **Connector to the server tier — Non-Agentic AI Request–Response (LN06 slides 49–56):**
    - PhysiX explicitly adopts a **Non-Agentic Contextual Assistant Architecture**.
    - Unlike an autonomous multi-agent system that executes tool loops or directly mutates application state, the PhysiX AI assistant operates strictly via a prompt-response advisory model.
    - Any physical parameter adjustment proposed by the AI is wrapped in a `SuggestedAction` that requires mandatory human student confirmation before being fed into the standard validation pipeline. The AI cannot bypass validation or override deterministic physics calculations.
@@ -315,27 +332,28 @@ In alignment with the IEEE/RUP architectural design decision template taught in 
   2. *Web Worker Multi-Threading:* Deferred for Build 1 because postMessage serialization overhead ($0.5\text{–}2\text{ ms}$) exceeds the compute time of simple educational ODEs.
 - **Implications / Trade-offs:** Leftover accumulator time requires state interpolation ($\alpha$) between `previousState` and `currentState` to avoid visual stuttering on high-refresh displays.
 
-#### Decision K3: Hybrid Multi-Style System Architecture
+#### Decision K3: Layered (n-tier) Primary Style with Local Patterns
 - **Issue:** How to structure the frontend codebase to support complex 3D interactions, reactive UI controls, data tables, and AI guidance without architectural decay?
-- **Decision:** Adopt a hybrid style: Layered Architecture for structural dependency control + In-Memory Repository for simulation state + Event-Driven Selective Broadcasting (Zustand) for view reactivity + Pipes-and-Filters for parameter validation.
-- **Assumptions:** Development team has strong familiarity with React 18 component models and TypeScript typing.
+- **Decision:** Adopt a Layered (n-tier) architecture as the single primary style: Presentation → Application Coordination → Domain/Physics Core → Data/Content in the browser, plus a thin server tier for the AI proxy (and the Release 2 JSON store). Within layers, use an in-memory repository with publish–subscribe notifications (Zustand) for simulation state and a pipes-and-filters chain for parameter validation.
+- **Assumptions:** Development team has strong familiarity with React 19 component models and TypeScript typing.
 - **Rationale:** Maximizes separation of concerns; keeps the physics core 100% testable without a headless DOM or WebGL context.
 - **Alternatives Considered:**
   1. *Pure Model-View-Controller (MVC):* Insufficient for high-frequency 3D WebGL rendering loops.
   2. *Monolithic React State (Context API):* Triggers massive re-render cascades across the entire component tree during 120Hz physics stepping.
+  3. *Microservices:* Rejected; one small team, one client application and a stateless AI proxy do not justify independently deployed services.
 - **Implications / Trade-offs:** Developers must adhere strictly to import boundaries; UI components must use Zustand selectors rather than subscribing to the full simulation store.
 
 #### Decision K4: Two-Tier Lightweight Data Architecture (Local Browser Storage & Server JSON Store)
 - **Issue:** How to persist student trial measurements, experiment progress, user accounts, and content defect reports securely, cheaply, and robustly without introducing bloated cloud database overhead?
 - **Decision:** Adopt a lightweight two-tier storage model:
-  1. *Client-Side Local Storage & File System (Phase 1 / MVP):* Zero-cloud-database architecture for all core simulation and laboratory workflows. Guest users can run all experiments, record trials in browser Web Storage (IndexedDB/LocalStorage), and export portable `.physix` JSON workspace files, CSV data, and PDF reports.
+  1. *Client-Side Session State (Release 1 / MVP):* No server-side storage for laboratory workflows. Guest users can run all experiments; confirmed trial snapshots and the per-experiment Open Lab unlock are held in client-side state for the current browser session. Whether records also survive a page reload (Web Storage) is `[NEEDS-VERIFICATION]` (data design owner: Section 4.5).
   2. *Server-Side Lightweight JSON File Store (Release 2 / Platform Services):* For registered user accounts, 30-minute password reset tokens, cloud experiment history synchronization, and content error reporting (`R-2026-xxxx`), PhysiX utilizes a minimal serverless backend persisting to flat, structured JSON files (as recommended by the course instructor/TA: small application footprint, no need for heavy enterprise RDBMS like PostgreSQL/MySQL).
-- **Assumptions:** MVP experiments run 100% offline once loaded; Release 2 features require network access for account authentication, history sync, and email notifications.
+- **Assumptions:** once loaded, Guided and Open Lab workflows need no network access except for the AI assistant (offline behaviour to be verified during PA4 testing); Release 2 features require network access for account authentication, history sync, and email notifications.
 - **Rationale:** A full experiment session generates only $15\text{–}50\text{ KB}$ of data; commercial cloud RDBMS introduces hosting costs, security liabilities, connection pool starvation, and compliance complexities under Vietnamese Decree 13/2023/ND-CP on Personal Data Protection. Local storage provides instantaneous read/writes and 100% offline reliability for schools, while atomic server JSON file persistence satisfies registered account and error reporting needs with zero operational overhead.
 - **Alternatives Considered:**
   1. *Commercial Cloud RDBMS (PostgreSQL / MySQL / Supabase):* Rejected due to high infrastructure cost, connection overhead in low-bandwidth school networks, and administrative maintenance complexity.
   2. *SQLite in Browser (Wasm-SQLite):* Rejected as unnecessary overhead for storing simple key-value trial snapshot arrays.
-- **Implications / Trade-offs:** Server JSON file storage utilizes atomic file write locks (`fs.writeFile` to temp file followed by atomic `fs.rename`) on the Node.js backend; Guest users must export `.physix` JSON files to transfer data between distinct physical machines.
+- **Implications / Trade-offs:** Server JSON file storage utilizes atomic file write locks (`fs.writeFile` to temp file followed by atomic `fs.rename`) on the Node.js backend; guest data is not transferred between machines in Release 1. PDF report export (UC08) is planned for Release 2; CSV, PNG and `.physix` exports are proposed future scope.
 
 #### Decision K5: Non-Agentic Contextual AI with Human Confirmation Guard
 - **Issue:** How to incorporate mandatory Level 2 AI assistance without risking hallucinated physics values or accidental corruption of experimental workflows?
@@ -365,12 +383,12 @@ In system architecture design, satisfying one quality attribute often requires a
 | **Physics Accuracy ($\le 1\%$ error)** | **CPU Budget / Frame Rate ($60\text{ FPS}$)** | High-order numerical solvers (RK4) require multiple derivative evaluations per step, competing with WebGL rendering for the single JavaScript thread. | Fixed $dt = 1/120\text{ s}$ with accumulator clamping (max $250$ sub-steps) prevents CPU starvation while maintaining $<0.1\%$ error for small-angle oscillations. |
 | **Portability (Zero-Install)** | **Raw Numerical Performance** | Running in standard web browsers limits execution to JavaScript/WebGL, foregoing native C++ SIMD optimizations. | Pure TypeScript algorithms are heavily optimized with flat TypedArrays and zero memory allocations inside the hot integration loop. |
 | **Real-Time Responsiveness ($<100\text{ ms}$)** | **Scientific Determinism** | Display refresh rates vary ($60\text{–}144\text{ Hz}$). Stepping physics per frame creates non-deterministic results across devices. | Physics steps at a fixed 120Hz; leftover time is smoothed via state interpolation ($\alpha$) on the GPU render thread. |
-| **Student Privacy & Offline Capability** | **Cloud Synchronization** | Cloud databases enable seamless cross-device syncing but expose student data to privacy regulations and network failure in schools. | Zero-cloud-database architecture prioritizes local privacy and 100% offline survivability, using portable `.physix` JSON files for export. |
+| **Student Privacy & Offline Capability** | **Cloud Synchronization** | Cloud databases enable seamless cross-device syncing but expose student data to privacy regulations and network failure in schools. | Release 1 keeps laboratory data in the browser session with no server storage; Release 2 stores only account-related data in a minimal server JSON store (Decision K4). |
 | **AI Pedagogical Interactivity** | **Scientific & Educational Integrity** | Generative AI models can hallucinate physical constants or take over student problem-solving steps. | Non-agentic architecture with strict server sanitization and mandatory human confirmation guard prevents unverified state mutation. |
 
 ### 2.5 Technical Constraints and Implementation Baselines {#25-technical-constraints-and-decisions}
 
-- **Client Technology Stack:** Modern Single-Page Application (SPA) built with React 18, TypeScript 5.x, Vite, React Three Fiber (R3F), Three.js, and Zustand for state orchestration.
+- **Client Technology Stack:** Modern Single-Page Application (SPA) built with React 19, TypeScript 5.x, Vite, React Three Fiber (R3F), Three.js, and Zustand for state orchestration.
 - **Rendering & Hardware:** Hardware-accelerated WebGL 2.0 targeting modern desktop/laptop browsers (Google Chrome 120+, Mozilla Firefox 120+, Microsoft Edge 120+, Apple Safari 17+). Mobile viewports are out of scope for the desktop lab MVP.
 - **Server-Side AI Proxy:** A lightweight, stateless serverless proxy (Node.js) is deployed solely to hold external AI provider API keys (Google Gemini / OpenAI), sanitize client prompts, rate-limit requests, and strip potential personally identifiable information (PII). No student data is stored on this server.
 - **Physics Engine Isolation:** Rapier physics is optional and isolated strictly to complex rigid-body collisions or cable sag visuals. Authoritative numerical measurements for educational experiments (e.g., pendulum period $T$, circuit current $I$) are calculated directly by dedicated analytical and Runge-Kutta 4th-order ODE solvers.
@@ -378,8 +396,8 @@ In system architecture design, satisfying one quality attribute often requires a
   - *Physics Accuracy:* $\le 1.0\%$ error against theoretical equations across defined small-angle domains ($1^\circ - 10^\circ$).
   - *Rendering Performance:* Stable $60\text{ FPS}$ on baseline school hardware (Intel Core i3 8th Gen, 8GB RAM, integrated GPU).
   - *Input Responsiveness:* Interaction latency $\le 100\text{ ms}$ from gesture to visual response.
-  - *AI Reliability:* Server-side timeout ($5\text{ s}$), client fallback to static pedagogical hints, confirmation modal.
-  - *Privacy Compliance:* Zero cloud database; local storage of student trial data; zero PII sent to AI provider; full compliance with Vietnamese Decree 13/2023/ND-CP on Personal Data Protection.
+  - *AI Reliability:* Server-side timeout ($15\text{ s}$, matching UC05), client fallback to the built-in step instructions, confirmation before any suggested change.
+  - *Privacy Compliance:* no server-side storage in Release 1 and a minimal server JSON store for accounts in Release 2 (K4); zero PII sent to AI provider; full compliance with Vietnamese Decree 13/2023/ND-CP on Personal Data Protection.
 
 ---
 
@@ -395,10 +413,7 @@ The system defines two human user roles (specializing an abstract `User`) and tw
 
 - **`User` (Abstract Actor / Generalization):** Represents any human user interacting with the unified laboratory workbench. Both Students and Teachers share the identical primary experiment workspace.
   - **`Student` (Specialization / Learner):** Primary user who performs step-by-step guided physics experiments, records manual instrument measurements into structured data tables, observes dynamic graph plotting, answers hypothesis and conclusion checks, explores virtual apparatus in Open Lab once earned, and queries the AI assistant for contextual hints.
-  - **`Physics Teacher` (Specialization / Educator):** In addition to inheriting all Student capabilities, the Teacher role possesses dedicated **Classroom Demonstration Capabilities**:
-    - *Projector Presentation View:* High-contrast visual theme with enlarged digital instrument typography and scalable 3D canvas optimized for classroom projection screens.
-    - *Demonstration Parameter Presets:* Fast-loading pedagogical configurations (e.g. instantly demonstrating the $\sqrt{l}$ effect comparing $l = 0.50\text{ m}$ against $l = 1.00\text{ m}$) without requiring live manual slider adjustment during lectures.
-    - *Free-Run Demonstration Mode:* Ability to bypass student-guided step checkpoints for live lecture demonstrations (e.g., intentionally showing an electrical short-circuit breaker trip or high-amplitude pendulum damping).
+  - **`Physics Teacher` (Specialization / Educator):** Inherits all Student capabilities and uses exactly the same interface. There is no separate teacher portal and no teacher-only mode (Vision §3.2). A typical use is a classroom demonstration on a computer connected to a projector, following the same Guided steps as students.
 - **`External AI Service` (Supporting System Actor):** External large language model API (Google Gemini / OpenAI) providing contextual conceptual explanations and troubleshooting suggestions. It operates as an advisory service and is strictly prohibited from altering authoritative simulation physics.
 - **`Email Notification Service` (Supporting System Actor):** External transactional email delivery system (SMTP / SendGrid API) responsible for dispatching single-use password reset tokens (valid for 30 minutes) and transmitting official resolution feedback for content error reports within 7 working days.
 
@@ -412,7 +427,7 @@ The high-level diagram captures the interactions between system actors and the 5
 - **Module 1 (User Accounts & History):** Session synchronization, authentication, password recovery, and past trial exploration (`UC01.1`, `UC01.2`, `UC07`).
 - **Module 2 (Experiment Library & Catalog):** Grade/topic catalog navigation, apparatus preview, and contextual Level 2 AI guidance (`UC02`, `UC03.x.1`, `UC05`).
 - **Module 3 (Virtual Laboratory & Simulation):** Core 3D laboratory bench, parameter controls, instrument measurement, and data tables (`UC03.1`, `UC03.2`).
-- **Module 4 (Results Export & Quality Feedback):** Academic worksheet generation (PDF, JSON, CSV/PNG) and formal content defect reporting (`UC08`, `UC09`).
+- **Module 4 (Results Export & Quality Feedback):** PDF lab report export and formal content defect reporting (`UC08`, `UC09`; Release 2).
 - **Module 5 (Unified GDPT 2018 Experiment Framework):** Standardized 4-facet execution pipeline across 17 secondary school experiments.
 
 ```plantuml
@@ -436,32 +451,34 @@ actor "External AI Service" as AI <<System>>
 actor "Email Notification Service" as Email <<System>>
 
 rectangle "PhysiX Virtual Laboratory - System Boundary" {
-  package "Module 1: User Accounts & History" as ModAccount {
+  package "Module 1: User Accounts & History (Release 2)" as ModAccount {
     usecase "UC01 / UC07\nManage User Accounts\n& Experiment History" as UC_Mod1
   }
-  package "Module 2: Experiment Library & Catalog" as ModCatalog {
-    usecase "UC02\nBrowse & Search\nExperiment Catalog" as UC_Mod2
+  package "Module 2: Experiment Library & Contextual AI" as ModCatalog {
+    usecase "UC02 / UC03.x.1\nBrowse Catalog &\nView Introduction" as UC_Mod2
+    usecase "UC05\nAsk the AI\nlab assistant" as UC_Mod2AI
   }
   package "Module 3: Virtual Laboratory & Simulation" as ModLab {
-    usecase "UC03\nConduct Virtual Experiment\n(Guided & Open Lab)" as UC_Mod3
+    usecase "UC03.1 / UC03.2\nPendulum & Ohm's Law\n(Guided, Open Lab, Results)" as UC_Mod3
   }
-  package "Module 4: Contextual AI Assistance" as ModAI {
-    usecase "UC05\nRequest Contextual AI\nGuidance & Explanation" as UC_Mod4
+  package "Module 4: Export & Quality Feedback (Release 2)" as ModExport {
+    usecase "UC08 / UC09\nExport PDF Report &\nReport Content Error" as UC_Mod4
   }
-  package "Module 5: Export & Quality Feedback" as ModExport {
-    usecase "UC08 / UC09\nExport Lab Results &\nReport Content Issues" as UC_Mod5
+  package "Module 5: Unified GDPT 2018 Experiment Framework" as ModFramework {
+    usecase "UC03.3 – UC03.17\nOther curriculum experiments\n(same four facets)" as UC_Mod5
   }
 }
 
 User -- UC_Mod1
 User -- UC_Mod2
+User -- UC_Mod2AI
 User -- UC_Mod3
 User -- UC_Mod4
 User -- UC_Mod5
 
-UC_Mod4 -- AI
+UC_Mod2AI -- AI
 UC_Mod1 -- Email
-UC_Mod5 -- Email
+UC_Mod4 -- Email
 @enduml
 ```
 
@@ -495,7 +512,7 @@ rectangle "PhysiX - Module 1: User Accounts & History Management" {
   usecase "Request password reset token\n(30-minute validity via email)" as PwdReset
   usecase "Sign out of active session" as SignOut
   usecase "Inspect historical trial\nsnapshot & graphs" as ViewSnapshot
-  usecase "Filter history by\ncurriculum chapter & date" as FilterHistory
+  usecase "Filter history by\ngrade or status" as FilterHistory
 
   UC01_1 ..> SyncData : <<include>>
   PwdReset ..> UC01_2 : <<extend>>
@@ -518,7 +535,7 @@ PwdReset -- Email
 Module 2 governs curriculum exploration (`UC02`), pre-lab preparation (`UC03.x.1`), and non-agentic AI assistance (`UC05`).
 - **Catalog Filtering:** `UC02` is extended by Grade (10/11/12) and thematic topic filters, as well as keyword search for specific apparatus.
 - **Pre-Lab Orientation:** `UC03.x.1` includes inspecting 3D apparatus models with technical tolerances and reviewing physical formulas.
-- **Level 2 AI Human Confirmation Guard:** `UC05` communicates with `External AI Service` for procedural hints and physical anomaly explanations. Crucially, any parameter modification suggested by the AI must be confirmed by the student (`<<include>> Confirm apparatus parameter adjustment`), preventing the AI from bypassing deterministic physics validation.
+- **Level 2 AI Human Confirmation Guard:** `UC05` communicates with `External AI Service` for procedural hints and physical anomaly explanations. Crucially, any parameter modification suggested by the AI must be confirmed by the student (`Confirm apparatus parameter adjustment` extends `UC05` only when the AI proposes a setting change), preventing the AI from bypassing deterministic physics validation.
 
 ```plantuml
 @startuml Module2_Catalog_AI
@@ -536,7 +553,7 @@ actor "External AI Service" as AI <<System>>
 
 rectangle "PhysiX - Module 2: Experiment Library & Contextual AI Guidance" {
   usecase "UC02\nBrowse and search experiments" as UC02
-  usecase "Filter by Grade\n(10, 11, 12) & Topic" as FilterTopic
+  usecase "Filter by grade\n(Grade 6–12)" as FilterTopic
   usecase "Search by apparatus keyword\nor experiment title" as SearchKeyword
 
   usecase "UC03.x.1\nView experiment introduction" as UC03_Intro
@@ -556,7 +573,8 @@ rectangle "PhysiX - Module 2: Experiment Library & Contextual AI Guidance" {
 
   RequestHint ..> UC05 : <<extend>>
   ExplainTheory ..> UC05 : <<extend>>
-  UC05 ..> ConfirmParam : <<include>>
+  ConfirmParam ..> UC05 : <<extend>>
+  note right of ConfirmParam : Extension condition: the AI\nproposes a change to a setting
 }
 
 User -- UC02
@@ -571,14 +589,13 @@ UC05 -- AI
 
 Module 3 models the committed flagship experiments: **Simple Pendulum (`UC03.1`)** and **Ohm’s Law (`UC03.2`)**.
 - **Simple Pendulum Workflow:**
-  - `UC03.1.2` includes parameter setup ($l = 0.50/1.00\text{ m}$, $m = 50/200\text{ g}$), bob displacement to small angles ($1^\circ\text{–}10^\circ$), and multi-period timing.
-  - Precedes `UC03.1.4` where all 6 trials are evaluated for percentage deviation, ratio consistency ($\sqrt{l}$ law), and gravimetry ($g \approx 9.8\text{ m/s}^2$).
-  - Open Lab (`UC03.1.3`) is unlocked only after a passing evaluation in `UC03.1.4`.
+  - `UC03.1.2` includes setting the six prescribed trial conditions ($l = 0.50/1.00/0.80\text{ m}$, $m = 50/100/200\text{ g}$), displacing the bob to the release angle ($10^\circ$ or $5^\circ$, within $1^\circ\text{–}10^\circ$), and timing 10 oscillations with the manual stopwatch (no automatic stop).
+  - Precedes `UC03.1.4`, where the six trials are assessed for individual deviation and pair-ratio deviation ($\sqrt{l}$ law; independence of mass and angle) together with four conclusion groups.
+  - Open Lab (`UC03.1.3`) is unlocked only after a passing assessment in `UC03.1.4`. The unlock covers this experiment and its apparatus only, lasts for the current browser session, and is available to guest users.
 - **Ohm's Law Workflow:**
-  - `UC03.2.2` includes terminal wiring, voltage adjustment ($0\text{–}12\text{ V}$ across 5 points for Conductors X and Y), and recording meter telemetry.
+  - `UC03.2.2` includes terminal wiring, voltage adjustment ($0\text{–}12\text{ V}$, at least 5 distinct nonzero points for each of Conductors X and Y), and recording meter telemetry.
   - Precedes `UC03.2.4` for $I\text{-}U$ graph plotting and regression slope analysis ($R = U/I$).
-  - Open Lab (`UC03.2.3`) is unlocked only after passing Guided evaluation.
-- **Teacher Demonstration Mode:** Educators can extend both workflows to bypass student step gates and present magnified 3D instrument views on classroom projectors.
+  - Open Lab (`UC03.2.3`) is unlocked for the current browser session only after passing the Guided assessment.
 
 ```plantuml
 @startuml Module3_Virtual_Laboratory_Workflows
@@ -600,35 +617,32 @@ Teacher -up-|> User
 rectangle "PhysiX - Module 3: Virtual Laboratory & Core Demonstration Workflows" {
   package "UC03.1 Simple Pendulum Workflow" {
     usecase "UC03.1.2\nPerform Guided Simple Pendulum" as PendulumGuided
-    usecase "Adjust string length (0.50/1.00m)\n& bob mass (50/200g)" as PendulumParams
+    usecase "Set length & mass to the\nprescribed trial values\n(l: 0.50/1.00/0.80 m; m: 50/100/200 g)" as PendulumParams
     usecase "Displace bob to release angle\n(1°–10° small-angle domain)" as PendulumRelease
-    usecase "Measure multi-period duration\nvia photogate / stopwatch" as PendulumTime
+    usecase "Time 10 oscillations with the\nmanual stopwatch\n(Start/Stop timer, no auto-stop)" as PendulumTime
     usecase "UC03.1.4\nView & compare Pendulum results" as PendulumResults
-    usecase "UC03.1.3\nPerform Pendulum in Open Lab\n(Unlocked after Guided passed)" as PendulumOpen
+    usecase "UC03.1.3\nPerform Pendulum in Open Lab\n(Unlocked for this session\nafter Guided passed)" as PendulumOpen
 
     PendulumGuided ..> PendulumParams : <<include>>
     PendulumGuided ..> PendulumRelease : <<include>>
     PendulumGuided ..> PendulumTime : <<include>>
-    PendulumGuided .> PendulumResults : <<precedes>>
+    note right of PendulumResults : Entered after trial 6 is\nconfirmed in UC03.1.2 (flow rule,\nnot a UML relationship)
   }
 
   package "UC03.2 Ohm's Law Workflow" {
     usecase "UC03.2.2\nPerform Guided Ohm's Law" as OhmGuided
     usecase "Connect circuit wiring\n(Power, Resistor, Ammeter, Voltmeter)" as OhmWire
-    usecase "Adjust DC voltage supply\n(0–12V, 5 measurement points)" as OhmVoltage
+    usecase "Adjust DC voltage supply\n(0–12 V, ≥5 nonzero points\nper conductor X and Y)" as OhmVoltage
     usecase "Record voltmeter (V) &\nammeter (mA) telemetry" as OhmRecord
     usecase "UC03.2.4\nView & compare Ohm's Law results" as OhmResults
-    usecase "UC03.2.3\nPerform Ohm's Law in Open Lab\n(Unlocked after Guided passed)" as OhmOpen
+    usecase "UC03.2.3\nPerform Ohm's Law in Open Lab\n(Unlocked for this session\nafter Guided passed)" as OhmOpen
 
     OhmGuided ..> OhmWire : <<include>>
     OhmGuided ..> OhmVoltage : <<include>>
     OhmGuided ..> OhmRecord : <<include>>
-    OhmGuided .> OhmResults : <<precedes>>
+    note right of OhmResults : Entered after both five-point\nseries are confirmed in UC03.2.2
   }
 
-  usecase "Toggle Teacher Demo Mode\n(Step override & high-contrast display)" as DemoMode
-  DemoMode ..> PendulumGuided : <<extend>>
-  DemoMode ..> OhmGuided : <<extend>>
 }
 
 User -- PendulumGuided
@@ -639,14 +653,13 @@ User -- OhmGuided
 User -- OhmResults
 User -- OhmOpen
 
-Teacher -- DemoMode
 @enduml
 ```
 
 ##### 3.1.2.5 Diagram 3.5: Module 4 - Results Export & Quality Feedback Subsystem
 
 Module 4 encapsulates academic worksheet export (`UC08`) and defect tracking (`UC09`).
-- **Export Options:** `UC08` is extended by PDF laboratory reports (standardized MOET reporting format), `.physix` JSON workspace archives (for cross-device session portability), and raw CSV/PNG files for spreadsheet analysis.
+- **Export Scope:** `UC08` exports a PDF laboratory report with the recorded data table, graph and conclusions (Release 2). CSV, PNG and `.physix` exports are proposed future scope and are not modeled as use cases.
 - **Content Defect Reporting:** `UC09` includes automated capture of active simulation telemetry, generating a unique tracking code (format: `R-2026-xxxx`), and sending an email confirmation via `Email Notification Service`.
 
 ```plantuml
@@ -664,19 +677,13 @@ actor "User\n(Student / Teacher)" as User
 actor "Email Notification Service" as Email <<System>>
 
 rectangle "PhysiX - Module 4: Results Export & Quality Feedback Subsystem" {
-  usecase "UC08\nExport experiment results" as UC08
-  usecase "Export PDF Lab Report\n(Formatted report with tables & graphs)" as ExportPDF
-  usecase "Export .physix JSON Workspace Archive\n(Full state reproducible session)" as ExportJSON
-  usecase "Export CSV Data Table\n& High-Res PNG Chart" as ExportCSV_PNG
+  usecase "UC08\nExport experiment results\nas PDF lab report" as UC08
 
   usecase "UC09\nReport a content error" as UC09
   usecase "Capture active simulation\ntelemetry & configuration snapshot" as CaptureTelemetry
   usecase "Generate unique tracking code\n(Format: R-2026-xxxx)" as GenTrackingCode
-  usecase "Dispatch email confirmation\nwith tracking ID within 7 days" as SendEmailConfirm
+  usecase "Email the review result\nwithin 7 working days" as SendEmailConfirm
 
-  ExportPDF ..> UC08 : <<extend>>
-  ExportJSON ..> UC08 : <<extend>>
-  ExportCSV_PNG ..> UC08 : <<extend>>
 
   UC09 ..> CaptureTelemetry : <<include>>
   UC09 ..> GenTrackingCode : <<include>>
@@ -692,7 +699,7 @@ SendEmailConfirm -- Email
 
 ##### 3.1.2.6 Diagram 3.6: Module 5 - Unified GDPT 2018 Experiment Framework
 
-Module 5 reconciles the comprehensive inventory of 17 Grade 11 GDPT 2018 physics experiments with the core application architecture (the "15+5" design model). Every experiment across Mechanics, Oscillations, Electricity, and Thermodynamics inherits and realizes a standardized **4-Facet Lifecycle Interface**:
+Module 5 reconciles the 17 GDPT 2018 experiment groups specified in the Use-Case Specification (UC03.1–UC03.17) with the core application architecture (the "15+5" design model). Every experiment across Mechanics, Oscillations, Electricity, and Thermodynamics inherits and realizes a standardized **4-Facet Lifecycle Interface**:
 1. `UC03.x.1 View Introduction & Theory`: Pedagogical briefing, apparatus specifications, safety rules, and governing mathematical equations.
 2. `UC03.x.2 Perform Guided Experiment`: Step-gated procedural workflow with real-time parameter validation and trial data recording.
 3. `UC03.x.3 Perform in Open Lab`: Exploratory freeform sandbox with bounded physical rules, unlocked exclusively after completing guided trials.
@@ -718,20 +725,17 @@ rectangle "PhysiX - Module 5: Standardized 4-Facet Experiment Architecture" {
     usecase "UC03.x.3\nPerform in Open Lab\n(Gated: Requires Guided pass)" as OpenTmpl
     usecase "UC03.x.4\nView & Compare Results" as ResultsTmpl
 
-    GuidedTmpl .> ResultsTmpl : <<precedes>>
+    note bottom of ResultsTmpl : Entered after the Guided trials\nare confirmed (flow rule)
   }
 
-  package "Grade 11 GDPT 2018 Experiment Packages (17 Experiments)" as Packages {
-    usecase "Oscillations & Mechanical Waves\n(UC03.1 Simple Pendulum, Spring Oscillator,\nWave Speed, Sound Speed in Air)" as PkgWaves
-    usecase "Direct Current & Electromagnetism\n(UC03.2 Ohm's Law, Battery Internal Resistance,\nMagnetic Field, Magnetic Force, Flux Density)" as PkgElectromag
-    usecase "Mechanics, Motion & Forces\n(Measurement Uncertainty, Speed, Acceleration,\nFree Fall, Newton's II Law, Torque & Moments)" as PkgMechanics
-    usecase "Thermal Physics & Gas Laws\n(Thermal Expansion, Boyle's Law,\nCharles's Law)" as PkgThermo
+  package "GDPT 2018 Experiment Groups (UC03.1 – UC03.17)" as Packages {
+    rectangle "Oscillations & Sound\n(UC03.1 Simple Pendulum, UC03.8 Sound Frequency,\nUC03.9 Speed of Sound by Resonance)" as PkgWaves
+    rectangle "Electricity & Magnetism\n(UC03.2 Ohm's Law, UC03.10 Battery EMF & Internal\nResistance, UC03.16 Magnetic Flux Density from Force,\nUC03.17 Electromagnetic Induction)" as PkgElectromag
+    rectangle "Mechanics & Measurement\n(UC03.3 Measurement Uncertainty, UC03.4 Average &\nInstantaneous Speed, UC03.5 Free Fall Acceleration,\nUC03.6 Resultant of Forces, UC03.7 Momentum in Collisions)" as PkgMechanics
+    rectangle "Thermal Physics & Gas Laws\n(UC03.11 Heat Capacity of Water, UC03.12 Latent Heat\nof Fusion, UC03.13 Latent Heat of Vaporization,\nUC03.14 Boyle's Law, UC03.15 Charles's Law)" as PkgThermo
   }
 
-  PkgWaves .up.> Template : <<realizes>>
-  PkgElectromag .up.> Template : <<realizes>>
-  PkgMechanics .up.> Template : <<realizes>>
-  PkgThermo .up.> Template : <<realizes>>
+  note "Each experiment group provides the four facets\nUC03.x.1 – UC03.x.4 shown in the template package" as NFacets
 }
 
 User -- IntroTmpl
@@ -742,24 +746,24 @@ User -- ResultsTmpl
 ```
 
 #### 3.1.3 UML Relationship and Governance Rules
-1. **Generalization:** `Student` and `Physics Teacher` specialize `User`. They inherit all common workbench interactions while Teacher gains presentation overlays.
+1. **Generalization:** `Student` and `Physics Teacher` specialize `User`. Both use the same interface and the same use cases; there is no teacher-only use case or mode.
 2. **Actor Associations:** Direct communication associations connect actors to use cases. Supporting system actors (`External AI Service` and `Email Notification Service`) connect directly to their respective use cases (`UC05`, `UC01.2`, `UC09`). In strict compliance with UML standards, no `«include»` or `«extend»` relationship connects directly to an actor.
 3. **Inclusion (`«include»`):** Represents mandatory sub-routines executed whenever the base use case runs:
    - `UC01.1` includes `Sync active guest trial data to account`.
    - `UC03.x.1` includes `Inspect virtual apparatus kit & 3D component specs` and `Review theoretical formulas & pedagogical objectives`.
-   - `UC03.1.2` includes `Adjust string length & bob mass`, `Displace bob to release angle`, and `Measure multi-period duration`.
+   - `UC03.1.2` includes `Adjust string length & bob mass`, `Displace bob to release angle`, and `Time 10 oscillations with the manual stopwatch`.
    - `UC03.2.2` includes `Connect circuit wiring`, `Adjust DC voltage supply`, and `Record voltmeter & ammeter telemetry`.
-   - `UC05` includes `Confirm apparatus parameter adjustment` before executing any AI-recommended change.
+   - Every included and extending use case listed here is specified with its own main flow in Section 2.24 of the Use-Case Specification.
    - `UC07` includes `Inspect historical trial snapshot & graphs`.
-   - `UC09` includes `Capture active simulation telemetry snapshot`, `Generate unique tracking code`, and `Dispatch email confirmation`.
+   - `UC09` includes `Capture active simulation telemetry and configuration snapshot`, `Generate unique tracking code`, and `Email the review result within 7 working days`.
 4. **Extension (`«extend»`):** Represents optional or conditional capabilities triggered under specific operational flows:
    - `Request password reset token` and `Sign out` extend `UC01.2`.
-   - `Filter by Grade & Topic` and `Search by apparatus keyword` extend `UC02`.
+   - `Filter by grade` and `Search by apparatus keyword or experiment title` extend `UC02`.
    - `Request procedure hint` and `Explain physical anomaly` extend `UC05`.
-   - `Filter history by chapter & date` extends `UC07`.
-   - `Export PDF Lab Report`, `Export .physix JSON Archive`, and `Export CSV & PNG` extend `UC08`.
-   - `Toggle Teacher Demo Mode` extends `UC03.1.2` and `UC03.2.2`.
-5. **Open Lab Access Constraint:** `UC03.n.3 Open Lab` is initially locked. In strict alignment with `PhysiX_UseCase_Specs.md` v2.3, unlocking Open Lab requires the student to complete all required Guided trials (6 trials for Simple Pendulum; 2 five-point series for Ohm's Law) and achieve a passing evaluation on individual deviation, pair ratio, and scientific conclusions in `UC03.n.4`.
+   - `Confirm apparatus parameter adjustment` extends `UC05` only when the AI proposes a setting change (extension condition); the change is applied only after the user confirms it and it passes the normal validation.
+   - `Filter history by grade or status` extends `UC07`.
+5. **Open Lab Access Constraint:** `UC03.n.3 Open Lab` is initially locked. In strict alignment with `PhysiX_UseCase_Specs.md` v2.4, unlocking Open Lab requires the student to complete all required Guided trials (6 trials for Simple Pendulum; 2 five-point series for Ohm's Law) and achieve a passing evaluation on individual deviation, pair ratio, and scientific conclusions in `UC03.n.4`. The unlock applies only to that experiment and its supported apparatus, lasts for the current browser session, and is available to guest users.
+6. **Notation:** The precedence between Guided execution and Results is a flow rule. It is shown with notes in the diagrams and is not drawn as a UML relationship.
 
 ### 3.2 Unified Experiment Architecture ("15+5" Reconciliation) {#32-unified-experiment-architecture-155-reconciliation}
 
@@ -771,7 +775,7 @@ The system architecture cleanly separates **5 Platform Infrastructure Capabiliti
    - `UC02`: Experiment Library Catalog & Search Engine (hierarchical Grade → Chapter → Lesson taxonomy).
    - `UC05`: Contextual Level 2 AI Assistant Adapter (stateless server proxy with human confirmation guard).
    - `UC07`: Experiment History Manager (multi-session trial review and report archiving).
-   - `UC08`: Results Export Engine (official summary PDF report, portable `.physix` JSON workspace archive, and CSV/PNG raw data).
+   - `UC08`: Results Export Engine (official summary PDF report, Release 2; CSV, PNG and `.physix` are proposed future scope).
 2. **The Unified Experiment Framework ("15-17 Experiments"):**
    - In GDPT 2018, there are 17 experimental activities identified across the textbook curriculum (Simple Pendulum, Ohm's Law, Measurement Uncertainty, Free Fall, Collisions, Resonance, Refraction, etc.).
    - Rather than designing 17 separate and disconnected architectures, PhysiX groups and unifies them into a **single, reusable, modular Experiment Pipeline (`UC03.x`)**.
@@ -814,7 +818,7 @@ The two committed flagship experiments exemplify this unified architecture:
      - Individual deviations: $\frac{|T_{\text{meas}} - T_{\text{ref}}|}{T_{\text{ref}}} \times 100\% \le 5\%$ for all 6 trials.
      - Pair ratio deviations: $|R_{\text{meas}} - R_{\text{req}}| / R_{\text{req}} \times 100\% \le 5\%$ for all 3 pairs.
      - Four conclusion groups answered correctly (Effect of length, Effect of mass, Effect of angle, Period formula).
-     - **Only upon passing all individual, pair, and conclusion checks does the system award Guided completion and unlock Pendulum Open Lab for the account.**
+     - **Only upon passing all individual, pair, and conclusion checks does the system award Guided completion and unlock Pendulum Open Lab for the current browser session.**
 
 #### 3.3.2 Ohm's Law DC Circuit Investigation (`UC03.2`)
 - **Pedagogical Objective:** Investigate the relationship between current, voltage, and electrical resistance in a DC circuit:
@@ -822,20 +826,33 @@ The two committed flagship experiments exemplify this unified architecture:
   Students compare the $I-U$ characteristics of two distinct conductors (Conductor X and Conductor Y) to verify Ohm's law and determine resistance from the slope of the $I-U$ line.
 - **Virtual Apparatus Setup:**
   - Adjustable DC Power Supply: $U \in [0.0, 12.0]\text{ V}$ (variable in increments of $0.5\text{ V}$).
-  - Conductor Test Board: Conductor X ($R_X = 10\,\Omega$ or $20\,\Omega$) and Conductor Y ($R_Y = 50\,\Omega$ or $100\,\Omega$).
+  - Conductor Test Board: Conductor X ($R_X = 20\,\Omega$) and Conductor Y ($R_Y = 100\,\Omega$), both ohmic resistors.
   - DC Voltmeter: Connected in parallel across the conductor ($R_V = 10\text{ M}\Omega$).
   - DC Ammeter: Connected in series with the conductor ($R_A = 0.05\,\Omega$).
   - Knife Switch: Controls circuit continuity.
   - Flexible Terminal Wires: Red (positive) and Black (negative/ground) with snapping ports.
 - **Dual Meter Shunt/Input Modeling & Circuit Protection:**
   - *Realistic Modeling:* In the physical simulation, the system models real-world meter resistances ($R_A = 0.05\,\Omega$, $R_V = 10\text{ M}\Omega$). If a student connects the power supply directly across the ammeter without a load resistor, the virtual circuit breaker trips (`CIRCUIT_SHORT_CIRCUIT`), opens the knife switch, and presents an educational alert explaining the hazard of short circuits.
-  - *Display Conformance:* On display readouts, voltage is shown to $0.1\text{ V}$ and current to $1\text{ mA}$ ($0.001\text{ A}$), perfectly conforming to $I = U/R$ within rounding precision.
+  - *Display Resolution:* Voltage is shown to $0.1\text{ V}$ and current to $1\text{ mA}$. Because the ammeter resistance is modeled, the displayed readings do not satisfy $I = U/R$ exactly; for the Guided settings the difference is at most $0.33\%$ (reference table below).
 - **5-Point Measurement Series Protocol:**
   1. The student connects the circuit for Conductor X with the switch open.
   2. The circuit validation engine validates correct meter polarity and series/parallel topology before permitting switch closure.
-  3. The student closes the switch, adjusts voltage across 5 distinct nonzero targets (e.g., $2\text{ V}, 4\text{ V}, 6\text{ V}, 8\text{ V}, 10\text{ V}$), and records each $(U, I)$ snapshot.
+  3. The student closes the switch, sets the source to $2.0$, $4.0$, $6.0$, $8.0$ and $10.0\text{ V}$, and at each setting records the voltmeter and ammeter readings as one $(U, I)$ snapshot.
   4. The student opens the switch, replaces Conductor X with Conductor Y, revalidates connections, and collects 5 distinct snapshots for Conductor Y.
-  5. In UC03.2.4, the system plots the two linear $I-U$ series, calculates slopes $k = 1/R$, verifies proportionality, and unlocks Ohm Open Lab upon passing conclusions.
+  5. In UC03.2.4, the system plots the two $I-U$ series, applies the assessment rule below, and unlocks Ohm Open Lab for the current browser session when the measurements and conclusions pass.
+
+- **Reference Values (meter model: ideal source, $R_A = 0.05\,\Omega$ in series, $R_V = 10\text{ M}\Omega$ across the conductor; displayed to $0.1\text{ V}$ and $1\text{ mA}$):**
+
+| Source setting (V) | X: $U$ shown (V) | X: $I$ shown (mA) | X: $U/I$ ($\Omega$) | Y: $U$ shown (V) | Y: $I$ shown (mA) | Y: $U/I$ ($\Omega$) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 2.0 | 2.0 | 100 | 20.00 | 2.0 | 20 | 100.0 |
+| 4.0 | 4.0 | 200 | 20.00 | 4.0 | 40 | 100.0 |
+| 6.0 | 6.0 | 299 | 20.07 | 6.0 | 60 | 100.0 |
+| 8.0 | 8.0 | 399 | 20.05 | 8.0 | 80 | 100.0 |
+| 10.0 | 10.0 | 499 | 20.04 | 10.0 | 100 | 100.0 |
+| **Fitted $R$** | | | **20.04** ($0.22\%$) | | | **100.0** ($0.00\%$) |
+
+- **Assessment Rule (UC03.2.4):** The assessment uses the recorded readings exactly as they were displayed and recorded, because these are the student's measurements. For each conductor: (a) every point with $I > 0$ has $U/I$ (with $I$ in A) within $\pm 5\%$ of the nominal resistance; (b) the resistance fitted through the origin, $R_{\text{fit}} = \sum U I / \sum I^2$, is within $\pm 5\%$ of the nominal resistance; (c) points with $I = 0$ are excluded from ratios and from the fit. The conclusions must also be answered correctly. The $\pm 5\%$ tolerance matches the Pendulum assessment and is far larger than the $\le 0.33\%$ deviation caused by the meter model, so a correctly recorded series always passes.
 
 ---
 
@@ -849,30 +866,30 @@ The **System Context Diagram** establishes the boundary of PhysiX in relation to
 flowchart TB
     %% Title: C4 Level 1: System Context Diagram - PhysiX Virtual Physics Laboratory
     subgraph Users["Human Actors (GDPT 2018 Environment)"]
-        Student["fa:fa-user-graduate Student\n[Person]\nSecondary student conducting guided physics experiments,\nanalyzing graphs, testing hypotheses, and asking AI for conceptual guidance\n[Role: Learner]"]
-        Teacher["fa:fa-chalkboard-teacher Physics Teacher\n[Person]\nEducator projecting live 3D experiments on classroom displays,\nconfiguring demonstration presets, and demonstrating physical laws\n[Role: Educator]"]
+        Student["fa:fa-user-graduate Student<br/>[Person]<br/>Secondary student conducting guided physics experiments,<br/>analyzing graphs, testing hypotheses, and asking AI for conceptual guidance<br/>[Role: Learner]"]
+        Teacher["fa:fa-chalkboard-teacher Physics Teacher<br/>[Person]<br/>Educator running the same Guided experiments on a classroom<br/>computer connected to a projector to demonstrate physical laws<br/>[Role: Educator]"]
     end
 
     subgraph Boundaries["PhysiX System Boundary"]
-        PhysiX["fa:fa-atom PhysiX Virtual Physics Laboratory\n[Software System: Web Application]\nAuthoritative, browser-based interactive 3D physics laboratory providing\ndeterministic simulation, guided step state machines, local worksheet persistence, & contextual AI\n[Status: Core System]"]
+        PhysiX["fa:fa-atom PhysiX Virtual Physics Laboratory<br/>[Software System: Web Application]<br/>Authoritative, browser-based interactive 3D physics laboratory providing<br/>deterministic simulation, guided step state machines, local worksheet persistence, & contextual AI<br/>[Status: Core System]"]
     end
 
     subgraph ExternalSystems["External Cloud Systems"]
-        AIService["fa:fa-brain External AI Provider\n[External Cloud System: Google Gemini / OpenAI API]\nGenerates contextual pedagogical explanations & troubleshooting suggestions\n[Status: Cloud Service / Stateless]"]
-        EmailService["fa:fa-envelope Email Notification Service\n[External Cloud System: SMTP / SendGrid API]\nDispatches single-use password reset tokens & content error report status updates\n[Status: Cloud Service / Asynchronous]"]
+        AIService["fa:fa-brain External AI Provider<br/>[External Cloud System: Google Gemini / OpenAI API]<br/>Generates contextual pedagogical explanations & troubleshooting suggestions<br/>[Status: Cloud Service / Stateless]"]
+        EmailService["fa:fa-envelope Email Notification Service<br/>[External Cloud System: SMTP / SendGrid API]<br/>Dispatches single-use password reset tokens & content error report status updates<br/>[Status: Cloud Service / Asynchronous]"]
     end
 
-    Student -->|Interacts via 3D canvas, parameter sliders, digital instruments, & tables\n[Protocol: HTTPS / WebGL 2.0 / Pointer Events]| PhysiX
-    Teacher -->|Presents classroom demonstrations, configures presets, & projects display\n[Protocol: HTTPS / WebGL 2.0 / Video Out]| PhysiX
+    Student -->|"Interacts via 3D canvas, parameter sliders, digital instruments, & tables<br/>(Protocol: HTTPS / WebGL 2.0 / Pointer Events)"| PhysiX
+    Teacher -->|"Runs the same experiments for classroom demonstration<br/>(Protocol: HTTPS / WebGL 2.0 / Pointer Events)"| PhysiX
 
-    PhysiX -->|Transmits sanitized experiment context & conceptual questions\n[Protocol: HTTPS REST / TLS 1.3 / Port 443]| AIService
-    PhysiX -->|Dispatches password reset tokens & report notification triggers\n[Protocol: HTTPS REST / Port 443]| EmailService
+    PhysiX -->|"Transmits sanitized experiment context & conceptual questions<br/>(Protocol: HTTPS REST / TLS 1.3 / Port 443)"| AIService
+    PhysiX -->|"Dispatches password reset tokens & report notification triggers<br/>(Protocol: HTTPS REST / Port 443)"| EmailService
 
     %% Legend
     subgraph Legend["Diagram Legend (LN07 Notation)"]
-        L_Person["Person\n(Human User)"]:::person
-        L_System["Software System\n(PhysiX Boundary)"]:::system
-        L_ExtSystem["External System\n(Third-Party Cloud)"]:::ext
+        L_Person["Person<br/>(Human User)"]:::person
+        L_System["Software System<br/>(PhysiX Boundary)"]:::system
+        L_ExtSystem["External System<br/>(Third-Party Cloud)"]:::ext
     end
 
     classDef person fill:#0d47a1,stroke:#01579b,stroke-width:2px,color:#ffffff;
@@ -887,8 +904,7 @@ flowchart TB
 
 | Interface Name | Source | Destination | Protocol / Connector | Data Payload | Security & Privacy Controls | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Student Workbench Interaction** | Student | PhysiX Web App | DOM Events, Pointer Events, WebGL 2.0 | Apparatus drag coordinates, slider values, chronometer keystrokes (`T`), UI clicks | Client-side input bounds checking, sanitization of user text inputs | `[Implemented]` |
-| **Teacher Demonstration & Projection** | Physics Teacher | PhysiX Web App | DOM Events, WebGL 2.0, Display Out | Preset selection, projector layout toggle, demonstration parameter overrides | Teacher session authentication, presentation display scaling | `[Designed for Build 1]` |
+| **Student Workbench Interaction** | Student | PhysiX Web App | DOM Events, Pointer Events, WebGL 2.0 | Apparatus drag coordinates, slider values, chronometer keystrokes (`T`), UI clicks | Client-side input bounds checking, sanitization of user text inputs | `[Prototype]` |
 | **Contextual AI Query** | PhysiX Web App | External AI Provider | HTTPS POST (JSON / TLS 1.3) | Experiment ID, active step index, verified state summary, student query text | **Strict Privacy Boundary:** PII stripped; zero student personal data; server-side proxy holds secret API key | `[Designed for Build 1]` |
 | **Transactional Email Notification** | PhysiX Web App | Email Notification Service | HTTPS POST (REST / SMTP API) | Recipient email, single-use password reset link (valid 30 min), error report acknowledgment | Ephemeral cryptographic token; rate-limited (max 10/day per IP); zero plaintext storage | `[Designed for Release 2]` |
 
@@ -902,48 +918,48 @@ The **Container Diagram** zooms into the PhysiX software boundary, illustrating 
 flowchart TB
     %% Title: C4 Level 2: Container Diagram - PhysiX Virtual Physics Laboratory
     subgraph Users["System Users"]
-        User["fa:fa-user Student / Teacher\n[Person: Secondary School Learner / Educator]"]
+        User["fa:fa-user Student / Teacher<br/>[Person: Secondary School Learner / Educator]"]
     end
 
     subgraph ClientEnvironment["Client Browser Execution Environment (Desktop / Laptop)"]
-        SPA["fa:fa-window-maximize Single-Page Web Application\n[Container: React 18, TypeScript, Three.js, R3F, Zustand]\nRuns the interactive 3D lab, authoritative 120Hz physics loop,\nUI coordination, and local state management\n[Status: Implemented / Designed for Build 1]"]
+        SPA["fa:fa-window-maximize Single-Page Web Application<br/>[Container: React 19, TypeScript, Three.js, R3F, Zustand]<br/>Runs the interactive 3D lab, authoritative 120Hz physics loop,<br/>UI coordination, and local state management<br/>[Status: Prototype (Pendulum workspace) / Designed for Build 1]"]
         
-        LocalStorage["fa:fa-database Client Web Storage & File System\n[Container: LocalStorage / IndexedDB / Browser File API]\nStores active session state, recorded trial snapshots,\ncustom apparatus setups, and exported .physix JSON files\n[Status: Implemented]"]
+        LocalStorage["fa:fa-database Client Web Storage & File System<br/>[Container: LocalStorage / IndexedDB / Browser File API]<br/>Holds active session state, confirmed trial snapshots,<br/>and per-experiment Open Lab unlocks for the current session<br/>[Status: Designed for Build 1]"]
     end
 
     subgraph HostingInfrastructure["Hosting & Backend Infrastructure"]
-        StaticHost["fa:fa-server Static Content Delivery Network\n[Container: Nginx / Vercel Edge CDN]\nServes compiled static bundles, 3D glTF/GLB models, textures, and JSON catalogs\n[Status: Implemented]"]
+        StaticHost["fa:fa-server Static Content Delivery Network<br/>[Container: Nginx / Vercel Edge CDN]<br/>Serves compiled static bundles, 3D glTF/GLB models, textures, and JSON catalogs<br/>[Status: Future / Deferred]"]
         
-        AIProxy["fa:fa-shield-halved Server-Side AI Proxy Adapter\n[Container: Node.js / Serverless Edge Function]\nSecurely proxies AI requests, injects provider secrets,\nrate limits queries, and scrubs telemetry\n[Status: Designed for Build 1]"]
+        AIProxy["fa:fa-shield-halved Server-Side AI Proxy Adapter<br/>[Container: Node.js / Serverless Edge Function]<br/>Securely proxies AI requests, injects provider secrets,<br/>rate limits queries, and scrubs telemetry<br/>[Status: Designed for Build 1]"]
 
-        ServerBackend["fa:fa-server Server Backend & JSON File Store\n[Container: Node.js / Serverless REST API + JSON Files]\nHandles user authentication, password reset tokens,\ncloud experiment history sync, and content error reports\n[Status: Designed for Release 2]"]
+        ServerBackend["fa:fa-server Server Backend & JSON File Store<br/>[Container: Node.js / Serverless REST API + JSON Files]<br/>Handles user authentication, password reset tokens,<br/>cloud experiment history sync, and content error reports<br/>[Status: Designed for Release 2]"]
     end
 
     subgraph ThirdParty["External Cloud Services"]
-        LLMProvider["fa:fa-robot External AI Cloud Provider\n[Container: Google Gemini API / OpenAI API]\nProcesses contextual physics prompts and returns streaming/text responses\n[Status: External Cloud]"]
+        LLMProvider["fa:fa-robot External AI Cloud Provider<br/>[Container: Google Gemini API / OpenAI API]<br/>Processes contextual physics prompts and returns streaming/text responses<br/>[Status: External Cloud]"]
 
-        EmailService["fa:fa-envelope Email Delivery Service\n[Container: SMTP / SendGrid API]\nDelivers transactional password reset and error report emails\n[Status: External Cloud]"]
+        EmailService["fa:fa-envelope Email Delivery Service<br/>[Container: SMTP / SendGrid API]<br/>Delivers transactional password reset and error report emails<br/>[Status: External Cloud]"]
     end
 
-    User -->|Opens browser and navigates to PhysiX URL\n[Protocol: HTTPS / Port 443]| StaticHost
-    StaticHost -->|Delivers HTML, JS, CSS, 3D assets, & JSON\n[Protocol: HTTP/2 over TLS]| SPA
-    User -->|Interacts with 3D canvas and lab dashboard\n[Protocol: Mouse / Keyboard / Touch Events]| SPA
+    User -->|"Opens browser and navigates to PhysiX URL<br/>(Protocol: HTTPS / Port 443)"| StaticHost
+    StaticHost -->|"Delivers HTML, JS, CSS, 3D assets, & JSON<br/>(Protocol: HTTP/2 over TLS)"| SPA
+    User -->|"Interacts with 3D canvas and lab dashboard<br/>(Protocol: Mouse / Keyboard / Touch Events)"| SPA
 
-    SPA <-->|Reads/writes trial snapshots & worksheet state\n[Protocol: In-Memory / Web Storage API]| LocalStorage
-    SPA -->|Triggers portable data export (.physix / PDF / CSV)\n[Protocol: Blob / Browser File System API]| LocalStorage
+    SPA <-->|"Reads/writes trial snapshots & worksheet state<br/>(Protocol: In-Memory / Web Storage API)"| LocalStorage
+    SPA -->|"Triggers portable data export (PDF lab report, Release 2)<br/>(Protocol: Blob / Browser File System API)"| LocalStorage
 
-    SPA -->|Sends sanitized context & question\n[Protocol: HTTPS POST / JSON-RPC / Port 443]| AIProxy
-    AIProxy -->|Forwards authorized prompt with server secret key\n[Protocol: HTTPS POST / REST API / Port 443]| LLMProvider
+    SPA -->|"Sends sanitized context & question<br/>(Protocol: HTTPS POST / JSON-RPC / Port 443)"| AIProxy
+    AIProxy -->|"Forwards authorized prompt with server secret key<br/>(Protocol: HTTPS POST / REST API / Port 443)"| LLMProvider
 
-    SPA -->|Submits account credentials, history sync, & error reports\n[Protocol: HTTPS REST / Port 443]| ServerBackend
-    ServerBackend -->|Triggers transactional email dispatch\n[Protocol: HTTPS REST / Port 443]| EmailService
+    SPA -->|"Submits account credentials, history sync, & error reports<br/>(Protocol: HTTPS REST / Port 443)"| ServerBackend
+    ServerBackend -->|"Triggers transactional email dispatch<br/>(Protocol: HTTPS REST / Port 443)"| EmailService
 
     %% Legend
     subgraph Legend2["Diagram Legend (LN07 Notation)"]
-        L_Client["Client Container\n(Browser Runtime)"]:::clientContainer
-        L_Storage["Storage Container\n(Client-Side Storage)"]:::storageContainer
-        L_Infra["Hosting / Server Container\n(Edge Proxy / CDN / Backend)"]:::infraContainer
-        L_Ext["External Cloud Container\n(Third-Party Services)"]:::externalNode
+        L_Client["Client Container<br/>(Browser Runtime)"]:::clientContainer
+        L_Storage["Storage Container<br/>(Client-Side Storage)"]:::storageContainer
+        L_Infra["Hosting / Server Container<br/>(Edge Proxy / CDN / Backend)"]:::infraContainer
+        L_Ext["External Cloud Container<br/>(Third-Party Services)"]:::externalNode
     end
 
     classDef userNode fill:#0d47a1,stroke:#01579b,stroke-width:2px,color:#ffffff;
@@ -963,12 +979,12 @@ flowchart TB
 
 | Container Name | Type & Execution Technology | Primary Responsibility & Contents | Communication Protocols | Implementation Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Single-Page Application (SPA)** | Client Browser Web Application *(React 18, TypeScript, Three.js, R3F, Zustand)* | Renders interactive 3D lab workbench, runs authoritative 120Hz physics simulation loop, handles user interactions, and renders charts/tables. | In-memory calls, WebGL 2.0 GPU pipeline, HTTPS outbound to AI proxy and static CDN. | `[Implemented]` (Pendulum)<br>`[Designed for Build 1]` (Ohm) |
-| **Client Storage & File System** | Browser Client Storage *(LocalStorage, IndexedDB, File System Access API)* | Stores active session state, recorded trial snapshots, and generates client-side `.physix` JSON archives, CSV files, and PDF lab reports. | Web Storage API, HTML5 Blob API, direct memory serialization. | `[Implemented]` |
-| **Static Host / Edge CDN** | Edge Web Server / CDN *(Vercel Edge, GitHub Pages, Cloudflare)* | Delivers compiled HTML/JS/CSS assets, optimized 3D glTF/GLB models, texture maps, and curriculum definition JSON catalogs. | HTTPS / HTTP/2 over TLS 1.3 (Port 443). | `[Implemented]` |
-| **Server-Side AI Proxy Adapter** | Serverless Edge Function *(Node.js / Express / Cloudflare Worker)* | Securely proxies AI requests, injects private API keys, validates rate limits (max 30 req/h), strips telemetry PII, and returns pedagogical hints. | HTTPS POST JSON-RPC from SPA; HTTPS REST outbound to external LLM provider. | `[Designed for Build 1]` |
+| **Single-Page Application (SPA)** | Client Browser Web Application *(React 19, TypeScript, Three.js, R3F, Zustand)* | Renders interactive 3D lab workbench, runs authoritative 120Hz physics simulation loop, handles user interactions, and renders charts/tables. | In-memory calls, WebGL 2.0 GPU pipeline, HTTPS outbound to AI proxy and static CDN. | `[Prototype]` (Pendulum)<br>`[Designed for Build 1]` (Ohm) |
+| **Client Storage & File System** | Browser Client Storage *(LocalStorage, IndexedDB, File System Access API)* | Holds active session state and confirmed trial snapshots; generates the client-side PDF lab report (Release 2). | Web Storage API, HTML5 Blob API, direct memory serialization. | `[Designed for Build 1]` |
+| **Static Host / Edge CDN** | Edge Web Server / CDN *(Vercel Edge, GitHub Pages, Cloudflare)* | Delivers compiled HTML/JS/CSS assets, optimized 3D glTF/GLB models, texture maps, and curriculum definition JSON catalogs. | HTTPS / HTTP/2 over TLS 1.3 (Port 443). | `[Future / Deferred]` |
+| **Server-Side AI Proxy Adapter** | Serverless Edge Function *(Node.js / Express / Cloudflare Worker)* | Securely proxies AI requests, injects private API keys, validates rate limits (max 20 req/min/IP), strips telemetry PII, and returns pedagogical hints. | HTTPS POST JSON-RPC from SPA; HTTPS REST outbound to external LLM provider. | `[Designed for Build 1]` |
 | **Server Backend & JSON File Store** | Lightweight Serverless REST API & File Storage *(Node.js, Flat JSON Files)* | Handles user registration/sign-in, bcrypt password hashing, 30-minute password reset tokens, multi-session history sync, and error report tracking. | HTTPS REST (JSON) from SPA; dispatches email triggers to SMTP/SendGrid. | `[Designed for Release 2]` |
-| **External AI Provider** | Cloud AI Service *(Google Gemini 1.5 Pro/Flash, OpenAI API)* | Generates context-aware conceptual explanations and pedagogical guidance based on verified lab state summaries. | HTTPS REST API over TLS 1.3 (Port 443). | `[External Cloud]` |
+| **External AI Provider** | Cloud AI Service *(candidates: Google Gemini or OpenAI; selection `[NEEDS-VERIFICATION]`)* | Generates context-aware conceptual explanations and pedagogical guidance based on verified lab state summaries. | HTTPS REST API over TLS 1.3 (Port 443). | `[External Cloud]` |
 | **Email Notification Service** | Transactional Email Service *(SendGrid API / Postmark / SMTP)* | Dispatches password reset emails and official email acknowledgments for content error reports. | HTTPS REST API over TLS 1.3 (Port 443). | `[External Cloud]` |
 
 ---
@@ -987,22 +1003,22 @@ To directly answer the mandatory coursework requirements in `PA3.pdf` (*"How com
 
 | Component Name | Architectural Layer & Container | Programming Language & Standards | Communication Connectors & Protocols | Interconnected Components | Implementation Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Lab Workspace Views** (`AppNavigation`, `ExperimentCatalogView`, `LabWorkspaceLayout`, `GuidedStepTracker`, `DataTablePlotter`) | Presentation Layer<br>*(Client Browser SPA)* | **TypeScript 5.x + TSX**<br>*(React 18, Tailwind CSS, KaTeX)* | • React props & DOM pointer events<br>• Zustand reactive selector subscriptions (`useSimulationStore`, `useWorksheetStore`) | Subscribes to `ExperimentSessionStore`, dispatches actions to `CommandDispatcher` | `[Implemented]` |
-| **3D Lab Viewport & Apparatus Meshes** (`LabViewportCanvas`, `CameraRigController`, `PendulumStandMesh`, `CircuitBreadboardMesh`, `PortWireConnector`) | 3D Presentation Engine<br>*(Client Browser SPA)* | **TypeScript 5.x + TSX**<br>*(Three.js r128+, React Three Fiber, Drei)* | • WebGL 2.0 GPU pipeline<br>• Direct GPU matrix transform in `useFrame()` (RAF 60–144Hz)<br>• Three.js Raycaster for pointer hit-tests | Reads interpolated state $\theta_{\text{render}}$ from `StateInterpolator`; emits pointer events to `DragManipulator` | `[Implemented]` (Pendulum)<br>`[Designed for Build 1]` (Ohm's Law) |
-| **Interaction Manipulators** (`DragManipulator`, `TerminalSnapDetector`) | Gesture Adapter Layer<br>*(Client Browser SPA)* | **TypeScript 5.x**<br>*(Three.js Math, Plane Projection)* | • Synchronous in-memory event dispatching<br>• Bounding-box snapping calculations | Translates 2D pointer coordinates into 3D world deltas; emits `SetParameter` to `CommandDispatcher` | `[Implemented]` |
-| **Digital Readout Instruments** (`DigitalTimerMesh`, `MultimeterLCDMesh`) | Instrument Presentation<br>*(Client Browser SPA)* | **TypeScript 5.x**<br>*(HTML5 2D CanvasTexture projection)* | • Synchronous in-memory state query<br>• Zero visual interpolation (reads un-interpolated authoritative state) | Reads directly from `MeasurementProjector` in `simulation-core` | `[Implemented]` |
-| **Experiment Session & State Hub** (`ExperimentSessionStore`, `useLabModeStore`) | Coordination Layer<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Zustand 4.x state manager)* | • Synchronous in-memory pub-sub<br>• Shallow-equality selector broadcasting | Bridges UI views, guided step machine, and domain simulation models | `[Implemented]` |
-| **Guided Step State Machine** (`GuidedStepStateMachine`, `guidedStepEvaluator`) | Pedagogical Coordination<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Finite State Machine pattern)* | • Synchronous in-memory condition evaluation<br>• Step prerequisite gating | Validates active step rules loaded from `CatalogEngine`; gates student commands | `[Implemented]` |
-| **Central Command Dispatcher** (`CommandDispatcher`) | Gateway & Validation Router<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Pipes-and-Filters pattern)* | • Synchronous typed command invocation<br>• Sequential filter pipeline execution | Receives commands from UI/AI; pipes through `ParameterBoundsValidator` to domain model | `[Implemented]` |
-| **Worksheet & Trial Repository** (`WorksheetStore`, `useWorksheetStore`) | In-Memory Repository<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Immutable data store)* | • In-memory array append<br>• Browser `localStorage` serialization (JSON)<br>• Blob download triggering | Stores confirmed `TrialSnapshot` records; preserves rows across trial resets | `[Implemented]` |
+| **Lab Workspace Views** (`AppNavigation`, `ExperimentCatalogView`, `LabWorkspaceLayout`, `GuidedStepTracker`, `DataTablePlotter`) | Presentation Layer<br>*(Client Browser SPA)* | **TypeScript 5.x + TSX**<br>*(React 19, Tailwind CSS, KaTeX)* | • React props & DOM pointer events<br>• Zustand reactive selector subscriptions (`useSimulationStore`, `useWorksheetStore`) | Subscribes to `ExperimentSessionStore`, dispatches actions to `CommandDispatcher` | `[Designed for Build 1]` |
+| **3D Lab Viewport & Apparatus Meshes** (`LabViewportCanvas`, `CameraRigController`, `PendulumStandMesh`, `CircuitBreadboardMesh`, `PortWireConnector`) | 3D Presentation Engine<br>*(Client Browser SPA)* | **TypeScript 5.x + TSX**<br>*(Three.js r128+, React Three Fiber, Drei)* | • WebGL 2.0 GPU pipeline<br>• Direct GPU matrix transform in `useFrame()` (RAF 60–144Hz)<br>• Three.js Raycaster for pointer hit-tests | Reads interpolated state $\theta_{\text{render}}$ from `StateInterpolator`; emits pointer events to `DragManipulator` | `[Prototype]` (Pendulum, `PendulumWorkspace.tsx`)<br>`[Designed for Build 1]` (Ohm's Law) |
+| **Interaction Manipulators** (`DragManipulator`, `TerminalSnapDetector`) | Gesture Adapter Layer<br>*(Client Browser SPA)* | **TypeScript 5.x**<br>*(Three.js Math, Plane Projection)* | • Synchronous in-memory event dispatching<br>• Bounding-box snapping calculations | Translates 2D pointer coordinates into 3D world deltas; emits `SetParameter` to `CommandDispatcher` | `[Prototype]` (bob drag only) |
+| **Digital Readout Instruments** (`DigitalTimerMesh`, `MultimeterLCDMesh`) | Instrument Presentation<br>*(Client Browser SPA)* | **TypeScript 5.x**<br>*(HTML5 2D CanvasTexture projection)* | • Synchronous in-memory state query<br>• Zero visual interpolation (reads un-interpolated authoritative state) | Reads directly from `MeasurementProjector` in `simulation-core` | `[Designed for Build 1]` |
+| **Experiment Session & State Hub** (`ExperimentSessionStore`, `useLabModeStore`) | Coordination Layer<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Zustand 5.x state manager)* | • Synchronous in-memory pub-sub<br>• Shallow-equality selector broadcasting | Bridges UI views, guided step machine, and domain simulation models | `[Designed for Build 1]` |
+| **Guided Step State Machine** (`GuidedStepStateMachine`, `guidedStepEvaluator`) | Pedagogical Coordination<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Finite State Machine pattern)* | • Synchronous in-memory condition evaluation<br>• Step prerequisite gating | Validates active step rules loaded from `CatalogEngine`; gates student commands | `[Designed for Build 1]` |
+| **Central Command Dispatcher** (`CommandDispatcher`) | Gateway & Validation Router<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Pipes-and-Filters pattern)* | • Synchronous typed command invocation<br>• Sequential filter pipeline execution | Receives commands from UI/AI; pipes through `ParameterBoundsValidator` to domain model | `[Designed for Build 1]` |
+| **Worksheet & Trial Repository** (`WorksheetStore`, `useWorksheetStore`) | In-Memory Repository<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Immutable data store)* | • In-memory array append<br>• Browser `localStorage` serialization (JSON)<br>• Blob download triggering | Stores confirmed `TrialSnapshot` records; preserves rows across trial resets | `[Designed for Build 1]` |
 | **Fixed-Timestep Simulation Runner** (`FixedTimestepRunner`, `StateInterpolator`) | Simulation Clock Loop<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Zero framework dependencies)* | • Invoked via browser `requestAnimationFrame`<br>• Fixed $dt = 1/120\text{ s} \approx 8.333\text{ ms}$ (with $1\text{ ms}$ sub-steps)<br>• Accumulator pattern with temporal remainder $\alpha$ | Advances domain solvers; feeds interpolated pose to 3D scene meshes | `[Implemented]` |
-| **Parameter & Constraint Validators** (`ParameterBoundsValidator`, `PhysicalConstraintChecker`) | Validation Pipeline<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Zero framework dependencies)* | • Pure functional validation algorithms<br>• Floating-point $\epsilon = 10^{-9}$ interval checks | Filters parameters; returns typed `ValidationResult` with diagnostic issues | `[Implemented]` |
+| **Parameter & Constraint Validators** (`ParameterBoundsValidator`, `PhysicalConstraintChecker`) | Validation Pipeline<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Zero framework dependencies)* | • Pure functional validation algorithms<br>• Floating-point $\epsilon = 10^{-9}$ interval checks | Filters parameters; returns typed `ValidationResult` with diagnostic issues | `[Implemented]` (bounds)<br>`[Designed for Build 1]` (constraints) |
 | **Numerical Physical Solvers** (`RungeKutta4Solver`, `EulerCromerSolver`, `NodalCircuitSolver`) | Authoritative Mathematics Core<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Zero framework dependencies)* | • Pure algorithmic function calls<br>• Flat typed vector operations ($\mathcal{O}(dt^4)$ error for RK4) | Evaluates non-linear ODEs ($\theta'' = -\frac{g}{l}\sin\theta$) and nodal Kirchhoff matrices | `[Implemented]` (RK4)<br>`[Designed for Build 1]` (Nodal) |
 | **Domain Experiment Models** (`PendulumExperimentModel`, `OhmsLawExperimentModel`) | Scientific Domain Logic<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Realizes `IExperimentDefinition`)* | • Pure functional state transitions: `step(state, dt) -> state`<br>• SI unit standard calculations | Owns authoritative physics state vector $\mathbf{y}(t)$; projects measurements | `[Implemented]` (Pendulum)<br>`[Designed for Build 1]` (Ohm's Law) |
-| **Curriculum Content Engine** (`CatalogEngine`, `SchemaValidator`) | Curriculum Data Service<br>*(Client Browser SPA)* | **TypeScript 5.x + JSON**<br>*(JSON Schema Draft 2020-12)* | • Static file asset import / HTTP/2 fetch<br>• Ajv JSON Schema validation | Supplies validated experiment rules, bounds, and 3D apparatus registries | `[Implemented]` |
+| **Curriculum Content Engine** (`CatalogEngine`, `SchemaValidator`) | Curriculum Data Service<br>*(Client Browser SPA)* | **TypeScript 5.x + JSON**<br>*(JSON Schema Draft 2020-12)* | • Static file asset import / HTTP/2 fetch<br>• Ajv JSON Schema validation | Supplies validated experiment rules, bounds, and 3D apparatus registries | `[Designed for Build 1]` |
 | **Contextual AI Client & Modal Guard** (`AIAssistantClient`, `ConfirmationModalController`) | AI Adapter Layer<br>*(Client Browser SPA)* | **TypeScript 5.x + TSX**<br>*(Human-in-the-Loop pattern)* | • Asynchronous HTTPS POST (JSON) over TLS 1.3<br>• Modal dialog promise-based user confirmation | Transmits sanitized context to AI proxy; routes confirmed `SuggestedAction` to `CommandDispatcher` | `[Designed for Build 1]` |
-| **Server-Side AI Proxy Adapter** (`ServerSideAIProxy`) | Serverless Backend Container<br>*(Node.js Edge Function)* | **TypeScript 5.x on Node.js 20+**<br>*(Express / Vercel Edge Serverless)* | • Inbound: HTTPS POST (JSON-RPC) on Port 443<br>• Outbound: HTTPS REST (TLS 1.3) to Google Gemini 1.5 Flash API<br>• In-memory token bucket rate limiter | Scrubs PII; binds system prompts; injects private server API secrets; strips raw state mutations | `[Designed for Build 1]` |
-| **Client Storage & File Exporter** (`useWorksheetStore`, `fileExportService`) | Local Storage & File Container<br>*(Browser Sandbox & Disk)* | **TypeScript 5.x**<br>*(Browser Web Storage & File API)* | • Synchronous Web Storage API (`localStorage` / `IndexedDB`)<br>• Browser Blob URL generation for `.physix` JSON and PDF downloads | Persists active session state; generates export files directly on student client disk | `[Implemented]` (JSON)<br>`[Designed for Build 1]` (PDF) |
+| **Server-Side AI Proxy Adapter** (`ServerSideAIProxy`) | Serverless Backend Container<br>*(Node.js Edge Function)* | **TypeScript 5.x on Node.js 20+**<br>*(Express / Vercel Edge Serverless)* | • Inbound: HTTPS POST (JSON-RPC) on Port 443<br>• Outbound: HTTPS REST (TLS 1.3) to the selected LLM provider API (`[NEEDS-VERIFICATION]`)<br>• In-memory token bucket rate limiter | Scrubs PII; binds system prompts; injects private server API secrets; strips raw state mutations | `[Designed for Build 1]` |
+| **Client Storage & File Exporter** (`useWorksheetStore`, `fileExportService`) | Local Storage & File Container<br>*(Browser Sandbox & Disk)* | **TypeScript 5.x**<br>*(Browser Web Storage & File API)* | • Synchronous Web Storage API (`localStorage` / `IndexedDB`)<br>• Browser Blob URL generation for the PDF report download | Persists active session state; generates export files directly on student client disk | `[Future / Deferred]` (PDF export, Release 2) |
 
 ---
 
@@ -1013,26 +1029,26 @@ This subsystem manages application routing, user screen composition, lab modes, 
 ```mermaid
 flowchart TD
     %% Title: C4 Level 3: Client Application & Lab Workspace Subsystem
-    subgraph UIComponents["Presentation Layer (React 18 / Tailwind Views)"]
-        Nav["Navigation & Header Bar\n[AppNavigation.tsx]\n[Status: Implemented]"]
-        LibView["Experiment Library View\n[ExperimentCatalogView.tsx]\n[Status: Implemented]"]
-        IntroView["Experiment Introduction View\n[ExperimentIntroModal.tsx]\n[Status: Implemented]"]
-        LabLayout["Lab Workspace Layout\n[LabWorkspaceLayout.tsx]\n[Status: Implemented]"]
-        StepPanel["Guided Step Instruction Panel\n[GuidedStepTracker.tsx]\n[Status: Implemented]"]
-        DataPanel["Measurement Table & Graph View\n[DataTablePlotter.tsx]\n[Status: Implemented]"]
-        AIChatPanel["AI Assistant Drawer\n[AIAssistantDrawer.tsx]\n[Status: Designed for Build 1]"]
+    subgraph UIComponents["Presentation Layer (React 19 / Tailwind Views)"]
+        Nav["Navigation & Header Bar<br/>[AppNavigation.tsx]<br/>[Status: Designed for Build 1]"]
+        LibView["Experiment Library View<br/>[ExperimentCatalogView.tsx]<br/>[Status: Designed for Build 1]"]
+        IntroView["Experiment Introduction View<br/>[ExperimentIntroModal.tsx]<br/>[Status: Designed for Build 1]"]
+        LabLayout["Lab Workspace Layout<br/>[LabWorkspaceLayout.tsx]<br/>[Status: Designed for Build 1]"]
+        StepPanel["Guided Step Instruction Panel<br/>[GuidedStepTracker.tsx]<br/>[Status: Designed for Build 1]"]
+        DataPanel["Measurement Table & Graph View<br/>[DataTablePlotter.tsx]<br/>[Status: Designed for Build 1]"]
+        AIChatPanel["AI Assistant Drawer<br/>[AIAssistantDrawer.tsx]<br/>[Status: Designed for Build 1]"]
     end
 
     subgraph StateOrchestration["Coordination & Store Layer (Zustand In-Memory Stores)"]
-        SessionStore["fa:fa-cubes ExperimentSessionStore\n(Current experiment, active mode, lifecycle state)\n[Status: Implemented]"]
-        StepStateMachine["fa:fa-diagram-project GuidedStepStateMachine\n(Step validation, pre-conditions, next/prev step)\n[Status: Implemented]"]
-        CommandDispatcher["fa:fa-paper-plane CommandDispatcher\n(Validates & dispatches typed actions to simulation)\n[Status: Implemented]"]
-        TrialRecorderStore["fa:fa-table WorksheetStore\n(Accumulates immutable trial snapshots, computes errors)\n[Status: Implemented]"]
-        AIAssistantStore["fa:fa-comments AIAssistantStore\n(Message history, pending suggested actions, status)\n[Status: Designed for Build 1]"]
+        SessionStore["fa:fa-cubes ExperimentSessionStore<br/>(Current experiment, active mode, lifecycle state)<br/>[Status: Designed for Build 1]"]
+        StepStateMachine["fa:fa-diagram-project GuidedStepStateMachine<br/>(Step validation, pre-conditions, next/prev step)<br/>[Status: Designed for Build 1]"]
+        CommandDispatcher["fa:fa-paper-plane CommandDispatcher<br/>(Validates & dispatches typed actions to simulation)<br/>[Status: Designed for Build 1]"]
+        TrialRecorderStore["fa:fa-table WorksheetStore<br/>(Accumulates immutable trial snapshots, computes errors)<br/>[Status: Designed for Build 1]"]
+        AIAssistantStore["fa:fa-comments AIAssistantStore<br/>(Message history, pending suggested actions, status)<br/>[Status: Designed for Build 1]"]
     end
 
     subgraph PureDomain["Domain Contracts & Bridge"]
-        SimBridge["Simulation Bridge\n[SimulationCoordinator.ts]\n(Transfers commands and reads simulation state)\n[Status: Implemented]"]
+        SimBridge["Simulation Bridge<br/>[SimulationCoordinator.ts]<br/>(Transfers commands and reads simulation state)<br/>[Status: Designed for Build 1]"]
     end
 
     Nav -->|Select View| SessionStore
@@ -1077,32 +1093,32 @@ The **Simulation Core** (`src/simulation-core/`) is the pure mathematical heart 
 flowchart TD
     %% Title: C4 Level 3: Authoritative Simulation Core Subsystem
     subgraph ExecutionLoop["Fixed-Timestep Simulation Runner (120 Hz)"]
-        Clock["Simulation Clock\n(120 Hz / dt = 8.333 ms, 1 ms sub-steps)\n[Status: Implemented]"]
-        Accumulator["Accumulator Loop\n[FixedTimestepRunner.ts]\n(Prevents spiral-of-death, caps max sub-steps)\n[Status: Implemented]"]
-        Interpolator["State Interpolator\n[StateInterpolator.ts]\n(Computes visual state at alpha between steps)\n[Status: Implemented]"]
+        Clock["Simulation Clock<br/>(120 Hz / dt = 8.333 ms, 1 ms sub-steps)<br/>[Status: Implemented]"]
+        Accumulator["Accumulator Loop<br/>[FixedTimestepAccumulator.ts]<br/>(Prevents spiral-of-death, caps max sub-steps)<br/>[Status: Implemented]"]
+        Interpolator["State Interpolator<br/>[StateInterpolator.ts]<br/>(Computes visual state at alpha between steps)<br/>[Status: Implemented]"]
     end
 
     subgraph ValidationEngine["Scientific Validation & Bounds (Pipes-and-Filters)"]
-        ParamValidator["ParameterBoundsValidator\n[parameterBounds.ts]\n(Validates min/max/step/SI units)\n[Status: Implemented]"]
-        ConstraintChecker["PhysicalConstraintChecker\n[constraintChecker.ts]\n(Verifies circuit loops, rope tension, collisions)\n[Status: Implemented]"]
+        ParamValidator["ParameterBoundsValidator<br/>[parameterBounds.ts]<br/>(Validates min/max/step/SI units)<br/>[Status: Implemented]"]
+        ConstraintChecker["PhysicalConstraintChecker<br/>[constraintChecker.ts]<br/>(Verifies circuit loops, rope tension, collisions)<br/>[Status: Designed for Build 1]"]
     end
 
     subgraph NumericalSolvers["Pure Numerical & Analytical Solvers"]
-        RK4["fa:fa-calculator Runge-Kutta 4th Order (RK4)\n[rungeKutta4.ts]\n(Solves non-linear ODEs for pendulum & oscillations)\n[Status: Implemented]"]
-        Verlet["Verlet / Euler-Cromer Solver\n[eulerCromer.ts]\n(Energy-conserving symplectic integrator)\n[Status: Implemented]"]
-        NodalSolver["Nodal Electrical Circuit Solver\n[ohmsLawSolver.ts]\n(Applies Kirchhoff's Laws & matrix nodal analysis)\n[Status: Designed for Build 1]"]
-        ErrorModel["Instrument Uncertainty Engine\n[instrumentUncertainty.ts]\n(Simulates calibration error & digital quantization)\n[Status: Designed for Build 1]"]
+        RK4["fa:fa-calculator Runge-Kutta 4th Order (RK4)<br/>[rk4Solver.ts]<br/>(Solves non-linear ODEs for pendulum & oscillations)<br/>[Status: Implemented]"]
+        Verlet["Verlet / Euler-Cromer Solver<br/>[verletSolver.ts]<br/>(Energy-conserving symplectic integrator)<br/>[Status: Designed for Build 1]"]
+        NodalSolver["Nodal Electrical Circuit Solver<br/>[ohmsLawSolver.ts]<br/>(Applies Kirchhoff's Laws & matrix nodal analysis)<br/>[Status: Designed for Build 1]"]
+        ErrorModel["Instrument Uncertainty Engine<br/>[instrumentUncertainty.ts]<br/>(Simulates calibration error & digital quantization)<br/>[Status: Designed for Build 1]"]
     end
 
     subgraph ExperimentModels["Concrete Experiment Implementations"]
-        PendulumModel["fa:fa-ring PendulumExperimentModel\n[PendulumExperiment.ts]\n(State: angle, angular velocity, tension, period T)\n[Status: Implemented]"]
-        OhmsLawModel["fa:fa-bolt OhmsLawExperimentModel\n[OhmsLawExperiment.ts]\n(State: node potentials, branch currents, power)\n[Status: Designed for Build 1]"]
+        PendulumModel["fa:fa-ring PendulumExperimentModel<br/>[PendulumExperiment.ts: PendulumSimulation]<br/>(State: angle, angular velocity, tension, period T)<br/>[Status: Implemented]"]
+        OhmsLawModel["fa:fa-bolt OhmsLawExperimentModel<br/>[OhmsLawExperiment.ts]<br/>(State: node potentials, branch currents, power)<br/>[Status: Designed for Build 1]"]
     end
 
     Clock --> Accumulator
-    Accumulator -->|Fixed dt step [8.33ms / 1ms]| PendulumModel
-    Accumulator -->|Fixed dt step [8.33ms]| OhmsLawModel
-    Accumulator -->|Alpha [0..1] temporal remainder| Interpolator
+    Accumulator -->|"Fixed dt step (8.33ms / 1ms)"| PendulumModel
+    Accumulator -->|"Fixed dt step (8.33ms)"| OhmsLawModel
+    Accumulator -->|"Alpha (0..1) temporal remainder"| Interpolator
 
     ParamValidator -->|Pre-validation filter| PendulumModel
     ParamValidator -->|Pre-validation filter| OhmsLawModel
@@ -1142,26 +1158,26 @@ This engine (`src/rendering/`) translates the interpolated simulation state into
 flowchart TD
     %% Title: C4 Level 3: 3D Presentation & Visual Interaction Engine
     subgraph ViewportLayer["Canvas & Viewport Management"]
-        Canvas3D["LabViewportCanvas\n[Three.js WebGLRenderer]\n(Owns shadows, tone-mapping, antialiasing)\n[Status: Implemented]"]
-        Rig["CameraRigController\n(Constrained orbit, pan, zoom, & guided focus presets)\n[Status: Implemented]"]
-        Lighting["EnvironmentLighting\n(Workbench shadows, HDRI ambient lighting, spotlight)\n[Status: Implemented]"]
+        Canvas3D["LabViewportCanvas<br/>[Three.js WebGLRenderer]<br/>(Owns shadows, tone-mapping, antialiasing)<br/>[Status: Prototype]"]
+        Rig["CameraRigController<br/>(Constrained orbit, pan, zoom, & guided focus presets)<br/>[Status: Prototype]"]
+        Lighting["EnvironmentLighting<br/>(Workbench shadows, HDRI ambient lighting, spotlight)<br/>[Status: Prototype]"]
     end
 
     subgraph SceneAssembler["Scene Composition"]
-        Bench["WorkbenchEnvironment\n(Lab table, grid snap planes, measurement markers)\n[Status: Implemented]"]
-        ActiveScene["LabSceneComposer\n(Dynamically mounts GuidedLabScene or OpenLabScene)\n[Status: Implemented]"]
+        Bench["WorkbenchEnvironment<br/>(Lab table, grid snap planes, measurement markers)<br/>[Status: Designed for Build 1]"]
+        ActiveScene["LabSceneComposer<br/>(Dynamically mounts GuidedLabScene or OpenLabScene)<br/>[Status: Designed for Build 1]"]
     end
 
     subgraph ApparatusMeshes["Interactive Apparatus & 3D Instruments"]
-        PendulumStand["PendulumStandMesh\n(Base, rod, suspension clamp, bob, photogate sensor)\n[Status: Implemented]"]
-        CircuitBoard["CircuitBreadboardMesh\n(DC source, knife switch, resistor mount, terminals)\n[Status: Designed for Build 1]"]
-        Instruments["VirtualInstruments3D\n(Digital chronometer, multimeter LCD, analog scale ruler)\n[Status: Implemented]"]
-        Wires["PortWireConnector\n(Bézier curve dynamic wiring, terminal snapping, color coding)\n[Status: Designed for Build 1]"]
+        PendulumStand["PendulumStandMesh<br/>(Base, rod, suspension clamp, string, bob)<br/>[Status: Prototype]"]
+        CircuitBoard["CircuitBreadboardMesh<br/>(DC source, knife switch, resistor mount, terminals)<br/>[Status: Designed for Build 1]"]
+        Instruments["VirtualInstruments3D<br/>(Digital chronometer, multimeter LCD, analog scale ruler)<br/>[Status: Designed for Build 1]"]
+        Wires["PortWireConnector<br/>(Bézier curve dynamic wiring, terminal snapping, color coding)<br/>[Status: Designed for Build 1]"]
     end
 
     subgraph InteractionAffordances["Gesture & Interaction Adapters"]
-        DragAdapter["DragManipulator\n(Raycasting, plane projection, parameter mapping)\n[Status: Implemented]"]
-        SnapDetector["TerminalSnapDetector\n(Snaps wire plugs to valid electrical ports)\n[Status: Designed for Build 1]"]
+        DragAdapter["DragManipulator<br/>(Raycasting, plane projection, parameter mapping)<br/>[Status: Prototype]"]
+        SnapDetector["TerminalSnapDetector<br/>(Snaps wire plugs to valid electrical ports)<br/>[Status: Designed for Build 1]"]
     end
 
     Canvas3D --> Rig
@@ -1178,7 +1194,7 @@ flowchart TD
     DragAdapter -->|Slider manipulation| CircuitBoard
     SnapDetector -->|Wire plug dropped| Wires
 
-    DragAdapter -->|Emit proposed command| CommandBus["fa:fa-bullhorn Command Dispatcher\n(Dispatches to validation pipeline)\n[Status: Implemented]"]
+    DragAdapter -->|Emit proposed command| CommandBus["fa:fa-bullhorn Command Dispatcher<br/>(Dispatches to validation pipeline)<br/>[Status: Designed for Build 1]"]
     SnapDetector -->|Emit wire connection request| CommandBus
 
     %% Legend
@@ -1208,36 +1224,36 @@ The **Contextual AI Adapter** ensures that student questions are answered accura
 flowchart TD
     %% Title: C4 Level 3: Contextual AI Adapter Subsystem (Non-Agentic Assistant)
     subgraph BrowserClient["PhysiX Client Application"]
-        UIRequest["User submits question in AI Drawer\n(e.g., 'Why does period change when length increases?')\n[Status: Designed for Build 1]"]
-        ContextBuilder["ContextPayloadBuilder\n(Attaches: Experiment ID, Step Index, Verified State Summary)\n[Status: Designed for Build 1]"]
+        UIRequest["User submits question in AI Drawer<br/>(e.g., 'Why does period change when length increases?')<br/>[Status: Designed for Build 1]"]
+        ContextBuilder["ContextPayloadBuilder<br/>(Attaches: Experiment ID, Step Index, Verified State Summary)<br/>[Status: Designed for Build 1]"]
     end
 
     subgraph ServerlessProxy["Server-Side AI Proxy (Node.js Edge Function)"]
-        AuthGuard["RateLimiter & OriginGuard\n(Checks CORS origin, enforces token bucket rate limit)\n[Status: Designed for Build 1]"]
-        PIIScrubber["PII & Prompt Sanitizer\n(Removes personal names, student identifiers, email patterns)\n[Status: Designed for Build 1]"]
-        TemplateEngine["CurriculumPromptTemplateEngine\n(Injects textbook rules, GDPT 2018 learning goals, safety guardrails)\n[Status: Designed for Build 1]"]
-        ProviderClient["LLMProviderClient\n(Dispatches prompt with private server API secret key)\n[Status: Designed for Build 1]"]
-        ResponseSanitizer["ResponseParser & ActionExtractor\n(Extracts explanation text and structured SuggestionAction)\n[Status: Designed for Build 1]"]
+        AuthGuard["RateLimiter & OriginGuard<br/>(Checks CORS origin, enforces token bucket rate limit)<br/>[Status: Designed for Build 1]"]
+        PIIScrubber["PII & Prompt Sanitizer<br/>(Removes personal names, student identifiers, email patterns)<br/>[Status: Designed for Build 1]"]
+        TemplateEngine["CurriculumPromptTemplateEngine<br/>(Injects textbook rules, GDPT 2018 learning goals, safety guardrails)<br/>[Status: Designed for Build 1]"]
+        ProviderClient["LLMProviderClient<br/>(Dispatches prompt with private server API secret key)<br/>[Status: Designed for Build 1]"]
+        ResponseSanitizer["ResponseParser & ActionExtractor<br/>(Extracts explanation text and structured SuggestionAction)<br/>[Status: Designed for Build 1]"]
     end
 
     subgraph CloudAI["External Cloud AI Provider"]
-        GeminiAPI["Google Gemini 1.5 Flash / OpenAI API\n(Processes formatted prompt and generates response)\n[Status: External Cloud Service]"]
+        GeminiAPI["External LLM API (Gemini or OpenAI, selection pending)<br/>(Processes formatted prompt and generates response)<br/>[Status: External Cloud Service]"]
     end
 
     subgraph ClientExecution["Client-Side Action Execution (Human Confirmation Guard)"]
-        ConfirmationModal["Confirmation Dialog\n('Assistant suggests setting length to 0.8m. Apply?')\n[Status: Designed for Build 1]"]
-        CommandPipeline["Standard Command Validation Pipeline\n(Executes change ONLY after student confirmation)\n[Status: Implemented]"]
+        ConfirmationModal["Confirmation Dialog<br/>('Assistant suggests setting length to 0.8m. Apply?')<br/>[Status: Designed for Build 1]"]
+        CommandPipeline["Standard Command Validation Pipeline<br/>(Executes change ONLY after student confirmation)<br/>[Status: Designed for Build 1]"]
     end
 
     UIRequest --> ContextBuilder
-    ContextBuilder -->|HTTPS POST /api/ai/chat [TLS 1.3]| AuthGuard
+    ContextBuilder -->|"HTTPS POST /api/ai/chat (TLS 1.3)"| AuthGuard
     AuthGuard --> PIIScrubber
     PIIScrubber --> TemplateEngine
     TemplateEngine --> ProviderClient
-    ProviderClient -->|HTTPS POST /v1beta/models/... [TLS 1.3]| GeminiAPI
+    ProviderClient -->|"HTTPS POST /v1beta/models/... (TLS 1.3)"| GeminiAPI
     GeminiAPI -->|JSON completion response| ProviderClient
     ProviderClient --> ResponseSanitizer
-    ResponseSanitizer -->|HTTPS 200 OK Response [JSON]| ConfirmationModal
+    ResponseSanitizer -->|"HTTPS 200 OK Response (JSON)"| ConfirmationModal
 
     ConfirmationModal -->|Student clicks 'Confirm'| CommandPipeline
     ConfirmationModal -.->|Student clicks 'Reject'| Dismiss["Action Dismissed"]
@@ -1273,14 +1289,14 @@ Every state mutation in PhysiX is dispatched as an immutable, strongly typed com
 
 | Command Type | Payload Field | TypeScript Type | SI Unit | Description & Example Values | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `SetParameter` | `parameterKey`<br>`value`<br>`unit`<br>`source` | `string`<br>`number`<br>`string`<br>`'UI' \| 'AI'` | SI unit (`m`, `kg`, `rad`, `V`, `ohm`) | Changes a physical parameter before running.<br>Example: `{ parameterKey: 'lengthM', value: 0.80, unit: 'm', source: 'UI' }`. Allowed keys: `'lengthM'`, `'massKg'`, `'initialAngleDeg'`, `'sourceVoltageV'`, `'resistanceOhms'`. | `[Implemented]` |
+| `SetParameter` | `parameterKey`<br>`value`<br>`unit`<br>`source` | `string`<br>`number`<br>`string`<br>`'UI' \| 'AI'` | SI unit (`m`, `kg`, `rad`, `V`, `ohm`) | Changes a physical parameter before running.<br>Example: `{ parameterKey: 'lengthM', value: 0.80, unit: 'm', source: 'UI' }`. Allowed keys: `'lengthM'`, `'massKg'`, `'initialAngleDeg'`, `'sourceVoltageV'`, `'resistanceOhms'`. | `[Implemented]` (Pendulum keys) |
 | `Run` / `ReleaseBob` | `timestamp`<br>`initialAngleRad` | `number`<br>`number` | `s`<br>`rad` | Transitions simulation status from `'armed'` to `'swinging'`. Releases bob from displaced angle $\theta_0$. | `[Implemented]` |
 | `StartTimer` | `timestamp` | `number` | `s` | Starts the virtual stopwatch chronometer at student's chosen cycle crossing. | `[Implemented]` |
 | `StopTimer` | `timestamp` | `number` | `s` | Stops the virtual chronometer when student clicks "Dừng đo" after 10 cycles; captures elapsed duration $t_{10}$. | `[Implemented]` |
-| `Pause` | `timestamp` | `number` | `s` | Temporarily halts fixed-timestep stepping; apparatus retains current position and velocity vectors. | `[Implemented]` |
-| `RecordTrial` | `trialNumber`<br>`studentNotes` | `number`<br>`string` | N/A | Takes an immutable snapshot of current validated parameters and measurements, appending a row to `WorksheetStore.recordedTrials`. | `[Implemented]` |
-| `ResetCurrentTrial`| `preserveParameters` | `boolean` | N/A | Restores the simulation clock to $t=0$, resets apparatus pose to initial conditions, clears unrecorded readings, and strictly preserves all previously recorded trials. | `[Implemented]` |
-| `RestartExperiment`| `confirmWipe` | `boolean` | N/A | Requests user confirmation; upon confirmation, clears all recorded trials and resets to Step 1. | `[Implemented]` |
+| `Pause` | `timestamp` | `number` | `s` | Temporarily halts fixed-timestep stepping; apparatus retains current position and velocity vectors. | `[Prototype]` |
+| `RecordTrial` | `trialNumber`<br>`studentNotes` | `number`<br>`string` | N/A | Takes an immutable snapshot of current validated parameters and measurements, appending a row to `WorksheetStore.recordedTrials`. | `[Designed for Build 1]` |
+| `ResetCurrentTrial`| `preserveParameters` | `boolean` | N/A | Restores the simulation clock to $t=0$, resets apparatus pose to initial conditions, clears unrecorded readings, and strictly preserves all previously recorded trials. | `[Implemented]` (simulation reset)<br>`[Designed for Build 1]` (trial table) |
+| `RestartExperiment`| `confirmWipe` | `boolean` | N/A | Requests user confirmation; upon confirmation, clears all recorded trials and resets to Step 1. | `[Designed for Build 1]` |
 
 ##### 4.3.5.2 Validation Pipeline & Step Gating Responsibilities
 
@@ -1297,7 +1313,7 @@ Validation in PhysiX operates as a two-stage filter before any command reaches d
      - Ohm's Law Source Voltage: $U \in [0.0, 12.0]\text{ V}$ (Step $0.5\text{ V}$).
      - Ohm's Law Resistor Board: $R \in [5.0, 100.0]\,\Omega$.
 2. **Stage 2 — Guided Workflow Step Gating (`guidedStepEvaluator.ts`):**
-   - **Responsible Component:** `GuidedStepStateMachine` (`[Implemented]`).
+   - **Responsible Component:** `GuidedStepStateMachine` (`[Designed for Build 1]`).
    - **Validation Rules:** Ensures the user performs actions in pedagogical order:
      - In Step 1 (*Set String Length*), modifying `lengthM` is accepted; attempting to release the bob triggers an out-of-order guidance alert.
      - In Step 2 (*Displace Bob*), dragging the bob to angle $\theta_0$ is enabled.
@@ -1310,7 +1326,7 @@ When a parameter or action fails validation, the system **never throws unhandled
 ```typescript
 export interface ValidationIssue {
     readonly key: string;                     // e.g., 'lengthM'
-    readonly code: 'NOT_A_NUMBER' | 'BELOW_MIN' | 'ABOVE_MAX' | 'WRONG_STATUS' | 'CYCLE_COUNT_MISMATCH';
+    readonly code: 'NOT_A_NUMBER' | 'BELOW_MIN' | 'ABOVE_MAX' | 'WRONG_STATUS';
     readonly value: number;                  // e.g., 0.1
     readonly min?: number;                   // 0.2
     readonly max?: number;                   // 1.5
@@ -1327,6 +1343,7 @@ export type ValidationResult =
 1. The UI slider or input field receives `{ ok: false, issues: [...] }`.
 2. The input field border turns red (`border-red-500`), and an inline diagnostic tooltip displays:
    > *"Giá trị chiều dài dây treo 0.10 m nằm ngoài giới hạn cho phép [0.20 m – 1.50 m]. Vui lòng điều chỉnh lại."*
+   > (English UI: *"The string length 0.10 m is outside the allowed range [0.20 m – 1.50 m]. Please adjust it."*)
 3. The command is dropped. The domain model retains the **last valid accepted value** (e.g., $0.80\text{ m}$), preventing corrupted values from propagating to numerical solvers.
 
 ##### 4.3.5.4 Solver Data Ingestion & State Vector Initialization
@@ -1371,8 +1388,8 @@ A frequent point of architectural failure in web labs is coupling physics steppi
      ```
    - This bypasses React component re-rendering, sustaining a silky-smooth $60\text{–}144\text{ FPS}$ with zero jitter.
 3. **Virtual Instruments Projection:**
-   - Virtual instruments (photogate chronometer, DC multimeter LCD) **never use interpolated values**. They read strictly from `MeasurementProjector.deriveReadings(currentState)`.
-   - The photogate detects optical beam crossings when $\theta(t)$ crosses zero. In manual timing mode, the stopwatch displays live elapsed simulated time until the student clicks "Dừng đo".
+   - Virtual instruments (digital stopwatch, DC multimeter LCD) **never use interpolated values**. They read strictly from `MeasurementProjector.deriveReadings(currentState)`.
+   - The stopwatch is started and stopped only by the student (`StartTimer` / `StopTimer`, button or key `T`). The system never detects oscillations or stops the clock automatically; while running, the stopwatch shows the elapsed simulated time until the student clicks "Stop timer" ("Dừng đo").
 4. **Data Tables & Graphs:**
    - Discrete recorded trials are appended as immutable `TrialSnapshot` objects to `WorksheetStore.recordedTrials`.
    - The $T^2$ vs $l$ line chart renders these confirmed data points alongside the theoretical curve ($T^2 = \frac{4\pi^2}{g}l$) using `uPlot`/`Recharts`.
@@ -1383,69 +1400,38 @@ To satisfy academic honesty and prevent accidental data loss, PhysiX enforces an
 
 | Operation | Trigger | Simulation Clock & Apparatus | Active Step | Confirmed Trial Snapshots (`recordedTrials`) | Confirmation Required? | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`Reset Current Trial`** | User clicks "Làm lại lượt đo" | $t_{\text{sim}} \leftarrow 0$; bob returns to initial release angle $\theta_0$; timer resets to $0.00\text{ s}$. | Preserved at current step | **STRICTLY PRESERVED** (all previously recorded rows 1, 2, 3 remain intact in table & graph). | No (instant, non-destructive). | `[Implemented]` |
-| **`Next Trial`** | User records data and advances | Returns apparatus to setup state; unlocks parameter sliders for next trial configuration. | Advances or repeats parameter setup | **STRICTLY PRESERVED** | No | `[Implemented]` |
-| **`Restart Experiment`** | User clicks "Bắt đầu lại từ đầu" | All apparatus, wires, meters reset to original factory defaults. | Resets to Step 1 | **PERMANENTLY CLEARED** (`recordedTrials = []`). | **YES** (blocking modal: *"Toàn bộ dữ liệu đo đạc sẽ bị xóa. Bạn có chắc chắn?"*). | `[Implemented]` |
+| **`Reset Current Trial`** | User clicks "Làm lại lượt đo" | $t_{\text{sim}} \leftarrow 0$; bob returns to initial release angle $\theta_0$; timer resets to $0.00\text{ s}$. | Preserved at current step | **STRICTLY PRESERVED** (all previously recorded rows 1, 2, 3 remain intact in table & graph). | No (instant, non-destructive). | `[Implemented]` (simulation reset)<br>`[Designed for Build 1]` (trial table) |
+| **`Next Trial`** | User records data and advances | Returns apparatus to setup state; unlocks parameter sliders for next trial configuration. | Advances or repeats parameter setup | **STRICTLY PRESERVED** | No | `[Designed for Build 1]` |
+| **`Restart Experiment`** | User clicks "Bắt đầu lại từ đầu" | All apparatus, wires, meters reset to original factory defaults. | Resets to Step 1 | **PERMANENTLY CLEARED** (`recordedTrials = []`). | **YES** (blocking modal: *"Toàn bộ dữ liệu đo đạc sẽ bị xóa. Bạn có chắc chắn?"*). | `[Designed for Build 1]` |
 
 ---
 
 ##### 4.3.5.7 Guided Lab Lifecycle State Machine Diagram {#4357-guided-lab-lifecycle-state-machine-diagram}
 
-In accordance with UML state machine modeling standards (LN07 slide 11) and Team Handbook Section 5, the execution lifecycle of a guided experiment trial is formally modeled below:
+In accordance with UML state machine modeling standards (LN07 slide 11), the execution lifecycle of a guided experiment trial is formally modeled below:
 
 ```mermaid
 stateDiagram-v2
-    [*] --> PREPARED : Initialize Experiment Session
+    PREPARED : PREPARED - apparatus at rest, setting controls unlocked
+    ARMED : ARMED - controls locked, bob can be dragged
+    RELEASED : RELEASED - bob swinging (RK4), stopwatch at 0.00 s
+    TIMING : TIMING - stopwatch running, student counts 10 oscillations
+    PROVISIONAL : PROVISIONAL - bob and stopwatch frozen, provisional row shows N = 10, t and T = t/10, no reference value, error or pass/fail
+    CONFIRMED : CONFIRMED - reading stored as an immutable trial snapshot
 
-    state PREPARED {
-        description: Apparatus at rest on lab bench. Sliders unlocked.
-    }
-
-    PREPARED --> PREPARED : SetParameter(key, val) [Valid Bounds] / updateState()
-    PREPARED --> ARMED : DisplaceBob(initialAngle) [1 deg <= theta0 <= 10 deg]
-
-    state ARMED {
-        description: Bob held at displaced angle theta0. Ready for release.
-    }
-
-    ARMED --> ARMED : AdjustAngle(theta0) [Valid Angle]
-    ARMED --> PREPARED : ResetPosition() / returnToRest()
-    ARMED --> RELEASED : ReleaseBob() / startRK4Integration()
-
-    state RELEASED {
-        description: Bob swinging under RK4 ODE solver. Chronometer ready at 00:00.00.
-    }
-
-    RELEASED --> TIMING : StartTimer() [Student initiates cycle timing]
-    RELEASED --> PREPARED : ResetCurrentTrial() [Abort trial before timing]
-
-    state TIMING {
-        description: Chronometer counting elapsed simulated time. Student counts 10 oscillations.
-    }
-
-    TIMING --> PROVISIONAL : StopTimer() [Student clicks Stop after 10 cycles]
-
-    state PROVISIONAL {
-        description: Timer frozen at t10. System evaluates T_meas = t10 / 10 vs T_theo.
-    }
-
-    PROVISIONAL --> CONFIRMED : ValidateReading() [Error <= 5%] / Display 'Ghi nhận lượt đo'
-    PROVISIONAL --> ERROR : ValidateReading() [Error > 5%] / Display diagnostic advice
-
-    state ERROR {
-        description: Timing discrepancy >5% (likely counted wrong cycle count).
-    }
-
-    ERROR --> PREPARED : ResetCurrentTrial() [Preserves recordedTrials, resets apparatus]
-
-    state CONFIRMED {
-        description: Valid scientific trial confirmed by student.
-    }
-
-    CONFIRMED --> PREPARED : RecordTrial() / appendToWorksheetStore(), preserveTrials()
-    CONFIRMED --> PREPARED : ResetCurrentTrial() [Discards unrecorded run, preserves recordedTrials]
-
-    PREPARED --> [*] : Exit / RestartExperiment(confirm=true)
+    [*] --> PREPARED : Start Guided (trial 1 of 6)
+    PREPARED --> PREPARED : SetParameter(key, value) [within bounds]
+    PREPARED --> ARMED : Run() [length and mass match the active trial]
+    ARMED --> ARMED : DragBob(angle) [1° ≤ θ0 ≤ 10°]
+    ARMED --> RELEASED : ReleaseBob()
+    RELEASED --> TIMING : StartTimer() [button or key T]
+    RELEASED --> PREPARED : ResetCurrentTrial()
+    TIMING --> PROVISIONAL : StopTimer() [button or key T, never automatic]
+    PROVISIONAL --> PREPARED : Retry() / discardPendingTrial()
+    PROVISIONAL --> CONFIRMED : NextTrial() or ConfirmMeasurements()
+    CONFIRMED --> PREPARED : [trial < 6] / load next trial settings
+    CONFIRMED --> [*] : [trial = 6] / open final assessment (UC03.1.4)
+    PREPARED --> PREPARED : RestartExperiment() [user confirms] / clear trials, back to trial 1
 ```
 
 ---
@@ -1539,15 +1525,15 @@ sequenceDiagram
     participant Worksheet as WorksheetStore
     participant TableGraph as DataTable & Graph
 
-    Note over User,TableGraph: Manual Timing: Student timed 10 cycles; clicks "Dừng đo" (t10 = 17.95 s)
-    User->>UI: Clicks "Ghi nhận lượt đo" (Record Trial)
+    Note over User,TableGraph: Trial 1 (l = 0.50 m, m = 100 g, 10°): student counted 10 oscillations and clicked "Stop timer" (t10 = 14.20 s)
+    User->>UI: Clicks "Next trial" to confirm the provisional row
     UI->>Dispatcher: dispatch(RecordTrial: { trialNumber: 1 })
     Dispatcher->>Model: getConfirmedSnapshot()
-    Model-->>Dispatcher: Snapshot: { lengthM: 0.80, massKg: 0.05, periodT: 1.795, error: 0.08% }
+    Model-->>Dispatcher: Snapshot: { trial: 1, lengthM: 0.50, massKg: 0.10, angleDeg: 10, n: 10, t10: 14.20, periodT: 1.420 }
     Dispatcher->>Worksheet: recordSnapshot(Snapshot)
     Worksheet->>Worksheet: Append immutable row to recordedTrials[]
     Worksheet-->>TableGraph: Reactive store update
-    TableGraph-->>User: Display Row 1 in Table & Plot point (l, T^2) on Graph
+    TableGraph-->>User: Display Row 1 in Table & Plot point (l, T) on Graph (no error or pass/fail during collection)
 
     Note over User,TableGraph: Student wants to repeat setup (Reset Current Trial)
     User->>UI: Clicks "Làm lại lượt đo" (Reset Current Trial)
@@ -1557,7 +1543,7 @@ sequenceDiagram
     Model-->>Dispatcher: State reset to 'setup'
     Dispatcher-->>UI: Update active workbench controls
     Note over Worksheet,TableGraph: DATA PRESERVATION: recordedTrials[] remains 100% UNTOUCHED
-    TableGraph-->>User: Apparatus reset to rest; Row 1 remains intact in Table & Graph!
+    TableGraph-->>User: Apparatus reset to rest, Row 1 remains intact in Table & Graph!
 ```
 
 ---
@@ -1571,7 +1557,7 @@ This section provides the concrete object-oriented design and detailed structura
 ##### Architectural Role & Responsibilities
 The **Simulation Core** (`src/simulation-core/`) is a pure TypeScript domain library. It has zero dependencies on React, Three.js, DOM APIs, or external network adapters. It provides the mathematical foundation of PhysiX: numerical integration of non-linear differential equations, nodal electrical network analysis, parameter bounds enforcement, and decoupled fixed-frequency execution.
 
-###### 8-Question Architectural Alignment Summary (Handbook Section 5)
+###### 8-Question Architectural Alignment Summary
 
 | # | Architectural Question | Authoritative Design Answer in PhysiX Simulation Core |
 | :---: | :--- | :--- |
@@ -1677,13 +1663,13 @@ classDiagram
         +measureCurrent() Number
     }
 
-    IExperimentDefinition <|.. PendulumExperimentModel : realizes [Implemented]
+    IExperimentDefinition <|.. PendulumExperimentModel : realizes [Designed for Build 1]
     IExperimentDefinition <|.. OhmsLawExperimentModel : realizes [Designed for Build 1]
-    FixedTimestepRunner "1" o-- "1" IExperimentDefinition : drives [Implemented]
+    FixedTimestepRunner "1" o-- "1" IExperimentDefinition : drives [Designed for Build 1]
     FixedTimestepRunner ..> StepResult : produces
     StateInterpolator ..> StepResult : consumes
-    PendulumExperimentModel "1" o-- "1" ISolver : delegates [Implemented]
-    ISolver <|.. RungeKutta4Solver : realizes [Implemented]
+    PendulumExperimentModel "1" o-- "1" ISolver : delegates [Designed for Build 1]
+    ISolver <|.. RungeKutta4Solver : realizes [Designed for Build 1]
     OhmsLawExperimentModel "1" o-- "1" NodalCircuitSolver : delegates [Designed for Build 1]
     IExperimentDefinition "1" *-- "1..*" ParameterBound : configures
     IExperimentDefinition ..> ValidationResult : returns
@@ -1757,7 +1743,7 @@ classDiagram
 ##### Architectural Role & Responsibilities
 The **Experiment Coordination** subsystem (`src/store/`, `src/features/`) manages the application runtime: it coordinates active lab modes, evaluates guided step conditions, processes user commands, and accumulates immutable trial snapshots without data loss.
 
-###### 8-Question Architectural Alignment Summary (Handbook Section 5)
+###### 8-Question Architectural Alignment Summary
 
 | # | Architectural Question | Authoritative Design Answer in PhysiX Experiment Coordination |
 | :---: | :--- | :--- |
@@ -1765,7 +1751,7 @@ The **Experiment Coordination** subsystem (`src/store/`, `src/features/`) manage
 | **Q2** | **Input Payloads & Types** | Typed command objects (`SetParameterCommand`, `RunCommand`, `RecordTrialCommand`, `ResetCurrentTrialCommand`). |
 | **Q3** | **Validation Rules & Gating** | Precondition verification: step ordering prerequisites (`canAdvance`), status guards (cannot alter length during active swing). |
 | **Q4** | **Error Handling & Feedback** | Returns `CommandResult { accepted: false, reason: string }`; triggers instructional popups without modifying state. |
-| **Q5** | **Computation Pipeline** | Finite State Machine transitions; trial error calculations $\text{Error} = |T_{\text{meas}} - T_{\text{theo}}| / T_{\text{theo}} \times 100\%$. |
+| **Q5** | **Computation Pipeline** | Finite State Machine transitions; trial error calculations $\text{Error} = |T_{\text{meas}} - T_{\text{theo}}| / T_{\text{theo}} \times 100\%$, computed only in the final assessment (UC03.1.4), never during data collection. |
 | **Q6** | **Downstream Propagation** | Selective Zustand store subscriptions emit shallow equality notifications to React UI panels, tables, and charts. |
 | **Q7** | **State Preservation / Reset** | **Data Preservation Invariant:** `ResetCurrentTrial` clears temporary telemetry but keeps `WorksheetStore.recordedTrials` 100% intact. |
 | **Q8** | **Class & Type Design** | `ExperimentSessionStore`, `GuidedStepStateMachine`, `CommandDispatcher`, `WorksheetStore` (see UML below). |
@@ -1842,9 +1828,8 @@ classDiagram
         +List~TrialSnapshot~ recordedTrials
         +TrialSnapshot pendingTrial
         +recordSnapshot(TrialSnapshot snapshot) void
-        +deleteTrial(String trialId) void
+        +discardPendingTrial() void
         +clearAllTrials() void
-        +exportToJson() String
     }
 
     class TrialSnapshot {
@@ -1857,15 +1842,15 @@ classDiagram
         +String studentNotes
     }
 
-    ExperimentSessionStore "1" o-- "1" LabMode : configures [Implemented]
-    ExperimentSessionStore "1" o-- "1" SimulationLifecycleState : maintains [Implemented]
-    ExperimentSessionStore "1" --> "1" CommandDispatcher : delegates [Implemented]
+    ExperimentSessionStore "1" o-- "1" LabMode : configures [Designed for Build 1]
+    ExperimentSessionStore "1" o-- "1" SimulationLifecycleState : maintains [Designed for Build 1]
+    ExperimentSessionStore "1" --> "1" CommandDispatcher : delegates [Designed for Build 1]
     CommandDispatcher ..> IExperimentCommand : processes
     CommandDispatcher ..> CommandResult : returns
-    ExperimentSessionStore "1" --> "1" GuidedStepStateMachine : synchronizes [Implemented]
-    GuidedStepStateMachine "1" *-- "1..*" GuidedStepDefinition : sequences [Implemented]
-    ExperimentSessionStore "1" --> "1" WorksheetStore : notifies [Implemented]
-    WorksheetStore "1" *-- "0..*" TrialSnapshot : preserves [Implemented]
+    ExperimentSessionStore "1" --> "1" GuidedStepStateMachine : synchronizes [Designed for Build 1]
+    GuidedStepStateMachine "1" *-- "1..*" GuidedStepDefinition : sequences [Designed for Build 1]
+    ExperimentSessionStore "1" --> "1" WorksheetStore : notifies [Designed for Build 1]
+    WorksheetStore "1" *-- "0..*" TrialSnapshot : preserves [Designed for Build 1]
 ```
 
 ##### Detailed Class Specifications
@@ -1895,7 +1880,7 @@ classDiagram
   - `recordedTrials: List<TrialSnapshot>`: Immutable array of confirmed experiment trials.
 - **Methods:**
   - `recordSnapshot(snapshot: TrialSnapshot): void`: Appends a new frozen trial record.
-  - `deleteTrial(trialId: string): void`: Removes a specific outlier trial if desired by the student.
+  - `discardPendingTrial(): void`: Discards only the unconfirmed provisional reading (Retry). Confirmed Guided rows cannot be deleted individually; they are cleared only by a confirmed `RestartExperiment`.
   - `clearAllTrials(): void`: Wipes table (called **only** via confirmed `RestartExperiment`).
 
 ###### 4. `CommandDispatcher` (Class)
@@ -1924,7 +1909,7 @@ classDiagram
   - `timestamp: number`: Creation epoch millisecond.
   - `inputParameters: Map<string, number>`: Independent variables in SI units (`{ lengthM: 0.80, massKg: 0.10 }`).
   - `outputMeasurements: Map<string, number>`: Dependent variables (`{ measuredPeriodT: 1.795, theoreticalPeriodT: 1.793 }`).
-  - `relativeErrorPercent: number`: Discrepancy percentage $\frac{|T_{\text{meas}} - T_{\text{theo}}|}{T_{\text{theo}}} \times 100\%$.
+  - `relativeErrorPercent: number`: Discrepancy percentage $\frac{|T_{\text{meas}} - T_{\text{theo}}|}{T_{\text{theo}}} \times 100\%$. Computed and shown only in the final assessment (UC03.1.4); it is not shown and does not block recording during data collection.
   - `studentNotes: string`: Optional observations recorded by the student.
 
 ---
@@ -1934,7 +1919,7 @@ classDiagram
 ##### Architectural Role & Responsibilities
 The **3D Presentation** subsystem (`src/rendering/`) renders the interactive laboratory bench in WebGL using React Three Fiber, Drei, and Three.js. It converts user pointer gestures into typed simulation commands and renders interpolated simulation states at native display refresh rates.
 
-###### 8-Question Architectural Alignment Summary (Handbook Section 5)
+###### 8-Question Architectural Alignment Summary
 
 | # | Architectural Question | Authoritative Design Answer in PhysiX 3D Presentation Engine |
 | :---: | :--- | :--- |
@@ -1982,7 +1967,6 @@ classDiagram
         -Mesh suspensionClamp
         -Mesh stringLine
         -Mesh bobSphere
-        -Mesh photogateMesh
         +render(PendulumState state) void
         +updateStringAngle(Number angleRad, Number lengthM) void
     }
@@ -2020,13 +2004,13 @@ classDiagram
         +updateReading(Number value, String unit) void
     }
 
-    LabViewportCanvas "1" *-- "1" CameraRigController : manages [Implemented]
-    LabViewportCanvas "1" *-- "1..*" AbstractApparatusMesh : renders [Implemented]
-    AbstractApparatusMesh <|-- PendulumStandMesh : realizes [Implemented]
+    LabViewportCanvas "1" *-- "1" CameraRigController : manages [Designed for Build 1]
+    LabViewportCanvas "1" *-- "1..*" AbstractApparatusMesh : renders [Designed for Build 1]
+    AbstractApparatusMesh <|-- PendulumStandMesh : realizes [Designed for Build 1]
     AbstractApparatusMesh <|-- CircuitBreadboardMesh : realizes [Designed for Build 1]
     CircuitBreadboardMesh "1" o-- "0..*" PortWireConnector : mounts [Designed for Build 1]
-    AbstractApparatusMesh <|-- DigitalInstrument3D : realizes [Implemented]
-    AbstractApparatusMesh ..> DragManipulator : interacts via [Implemented]
+    AbstractApparatusMesh <|-- DigitalInstrument3D : realizes [Designed for Build 1]
+    AbstractApparatusMesh ..> DragManipulator : interacts via [Designed for Build 1]
 ```
 
 ##### Detailed Class Specifications
@@ -2058,7 +2042,7 @@ classDiagram
   - `onPointerUp(e: PointerEvent): void`: Emits `SetParameter` command via `CommandDispatcher`.
 
 ###### 5. `DigitalInstrument3D` (Class extending `AbstractApparatusMesh`)
-- **Design Role:** 3D digital readout instrument (e.g., photogate chronometer, digital multimeter).
+- **Design Role:** 3D digital readout instrument (e.g., digital stopwatch, digital multimeter).
 - **Attributes:**
   - `instrumentType: string`: Identifies instrument mode (`'CHRONOMETER'` | `'VOLTMETER'` | `'AMMETER'`).
   - `displayTexture: CanvasTexture`: Off-screen 2D dynamic canvas rendering segmented LCD numerical text onto the 3D instrument faceplate.
@@ -2072,7 +2056,7 @@ classDiagram
 ##### Architectural Role & Responsibilities
 The **Curriculum Content Engine** (`src/content/`) provides validated, read-only pedagogical datasets conforming to the Vietnamese GDPT 2018 curriculum.
 
-###### 8-Question Architectural Alignment Summary (Handbook Section 5)
+###### 8-Question Architectural Alignment Summary
 
 | # | Architectural Question | Authoritative Design Answer in PhysiX Content Engine |
 | :---: | :--- | :--- |
@@ -2134,11 +2118,11 @@ classDiagram
         +validateApparatusSchema(Object json) Boolean
     }
 
-    CatalogEngine "1" *-- "1..*" TopicCatalogGroup : organizes [Implemented]
-    TopicCatalogGroup "1" *-- "1..*" ExperimentCatalogItem : groups [Implemented]
-    CatalogEngine "1" *-- "1..*" ExperimentContentDoc : caches [Implemented]
-    CatalogEngine "1" *-- "1..*" ApparatusCatalogEntry : registers [Implemented]
-    CatalogEngine ..> SchemaValidator : validates via [Implemented]
+    CatalogEngine "1" *-- "1..*" TopicCatalogGroup : organizes [Designed for Build 1]
+    TopicCatalogGroup "1" *-- "1..*" ExperimentCatalogItem : groups [Designed for Build 1]
+    CatalogEngine "1" *-- "1..*" ExperimentContentDoc : caches [Designed for Build 1]
+    CatalogEngine "1" *-- "1..*" ApparatusCatalogEntry : registers [Designed for Build 1]
+    CatalogEngine ..> SchemaValidator : validates via [Designed for Build 1]
 ```
 
 ##### Detailed Class Specifications
@@ -2154,15 +2138,15 @@ classDiagram
 ##### Architectural Role & Responsibilities
 The **Contextual AI Adapter** (`src/services/aiAssistantService.ts` and server proxy) connects students to pedagogical LLM intelligence without compromising student privacy or physics determinism.
 
-###### 8-Question Architectural Alignment Summary (Handbook Section 5)
+###### 8-Question Architectural Alignment Summary
 
 | # | Architectural Question | Authoritative Design Answer in PhysiX Contextual AI Adapter |
 | :---: | :--- | :--- |
 | **Q1** | **Single Responsibility** | Contextual pedagogical guidance, prompt sanitization, serverless API proxying, and human confirmation gating. |
 | **Q2** | **Input Payloads & Types** | `AIExperimentContext { experimentId, stepIndex, stateSummary }`, user question string. |
 | **Q3** | **Validation Rules & Gating** | Origin validation (CORS); rate limiting (20 req/min/IP); PII detection filter; mandatory user confirmation. |
-| **Q4** | **Error Handling & Feedback** | 5-second server timeout; graceful fallback to static textbook hint cards; non-blocking error toasts. |
-| **Q5** | **Computation Pipeline** | Prompt template assembly $\to$ Google Gemini 1.5 Flash query $\to$ JSON response parsing $\to$ action extraction. |
+| **Q4** | **Error Handling & Feedback** | 15-second timeout (UC05 requires an answer within 15 s); fallback to the built-in step instructions; non-blocking error message. |
+| **Q5** | **Computation Pipeline** | Prompt template assembly $\to$ LLM provider query (provider `[NEEDS-VERIFICATION]`) $\to$ JSON response parsing $\to$ action extraction. |
 | **Q6** | **Downstream Propagation** | Confirmed suggested actions are dispatched through the standard `CommandDispatcher` into `simulation-core`. |
 | **Q7** | **State Preservation / Reset** | Chat history is retained during trial reset; AI suggested actions are dismissed unless explicitly confirmed. |
 | **Q8** | **Class & Type Design** | `AIAssistantClient`, `ServerSideAIProxy`, `ConfirmationModalController`, `SuggestedAction` (see UML below). |
@@ -2249,6 +2233,23 @@ classDiagram
   - `parametersToSet: Map<string, any>`: Proposed key-value pairs (`{ lengthM: 0.80 }`).
 - **Methods:**
   - `requiresConfirmation(): boolean`: Always returns `true` (architectural invariant: AI can never bypass user confirmation).
+
+##### AI Request/Response Contract and Test Scenarios
+
+**Request** (client → `POST /api/ai/chat`, JSON): `experimentId`, `experimentVersion`, `labMode`, `guidedStep` (Guided only), `settings` and `readings` as displayed (with units), `confirmedTrials` (values only), `question` (≤ 500 characters), `locale` (`vi` / `en`). No name, email or account identifier is included.
+
+**Response** (JSON): `answer` (text in the requested language) and an optional `suggestedAction` `{ actionType: "SET_PARAMETER", parameterKey, value, unit, reason }`. The client never applies `suggestedAction` directly; it goes through `UC05-EXT3` and the normal validation pipeline.
+
+**Errors:** `TIMEOUT` (no answer within 15 s), `PROVIDER_ERROR`, `RATE_LIMITED`, `INVALID_REQUEST`. For every error the client shows "The AI assistant is unavailable" together with the built-in instructions of the current step, and the experiment continues unchanged.
+
+**Secrets:** the provider API key exists only as a server environment variable of the proxy; it is never placed in a `VITE_*` variable or in the client bundle.
+
+| Test ID | Scenario | Input / condition | Expected result |
+| :--- | :--- | :--- | :--- |
+| T-AI-01 | Normal answer | Guided Pendulum, step "Start timer", question "When should I press Start timer?" | Answer about the current step within 15 s, in the interface language, with the note "AI answers can be wrong…"; no setting changes. |
+| T-AI-02 | Suggested change | Answer contains `suggestedAction` for a setting: (a) a value inside the bounds, (b) a value outside the bounds | (a) Change applied only after the user clicks Apply and validation passes; (b) "This change cannot be applied: Allowed range …"; confirmed trials unchanged in both cases. |
+| T-AI-03 | Connection lost | Network disconnected or proxy returns `TIMEOUT` | Message "The AI assistant is unavailable", built-in step instructions shown; the stopwatch, controls and recorded trials keep working. |
+
 
 ---
 
@@ -2340,8 +2341,7 @@ classDiagram
         +String userId
         +String experimentId
         +String completedAt
-        +Boolean openLabUnlocked
-        +Number finalScore
+        +Boolean passed
     }
 
     class IContentErrorReportService {
@@ -2372,9 +2372,6 @@ classDiagram
 
     class ReportExportEngine {
         +generatePdfReport(WorksheetSession session, String chartSvg) Promise~Blob~
-        +generatePhysixArchive(WorksheetSession session) Promise~Blob~
-        +generateCsvData(List~TrialRecord~ trials) String
-        +generatePngChart(String chartSvgId) Promise~Blob~
     }
 
     IUserAccountService <|.. UserAccountService
@@ -2397,11 +2394,13 @@ classDiagram
 1. **`UserAccountService`:** Manages user authentication lifecycle. When offline, seamlessly falls back to Guest session handling. In Release 2, transmits hashed credentials over TLS 1.3 to the Server Backend.
 2. **`ExperimentHistoryManager`:** Handles persistence and retrieval of completed student experiment sessions. Enforces the *Data Preservation Invariant* by ensuring local trials are synchronized to the user account upon sign-in without overwriting previous sessions.
 3. **`ContentErrorReportService`:** Formats and transmits student/teacher bug and scientific error reports. Automatically gathers active laboratory telemetry (active experiment ID, step number, apparatus coordinates, instrument readings), generates a formatted report tracking ID (`R-2026-xxxx`), and dispatches email notification triggers.
-4. **`ReportExportEngine`:** Client-side document synthesizer. Produces structured, printable lab reports in PDF format (using PDFKit/jsPDF), portable `.physix` JSON archives, and CSV raw data tables for spreadsheet analysis.
+4. **`ReportExportEngine`:** Client-side document synthesizer. Produces the structured, printable PDF lab report (Release 2). CSV, PNG and `.physix` exports are proposed future scope.
 
 ---
 
-### 4.5 Data Architecture & Database Design (File System & JSON Persistence) {#45-data-architecture--database-design-file-system--json-persistence}
+### 4.5 Component: Data Persistence — Database Design (ER Model, File System & JSON Store) {#45-data-architecture--database-design-file-system--json-persistence}
+
+This section is the **DB component** of the architecture. It corresponds to the *Client Web Storage* container (Release 1) and the *Server JSON Data Store* (Release 2) in Section 4.2, and contains the ER model of the application data (Section 4.5.3).
 
 #### 4.5.1 Storage Rationale: Why a Lightweight File/JSON Architecture?
 
@@ -2432,24 +2431,23 @@ physix-platform/
 │       ├── grade11-oscillations-pendulum.json <-- Guided steps, bounds, formulas for Pendulum
 │       └── grade11-electricity-ohmslaw.json   <-- Guided steps, bounds, formulas for Ohm's Law
 │
-├── Client Web Storage / IndexedDB             <-- Tier 2: Active Session & Local Trial Data (Client Browser)
-│   ├── "physix_active_session"                <-- Active experiment ID, mode, current step
+├── Client Session State (Release 1)          <-- Tier 2: Active session and confirmed trials (Client Browser)
+│   ├── "physix_active_session"                <-- Active experiment ID, mode, current step, Open Lab unlocks of this session
 │   ├── "physix_trials_{experimentId}"         <-- Array of confirmed trial snapshot JSON records
-│   ├── "physix_guest_history"                 <-- Local history records for guest users
-│   └── "physix_user_preferences"              <-- UI theme, sound FX toggle, camera sensitivity
+│   └── "physix_user_preferences"              <-- Interface language, theme, camera sensitivity
 │
 ├── User Local File System                     <-- Tier 3: Portable Export Files (Student Disk)
-│   ├── "PhysiX_Pendulum_Report_20261112.pdf"  <-- Official printable lab report with tables & graphs
-│   ├── "PhysiX_Pendulum_Run.physix"           <-- Raw portable JSON archive of all trial data
-│   └── "PhysiX_Pendulum_Data.csv"             <-- Tabular trial data for Excel/Google Sheets
+│   └── "PhysiX_Pendulum_Report_20261112.pdf"  <-- Official printable lab report with tables & graphs
 │
 └── Server JSON Data Store (Release 2 Backend) <-- Tier 4: Server-Side JSON File Store (Node.js Flat Files)
     ├── data/users.json                        <-- Registered accounts, hashed passwords, grade levels
     ├── data/password_tokens.json              <-- Ephemeral 30-min password reset tokens
-    ├── data/experiment_history.json           <-- Multi-session saved student worksheets
-    ├── data/completion_records.json           <-- Guided experiment completions & Open Lab unlocks
+    ├── data/experiment_history.json           <-- History entries with server copies of confirmed trial snapshots
+    ├── data/completion_records.json           <-- Guided assessment results of saved attempts (no cross-session unlock)
     └── data/error_reports.json                <-- User-submitted content error reports (R-2026-xxxx)
 ```
+
+Tier 2 holds data for the current browser session only; whether it also survives a page reload (Web Storage instead of memory) is `[NEEDS-VERIFICATION]`. No guest history is kept, because History (UC07) requires a signed-in account. Tier 4 is used only in Release 2 and only for signed-in users.
 
 #### 4.5.3 Entity-Relationship & Data Object Diagram
 
@@ -2471,6 +2469,9 @@ erDiagram
     USER_ACCOUNT ||--o{ GUIDED_COMPLETION_RECORD : achieves
     USER_ACCOUNT ||--o{ SAVED_EXPERIMENT_HISTORY : owns
     USER_ACCOUNT ||--o{ CONTENT_ERROR_REPORT : files
+    SAVED_EXPERIMENT_HISTORY ||--|{ SAVED_TRIAL_SNAPSHOT : contains
+    WORKSHEET_SESSION ||--o| SAVED_EXPERIMENT_HISTORY : "is saved as"
+    TRIAL_RECORD ||--o| SAVED_TRIAL_SNAPSHOT : "is copied to"
 
     EXPERIMENT_DEFINITION ||--o{ GUIDED_COMPLETION_RECORD : evaluates
     EXPERIMENT_DEFINITION ||--o{ SAVED_EXPERIMENT_HISTORY : categorizes
@@ -2530,10 +2531,12 @@ erDiagram
     WORKSHEET_SESSION {
         string sessionId PK
         string experimentId FK
-        string studentDisplayName
+        string experimentVersion
+        string labMode
         string startedAt
         string completedAt
-        string labMode
+        boolean guidedPassed
+        boolean openLabUnlocked
     }
 
     TRIAL_RECORD {
@@ -2578,18 +2581,28 @@ erDiagram
         string userId FK
         string experimentId FK
         string completedAt
-        float finalScore
-        boolean openLabUnlocked
+        boolean passed
     }
 
     SAVED_EXPERIMENT_HISTORY {
         string historyId PK
         string userId FK
         string experimentId FK
-        string sessionId FK
+        string sourceSessionId
+        string experimentVersion
         string savedAt
         int trialCount
         string completionStatus
+    }
+
+    SAVED_TRIAL_SNAPSHOT {
+        string snapshotId PK
+        string historyId FK
+        int trialNumber
+        string labMode
+        json settings
+        json readings
+        string recordedAt
     }
 
     CONTENT_ERROR_REPORT {
@@ -2617,14 +2630,52 @@ To satisfy requirement **d** of PA3 (*"design ER models for the database of the 
 | **`GUIDED_STEP`** | `stepId` (string) | `experimentId` $\to$ `EXPERIMENT_DEFINITION` | • `stepNumber`: int<br>• `title`: string<br>• `instructionText`: string<br>• `requiredActionType`: string<br>• `verificationRule`: string | Defines the pedagogical sequence for guided lab trials (`N : 1`). | **Tier 1:** Embedded array inside experiment JSON. |
 | **`APPARATUS_REGISTRY`** | `apparatusId` (string) | None | • `modelName`: string<br>• `meshFileUri`: string<br>• `category`: string | Satisfies apparatus requirements for multiple experiments (`1 : N`). | **Tier 1:** Static catalog (`apparatus-registry.json`). |
 | **`APPARATUS_REQUIREMENT`**| `requirementId` (string) | • `experimentId` $\to$ `EXPERIMENT_DEFINITION`<br>• `apparatusId` $\to$ `APPARATUS_REGISTRY` | • `quantity`: int | Junction association specifying apparatus needed per lab setup (`N : 1` to both parents). | **Tier 1:** Embedded inside experiment JSON. |
-| **`WORKSHEET_SESSION`** | `sessionId` (string) | `experimentId` $\to$ `EXPERIMENT_DEFINITION` | • `studentDisplayName`: string<br>• `startedAt`: ISO 8601 string<br>• `completedAt`: ISO 8601 string<br>• `labMode`: string | Represents an active or saved student lab session. Contains $0..*$ trial records (`1 : N`). | **Tier 2:** Client browser `localStorage` (`physix_active_session`). |
-| **`TRIAL_RECORD`** | `trialId` (string) | `sessionId` $\to$ `WORKSHEET_SESSION` | • `trialNumber`: int<br>• `recordedAt`: ISO 8601 string<br>• `theoreticalValue`: float<br>• `experimentalValue`: float<br>• `relativeErrorPercent`: float<br>• `studentNote`: string | Immutable record of one completed trial. Holds $1..*$ measurement samples (`1 : N`). | **Tier 2 & 3:** `localStorage` (`physix_trials_{id}`) & `.physix` JSON export. |
-| **`MEASUREMENT_SAMPLE`** | `sampleId` (string) | `trialId` $\to$ `TRIAL_RECORD` | • `quantityKey`: string<br>• `numericValue`: float<br>• `unitSymbol`: string | Granular measurement point (e.g. $t_{10} = 17.95\text{ s}$, $I = 0.24\text{ A}$). Owned by a trial (`N : 1`). | **Tier 2 & 3:** Embedded in trial snapshot JSON. |
+| **`WORKSHEET_SESSION`** | `sessionId` (string) | `experimentId` $\to$ `EXPERIMENT_DEFINITION` | • `experimentVersion`: string<br>• `labMode`: string (`GUIDED` / `OPEN_LAB`)<br>• `startedAt`, `completedAt`: ISO 8601 string<br>• `guidedPassed`: boolean<br>• `openLabUnlocked`: boolean (valid for this browser session only) | The current lab session in the browser. Contains $0..*$ trial records (`1 : N`) and may be saved as $0..1$ history entry. No student name is stored; a name typed on the PDF export form is not persisted. | **Tier 2:** Client session state (`physix_active_session`). |
+| **`TRIAL_RECORD`** | `trialId` (string) | `sessionId` $\to$ `WORKSHEET_SESSION` | • `trialNumber`: int<br>• `recordedAt`: ISO 8601 string<br>• `experimentalValue`: float<br>• `theoreticalValue`, `relativeErrorPercent`: float (filled only by the final assessment, UC03.n.4)<br>• `studentNote`: string | Immutable record of one confirmed trial. Holds $1..*$ measurement samples (`1 : N`); copied to $0..1$ saved trial snapshot. | **Tier 2:** Client session state (`physix_trials_{id}`); copied to Tier 4 for signed-in users (Release 2). |
+| **`MEASUREMENT_SAMPLE`** | `sampleId` (string) | `trialId` $\to$ `TRIAL_RECORD` | • `quantityKey`: string<br>• `numericValue`: float<br>• `unitSymbol`: string | Granular measurement point (e.g. $t_{10} = 17.95\text{ s}$, $I = 0.24\text{ A}$). Owned by a trial (`N : 1`). | **Tier 2:** Embedded in the trial snapshot JSON; copied with it to Tier 4. |
 | **`USER_ACCOUNT`** | `userId` (string) | None | • `email`: string<br>• `passwordHash`: string (bcrypt)<br>• `fullName`: string<br>• `gradeLevel`: string<br>• `createdAt`: ISO 8601 string<br>• `lastLoginAt`: ISO 8601 string | Registered user profile. Owns $0..*$ histories, reports, and completions (`1 : N`). | **Tier 4 (Server JSON Store):** `data/users.json`. |
 | **`PASSWORD_RESET_TOKEN`** | `tokenId` (string) | `userId` $\to$ `USER_ACCOUNT` | • `tokenHash`: string<br>• `expiresAt`: ISO 8601 string (30 min)<br>• `isUsed`: boolean | Ephemeral single-use token for password recovery (`N : 1`). | **Tier 4 (Server JSON Store):** `data/password_tokens.json`. |
-| **`GUIDED_COMPLETION_RECORD`** | `completionId` (string) | • `userId` $\to$ `USER_ACCOUNT`<br>• `experimentId` $\to$ `EXPERIMENT_DEFINITION` | • `completedAt`: ISO 8601 string<br>• `finalScore`: float<br>• `openLabUnlocked`: boolean | Persists completion status and Open Lab unlock authorization (`N : 1` to both parents). | **Tier 4 (Server JSON Store):** `data/completion_records.json`. |
-| **`SAVED_EXPERIMENT_HISTORY`** | `historyId` (string) | • `userId` $\to$ `USER_ACCOUNT`<br>• `experimentId` $\to$ `EXPERIMENT_DEFINITION`<br>• `sessionId` $\to$ `WORKSHEET_SESSION` | • `savedAt`: ISO 8601 string<br>• `trialCount`: int<br>• `completionStatus`: string | Read-only archive of completed lab sessions for student review (`N : 1` to User & Experiment). | **Tier 4 (Server JSON Store):** `data/experiment_history.json`. |
+| **`GUIDED_COMPLETION_RECORD`** | `completionId` (string) | • `userId` $\to$ `USER_ACCOUNT`<br>• `experimentId` $\to$ `EXPERIMENT_DEFINITION` | • `completedAt`: ISO 8601 string<br>• `passed`: boolean | Result of the Guided assessment of a saved attempt, shown in History (`N : 1` to both parents). It does not unlock Open Lab in another session. | **Tier 4 (Server JSON Store):** `data/completion_records.json`. |
+| **`SAVED_EXPERIMENT_HISTORY`** | `historyId` (string) | • `userId` $\to$ `USER_ACCOUNT`<br>• `experimentId` $\to$ `EXPERIMENT_DEFINITION` | • `sourceSessionId`: string (reference to the browser session it came from; not resolvable on the server)<br>• `experimentVersion`: string<br>• `savedAt`: ISO 8601 string<br>• `trialCount`: int<br>• `completionStatus`: string (`Finished` / `Not finished`) | One History entry (UC07). Contains $1..*$ saved trial snapshots (`1 : N`). Read-only for the user except Delete. | **Tier 4 (Server JSON Store):** `data/experiment_history.json`. |
+| **`SAVED_TRIAL_SNAPSHOT`** | `snapshotId` (string) | `historyId` $\to$ `SAVED_EXPERIMENT_HISTORY` | • `trialNumber`: int<br>• `labMode`: string<br>• `settings`: JSON object (settings as recorded, SI units)<br>• `readings`: JSON object (readings as displayed, with units)<br>• `recordedAt`: ISO 8601 string | Server copy of one confirmed `TRIAL_RECORD` (`N : 1` to history). Values are copied, never recalculated, so History shows exactly what was recorded. | **Tier 4 (Server JSON Store):** embedded array in `data/experiment_history.json`. |
 | **`CONTENT_ERROR_REPORT`** | `reportId` (string) | • `userId` $\to$ `USER_ACCOUNT`<br>• `experimentId` $\to$ `EXPERIMENT_DEFINITION` | • `stepIndex`: int<br>• `errorCategory`: string<br>• `description`: string<br>• `systemSnapshotJson`: string<br>• `reportedAt`: ISO 8601 string<br>• `status`: string (`SUBMITTED`, `IN_REVIEW`, `RESOLVED`) | Tracks user-reported scientific and UI defects (`N : 1` to User & Experiment). Primary key format: `R-2026-xxxx`. | **Tier 4 (Server JSON Store):** `data/error_reports.json`. |
+
+##### History Read-Back Path (Release 2): from a confirmed trial to History on another computer
+
+The ER model above answers where History reads its data from: **the server keeps its own copy of every confirmed trial of a signed-in user** (`SAVED_TRIAL_SNAPSHOT`), so History never depends on the browser in which the trial was recorded. Status: `[Designed for Release 2]`.
+
+1. A signed-in student confirms Trial 1 of the Guided Simple Pendulum (Next trial). The client appends the `TRIAL_RECORD` to the session state (Tier 2).
+2. Because the user is signed in, the client sends the confirmed snapshot to the server (`POST /api/history/{sourceSessionId}/trials`). On the first confirmed trial of a session the server creates a `SAVED_EXPERIMENT_HISTORY` entry with `completionStatus = "Not finished"`; every confirmed trial is appended as a `SAVED_TRIAL_SNAPSHOT`. Retry and unconfirmed readings are never sent.
+3. A guest sends nothing. When the guest signs up or signs in, `UC01.1-INC1` uploads the confirmed trials of the current session in the same way.
+4. When the Guided assessment passes, the server sets `completionStatus = "Finished"` and stores a `GUIDED_COMPLETION_RECORD` with `passed = true`. The Open Lab unlock itself stays in the browser session (`WORKSHEET_SESSION.openLabUnlocked`).
+5. Later, on a different computer, the student signs in and opens History. The client calls `GET /api/history` (list: experiment, date, `trialCount`, status) and then `GET /api/history/{historyId}`, which returns the entry with its `SAVED_TRIAL_SNAPSHOT` array. `UC07-INC1` rebuilds the read-only table and graph from these copies.
+6. If the upload in step 2 fails (offline), the snapshot stays in Tier 2 and is retried; sign-out warns about unsynchronized results (`UC01.2-EXT2`).
+
+Example entry in `data/experiment_history.json` after two confirmed trials:
+
+```json
+{
+  "historyId": "hist_7c21",
+  "userId": "usr_0192",
+  "experimentId": "grade11-oscillations-pendulum",
+  "experimentVersion": "1.0",
+  "sourceSessionId": "sess_8f3a9b1c-92e1",
+  "savedAt": "2026-11-15T08:20:31.000Z",
+  "trialCount": 2,
+  "completionStatus": "Not finished",
+  "trials": [
+    { "snapshotId": "snap_01", "trialNumber": 1, "labMode": "GUIDED",
+      "settings": { "lengthM": 0.50, "massKg": 0.100, "releaseAngleDeg": 10.0 },
+      "readings": { "oscillationCount": 10, "elapsedTimeS": 14.20, "measuredPeriodS": 1.420 },
+      "recordedAt": "2026-11-15T08:14:02.000Z" },
+    { "snapshotId": "snap_02", "trialNumber": 2, "labMode": "GUIDED",
+      "settings": { "lengthM": 1.00, "massKg": 0.100, "releaseAngleDeg": 10.0 },
+      "readings": { "oscillationCount": 10, "elapsedTimeS": 20.10, "measuredPeriodS": 2.010 },
+      "recordedAt": "2026-11-15T08:20:31.000Z" }
+  ]
+}
+```
+
 
 ---
 
@@ -2652,35 +2703,57 @@ To satisfy requirement **d** of PA3 (*"design ER models for the database of the 
     { "key": "massKg", "min": 0.05, "max": 0.20, "step": 0.05, "unit": "kg", "default": 0.10 },
     { "key": "initialAngleDeg", "min": 1.0, "max": 10.0, "step": 1.0, "unit": "deg", "default": 10.0 }
   ],
+  "trialPlan": [
+    { "trial": 1, "pair": "length", "lengthM": 0.50, "massKg": 0.100, "releaseAngleDeg": 10.0 },
+    { "trial": 2, "pair": "length", "lengthM": 1.00, "massKg": 0.100, "releaseAngleDeg": 10.0 },
+    { "trial": 3, "pair": "mass",   "lengthM": 0.80, "massKg": 0.050, "releaseAngleDeg": 10.0 },
+    { "trial": 4, "pair": "mass",   "lengthM": 0.80, "massKg": 0.200, "releaseAngleDeg": 10.0 },
+    { "trial": 5, "pair": "angle",  "lengthM": 0.80, "massKg": 0.100, "releaseAngleDeg": 10.0 },
+    { "trial": 6, "pair": "angle",  "lengthM": 0.80, "massKg": 0.100, "releaseAngleDeg": 5.0 }
+  ],
+  "requestedOscillationCount": 10,
   "guidedSteps": [
     {
       "stepIndex": 1,
-      "title": "Adjust String Length",
-      "instruction": "Set the suspension string length to exactly 0.80 m using the length slider.",
-      "requiredAction": "SET_PARAMETER",
-      "targetKey": "lengthM",
-      "targetValue": 0.8
+      "title": "Set Trial Conditions",
+      "instruction": "Set the string length and bob mass to the values of the active trial, then select Run.",
+      "requiredAction": "SET_PARAMETERS_AND_RUN",
+      "targetSource": "trialPlan[activeTrial]"
     },
     {
       "stepIndex": 2,
-      "title": "Displace Pendulum Bob",
-      "instruction": "Drag the pendulum bob to an initial angle of 5 degrees.",
-      "requiredAction": "SET_PARAMETER",
-      "targetKey": "initialAngleDeg",
-      "targetValue": 5.0
+      "title": "Displace and Release the Bob",
+      "instruction": "Drag the bob to the release angle of the active trial and release it. The stopwatch stays at zero.",
+      "requiredAction": "RELEASE_BOB",
+      "targetKey": "initialAngleDeg"
     },
     {
       "stepIndex": 3,
-      "title": "Release and Measure Period",
-      "instruction": "Click Release. Observe the photogate timer count 10 oscillations.",
-      "requiredAction": "RUN_SIMULATION",
-      "completionTrigger": "CYCLE_COUNT_REACHED"
+      "title": "Start the Stopwatch",
+      "instruction": "Select Start timer (or press T) when the bob passes your chosen reference point.",
+      "requiredAction": "START_TIMER"
+    },
+    {
+      "stepIndex": 4,
+      "title": "Count 10 Oscillations and Stop",
+      "instruction": "Count 10 complete oscillations yourself, then select Stop timer (or press T). The system never stops the stopwatch automatically.",
+      "requiredAction": "STOP_TIMER",
+      "completionTrigger": "USER_STOPPED_TIMER"
+    },
+    {
+      "stepIndex": 5,
+      "title": "Confirm or Retry the Reading",
+      "instruction": "Review the provisional row. Retry discards only this reading; Next trial (or Confirm measurements after trial 6) records it as a snapshot.",
+      "requiredAction": "CONFIRM_OR_RETRY",
+      "completionTrigger": "USER_CONFIRMED_ROW"
     }
   ]
 }
 ```
 
-##### 2. Portable Trial Export File (`.physix` JSON Archive)
+##### 2. Proposed Future Format: Workspace Archive (`.physix`)
+
+> **Proposed scope only.** The committed export is the PDF lab report (UC08, Release 2). This format is kept as a design proposal for a later release (Vision Feature 8); it is not implemented and not required for the MVP.
 ```json
 {
   "fileFormatVersion": "1.0",
@@ -2782,162 +2855,10 @@ To satisfy requirement **d** of PA3 (*"design ER models for the database of the 
 
 ## 5. **Deployment View** {#deployment}
 
-### 5.1 Physical and Cloud Topology
-
-> [!NOTE]
-> In accordance with the RUP Elaboration Phase guidelines and FIT CS300 coursework requirements, the Deployment View for PA3 defines the authoritative baseline client-side topology and stateless AI proxy boundary. Full automated container orchestrations and multi-region deployment automation are scheduled for expansion during PA4 (Construction Phase).
-
-The PhysiX deployment architecture reflects its zero-installation, static-distribution model:
-
-```mermaid
-flowchart LR
-    subgraph ClientNode["Client Device (School PC / Home Laptop)"]
-        Browser["Modern Web Browser\n(Chrome / Firefox / Edge / Safari)\nRuns SPA bundle, WebGL 2.0 Renderer,\n& LocalStorage"]
-    end
-
-    subgraph StaticCDN["Edge Content Delivery Network (Vercel / Cloudflare)"]
-        EdgeServer["Edge CDN Node\nServes index.html, JS/CSS chunks,\n3D GLTF models, & JSON catalogs"]
-    end
-
-    subgraph ServerlessAdapter["Serverless Edge Function (Vercel / AWS Lambda)"]
-        NodeProxy["AI Proxy Adapter (Node.js)\nPerforms CORS validation, rate limiting,\nAPI key injection, & prompt routing"]
-    end
-
-    subgraph ExternalCloud["Cloud AI Platform"]
-        LLMEngine["Google Cloud Vertex AI / OpenAI API\nReceives sanitized prompt payload"]
-    end
-
-    Browser -->|HTTPS GET static bundle\n[Port 443 / TLS 1.3]| EdgeServer
-    Browser -->|HTTPS POST /api/ai/chat\n[Port 443 / TLS 1.3]| NodeProxy
-    NodeProxy -->|HTTPS POST API request\n[Port 443 / TLS 1.3]| LLMEngine
-
-    classDef client fill:#e1f5fe,stroke:#0288d1,stroke-width:2px;
-    classDef edge fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px;
-    classDef proxy fill:#e8f5e9,stroke:#388e3c,stroke-width:2px;
-    classDef ai fill:#fff3e0,stroke:#e65100,stroke-width:2px;
-
-    class Browser client;
-    class EdgeServer edge;
-    class NodeProxy proxy;
-    class LLMEngine ai;
-```
-
-### 5.2 Runtime Infrastructure and Network Security
-
-- **Static Distribution:** The frontend bundle is fully compiled by Vite into optimized static HTML, CSS, JavaScript chunks, and compressed 3D GLB/glTF mesh assets. It is hosted on edge CDN nodes providing global caching and sub-second load times.
-- **HTTPS Enforcement:** All HTTP traffic is permanently redirected to HTTPS with TLS 1.3 encryption.
-- **Content Security Policy (CSP):** The application serves strict CSP headers restricting script execution to origin domains and WebAssembly/WebGL contexts, preventing cross-site scripting (XSS).
-- **Zero Ingress to School LAN:** PhysiX requires only outbound HTTPS (Port 443) connectivity from school workstations. No listening ports, firewall modifications, or inbound sockets are required on the school network.
+*Left blank for PA3, as required by the course template. This section will be completed in PA4.*
 
 ---
 
 ## 6. **Implementation View** {#implementation-view}
 
-### 6.1 Repository Package Structure
-
-The repository source tree is organized into cohesive, single-responsibility modules residing in `physix-platform/src/`:
-
-```
-physix-platform/src/
-├── app/                        <-- Application root, providers, and global routing
-│   ├── providers/              <-- TelemetryProvider, LabStateProvider
-│   └── router.tsx              <-- View switching between Library and Workspace
-├── components/                 <-- Reusable UI component library
-│   ├── common/                 <-- Buttons, Modals, Sliders, Dropdowns
-│   └── math/                   <-- KaTeX formula formatting components
-├── content/                    <-- Static curriculum definitions, schemas, and catalogs
-│   ├── catalog/                <-- topics-index.json, apparatus-registry.json
-│   ├── experiments-json/       <-- grade11-oscillations-pendulum.json, grade11-electricity-ohmslaw.json
-│   └── schemas/                <-- JSON Schema validation definitions
-├── experiments/                <-- Concrete experiment plugin implementations
-│   ├── registry.ts             <-- Central experiment lookup and loader
-│   ├── simple-pendulum/        <-- PendulumExperiment.ts, parameters, step rules
-│   └── ohms-law/               <-- OhmsLawExperiment.ts, circuit schematics, step rules
-├── features/                   <-- Feature-specific UI modules
-│   ├── catalog-browser/        <-- Experiment cards, topic filters, search bar
-│   ├── pendulum-workspace/     <-- Dedicated parameter controls & measurement view
-│   ├── ohms-law-workspace/     <-- Dedicated circuit board controls & meter views
-│   └── ai-drawer/              <-- Assistant chat panel, confirmation cards
-├── rendering/                  <-- 3D graphics presentation (Three.js & R3F)
-│   ├── canvas/                 <-- LabViewportCanvas.tsx, CameraRig.tsx, GuidedSpotlight.tsx
-│   ├── controls/               <-- DragManipulator.tsx, PortWireConnector.tsx
-│   ├── instruments/            <-- DigitalTimerMesh.tsx, MultimeterMesh.tsx, ScaleRulerMesh.tsx
-│   └── scenes/                 <-- GuidedLabScene.tsx, OpenLabScene.tsx, WorkbenchEnvironment.tsx
-├── services/                   <-- External adapter integration
-│   ├── aiAssistantService.ts   <-- Communicates with server-side AI proxy
-│   └── fileExportService.ts    <-- Generates .physix JSON and PDF worksheet downloads
-├── simulation-core/            <-- Authoritative pure TypeScript physics engine
-│   ├── contracts/              <-- Experiment.ts, Solver.ts, ApparatusGraph.ts
-│   ├── loop/                   <-- FixedTimestepRunner.ts, StateInterpolator.ts
-│   ├── solvers/                <-- rungeKutta4.ts, eulerCromer.ts, nodalAnalysis.ts
-│   ├── validation/             <-- parameterBounds.ts, constraintChecker.ts
-│   └── error-models/           <-- instrumentUncertainty.ts, digitalQuantization.ts
-├── store/                      <-- State management (Zustand)
-│   ├── useSimulationStore.ts   <-- Simulation runtime state & clock
-│   ├── useLabModeStore.ts      <-- Active experiment, guided step state machine
-│   ├── useWorksheetStore.ts    <-- Recorded trial snapshots and data table
-│   └── useAiAssistantStore.ts  <-- AI messages, pending confirmation actions
-└── utils/                      <-- Helper utilities
-    ├── unitsFormatter.ts       <-- SI unit string formatting and rounding
-    └── performanceLogger.ts    <-- FPS and timestep latency monitoring
-```
-
-### 6.2 Module Dependency and Architectural Boundaries
-
-To preserve scientific determinism, strict architectural import boundaries are enforced:
-
-```mermaid
-flowchart TD
-    subgraph UI_Rendering["UI & Rendering Layer"]
-        Views["React Views & Features"]
-        ThreeCanvas["Three.js / R3F Rendering"]
-    end
-
-    subgraph StateLayer["State Management"]
-        ZustandStores["Zustand Coordination Stores"]
-    end
-
-    subgraph DomainLayer["Domain Layer (Contracts & Registry)"]
-        ExpRegistry["Experiment Registry & Plugins"]
-    end
-
-    subgraph CoreLayer["Authoritative Simulation Core (Pure TS)"]
-        Solvers["Numerical Solvers (RK4, Nodal)"]
-        Loop["Fixed-Timestep Loop Runner"]
-        Validators["Parameter & Constraint Validators"]
-    end
-
-    subgraph ContentLayer["Curriculum Content Layer"]
-        JSONCatalogs["Static JSON Schemas & Catalogs"]
-    end
-
-    Views --> ZustandStores
-    ThreeCanvas --> ZustandStores
-    ZustandStores --> ExpRegistry
-    ExpRegistry --> Solvers
-    ExpRegistry --> Validators
-    ZustandStores --> Loop
-    Loop --> Solvers
-    ExpRegistry --> JSONCatalogs
-
-    Solvers -.->|FORBIDDEN IMPORT| Views
-    Solvers -.->|FORBIDDEN IMPORT| ThreeCanvas
-    Solvers -.->|FORBIDDEN IMPORT| ZustandStores
-
-    classDef ui fill:#e1f5fe,stroke:#0288d1,stroke-width:1.5px;
-    classDef store fill:#f3e5f5,stroke:#7b1fa2,stroke-width:1.5px;
-    classDef domain fill:#e8f5e9,stroke:#388e3c,stroke-width:1.5px;
-    classDef core fill:#fff3e0,stroke:#e65100,stroke-width:2px;
-    classDef content fill:#efebe9,stroke:#4e342e,stroke-width:1.5px;
-
-    class Views,ThreeCanvas ui;
-    class ZustandStores store;
-    class ExpRegistry domain;
-    class Solvers,Loop,Validators core;
-    class JSONCatalogs content;
-```
-
-**Key Architectural Rule:** As depicted above, `simulation-core/` is located at the lowest level of the dependency hierarchy. It is strictly forbidden for any file inside `simulation-core/` to import from `rendering/`, `features/`, `store/`, or React. The UI and 3D scenes depend on `simulation-core/`, never the inverse.
-
----
-*End of Software Architecture Document — PhysiX Platform (Phy6 / Group 04)*
+*Left blank for PA3, as required by the course template. This section will be completed in PA4.*
