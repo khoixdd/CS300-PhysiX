@@ -1,0 +1,216 @@
+import { expect, test } from '@playwright/test';
+import { PerspectiveCamera, Vector3 } from 'three';
+
+import { LAB_CAMERA } from '../../src/rendering/scenes/labSceneConfig';
+
+test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('physix.locale', 'en'));
+});
+
+test('Library, manual six-trial flow, four conclusion rows, PDF and Open Lab', async ({
+    page,
+}, testInfo) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Choose your next discovery' })).toBeVisible();
+    await page.getByRole('textbox', { name: 'Search experiments' }).fill('pendulum');
+    await expect(page.locator('.experiment-card')).toHaveCount(1);
+    await page.getByRole('link', { name: 'Explore experiment' }).click();
+    await expect(page.getByRole('link', { name: 'Locked', exact: true })).toHaveAttribute(
+        'aria-disabled',
+        'true',
+    );
+    await page.screenshot({ path: testInfo.outputPath('introduction.png'), fullPage: true });
+    await page.getByRole('button', { name: 'Start Guided', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Run', exact: true })).toBeDisabled();
+    await page.getByRole('textbox', { name: 'Length in metres' }).fill('bad');
+    await page.getByRole('textbox', { name: 'Length in metres' }).press('Tab');
+    await expect(page.getByRole('alert')).toContainText('0.20 to 1.50');
+    await page.getByRole('button', { name: 'Lab assistant', exact: true }).click();
+    await expect(page.getByText('Live AI is not connected')).toBeVisible();
+    await page.getByRole('button', { name: 'Review suggestion' }).click();
+    await expect(page.getByRole('textbox', { name: 'Length in metres' })).toHaveValue('bad');
+    await page.getByRole('button', { name: 'Confirm & apply' }).click();
+    await page.getByRole('button', { name: 'Close assistant', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Run', exact: true })).toBeEnabled();
+    await page.screenshot({ path: testInfo.outputPath('setup.png'), fullPage: true });
+    // Virtual wall-clock controls browser RAFs; the actual domain solver still advances.
+    await page.clock.install();
+    // Schedule 10 rendering frames/s for repeatable virtual-clock intervals.
+    // Every 100 ms frame still advances the real fixed-timestep solver; no
+    // measurement records or application state are injected by this test.
+    await page.evaluate(() => {
+        window.requestAnimationFrame = (callback) =>
+            window.setTimeout(() => callback(performance.now()), 100);
+        window.cancelAnimationFrame = (handle) => window.clearTimeout(handle);
+    });
+    const plan = [
+        [0.5, 100, 10, 14.2],
+        [1, 100, 10, 20.1],
+        [0.8, 50, 10, 18],
+        [0.8, 200, 10, 18],
+        [0.8, 100, 10, 18],
+        [0.8, 100, 5, 18],
+    ];
+    for (let index = 0; index < plan.length; index++) {
+        const [length, mass, angle, seconds] = plan[index];
+        for (const [label, value] of [
+            ['Length in metres', length],
+            ['Mass in grams', mass],
+        ] as const) {
+            const field = page.getByRole('textbox', { name: label });
+            await field.fill(String(value));
+            await field.press('Tab');
+        }
+        await page.getByRole('button', { name: 'Run', exact: true }).click();
+        await expect(
+            page.getByRole('button', { name: 'Lab assistant', exact: true }),
+        ).toBeDisabled();
+        await expect(page.getByRole('textbox', { name: 'Length in metres' })).toBeDisabled();
+        const bob = page.getByRole('slider', { name: 'Bob release angle' });
+        for (let step = 0; step < angle * 2; step++) await bob.press('ArrowRight');
+        await bob.press('Enter');
+        await page.clock.runFor(300);
+        await expect(page.getByLabel('Stopwatch reading')).toHaveText('0.00s');
+        await page.keyboard.press('t');
+        await page.clock.runFor(seconds * 1000);
+        await page.keyboard.press('t');
+        await expect(page.getByLabel('Stopwatch reading')).not.toHaveText('0.00s');
+        if (index === 0) {
+            await page.screenshot({ path: testInfo.outputPath('frozen.png'), fullPage: true });
+            await expect(page.locator('.workspace-records-heading')).toContainText('0 confirmed');
+        }
+        await page
+            .getByRole('button', {
+                name: index === 5 ? 'Confirm measurements' : 'Next trial',
+                exact: true,
+            })
+            .click();
+        if (index === 0) {
+            await expect(page.locator('.workspace-records-heading')).toContainText('1 confirmed');
+            await page.getByRole('button', { name: 'Restart experiment', exact: true }).click();
+            await expect(page.getByRole('dialog')).toContainText('1 confirmed');
+            await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+        }
+    }
+    await expect(page).toHaveURL(/results\/guided/);
+    await expect(page.locator('.conclusion-table tbody>tr')).toHaveCount(4);
+    await expect(page.getByRole('button', { name: 'Submit conclusions' })).toBeDisabled();
+    await page.screenshot({ path: testInfo.outputPath('results-before.png'), fullPage: true });
+    for (const [name, value] of Object.entries({
+        'length.sqrt': 'true',
+        'length.double': 'false',
+        'mass.independent': 'true',
+        'mass.heavier': 'false',
+        'angle.small': 'true',
+        'angle.unlimited': 'false',
+        formula: 'pendulum',
+    })) {
+        await page.locator(`input[name="${name}"][value="${value}"]`).check();
+    }
+    await page.getByRole('button', { name: 'Submit conclusions' }).click();
+    await expect(
+        page.getByRole('heading', { name: 'Guided investigation completed' }),
+    ).toBeVisible();
+    await page.clock.runFor(800);
+    await page.screenshot({ path: testInfo.outputPath('results-passed.png'), fullPage: true });
+    await page.getByRole('link', { name: 'Export report' }).click();
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
+    const file = await download;
+    await file.saveAs(testInfo.outputPath('pendulum-report.pdf'));
+    await expect(page.getByRole('status')).toContainText('offered for download');
+    await page.screenshot({ path: testInfo.outputPath('export.png'), fullPage: true });
+    await page.getByRole('link', { name: 'Back to results' }).click();
+    await page.getByRole('link', { name: 'Enter Open Lab' }).click();
+    await expect(page.locator('.open-lab-banner')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Run', exact: true })).toBeEnabled();
+    await page.screenshot({ path: testInfo.outputPath('open-lab.png'), fullPage: true });
+    await page.getByRole('combobox', { name: 'Language' }).selectOption('vi');
+    await page.evaluate(() => {
+        location.hash = '/results/guided';
+    });
+    await expect(
+        page.getByRole('heading', { name: 'Hoàn thành thực hành có hướng dẫn' }),
+    ).toBeVisible();
+    await expect(page.locator('.results-title-meta .grade-pill')).toHaveText('6 lượt đo đã ghi');
+    await expect(page.locator('.conclusion-table tbody>tr')).toHaveCount(4);
+    await page.screenshot({ path: testInfo.outputPath('results-vi.png'), fullPage: true });
+    await testInfo.attach('results-vi-copy', {
+        body: await page.locator('main').innerText(),
+        contentType: 'text/plain',
+    });
+    expect(errors).toEqual([]);
+});
+
+test('direct Open Lab access is guarded and catalog availability is honest', async ({ page }) => {
+    await page.goto('/#/lab/pendulum/open');
+    await expect(page).toHaveURL(/experiments\/simple-pendulum/);
+    await page.getByRole('link', { name: 'Back to library' }).click();
+    await page.getByRole('button', { name: 'Electricity', exact: true }).click();
+    await page.getByRole('link', { name: 'Explore experiment' }).click();
+    await expect(
+        page.getByRole('button', { name: 'Interactive experiment coming soon' }),
+    ).toBeDisabled();
+});
+
+test('direct 3D bob drag releases motion and Retry discards only the provisional reading', async ({
+    page,
+}, testInfo) => {
+    await page.goto('/#/lab/pendulum/guided');
+    const field = page.getByRole('textbox', { name: 'Length in metres' });
+    await field.fill('0.555');
+    await field.press('Tab');
+    await expect(field).toHaveValue('0.555');
+    await expect(page.getByRole('button', { name: 'Run', exact: true })).toBeDisabled();
+    await field.fill('0.5');
+    await field.press('Tab');
+    await page.getByRole('button', { name: 'Run', exact: true }).click();
+    const bounds = await page.locator('canvas').boundingBox();
+    if (!bounds) throw new Error('3D canvas did not mount');
+    // Project the renderer's resting bob into the test viewport to target the
+    // real mesh. The UI test does not call release or modify simulation state.
+    const camera = new PerspectiveCamera(
+        LAB_CAMERA.fov,
+        bounds.width / bounds.height,
+        LAB_CAMERA.near,
+        LAB_CAMERA.far,
+    );
+    camera.position.set(...LAB_CAMERA.position);
+    camera.lookAt(...LAB_CAMERA.target);
+    camera.updateMatrixWorld();
+    const point = new Vector3(0.55, 3.08 - 0.5 * 1.45, 0.35).project(camera);
+    const x = bounds.x + ((point.x + 1) * bounds.width) / 2;
+    const y = bounds.y + ((1 - point.y) * bounds.height) / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 50, y, { steps: 12 });
+    await page.mouse.up();
+    await expect(page.getByRole('button', { name: /^Start timer/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Lab assistant', exact: true })).toBeDisabled();
+    await page.getByRole('button', { name: /^Start timer/ }).click();
+    await expect(page.getByLabel('Stopwatch reading')).not.toHaveText('0.00s');
+    await page.getByRole('button', { name: /^Stop timer/ }).click();
+    await expect(page.getByRole('button', { name: 'Lab assistant', exact: true })).toBeEnabled();
+    await page.getByRole('button', { name: 'Next trial', exact: true }).click();
+    await expect(page.locator('.workspace-records-heading')).toContainText('1 confirmed');
+    await field.fill('1');
+    await field.press('Tab');
+    await page.getByRole('button', { name: 'Run', exact: true }).click();
+    const bob = page.getByRole('slider', { name: 'Bob release angle' });
+    for (let i = 0; i < 20; i++) await bob.press('ArrowRight');
+    await bob.press('Enter');
+    await page.getByRole('button', { name: /^Start timer/ }).click();
+    await expect(page.getByLabel('Stopwatch reading')).not.toHaveText('0.00s');
+    await page.getByRole('button', { name: /^Stop timer/ }).click();
+    await page.getByRole('button', { name: 'Retry trial', exact: true }).click();
+    await expect(page.locator('.workspace-records-heading')).toContainText('1 confirmed');
+    await page.getByRole('button', { name: 'Stopwatch', exact: true }).click();
+    await expect(page.getByLabel('Stopwatch reading')).toHaveText('0.00s');
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await page.screenshot({ path: testInfo.outputPath('laptop-1366.png'), fullPage: true });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+    );
+});

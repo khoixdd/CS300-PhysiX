@@ -1,5 +1,7 @@
 # PhysiX
 
+**UI prototype update — 15 November 2026:** the current app opens an experiment library and a Simple Pendulum workflow in a 3D laboratory room, with six manually timed trials, results and four conclusion groups. Vietnamese is the default; the Vietnamese/English selector remembers the language preference. See [Build 1 UI design and limitations](docs/analysis-and-design/PhysiX_UI_Design_Build1.md). This is one review draft; Ohm's workspace, live AI and account persistence are not implemented. Run `npm.cmd run dev` inside `physix-platform` on Windows PowerShell. The audit snapshot and roadmap below remain historical context.
+
 PhysiX is an interactive 3D physics laboratory being developed by **Phy6 (Group 04)** for CS300 — Elements of Software Engineering. It aims to help students operate virtual apparatus, conduct guided experiments or explore supported setups in an Open Laboratory, record measurements, and compare trials. The approved final demo requires Level 2 contextual AI assistance (with confirmation before supported changes and a fallback when the AI service is unavailable).
 
 **Repository audit snapshot as of 26 October 2026 (not re-audited here):** the repository contains a working React/Vite starter and a partial architectural scaffold. The folder separation is reasonable, but the setup is **not complete**, and no functioning physics laboratory has been implemented. The roadmap below describes intended work, not shipped capabilities.
