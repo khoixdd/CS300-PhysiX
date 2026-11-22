@@ -38,10 +38,7 @@ export const OhmsLawWorkspace: React.FC = () => {
     const isVi = locale === 'vi';
 
     // Simulation domain instance
-    const sim = useMemo(
-        () => new OhmsLawSimulation('X', isGuided ? 'guided' : 'open'),
-        [isGuided]
-    );
+    const sim = useMemo(() => new OhmsLawSimulation('X', isGuided ? 'guided' : 'open'), [isGuided]);
     const [snapshot, setSnapshot] = useState<OhmsLawSnapshot>(() => sim.getSnapshot());
     const [currentStep, setCurrentStep] = useState<number>(1);
     const [activeTab, setActiveTab] = useState<'X' | 'Y'>('X');
@@ -61,20 +58,21 @@ export const OhmsLawWorkspace: React.FC = () => {
     }
 
     const activeFault = FAULT_DESCRIPTIONS[snapshot.analysis.faultCode];
-    const activeStepDef = OHMS_LAW_STEPS.find((s) => s.stepIndex === currentStep) || OHMS_LAW_STEPS[0];
+    const activeStepDef =
+        OHMS_LAW_STEPS.find((s) => s.stepIndex === currentStep) || OHMS_LAW_STEPS[0];
     const canAdvance = isStepCompleted(
         currentStep,
         snapshot.analysis,
         snapshot.recordedPoints,
         snapshot.conductor,
-        snapshot.switchClosed
+        snapshot.switchClosed,
     );
     const isGuidedAllCompleted = isStepCompleted(
         6,
         snapshot.analysis,
         snapshot.recordedPoints,
         snapshot.conductor,
-        snapshot.switchClosed
+        snapshot.switchClosed,
     );
 
     const pointsX = snapshot.recordedPoints.filter((p) => p.conductor === 'X');
@@ -99,19 +97,33 @@ export const OhmsLawWorkspace: React.FC = () => {
             {/* Top Navigation Bar */}
             <header className="ohms-topbar">
                 <div className="ohms-title-area">
-                    <Link to="/" className="icon-button" title={isVi ? 'Quay lại Thư viện' : 'Back to Library'}>
+                    <Link
+                        to="/"
+                        className="icon-button"
+                        title={isVi ? 'Quay lại Thư viện' : 'Back to Library'}
+                    >
                         <ArrowLeft size={20} />
                     </Link>
                     <div>
                         <div className="ohms-title">
-                            {isVi ? 'Định luật Ohm — Đo điện trở vật dẫn' : 'Ohm’s Law — Circuit & Resistance Measurement'}
+                            {isVi
+                                ? 'Định luật Ohm — Đo điện trở vật dẫn'
+                                : 'Ohm’s Law — Circuit & Resistance Measurement'}
                         </div>
                         <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
-                            {isVi ? 'Vật lý 11 · Kết nối tri thức với cuộc sống' : 'Grade 11 Physics · Electric Circuits'}
+                            {isVi
+                                ? 'Vật lý 11 · Kết nối tri thức với cuộc sống'
+                                : 'Grade 11 Physics · Electric Circuits'}
                         </div>
                     </div>
                     <span className={`ohms-badge ${isGuided ? 'badge-guided' : 'badge-open'}`}>
-                        {isGuided ? (isVi ? 'Thực hành có hướng dẫn' : 'Guided Lab') : (isVi ? 'Phòng thí nghiệm mở' : 'Open Lab')}
+                        {isGuided
+                            ? isVi
+                                ? 'Thực hành có hướng dẫn'
+                                : 'Guided Lab'
+                            : isVi
+                              ? 'Phòng thí nghiệm mở'
+                              : 'Open Lab'}
                     </span>
                 </div>
 
@@ -157,21 +169,39 @@ export const OhmsLawWorkspace: React.FC = () => {
                                 <div style={{ opacity: 0.95 }}>
                                     {isVi ? activeFault.descriptionVi : activeFault.descriptionEn}
                                 </div>
-                                <div style={{ marginTop: '0.35rem', fontStyle: 'italic', fontSize: '0.8rem' }}>
-                                    💡 {isVi ? activeFault.remediationVi : activeFault.remediationEn}
+                                <div
+                                    style={{
+                                        marginTop: '0.35rem',
+                                        fontStyle: 'italic',
+                                        fontSize: '0.8rem',
+                                    }}
+                                >
+                                    💡{' '}
+                                    {isVi ? activeFault.remediationVi : activeFault.remediationEn}
                                 </div>
                             </div>
                         </div>
 
                         {/* Interactive Wiring Guidance */}
                         <div className="ohms-hud-card">
-                            <div style={{ fontSize: '0.85rem', color: '#94a3b8', marginBottom: '0.4rem' }}>
+                            <div
+                                style={{
+                                    fontSize: '0.85rem',
+                                    color: '#94a3b8',
+                                    marginBottom: '0.4rem',
+                                }}
+                            >
                                 {isVi ? 'Cách nối dây mạch điện:' : 'Wiring Instructions:'}
                             </div>
                             <div style={{ fontSize: '0.8rem', lineHeight: '1.4' }}>
-                                • {isVi ? 'Nhấp lần lượt vào 2 chốt cắm (terminal) trên bàn để nối dây.' : 'Click 2 terminals on the bench to connect a wire.'}
-                                <br />
-                                • {isVi ? 'Nhấp vào dây đã nối để gỡ bỏ dây đó.' : 'Click on any existing wire to disconnect it.'}
+                                •{' '}
+                                {isVi
+                                    ? 'Nhấp lần lượt vào 2 chốt cắm (terminal) trên bàn để nối dây.'
+                                    : 'Click 2 terminals on the bench to connect a wire.'}
+                                <br />•{' '}
+                                {isVi
+                                    ? 'Nhấp vào dây đã nối để gỡ bỏ dây đó.'
+                                    : 'Click on any existing wire to disconnect it.'}
                             </div>
                             <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.6rem' }}>
                                 <button
@@ -202,10 +232,22 @@ export const OhmsLawWorkspace: React.FC = () => {
                                 <span>{isVi ? activeStepDef.titleVi : activeStepDef.titleEn}</span>
                                 <span style={{ fontSize: '0.8rem' }}>{currentStep}/6</span>
                             </div>
-                            <p style={{ fontSize: '0.85rem', lineHeight: '1.45', color: '#e0f2fe' }}>
+                            <p
+                                style={{
+                                    fontSize: '0.85rem',
+                                    lineHeight: '1.45',
+                                    color: '#e0f2fe',
+                                }}
+                            >
                                 {isVi ? activeStepDef.instructionVi : activeStepDef.instructionEn}
                             </p>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '0.75rem' }}>
+                            <div
+                                style={{
+                                    display: 'flex',
+                                    justifyContent: 'space-between',
+                                    marginTop: '0.75rem',
+                                }}
+                            >
                                 <button
                                     className="button secondary"
                                     style={{ padding: '0.3rem 0.6rem', fontSize: '0.8rem' }}
@@ -226,12 +268,37 @@ export const OhmsLawWorkspace: React.FC = () => {
 
                             {/* Unlock Open Lab Card upon completing all 6 Guided steps */}
                             {isGuidedAllCompleted && (
-                                <div style={{ borderTop: '1px solid rgba(147, 197, 253, 0.3)', marginTop: '0.75rem', paddingTop: '0.75rem' }}>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#4ade80', fontSize: '0.85rem', fontWeight: 600 }}>
+                                <div
+                                    style={{
+                                        borderTop: '1px solid rgba(147, 197, 253, 0.3)',
+                                        marginTop: '0.75rem',
+                                        paddingTop: '0.75rem',
+                                    }}
+                                >
+                                    <div
+                                        style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: '0.4rem',
+                                            color: '#4ade80',
+                                            fontSize: '0.85rem',
+                                            fontWeight: 600,
+                                        }}
+                                    >
                                         <CheckCircle2 size={16} />
-                                        <span>{isVi ? 'Đã hoàn thành bài thực hành!' : 'Guided Protocol Complete!'}</span>
+                                        <span>
+                                            {isVi
+                                                ? 'Đã hoàn thành bài thực hành!'
+                                                : 'Guided Protocol Complete!'}
+                                        </span>
                                     </div>
-                                    <p style={{ fontSize: '0.8rem', color: '#cbd5e1', margin: '0.3rem 0' }}>
+                                    <p
+                                        style={{
+                                            fontSize: '0.8rem',
+                                            color: '#cbd5e1',
+                                            margin: '0.3rem 0',
+                                        }}
+                                    >
                                         {isVi
                                             ? 'Bạn đã đo đủ 5 điểm cho cả 2 vật dẫn. Hãy mở khóa Phòng thí nghiệm mở để tự do nghiên cứu.'
                                             : 'All measurement points confirmed. Unlock Open Lab to freely explore circuit configurations.'}
@@ -240,18 +307,32 @@ export const OhmsLawWorkspace: React.FC = () => {
                                         {!isUnlocked ? (
                                             <button
                                                 className="button primary"
-                                                style={{ fontSize: '0.8rem', padding: '0.4rem 0.8rem', width: '100%', justifyContent: 'center' }}
+                                                style={{
+                                                    fontSize: '0.8rem',
+                                                    padding: '0.4rem 0.8rem',
+                                                    width: '100%',
+                                                    justifyContent: 'center',
+                                                }}
                                                 onClick={() => unlockExperiment('ohms-law')}
                                             >
-                                                <Sparkles size={15} /> {isVi ? 'Mở khóa Open Lab' : 'Unlock Open Lab'}
+                                                <Sparkles size={15} />{' '}
+                                                {isVi ? 'Mở khóa Open Lab' : 'Unlock Open Lab'}
                                             </button>
                                         ) : (
                                             <Link
                                                 to="/lab/ohms-law/open"
                                                 className="button primary"
-                                                style={{ fontSize: '0.8rem', padding: '0.4rem 0.8rem', width: '100%', justifyContent: 'center' }}
+                                                style={{
+                                                    fontSize: '0.8rem',
+                                                    padding: '0.4rem 0.8rem',
+                                                    width: '100%',
+                                                    justifyContent: 'center',
+                                                }}
                                             >
-                                                {isVi ? 'Vào phòng thí nghiệm mở' : 'Enter Open Lab'} <ChevronRight size={15} />
+                                                {isVi
+                                                    ? 'Vào phòng thí nghiệm mở'
+                                                    : 'Enter Open Lab'}{' '}
+                                                <ChevronRight size={15} />
                                             </Link>
                                         )}
                                     </div>
@@ -260,10 +341,23 @@ export const OhmsLawWorkspace: React.FC = () => {
                         </div>
                     ) : (
                         /* Open Lab Mode Control Hub */
-                        <div className="sidebar-section" style={{ background: '#0f2942', border: '1px solid #0284c7' }}>
+                        <div
+                            className="sidebar-section"
+                            style={{ background: '#0f2942', border: '1px solid #0284c7' }}
+                        >
                             <div className="section-title" style={{ color: '#38bdf8' }}>
-                                <span>{isVi ? 'Phòng thí nghiệm mở (Open Lab)' : 'Open Lab Workspace'}</span>
-                                <span style={{ fontSize: '0.75rem', color: '#4ade80', fontWeight: 600 }}>● UNLOCKED</span>
+                                <span>
+                                    {isVi ? 'Phòng thí nghiệm mở (Open Lab)' : 'Open Lab Workspace'}
+                                </span>
+                                <span
+                                    style={{
+                                        fontSize: '0.75rem',
+                                        color: '#4ade80',
+                                        fontWeight: 600,
+                                    }}
+                                >
+                                    ● UNLOCKED
+                                </span>
                             </div>
                             <p style={{ fontSize: '0.8rem', lineHeight: '1.4', color: '#cbd5e1' }}>
                                 {isVi
@@ -274,13 +368,24 @@ export const OhmsLawWorkspace: React.FC = () => {
                                 <Link
                                     to="/lab/ohms-law/guided"
                                     className="button secondary"
-                                    style={{ fontSize: '0.8rem', padding: '0.35rem 0.6rem', flex: 1, justifyContent: 'center' }}
+                                    style={{
+                                        fontSize: '0.8rem',
+                                        padding: '0.35rem 0.6rem',
+                                        flex: 1,
+                                        justifyContent: 'center',
+                                    }}
                                 >
-                                    <ChevronLeft size={15} /> {isVi ? 'Về Hướng dẫn' : 'Guided Mode'}
+                                    <ChevronLeft size={15} />{' '}
+                                    {isVi ? 'Về Hướng dẫn' : 'Guided Mode'}
                                 </Link>
                                 <button
                                     className="button secondary"
-                                    style={{ fontSize: '0.8rem', padding: '0.35rem 0.6rem', flex: 1, justifyContent: 'center' }}
+                                    style={{
+                                        fontSize: '0.8rem',
+                                        padding: '0.35rem 0.6rem',
+                                        flex: 1,
+                                        justifyContent: 'center',
+                                    }}
                                     onClick={() => sim.clearRecordedPoints()}
                                 >
                                     {isVi ? 'Xóa số liệu mở' : 'Clear Data'}
@@ -292,14 +397,25 @@ export const OhmsLawWorkspace: React.FC = () => {
                     {/* Apparatus & Parameter Controls */}
                     <div className="sidebar-section">
                         <div className="section-title">
-                            <span>{isVi ? 'Điều khiển nguồn & Dụng cụ' : 'Power & Apparatus Controls'}</span>
+                            <span>
+                                {isVi ? 'Điều khiển nguồn & Dụng cụ' : 'Power & Apparatus Controls'}
+                            </span>
                         </div>
 
                         {/* Voltage Selection */}
                         <div style={{ marginBottom: '0.75rem' }}>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', marginBottom: '0.3rem' }}>
+                            <div
+                                style={{
+                                    display: 'flex',
+                                    justifyContent: 'space-between',
+                                    fontSize: '0.85rem',
+                                    marginBottom: '0.3rem',
+                                }}
+                            >
                                 <span>{isVi ? 'Điện áp nguồn DC:' : 'DC Voltage Supply:'}</span>
-                                <strong style={{ color: '#fbbf24' }}>{snapshot.voltageSupplyV.toFixed(1)} V</strong>
+                                <strong style={{ color: '#fbbf24' }}>
+                                    {snapshot.voltageSupplyV.toFixed(1)} V
+                                </strong>
                             </div>
                             <div className="voltage-btn-group">
                                 {TARGET_VOLTAGE_POINTS.map((v) => (
@@ -330,7 +446,14 @@ export const OhmsLawWorkspace: React.FC = () => {
                         </div>
 
                         {/* Switch & Conductor Selection */}
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', marginBottom: '0.75rem' }}>
+                        <div
+                            style={{
+                                display: 'grid',
+                                gridTemplateColumns: '1fr 1fr',
+                                gap: '0.5rem',
+                                marginBottom: '0.75rem',
+                            }}
+                        >
                             <button
                                 className="button"
                                 style={{
@@ -344,8 +467,12 @@ export const OhmsLawWorkspace: React.FC = () => {
                             >
                                 <Zap size={16} />
                                 {snapshot.switchClosed
-                                    ? (isVi ? 'Ngắt khóa K' : 'Open Switch')
-                                    : (isVi ? 'Đóng khóa K' : 'Close Switch')}
+                                    ? isVi
+                                        ? 'Ngắt khóa K'
+                                        : 'Open Switch'
+                                    : isVi
+                                      ? 'Đóng khóa K'
+                                      : 'Close Switch'}
                             </button>
 
                             <button
@@ -356,68 +483,115 @@ export const OhmsLawWorkspace: React.FC = () => {
                                     padding: '0.6rem 0.4rem',
                                     justifyContent: 'center',
                                 }}
-                                onClick={() => sim.setConductor(snapshot.conductor === 'X' ? 'Y' : 'X')}
+                                onClick={() =>
+                                    sim.setConductor(snapshot.conductor === 'X' ? 'Y' : 'X')
+                                }
                             >
                                 {snapshot.conductor === 'X'
-                                    ? (isVi ? 'Vật dẫn X (10 Ω)' : 'Conductor X (10 Ω)')
-                                    : (isVi ? 'Vật dẫn Y (50 Ω)' : 'Conductor Y (50 Ω)')}
+                                    ? isVi
+                                        ? 'Vật dẫn X (10 Ω)'
+                                        : 'Conductor X (10 Ω)'
+                                    : isVi
+                                      ? 'Vật dẫn Y (50 Ω)'
+                                      : 'Conductor Y (50 Ω)'}
                             </button>
                         </div>
 
                         {/* Realistic vs Ideal meters toggle */}
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', color: '#94a3b8', cursor: 'pointer' }}>
+                        <label
+                            style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '0.5rem',
+                                fontSize: '0.8rem',
+                                color: '#94a3b8',
+                                cursor: 'pointer',
+                            }}
+                        >
                             <input
                                 type="checkbox"
                                 checked={snapshot.realisticMeters}
                                 onChange={() => sim.toggleRealisticMeters()}
                                 style={{ accentColor: '#0284c7' }}
                             />
-                            {isVi ? 'Mô phỏng điện trở nội thực tế (R_A = 0.05 Ω, R_V = 10 MΩ)' : 'Realistic meter internal resistance'}
+                            {isVi
+                                ? 'Mô phỏng điện trở nội thực tế (R_A = 0.05 Ω, R_V = 10 MΩ)'
+                                : 'Realistic meter internal resistance'}
                         </label>
                     </div>
 
                     {/* Live Multimeter Readout */}
                     <div className="sidebar-section">
                         <div className="section-title">
-                            <span>{isVi ? 'Số liệu đo trực tiếp' : 'Live Instrument Readings'}</span>
-                            <span style={{ fontSize: '0.8rem', color: snapshot.switchClosed ? '#4ade80' : '#f87171' }}>
+                            <span>
+                                {isVi ? 'Số liệu đo trực tiếp' : 'Live Instrument Readings'}
+                            </span>
+                            <span
+                                style={{
+                                    fontSize: '0.8rem',
+                                    color: snapshot.switchClosed ? '#4ade80' : '#f87171',
+                                }}
+                            >
                                 {snapshot.switchClosed ? '● ACTIVE' : '○ DISCONNECTED'}
                             </span>
                         </div>
 
                         <div className="ohms-meter-readout">
                             <div className="meter-box">
-                                <div className="meter-box-label">{isVi ? 'Hiệu điện thế (Vôn kế)' : 'Voltage (V)'}</div>
-                                <div className="meter-box-value val-volts">{snapshot.analysis.voltageV.toFixed(2)}</div>
+                                <div className="meter-box-label">
+                                    {isVi ? 'Hiệu điện thế (Vôn kế)' : 'Voltage (V)'}
+                                </div>
+                                <div className="meter-box-value val-volts">
+                                    {snapshot.analysis.voltageV.toFixed(2)}
+                                </div>
                                 <div style={{ fontSize: '0.75rem', color: '#64748b' }}>V</div>
                             </div>
                             <div className="meter-box">
-                                <div className="meter-box-label">{isVi ? 'Dòng điện (Ampe kế)' : 'Current (mA)'}</div>
-                                <div className="meter-box-value val-amps">{snapshot.analysis.currentMA.toFixed(1)}</div>
-                                <div style={{ fontSize: '0.75rem', color: '#64748b' }}>mA ({snapshot.analysis.currentA.toFixed(4)} A)</div>
+                                <div className="meter-box-label">
+                                    {isVi ? 'Dòng điện (Ampe kế)' : 'Current (mA)'}
+                                </div>
+                                <div className="meter-box-value val-amps">
+                                    {snapshot.analysis.currentMA.toFixed(1)}
+                                </div>
+                                <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
+                                    mA ({snapshot.analysis.currentA.toFixed(4)} A)
+                                </div>
                             </div>
                         </div>
 
                         <div className="ohms-meter-readout" style={{ marginTop: '0.5rem' }}>
                             <div className="meter-box">
-                                <div className="meter-box-label">{isVi ? 'Điện trở tính toán' : 'Calculated R = U/I'}</div>
+                                <div className="meter-box-label">
+                                    {isVi ? 'Điện trở tính toán' : 'Calculated R = U/I'}
+                                </div>
                                 <div className="meter-box-value val-res">
                                     {snapshot.analysis.currentA > 0
-                                        ? (snapshot.analysis.voltageV / snapshot.analysis.currentA).toFixed(1)
+                                        ? (
+                                              snapshot.analysis.voltageV /
+                                              snapshot.analysis.currentA
+                                          ).toFixed(1)
                                         : '—'}
                                 </div>
                                 <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Ω</div>
                             </div>
                             <div className="meter-box">
-                                <div className="meter-box-label">{isVi ? 'Công suất tiêu thụ' : 'Power P = U·I'}</div>
-                                <div className="meter-box-value val-power">{(snapshot.analysis.powerW * 1000).toFixed(0)}</div>
+                                <div className="meter-box-label">
+                                    {isVi ? 'Công suất tiêu thụ' : 'Power P = U·I'}
+                                </div>
+                                <div className="meter-box-value val-power">
+                                    {(snapshot.analysis.powerW * 1000).toFixed(0)}
+                                </div>
                                 <div style={{ fontSize: '0.75rem', color: '#64748b' }}>mW</div>
                             </div>
                         </div>
 
                         <button
                             className="btn-record"
-                            disabled={!snapshot.switchClosed || !snapshot.analysis.isValid || snapshot.analysis.currentA <= 0}
+                            disabled={
+                                !snapshot.switchClosed ||
+                                !snapshot.analysis.isValid ||
+                                snapshot.analysis.currentA <= 0
+                            }
                             onClick={() => sim.recordCurrentPoint()}
                         >
                             <PlusCircle size={18} />
@@ -427,7 +601,14 @@ export const OhmsLawWorkspace: React.FC = () => {
 
                     {/* Data Table & I-U Characteristic Plot */}
                     <div className="sidebar-section" style={{ flex: 1 }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+                        <div
+                            style={{
+                                display: 'flex',
+                                justifyContent: 'space-between',
+                                alignItems: 'center',
+                                marginBottom: '0.75rem',
+                            }}
+                        >
                             <div className="section-title" style={{ margin: 0 }}>
                                 <span>{isVi ? 'Bảng số liệu & Đồ thị' : 'Data Table & Plot'}</span>
                             </div>
@@ -451,23 +632,72 @@ export const OhmsLawWorkspace: React.FC = () => {
 
                         {/* Interactive SVG I-U Chart */}
                         <div className="graph-canvas-container" style={{ marginBottom: '0.75rem' }}>
-                            <div style={{ fontSize: '0.75rem', color: '#94a3b8', alignSelf: 'flex-start', marginBottom: '0.3rem' }}>
+                            <div
+                                style={{
+                                    fontSize: '0.75rem',
+                                    color: '#94a3b8',
+                                    alignSelf: 'flex-start',
+                                    marginBottom: '0.3rem',
+                                }}
+                            >
                                 Đồ thị I (mA) theo U (V) — Định luật Ohm:
                             </div>
-                            <svg width={graphWidth} height={graphHeight} style={{ background: '#090d16', borderRadius: '4px' }}>
+                            <svg
+                                width={graphWidth}
+                                height={graphHeight}
+                                style={{ background: '#090d16', borderRadius: '4px' }}
+                            >
                                 {/* Axes */}
-                                <line x1={padding} y1={graphHeight - padding} x2={graphWidth - 10} y2={graphHeight - padding} stroke="#475569" strokeWidth="1.5" />
-                                <line x1={padding} y1={graphHeight - padding} x2={padding} y2={10} stroke="#475569" strokeWidth="1.5" />
-                                <text x={graphWidth - 20} y={graphHeight - padding - 6} fill="#94a3b8" fontSize="10">U (V)</text>
-                                <text x={padding + 5} y={15} fill="#94a3b8" fontSize="10">I (mA)</text>
+                                <line
+                                    x1={padding}
+                                    y1={graphHeight - padding}
+                                    x2={graphWidth - 10}
+                                    y2={graphHeight - padding}
+                                    stroke="#475569"
+                                    strokeWidth="1.5"
+                                />
+                                <line
+                                    x1={padding}
+                                    y1={graphHeight - padding}
+                                    x2={padding}
+                                    y2={10}
+                                    stroke="#475569"
+                                    strokeWidth="1.5"
+                                />
+                                <text
+                                    x={graphWidth - 20}
+                                    y={graphHeight - padding - 6}
+                                    fill="#94a3b8"
+                                    fontSize="10"
+                                >
+                                    U (V)
+                                </text>
+                                <text x={padding + 5} y={15} fill="#94a3b8" fontSize="10">
+                                    I (mA)
+                                </text>
 
                                 {/* Grid lines */}
                                 {[2, 4, 6, 8, 10].map((v) => {
                                     const { x } = toSvgCoords(v, 0);
                                     return (
                                         <g key={v}>
-                                            <line x1={x} y1={graphHeight - padding} x2={x} y2={10} stroke="#1e293b" strokeDasharray="2,2" />
-                                            <text x={x} y={graphHeight - padding + 14} fill="#64748b" fontSize="9" textAnchor="middle">{v}</text>
+                                            <line
+                                                x1={x}
+                                                y1={graphHeight - padding}
+                                                x2={x}
+                                                y2={10}
+                                                stroke="#1e293b"
+                                                strokeDasharray="2,2"
+                                            />
+                                            <text
+                                                x={x}
+                                                y={graphHeight - padding + 14}
+                                                fill="#64748b"
+                                                fontSize="9"
+                                                textAnchor="middle"
+                                            >
+                                                {v}
+                                            </text>
                                         </g>
                                     );
                                 })}
@@ -480,25 +710,77 @@ export const OhmsLawWorkspace: React.FC = () => {
                                     const pY = toSvgCoords(10, 200);
                                     return (
                                         <>
-                                            <line x1={p0.x} y1={p0.y} x2={pX.x} y2={pX.y} stroke="#f87171" strokeWidth="1.5" strokeDasharray="3,3" opacity="0.6" />
-                                            <line x1={p0.x} y1={p0.y} x2={pY.x} y2={pY.y} stroke="#60a5fa" strokeWidth="1.5" strokeDasharray="3,3" opacity="0.6" />
+                                            <line
+                                                x1={p0.x}
+                                                y1={p0.y}
+                                                x2={pX.x}
+                                                y2={pX.y}
+                                                stroke="#f87171"
+                                                strokeWidth="1.5"
+                                                strokeDasharray="3,3"
+                                                opacity="0.6"
+                                            />
+                                            <line
+                                                x1={p0.x}
+                                                y1={p0.y}
+                                                x2={pY.x}
+                                                y2={pY.y}
+                                                stroke="#60a5fa"
+                                                strokeWidth="1.5"
+                                                strokeDasharray="3,3"
+                                                opacity="0.6"
+                                            />
                                         </>
                                     );
                                 })()}
 
                                 {/* Plotted measurement dots for Conductor X */}
                                 {pointsX.map((pt, idx) => {
-                                    const { x, y } = toSvgCoords(pt.measuredVoltageV, pt.measuredCurrentMA);
-                                    return <circle key={`x_${idx}`} cx={x} cy={y} r="4" fill="#ef4444" stroke="#ffffff" strokeWidth="1" />;
+                                    const { x, y } = toSvgCoords(
+                                        pt.measuredVoltageV,
+                                        pt.measuredCurrentMA,
+                                    );
+                                    return (
+                                        <circle
+                                            key={`x_${idx}`}
+                                            cx={x}
+                                            cy={y}
+                                            r="4"
+                                            fill="#ef4444"
+                                            stroke="#ffffff"
+                                            strokeWidth="1"
+                                        />
+                                    );
                                 })}
 
                                 {/* Plotted measurement dots for Conductor Y */}
                                 {pointsY.map((pt, idx) => {
-                                    const { x, y } = toSvgCoords(pt.measuredVoltageV, pt.measuredCurrentMA);
-                                    return <circle key={`y_${idx}`} cx={x} cy={y} r="4" fill="#3b82f6" stroke="#ffffff" strokeWidth="1" />;
+                                    const { x, y } = toSvgCoords(
+                                        pt.measuredVoltageV,
+                                        pt.measuredCurrentMA,
+                                    );
+                                    return (
+                                        <circle
+                                            key={`y_${idx}`}
+                                            cx={x}
+                                            cy={y}
+                                            r="4"
+                                            fill="#3b82f6"
+                                            stroke="#ffffff"
+                                            strokeWidth="1"
+                                        />
+                                    );
                                 })}
                             </svg>
-                            <div style={{ display: 'flex', gap: '1rem', fontSize: '0.7rem', marginTop: '0.3rem', color: '#94a3b8' }}>
+                            <div
+                                style={{
+                                    display: 'flex',
+                                    gap: '1rem',
+                                    fontSize: '0.7rem',
+                                    marginTop: '0.3rem',
+                                    color: '#94a3b8',
+                                }}
+                            >
                                 <span style={{ color: '#ef4444' }}>● Conductor X (10 Ω)</span>
                                 <span style={{ color: '#3b82f6' }}>● Conductor Y (50 Ω)</span>
                             </div>
@@ -518,17 +800,39 @@ export const OhmsLawWorkspace: React.FC = () => {
                                 <tbody>
                                     {activePoints.length === 0 ? (
                                         <tr>
-                                            <td colSpan={4} style={{ textAlign: 'center', color: '#64748b', padding: '1rem' }}>
-                                                {isVi ? 'Chưa có số liệu. Bấm "Ghi số liệu" để lưu điểm đo.' : 'No data recorded yet.'}
+                                            <td
+                                                colSpan={4}
+                                                style={{
+                                                    textAlign: 'center',
+                                                    color: '#64748b',
+                                                    padding: '1rem',
+                                                }}
+                                            >
+                                                {isVi
+                                                    ? 'Chưa có số liệu. Bấm "Ghi số liệu" để lưu điểm đo.'
+                                                    : 'No data recorded yet.'}
                                             </td>
                                         </tr>
                                     ) : (
                                         activePoints.map((p, idx) => (
                                             <tr key={idx}>
-                                                <td style={{ textAlign: 'center', color: '#94a3b8' }}>{idx + 1}</td>
-                                                <td style={{ color: '#fbbf24', fontWeight: 600 }}>{p.measuredVoltageV.toFixed(2)}</td>
-                                                <td style={{ color: '#38bdf8' }}>{p.measuredCurrentMA.toFixed(1)}</td>
-                                                <td style={{ color: '#a78bfa', fontWeight: 600 }}>{p.calculatedResistanceOhm.toFixed(1)}</td>
+                                                <td
+                                                    style={{
+                                                        textAlign: 'center',
+                                                        color: '#94a3b8',
+                                                    }}
+                                                >
+                                                    {idx + 1}
+                                                </td>
+                                                <td style={{ color: '#fbbf24', fontWeight: 600 }}>
+                                                    {p.measuredVoltageV.toFixed(2)}
+                                                </td>
+                                                <td style={{ color: '#38bdf8' }}>
+                                                    {p.measuredCurrentMA.toFixed(1)}
+                                                </td>
+                                                <td style={{ color: '#a78bfa', fontWeight: 600 }}>
+                                                    {p.calculatedResistanceOhm.toFixed(1)}
+                                                </td>
                                             </tr>
                                         ))
                                     )}

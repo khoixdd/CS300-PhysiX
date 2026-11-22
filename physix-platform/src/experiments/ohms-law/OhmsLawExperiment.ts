@@ -125,7 +125,7 @@ export class OhmsLawSimulation {
         if (from === to) return false;
         // Avoid duplicate wire
         const exists = this.wires.some(
-            (w) => (w.from === from && w.to === to) || (w.from === to && w.to === from)
+            (w) => (w.from === from && w.to === to) || (w.from === to && w.to === from),
         );
         if (exists) return false;
 

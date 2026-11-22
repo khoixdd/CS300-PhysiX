@@ -159,13 +159,7 @@ class CircuitGraph {
  * Authoritative circuit topology analyzer and physics solver.
  */
 export function solveOhmsLawCircuit(params: CircuitSolveParams): CircuitAnalysisResult {
-    const {
-        voltageSupplyV,
-        conductor,
-        switchClosed,
-        wires,
-        realisticMeters = true,
-    } = params;
+    const { voltageSupplyV, conductor, switchClosed, wires, realisticMeters = true } = params;
 
     const nominalR = CONDUCTOR_SPECS[conductor].resistanceOhm;
     const rAmmeter = realisticMeters ? AMMETER_INTERNAL_RESISTANCE_OHM : 0.0;
@@ -180,8 +174,10 @@ export function solveOhmsLawCircuit(params: CircuitSolveParams): CircuitAnalysis
         return {
             isValid: false,
             faultCode: 'SHORT_CIRCUIT',
-            messageEn: 'Danger: Short circuit detected! Positive and negative supply terminals are connected directly.',
-            messageVi: 'Nguy hiểm: Đoản mạch! Cực dương và cực âm của nguồn điện đang nối trực tiếp với nhau.',
+            messageEn:
+                'Danger: Short circuit detected! Positive and negative supply terminals are connected directly.',
+            messageVi:
+                'Nguy hiểm: Đoản mạch! Cực dương và cực âm của nguồn điện đang nối trực tiếp với nhau.',
             voltageV: 0,
             currentA: MAX_SAFE_CURRENT_A,
             currentMA: MAX_SAFE_CURRENT_A * 1000,
@@ -202,14 +198,18 @@ export function solveOhmsLawCircuit(params: CircuitSolveParams): CircuitAnalysis
 
     if ((ammPosToPsPos && ammNegToPsNeg) || (ammPosToPsNeg && ammNegToPsPos)) {
         // If resistor is NOT in the loop, ammeter directly shorts supply
-        const resInConnected = graph.isConnected('res_in', 'ps_pos') || graph.isConnected('res_in', 'ps_neg');
-        const resOutConnected = graph.isConnected('res_out', 'ps_pos') || graph.isConnected('res_out', 'ps_neg');
+        const resInConnected =
+            graph.isConnected('res_in', 'ps_pos') || graph.isConnected('res_in', 'ps_neg');
+        const resOutConnected =
+            graph.isConnected('res_out', 'ps_pos') || graph.isConnected('res_out', 'ps_neg');
         if (!resInConnected && !resOutConnected) {
             return {
                 isValid: false,
                 faultCode: 'SHORT_CIRCUIT',
-                messageEn: 'Short circuit through ammeter! Ammeters have very low internal resistance and cannot be connected directly across power supply.',
-                messageVi: 'Đoản mạch qua ampe kế! Ampe kế có điện trở rất nhỏ, không được mắc trực tiếp vào hai cực nguồn điện.',
+                messageEn:
+                    'Short circuit through ammeter! Ammeters have very low internal resistance and cannot be connected directly across power supply.',
+                messageVi:
+                    'Đoản mạch qua ampe kế! Ampe kế có điện trở rất nhỏ, không được mắc trực tiếp vào hai cực nguồn điện.',
                 voltageV: 0,
                 currentA: MAX_SAFE_CURRENT_A,
                 currentMA: MAX_SAFE_CURRENT_A * 1000,
@@ -241,13 +241,18 @@ export function solveOhmsLawCircuit(params: CircuitSolveParams): CircuitAnalysis
     // Check complete loop through Resistor
     // Path: ps_pos -> [Switch] -> [Ammeter] -> Resistor -> ps_neg
     const loopComplete =
-        (graph.isConnected('ps_pos', 'sw_in') && graph.isConnected('sw_out', 'amm_pos') &&
-         graph.isConnected('amm_neg', 'res_in') && graph.isConnected('res_out', 'ps_neg')) ||
-        (graph.isConnected('ps_pos', 'sw_in') && graph.isConnected('sw_out', 'res_in') &&
-         graph.isConnected('res_out', 'amm_pos') && graph.isConnected('amm_neg', 'ps_neg'));
+        (graph.isConnected('ps_pos', 'sw_in') &&
+            graph.isConnected('sw_out', 'amm_pos') &&
+            graph.isConnected('amm_neg', 'res_in') &&
+            graph.isConnected('res_out', 'ps_neg')) ||
+        (graph.isConnected('ps_pos', 'sw_in') &&
+            graph.isConnected('sw_out', 'res_in') &&
+            graph.isConnected('res_out', 'amm_pos') &&
+            graph.isConnected('amm_neg', 'ps_neg'));
 
     // Check reversed polarity on voltmeter
-    const voltReversed = graph.isConnected('volt_pos', 'res_out') && graph.isConnected('volt_neg', 'res_in');
+    const voltReversed =
+        graph.isConnected('volt_pos', 'res_out') && graph.isConnected('volt_neg', 'res_in');
 
     if (!loopComplete && wires.length > 0) {
         // Check if voltmeter is placed in series instead of parallel
@@ -259,8 +264,10 @@ export function solveOhmsLawCircuit(params: CircuitSolveParams): CircuitAnalysis
             return {
                 isValid: false,
                 faultCode: 'VOLTMETER_SERIES',
-                messageEn: 'Voltmeter is incorrectly connected in series! Voltmeter has high resistance (~10 MΩ); it must be connected in parallel.',
-                messageVi: 'Vôn kế bị mắc nối tiếp sai quy tắc! Vôn kế có điện trở rất lớn (~10 MΩ), bắt buộc phải mắc song song với vật dẫn.',
+                messageEn:
+                    'Voltmeter is incorrectly connected in series! Voltmeter has high resistance (~10 MΩ); it must be connected in parallel.',
+                messageVi:
+                    'Vôn kế bị mắc nối tiếp sai quy tắc! Vôn kế có điện trở rất lớn (~10 MΩ), bắt buộc phải mắc song song với vật dẫn.',
                 voltageV: switchClosed ? voltageSupplyV : 0,
                 currentA: 0.0000006, // approx 0.6 microamps
                 currentMA: 0.0006,
@@ -276,8 +283,10 @@ export function solveOhmsLawCircuit(params: CircuitSolveParams): CircuitAnalysis
         return {
             isValid: false,
             faultCode: 'INCOMPLETE_WIRING',
-            messageEn: 'Incomplete circuit wiring. Connect power supply, switch, ammeter in series, resistor, and voltmeter in parallel.',
-            messageVi: 'Mạch điện chưa hoàn chỉnh. Hãy mắc nguồn, công tắc, ampe kế nối tiếp với điện trở, và vôn kế song song.',
+            messageEn:
+                'Incomplete circuit wiring. Connect power supply, switch, ammeter in series, resistor, and voltmeter in parallel.',
+            messageVi:
+                'Mạch điện chưa hoàn chỉnh. Hãy mắc nguồn, công tắc, ampe kế nối tiếp với điện trở, và vôn kế song song.',
             voltageV: 0,
             currentA: 0,
             currentMA: 0,
@@ -294,8 +303,10 @@ export function solveOhmsLawCircuit(params: CircuitSolveParams): CircuitAnalysis
         return {
             isValid: true,
             faultCode: 'SWITCH_OPEN',
-            messageEn: 'Switch is open. Circuit is disconnected (I = 0 mA, U = 0 V). Close the switch to take measurements.',
-            messageVi: 'Khóa K đang mở. Mạch điện ngắt (I = 0 mA, U = 0 V). Đóng khóa K để đọc số liệu.',
+            messageEn:
+                'Switch is open. Circuit is disconnected (I = 0 mA, U = 0 V). Close the switch to take measurements.',
+            messageVi:
+                'Khóa K đang mở. Mạch điện ngắt (I = 0 mA, U = 0 V). Đóng khóa K để đọc số liệu.',
             voltageV: 0,
             currentA: 0,
             currentMA: 0,
@@ -314,7 +325,7 @@ export function solveOhmsLawCircuit(params: CircuitSolveParams): CircuitAnalysis
     const rParallel = (nominalR * rVoltmeter) / (nominalR + rVoltmeter);
 
     // Total resistance of loop including ammeter and wires
-    const rTotal = rParallel + rAmmeter + (wires.length * rWire);
+    const rTotal = rParallel + rAmmeter + wires.length * rWire;
 
     // Authoritative total current (A)
     const currentA = voltageSupplyV > 0 ? voltageSupplyV / rTotal : 0;

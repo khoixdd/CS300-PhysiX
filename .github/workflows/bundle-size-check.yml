@@ -1,0 +1,51 @@
+name: Bundle Size & Production Build
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - 'phuc/**'
+      - 'feat/**'
+      - 'fix/**'
+  pull_request:
+    branches:
+      - main
+      - develop
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bundle-size:
+    name: Vite Production Bundle Analysis
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: physix-platform
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: physix-platform/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Report chunk sizes
+        run: |
+          echo "=== Production Assets & Chunks ==="
+          ls -lh dist/assets/
+          echo "=== Total dist size ==="
+          du -sh dist/
