@@ -1,427 +1,962 @@
 import './pendulum-workspace.css';
 
 import {
-    bobPosition,
-    centimetresToMetres,
+    ArrowLeft,
+    ArrowRight,
+    Check,
+    ChevronDown,
+    Eye,
+    FlaskConical,
+    Info,
+    LockKeyhole,
+    Maximize,
+    RotateCcw,
+    Settings2,
+    Sparkles,
+    Timer,
+    X,
+} from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
+
+import LanguageSwitcher from '@/components/lab/LanguageSwitcher';
+import Modal from '@/components/lab/Modal';
+import PeriodPlot from '@/components/lab/PeriodPlot';
+import { PHASE_COPY, UI } from '@/content/labContent';
+import { useLocale } from '@/content/localize';
+import {
     degToRad,
+    getTrialPhase,
+    GUIDED_OSCILLATION_COUNT,
+    GUIDED_TRIAL_PLAN,
     kilogramsToGrams,
+    type LabMode,
+    matchesGuidedSetting,
+    measuredPeriod,
+    PAIR_TOPICS,
     type PendulumParameters,
     PendulumSimulation,
     radToDeg,
-} from '@experiments/simple-pendulum';
-import type { PendulumSnapshot } from '@experiments/simple-pendulum/PendulumExperiment';
-import { OrbitControls } from '@react-three/drei';
-import type { ThreeEvent } from '@react-three/fiber';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import * as THREE from 'three';
+} from '@/experiments/simple-pendulum';
+import AiContextualChatSidebar from '@/features/ai-assistant/AiContextualChatSidebar';
+import TrialDataTable from '@/features/worksheet/TrialDataTable';
+import GuidedLabScene from '@/rendering/scenes/GuidedLabScene';
+import type { SceneQuality } from '@/rendering/scenes/labSceneConfig';
+import { useWorksheetStore } from '@/store/useWorksheetStore';
 
 const INITIAL_PARAMETERS: PendulumParameters = { lengthM: 0.8, massKg: 0.1 };
-const WORLD_SCALE = 1.45;
-const HINGE: [number, number, number] = [0.55, 3.08, 0.28];
-const PIVOT: [number, number, number] = [HINGE[0], HINGE[1], 0.35];
-const BALL_RADIUS = 0.14;
-
-function getInitialSnapshot(): PendulumSnapshot {
-    const snapshot = new PendulumSimulation(INITIAL_PARAMETERS).getRenderSnapshot();
-    const angleRad = degToRad(8);
-    return { ...snapshot, angleRad, bob: bobPosition(angleRad, snapshot.parameters.lengthM) };
-}
-
-function pointFromSnapshot(snapshot: PendulumSnapshot): [number, number, number] {
-    return [
-        PIVOT[0] + snapshot.bob.x * WORLD_SCALE,
-        PIVOT[1] + snapshot.bob.y * WORLD_SCALE,
-        PIVOT[2],
-    ];
-}
-
-interface PendulumRigProps {
-    snapshot: PendulumSnapshot;
-    simulation: PendulumSimulation;
-    onDragStart: () => void;
-    onDrag: (point: THREE.Vector3) => void;
-    onDragEnd: () => void;
-}
-
-function LabelSprite({ text, position, tone = 'default' }: { text: string; position?: [number, number, number]; tone?: 'default' | 'muted' | 'accent' }) {
-    const texture = useMemo(() => {
-        const canvas = document.createElement('canvas');
-        const context = canvas.getContext('2d');
-        if (!context) return new THREE.CanvasTexture(canvas);
-
-        const pixelRatio = 2;
-        const height = 72;
-        context.font = '600 24px Segoe UI, Tahoma, Arial, sans-serif';
-        const width = Math.ceil(context.measureText(text).width + 32);
-        canvas.width = width * pixelRatio;
-        canvas.height = height * pixelRatio;
-        const scaledContext = canvas.getContext('2d')!;
-        scaledContext.scale(pixelRatio, pixelRatio);
-        scaledContext.font = '600 24px Segoe UI, Tahoma, Arial, sans-serif';
-        scaledContext.textBaseline = 'middle';
-        scaledContext.shadowColor = 'rgba(28, 42, 62, 0.12)';
-        scaledContext.shadowBlur = 8;
-        scaledContext.shadowOffsetY = 2;
-        scaledContext.fillStyle = 'rgba(255,255,255,0.97)';
-        scaledContext.beginPath();
-        scaledContext.roundRect(1, 1, width - 2, height - 2, 9);
-        scaledContext.fill();
-        scaledContext.shadowColor = 'transparent';
-        scaledContext.lineWidth = 1;
-        scaledContext.strokeStyle = tone === 'accent' ? '#cbdcff' : '#e5eaf0';
-        scaledContext.stroke();
-        scaledContext.fillStyle = tone === 'accent' ? '#275bd4' : tone === 'muted' ? '#8492a4' : '#526176';
-        scaledContext.fillText(text, 16, height / 2 + 1);
-
-        const map = new THREE.CanvasTexture(canvas);
-        map.colorSpace = THREE.SRGBColorSpace;
-        map.anisotropy = 4;
-        return map;
-    }, [text, tone]);
-
-    useEffect(() => () => texture.dispose(), [texture]);
-    const width = texture.image.width / 2;
-    const height = texture.image.height / 2;
-
-    return (
-        <sprite position={position} scale={[height * (width / height) * 0.0039, 0.3, 1]} renderOrder={10}>
-            <spriteMaterial attach="material" map={texture} transparent depthTest={false} />
-        </sprite>
-    );
-}
-
-function SimulationDriver({ simulation, paused, onTick }: { simulation: PendulumSimulation; paused: boolean; onTick: () => void }) {
-    const uiUpdateAccumulator = useRef(0);
-    useFrame((_, delta) => {
-        if (paused || simulation.getSnapshot().status !== 'swinging') return;
-        simulation.advance(delta);
-        uiUpdateAccumulator.current += delta;
-        if (uiUpdateAccumulator.current >= 1 / 12) {
-            uiUpdateAccumulator.current = 0;
-            onTick();
-        }
-    });
-    return null;
-}
-
-function PendulumRig({ snapshot, simulation, onDragStart, onDrag, onDragEnd }: PendulumRigProps) {
-    const bobRef = useRef<THREE.Mesh>(null);
-    const ropeRef = useRef<THREE.Mesh>(null);
-    const equilibriumRef = useRef<THREE.Mesh>(null);
-    const angleArcRef = useRef<THREE.Mesh>(null);
-    const standLabelRef = useRef<THREE.Group>(null);
-    const ropeLabelRef = useRef<THREE.Group>(null);
-    const bobLabelRef = useRef<THREE.Group>(null);
-    const equilibriumLabelRef = useRef<THREE.Group>(null);
-    const angleLabelRef = useRef<THREE.Group>(null);
-    const { camera } = useThree();
-    const bobPosition = pointFromSnapshot(snapshot);
-    const length = snapshot.parameters.lengthM * WORLD_SCALE;
-    const angle = snapshot.angleRad;
-    const arcRadius = 0.42;
-    const previousArcAngle = useRef<number | null>(null);
-    const previousArcCamera = useRef(new THREE.Quaternion());
-
-    useFrame(() => {
-        const currentSnapshot = simulation.getSnapshot().status === 'swinging'
-            ? simulation.getRenderSnapshot()
-            : snapshot;
-        const worldPosition = pointFromSnapshot(currentSnapshot);
-        const currentLength = currentSnapshot.parameters.lengthM * WORLD_SCALE;
-        const cameraRight = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
-        const cameraUp = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion);
-        const cameraDirection = camera.getWorldDirection(new THREE.Vector3());
-        if (bobRef.current) bobRef.current.position.set(...worldPosition);
-        if (ropeRef.current) {
-            const start = new THREE.Vector3(...PIVOT);
-            const end = new THREE.Vector3(...worldPosition);
-            const direction = end.clone().sub(start);
-            ropeRef.current.position.copy(start).add(end).multiplyScalar(0.5);
-            ropeRef.current.scale.y = direction.length();
-            ropeRef.current.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize());
-        }
-        if (equilibriumRef.current) {
-            equilibriumRef.current.position.set(PIVOT[0], PIVOT[1] - (currentLength + BALL_RADIUS) / 2, PIVOT[2]);
-            equilibriumRef.current.scale.y = currentLength + BALL_RADIUS;
-        }
-        const angleChanged = previousArcAngle.current === null || Math.abs(previousArcAngle.current - currentSnapshot.angleRad) > 0.002;
-        const cameraChanged = previousArcCamera.current.angleTo(camera.quaternion) > 0.01;
-        if (angleArcRef.current && (angleChanged || cameraChanged)) {
-            const from = Math.min(0, currentSnapshot.angleRad);
-            const to = Math.max(0, currentSnapshot.angleRad);
-            const screenDown = new THREE.Vector3(0, -1, 0).projectOnPlane(cameraDirection);
-            if (screenDown.lengthSq() < 0.02) screenDown.copy(cameraUp).negate();
-            screenDown.normalize();
-            const screenSwing = new THREE.Vector3(1, 0, 0).projectOnPlane(cameraDirection);
-            if (screenSwing.lengthSq() < 0.02) screenSwing.copy(cameraRight);
-            screenSwing.normalize();
-            const points = Array.from({ length: 17 }, (_, index) => {
-                const theta = from + ((to - from) * index) / 16;
-                const offset = screenDown.clone().multiplyScalar(Math.cos(theta))
-                    .addScaledVector(screenSwing, Math.sin(theta))
-                    .multiplyScalar(arcRadius);
-                return new THREE.Vector3(
-                    PIVOT[0] + offset.x,
-                    PIVOT[1] + offset.y,
-                    PIVOT[2] + offset.z,
-                );
-            });
-            const curve = new THREE.CatmullRomCurve3(points);
-            const geometry = new THREE.TubeGeometry(curve, 20, 0.009, 6, false);
-            angleArcRef.current.geometry.dispose();
-            angleArcRef.current.geometry = geometry;
-            angleArcRef.current.visible = Math.abs(currentSnapshot.angleRad) > 0.001;
-            previousArcAngle.current = currentSnapshot.angleRad;
-            previousArcCamera.current.copy(camera.quaternion);
-        }
-        const placeLabel = (ref: { current: THREE.Group | null }, x: number, y: number, z: number, rightOffset: number, upOffset: number) => {
-            ref.current?.position.set(
-                x + cameraRight.x * rightOffset + cameraUp.x * upOffset,
-                y + cameraRight.y * rightOffset + cameraUp.y * upOffset,
-                z + cameraRight.z * rightOffset + cameraUp.z * upOffset,
-            );
-        };
-        placeLabel(standLabelRef, -0.35, 1.3, 0, -0.85, 0);
-        placeLabel(ropeLabelRef, (PIVOT[0] + worldPosition[0]) / 2, (PIVOT[1] + worldPosition[1]) / 2, PIVOT[2], 0.9, 0.15);
-        placeLabel(bobLabelRef, worldPosition[0], worldPosition[1], worldPosition[2], -0.82, 0);
-        placeLabel(equilibriumLabelRef, PIVOT[0], PIVOT[1] - currentLength - BALL_RADIUS, PIVOT[2], 0.95, -0.2);
-        placeLabel(angleLabelRef, PIVOT[0], PIVOT[1], PIVOT[2], 0.52, 0.35);
-    });
-
-    const dragPoint = (event: ThreeEvent<PointerEvent>) => {
-        event.stopPropagation();
-        onDrag(event.point);
-    };
-
-    return (
-        <group>
-            {/* Weighted, wide base and a rigid upright with a crossbar. */}
-            <mesh position={[-0.35, -0.13, 0]} castShadow receiveShadow>
-                <cylinderGeometry args={[0.74, 0.8, 0.18, 48]} />
-                <meshStandardMaterial color="#64748b" metalness={0.68} roughness={0.3} />
-            </mesh>
-            <mesh position={[-0.35, -0.025, 0]} castShadow>
-                <cylinderGeometry args={[0.68, 0.72, 0.045, 48]} />
-                <meshStandardMaterial color="#d8e0e9" metalness={0.5} roughness={0.28} />
-            </mesh>
-            <mesh position={[-0.35, 1.53, 0]} castShadow>
-                <boxGeometry args={[0.1, 3.12, 0.12]} />
-                <meshStandardMaterial color="#aebdce" metalness={0.72} roughness={0.24} />
-            </mesh>
-            <mesh position={[0.11, 3.08, 0]} castShadow>
-                <boxGeometry args={[0.98, 0.12, 0.16]} />
-                <meshStandardMaterial color="#c5d0dc" metalness={0.7} roughness={0.25} />
-            </mesh>
-            <mesh position={[HINGE[0], HINGE[1], HINGE[2] / 2]} castShadow>
-                <boxGeometry args={[0.12, 0.12, HINGE[2]]} />
-                <meshStandardMaterial color="#c5d0dc" metalness={0.7} roughness={0.25} />
-            </mesh>
-            <mesh position={HINGE} rotation={[Math.PI / 2, 0, 0]} castShadow>
-                <cylinderGeometry args={[0.045, 0.045, 0.1, 24]} />
-                <meshStandardMaterial color="#c5cfdb" metalness={0.76} roughness={0.24} />
-            </mesh>
-
-            {/* Equilibrium reference and live string. */}
-            <mesh ref={equilibriumRef} position={[PIVOT[0], PIVOT[1] - (length + BALL_RADIUS) / 2, PIVOT[2]]}>
-                <cylinderGeometry args={[0.006, 0.006, 1, 8]} />
-                <meshBasicMaterial color="#9ba9b9" transparent opacity={0.7} depthWrite={false} />
-            </mesh>
-            <mesh ref={ropeRef} castShadow>
-                <cylinderGeometry args={[0.012, 0.012, 1, 10]} />
-                <meshStandardMaterial color="#334155" metalness={0.2} roughness={0.58} />
-            </mesh>
-            <mesh ref={angleArcRef} geometry={new THREE.BufferGeometry()} visible={Math.abs(angle) > 0.001}>
-                <meshBasicMaterial color="#2563eb" depthTest={false} />
-            </mesh>
-
-            {/* The visible ball is the direct manipulation handle. */}
-            <mesh
-                ref={bobRef}
-                position={bobPosition}
-                castShadow
-                onPointerDown={(event) => {
-                    event.stopPropagation();
-                    (event.target as unknown as { setPointerCapture(pointerId: number): void }).setPointerCapture(event.pointerId);
-                    onDragStart();
-                    onDrag(event.point);
-                }}
-                onPointerMove={(event) => {
-                    if (event.buttons > 0) dragPoint(event);
-                }}
-                onPointerUp={(event) => {
-                    event.stopPropagation();
-                    (event.target as unknown as { releasePointerCapture(pointerId: number): void }).releasePointerCapture(event.pointerId);
-                    onDragEnd();
-                }}
-                onPointerOver={() => { document.body.style.cursor = 'grab'; }}
-                onPointerOut={() => { document.body.style.cursor = ''; }}
-            >
-                <sphereGeometry args={[BALL_RADIUS, 40, 32]} />
-                <meshStandardMaterial color="#334155" metalness={0.55} roughness={0.24} />
-            </mesh>
-
-            <group ref={standLabelRef}><LabelSprite text="Giá đỡ" /></group>
-            <group ref={ropeLabelRef}><LabelSprite text={`Dây treo · ${snapshot.parameters.lengthM.toFixed(2)} m`} /></group>
-            <group ref={bobLabelRef}>
-                <LabelSprite text={`Vật nặng · ${Math.round(kilogramsToGrams(snapshot.parameters.massKg))} g`} />
-            </group>
-            <group ref={equilibriumLabelRef}><LabelSprite text="Vị trí cân bằng" tone="muted" /></group>
-            <group ref={angleLabelRef}><LabelSprite text={`θ = ${Math.abs(radToDeg(angle)).toFixed(1)}°`} tone="accent" /></group>
-        </group>
-    );
-}
-
-interface PendulumCanvasProps extends PendulumRigProps {
-    paused: boolean;
-    onTick: () => void;
-}
-
-const PendulumCanvas = memo(function PendulumCanvas({ simulation, snapshot, paused, onTick, onDragStart, onDrag, onDragEnd }: PendulumCanvasProps) {
-    return (
-        <Canvas shadows dpr={[1, 2]} camera={{ position: [4.4, 3.15, 7.2], fov: 38, near: 0.1, far: 100 }}>
-            <color attach="background" args={['#eef3f8']} />
-            <ambientLight intensity={1.15} />
-            <directionalLight position={[3, 7, 5]} intensity={2.1} castShadow shadow-mapSize={[1024, 1024]} />
-            <directionalLight position={[-4, 3, -3]} intensity={0.7} color="#dbeafe" />
-            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.25, 0]} receiveShadow>
-                <planeGeometry args={[200, 200]} />
-                <shadowMaterial opacity={0.12} />
-            </mesh>
-            <mesh position={[0, -0.37, 0]} receiveShadow>
-                <cylinderGeometry args={[5.5, 5.5, 0.16, 64]} />
-                <meshStandardMaterial color="#f7f9fc" roughness={0.86} />
-            </mesh>
-            <SimulationDriver simulation={simulation} paused={paused} onTick={onTick} />
-            <PendulumRig simulation={simulation} snapshot={snapshot} onDragStart={onDragStart} onDrag={onDrag} onDragEnd={onDragEnd} />
-            <OrbitControls makeDefault target={[0.25, 1.55, 0]} minDistance={4.2} maxDistance={11} minPolarAngle={0.25} maxPolarAngle={Math.PI / 2.05} enableDamping />
-        </Canvas>
-    );
-}, (previous, next) => (
-    previous.simulation === next.simulation &&
-    previous.paused === next.paused &&
-    previous.onTick === next.onTick &&
-    previous.onDragStart === next.onDragStart &&
-    previous.onDrag === next.onDrag &&
-    previous.onDragEnd === next.onDragEnd &&
-    previous.snapshot.status === next.snapshot.status &&
-    previous.snapshot.parameters.lengthM === next.snapshot.parameters.lengthM &&
-    previous.snapshot.parameters.massKg === next.snapshot.parameters.massKg &&
-    previous.snapshot.releaseAngleRad === next.snapshot.releaseAngleRad &&
-    (next.snapshot.status !== 'setup' || previous.snapshot.angleRad === next.snapshot.angleRad)
-));
+const STAGES = [
+    'Set conditions',
+    'Prepare & release',
+    'Start timer',
+    'Observe & stop',
+    'Review reading',
+];
 
 export default function PendulumWorkspace() {
+    const { localize } = useLocale();
+
+    const { mode: routeMode } = useParams();
+    const mode: LabMode = routeMode === 'open' ? 'open' : 'guided';
+    const navigate = useNavigate();
+    const records = useWorksheetStore((state) =>
+        mode === 'guided' ? state.guidedRecords : state.openRecords,
+    );
+    const unlocked = useWorksheetStore((state) => state.openLabUnlocked);
+    const assessment = useWorksheetStore((state) => state.assessment);
+    const confirmReading = useWorksheetStore((state) => state.confirmReading);
+    const setInteraction = useWorksheetStore((state) => state.setInteraction);
     const [sim] = useState(() => new PendulumSimulation(INITIAL_PARAMETERS));
-    const [snapshot, setSnapshot] = useState(getInitialSnapshot);
-    const [paused, setPaused] = useState(false);
-    const [angleDeg, setAngleDeg] = useState(8);
-    const angleRef = useRef(angleDeg);
+    const [snapshot, setSnapshot] = useState(() => sim.getSnapshot());
+    const [lengthText, setLengthText] = useState('0.80');
+    const [massText, setMassText] = useState('100');
+    const [errors, setErrors] = useState({ length: '', mass: '' });
+    const [message, setMessage] = useState('');
+    const [labels, setLabels] = useState(true);
+    const [guideExpanded, setGuideExpanded] = useState(false);
+    const [timerExpanded, setTimerExpanded] = useState(false);
+    const [quality, setQuality] = useState<SceneQuality>('standard');
+    const [resetView, setResetView] = useState(0);
+    const [assistant, setAssistant] = useState(false);
+    const [dataOpen, setDataOpen] = useState(false);
+    const [dialog, setDialog] = useState<'restart' | 'exit' | null>(null);
+    const bobControl = useRef<HTMLDivElement>(null);
     const sync = useCallback(() => {
-        const next = sim.getRenderSnapshot();
-        if (next.status === 'setup') {
-            const angleRad = degToRad(angleRef.current);
-            setSnapshot({ ...next, angleRad, bob: bobPosition(angleRad, next.parameters.lengthM) });
-        } else {
-            setSnapshot(next);
-        }
-    }, [sim]);
-
-    const start = () => {
-        if (snapshot.status === 'setup') {
-            sim.arm();
-            sim.setDragAngle(degToRad(angleRef.current));
-            sim.release();
-        } else if (snapshot.status === 'armed') {
-            sim.release();
-        }
-        setPaused(false);
-        sync();
-    };
-
-    const reset = () => {
+        const next = sim.getSnapshot();
+        setSnapshot(next);
+        setInteraction(
+            next.status === 'armed' || next.status === 'swinging',
+            next.status === 'frozen',
+        );
+    }, [sim, setInteraction]);
+    const phase = getTrialPhase(snapshot);
+    const locked = phase === 'armed' || phase === 'released' || phase === 'timing';
+    const target = GUIDED_TRIAL_PLAN[Math.min(records.length, 5)];
+    const pair = PAIR_TOPICS[Math.min(2, Math.floor(records.length / 2))];
+    const copy = PHASE_COPY[phase];
+    const match = matchesGuidedSetting(snapshot.parameters, target);
+    const draftValid =
+        lengthText.trim() !== '' &&
+        massText.trim() !== '' &&
+        Math.abs(Number(lengthText) - snapshot.parameters.lengthM) < 1e-12 &&
+        Math.abs(Number(massText) / 1000 - snapshot.parameters.massKg) < 1e-12;
+    const canRun =
+        phase === 'setup' && draftValid && (mode === 'open' || (match.lengthOk && match.massOk));
+    const canConfirm = phase === 'provisional' && snapshot.stopwatch.readingS > 0;
+    const step = Math.max(
+        0,
+        ['setup', 'armed', 'released', 'timing', 'provisional'].indexOf(phase),
+    );
+    const reset = useCallback(() => {
         sim.resetTrial();
-        setPaused(false);
         sync();
-    };
-
-    const changeParameters = (next: PendulumParameters) => {
-        if (sim.getSnapshot().status === 'setup' && sim.setParameters(next).accepted) sync();
-    };
-
-    const beginDrag = useCallback(() => {
-        if (sim.getSnapshot().status === 'setup') sim.arm();
-    }, [sim]);
-
-    const dragBob = useCallback((point: THREE.Vector3) => {
-        const dx = point.x - PIVOT[0];
-        const dy = point.y - PIVOT[1];
-        const actual = sim.setDragAngle(Math.atan2(dx, -dy));
-        angleRef.current = radToDeg(actual);
-        setAngleDeg(angleRef.current);
-        sync();
+        setMessage('');
     }, [sim, sync]);
-
-    const endDrag = useCallback(() => {
-        if (sim.getSnapshot().status === 'armed') {
-            if (!sim.release().accepted) sim.resetTrial();
+    useEffect(() => {
+        const key = (event: KeyboardEvent) => {
+            if (
+                event.code !== 'KeyT' ||
+                event.repeat ||
+                event.ctrlKey ||
+                event.metaKey ||
+                event.altKey
+            )
+                return;
+            if (
+                event.target instanceof HTMLElement &&
+                event.target.closest('input, textarea, select, [contenteditable="true"]')
+            )
+                return;
+            if (sim.getSnapshot().status !== 'swinging') return;
+            event.preventDefault();
+            sim.toggleTimer();
+            sync();
+        };
+        const visibility = () => {
+            if (document.hidden && sim.getSnapshot().status === 'swinging') {
+                sim.resetTrial();
+                sync();
+                setMessage(
+                    'The measurement was interrupted when this tab became hidden. Retry this trial; confirmed readings were kept.',
+                );
+            }
+        };
+        window.addEventListener('keydown', key);
+        document.addEventListener('visibilitychange', visibility);
+        return () => {
+            window.removeEventListener('keydown', key);
+            document.removeEventListener('visibilitychange', visibility);
+            sim.resetTrial();
+            setInteraction(false);
+        };
+    }, [sim, sync, setInteraction]);
+    useEffect(() => {
+        if (phase === 'armed') bobControl.current?.focus();
+    }, [phase]);
+    const applyParameters = (lengthM: number, massKg: number) => {
+        const action = sim.setParameters({ lengthM, massKg });
+        if (!action.accepted) return false;
+        setLengthText(
+            Number(lengthM.toFixed(2)) === lengthM ? lengthM.toFixed(2) : String(lengthM),
+        );
+        setMassText(String(Number(kilogramsToGrams(massKg).toPrecision(12))));
+        setErrors({ length: '', mass: '' });
+        setMessage('');
+        sync();
+        return true;
+    };
+    const commitField = (field: 'length' | 'mass') => {
+        const raw = field === 'length' ? lengthText : massText;
+        const value = Number(raw);
+        if (
+            !raw.trim() ||
+            !Number.isFinite(value) ||
+            (field === 'length' ? value < 0.2 || value > 1.5 : value < 50 || value > 200)
+        ) {
+            setErrors((current) => ({
+                ...current,
+                [field]:
+                    field === 'length'
+                        ? 'Enter a number from 0.20 to 1.50 m. The last valid value is kept.'
+                        : 'Enter a number from 50 to 200 g. The last valid value is kept.',
+            }));
+            return;
         }
+        applyParameters(
+            field === 'length' ? value : snapshot.parameters.lengthM,
+            field === 'mass' ? value / 1000 : snapshot.parameters.massKg,
+        );
+    };
+    const arm = () => {
+        if (!canRun) return;
+        setAssistant(false);
+        const action = sim.arm();
+        if (!action.accepted) setMessage('Check the trial settings before running.');
+        sync();
+    };
+    const drag = useCallback(
+        (angleRad: number) => {
+            sim.setDragAngle(angleRad);
+            sync();
+        },
+        [sim, sync],
+    );
+    const beginDrag = useCallback(() => {}, []);
+    const release = useCallback(() => {
+        const action = sim.release();
+        setMessage(
+            action.accepted
+                ? ''
+                : 'Hold the bob between 1° and 10° before releasing it. Adjust it and try again.',
+        );
         sync();
     }, [sim, sync]);
-
-    const setAngle = (degrees: number) => {
-        angleRef.current = degrees;
-        setAngleDeg(degrees);
-        if (sim.getSnapshot().status === 'setup') sync();
+    const record = () => {
+        try {
+            confirmReading(sim.getSnapshot(), mode);
+            sim.resetTrial();
+            sync();
+            setMessage('');
+            if (mode === 'guided' && records.length === 5) navigate('/results/guided');
+        } catch (problem) {
+            setMessage(
+                problem instanceof Error ? problem.message : 'This reading could not be confirmed.',
+            );
+        }
     };
-
-    const handleAngleChange = (degrees: number) => {
-        setAngle(degrees);
+    const leave = () => {
+        if (records.length || phase === 'provisional') setDialog('exit');
+        else navigate('/experiments/simple-pendulum');
     };
-
-    return (
+    if (routeMode !== 'guided' && routeMode !== 'open')
+        return localize(<Navigate to="/" replace />);
+    if (mode === 'open' && !unlocked)
+        return localize(<Navigate to="/experiments/simple-pendulum" replace />);
+    if (mode === 'guided' && (records.length === 6 || assessment))
+        return localize(<Navigate to="/results/guided" replace />);
+    return localize(
         <main className="pendulum-workspace">
-            <header className="workspace-header">
-                <div className="workspace-brand"><span className="brand-mark">P</span><span>PhysiX</span></div>
-                <div className="workspace-title"><span className="eyebrow">PHYSICS LABORATORY</span><h1>Con lắc đơn</h1></div>
-                <div className="workspace-status"><span className={`status-dot ${snapshot.status === 'swinging' && !paused ? 'is-running' : ''}`} />{paused ? 'Tạm dừng' : snapshot.status === 'swinging' ? 'Đang chạy' : 'Sẵn sàng'}</div>
-            </header>
-
-            <section className="lab-layout" aria-label="Không gian thí nghiệm con lắc đơn">
-                <div className="scene-panel">
-                    <div className="scene-caption"><span>WORKSPACE · 3D</span><span>Kéo quả nặng để đặt góc thả</span></div>
-                    <PendulumCanvas simulation={sim} snapshot={snapshot} paused={paused} onTick={sync} onDragStart={beginDrag} onDrag={dragBob} onDragEnd={endDrag} />
-                    <div className="scene-legend"><i />Mặt phẳng chuyển động <span>·</span> Lý tưởng, bỏ qua lực cản</div>
+            <header className="lab-header">
+                <button
+                    className="back-link"
+                    disabled={locked}
+                    title={locked ? UI.measurementLock : ''}
+                    onClick={leave}
+                >
+                    <ArrowLeft size={17} />
+                    Library
+                </button>
+                <span className="header-divider" />
+                <div className="lab-header-title">
+                    <FlaskConical size={18} />
+                    <strong>Simple Pendulum</strong>
+                    <span className={`mode-badge ${mode === 'open' ? 'open-mode' : ''}`}>
+                        {mode === 'guided' ? UI.guided : UI.open}
+                    </span>
                 </div>
-
-                <aside className="controls-panel">
-                    <div className="panel-heading"><div><span className="eyebrow">THIẾT LẬP</span><h2>Điều kiện thí nghiệm</h2></div><span className="panel-icon">⌁</span></div>
-                    <label className="parameter-control">
-                        <span><b>Chiều dài dây</b><output>{(snapshot.parameters.lengthM * 100).toFixed(0)} <small>cm</small></output></span>
-                        <input type="range" min="20" max="150" step="1" value={snapshot.parameters.lengthM * 100} disabled={snapshot.status !== 'setup'} onChange={(event) => changeParameters({ ...snapshot.parameters, lengthM: centimetresToMetres(Number(event.target.value)) })} />
-                        <span className="range-scale"><small>20 cm</small><small>150 cm</small></span>
+                <div className="lab-header-actions">
+                    <LanguageSwitcher disabled={locked} />
+                    <label className="scene-quality">
+                        <span className="sr-only">Quality</span>
+                        <select
+                            aria-label="Quality"
+                            value={quality}
+                            disabled={locked}
+                            onChange={(event) =>
+                                setQuality(event.target.value === 'high' ? 'high' : 'standard')
+                            }
+                        >
+                            <option value="standard">Standard</option>
+                            <option value="high">High</option>
+                        </select>
                     </label>
-                    <label className="parameter-control">
-                        <span><b>Góc thả</b><output>{angleDeg.toFixed(0)} <small>°</small></output></span>
-                        <input type="range" min="1" max="10" step="1" value={angleDeg} disabled={snapshot.status !== 'setup'} onChange={(event) => handleAngleChange(Number(event.target.value))} />
-                        <span className="range-scale"><small>1°</small><small>10°</small></span>
-                    </label>
-                    <label className="parameter-control">
-                        <span><b>Khối lượng vật</b><output>{Math.round(kilogramsToGrams(snapshot.parameters.massKg))} <small>g</small></output></span>
-                        <input type="range" min="50" max="200" step="10" value={kilogramsToGrams(snapshot.parameters.massKg)} disabled={snapshot.status !== 'setup'} onChange={(event) => changeParameters({ ...snapshot.parameters, massKg: Number(event.target.value) / 1000 })} />
-                        <span className="range-scale"><small>50 g</small><small>200 g</small></span>
-                    </label>
-                    <div className="physics-note"><span>i</span><p>Vật nặng kéo trong khung cảnh 3D để điều chỉnh góc ban đầu. Vận tốc được tính bằng mô hình con lắc đơn.</p></div>
-                    <div className="live-readout"><span className="eyebrow">TRẠNG THÁI MÔ PHỎNG</span><div className="readout-row"><span>Góc tức thời</span><b>{Math.abs(radToDeg(snapshot.angleRad)).toFixed(1)}°</b></div><div className="readout-row"><span>Thời gian</span><b>{snapshot.timeS.toFixed(2)} s</b></div></div>
-                    <div className="action-row">
-                        {snapshot.status === 'swinging' ? <button className="button-primary" onClick={() => setPaused((value) => !value)}>{paused ? '▶  Tiếp tục' : 'Ⅱ  Tạm dừng'}</button> : <button className="button-primary" disabled={snapshot.status === 'armed'} onClick={start}>▶  Bắt đầu</button>}
-                        <button className="button-secondary" onClick={reset}>↺ <span>Đặt lại</span></button>
+                    <button
+                        className="subtle-button"
+                        disabled={locked}
+                        onClick={() => setResetView((value) => value + 1)}
+                    >
+                        <RotateCcw size={15} />
+                        Default view
+                    </button>
+                    <button
+                        className={`subtle-button ${labels ? 'selected' : ''}`}
+                        disabled={locked}
+                        aria-pressed={labels}
+                        onClick={() => setLabels((value) => !value)}
+                    >
+                        <Eye size={15} />
+                        Apparatus labels
+                    </button>
+                    <button
+                        className="icon-button"
+                        disabled={locked}
+                        aria-label="Fullscreen"
+                        onClick={() => {
+                            if (document.fullscreenElement) void document.exitFullscreen();
+                            else
+                                void document.documentElement
+                                    .requestFullscreen()
+                                    .catch(() =>
+                                        setMessage('Fullscreen is unavailable in this browser.'),
+                                    );
+                        }}
+                    >
+                        <Maximize size={17} />
+                    </button>
+                    <button
+                        className="button dark small-button"
+                        disabled={locked}
+                        title={locked ? UI.measurementLock : ''}
+                        onClick={() => setAssistant(true)}
+                    >
+                        <Sparkles size={16} />
+                        Lab assistant
+                    </button>
+                </div>
+            </header>
+            {mode === 'guided' ? (
+                <div className="guided-progress" aria-label="Guided trial progress">
+                    <div className="trial-progress-label">
+                        <span className="eyebrow">GUIDED INVESTIGATION</span>
+                        <strong>
+                            Trial {records.length + 1} <span>/ 6</span>
+                        </strong>
                     </div>
-                    <p className="interaction-hint">Xoay góc nhìn bằng chuột · Cuộn để phóng to</p>
+                    <div className="trial-dots">
+                        {GUIDED_TRIAL_PLAN.map((setting) => (
+                            <span
+                                key={setting.trial}
+                                className={`trial-progress-dot ${setting.trial <= records.length ? 'done' : setting.trial === records.length + 1 ? 'current' : ''}`}
+                                aria-current={
+                                    setting.trial === records.length + 1 ? 'step' : undefined
+                                }
+                            >
+                                {setting.trial <= records.length ? (
+                                    <Check size={13} />
+                                ) : (
+                                    setting.trial
+                                )}
+                                <small>
+                                    {setting.trial % 2 === 1
+                                        ? PAIR_TOPICS[Math.floor((setting.trial - 1) / 2)].title
+                                        : ''}
+                                </small>
+                            </span>
+                        ))}
+                    </div>
+                    <div className="progress-topic">
+                        <span className={`pair-symbol pair-${Math.floor(records.length / 2)}`}>
+                            {pair.symbol}
+                        </span>
+                        <div>
+                            <strong>{pair.variable}</strong>
+                            <span>Trials {pair.trials.join(' & ')}</span>
+                        </div>
+                    </div>
+                </div>
+            ) : (
+                <div className="open-lab-banner">
+                    <span className="mode-badge open-mode">OPEN LAB</span>
+                    <p>Your conditions. Your investigation. Guided records are preserved.</p>
+                    <span className="muted small">{UI.localSession}</span>
+                </div>
+            )}
+            <section className="lab-stage" aria-label="Simple Pendulum experiment workspace">
+                <div className="scene-container">
+                    <GuidedLabScene
+                        simulation={sim}
+                        snapshot={snapshot}
+                        onTick={sync}
+                        onDragStart={beginDrag}
+                        onDrag={drag}
+                        onDragEnd={release}
+                        labels={labels}
+                        resetView={resetView}
+                        cameraEnabled={!locked}
+                        quality={quality}
+                    />
+                </div>
+                <aside className="guidance-panel floating-panel">
+                    <div className="guidance-stage">
+                        <span className="eyebrow">
+                            {mode === 'guided'
+                                ? `TRIAL ${records.length + 1} / 6`
+                                : 'YOUR INVESTIGATION'}
+                        </span>
+                        <span className={`phase-dot ${phase === 'timing' ? 'pulsing' : ''}`} />
+                        {phase === 'timing'
+                            ? 'Timing'
+                            : phase === 'released'
+                              ? 'Moving'
+                              : phase === 'provisional'
+                                ? 'Frozen'
+                                : phase === 'error'
+                                  ? 'Error'
+                                  : 'Ready'}
+                    </div>
+                    <h1>
+                        {mode === 'open' && phase === 'setup'
+                            ? 'Your own investigation'
+                            : copy.title}
+                    </h1>
+                    <p className="guidance-instruction">
+                        {mode === 'open' && phase === 'setup'
+                            ? 'Choose supported conditions freely. Run prepares a manual release and stopwatch measurement. There is no required trial plan or conclusion assessment.'
+                            : copy.instruction}
+                    </p>
+                    {mode === 'guided' && (
+                        <button
+                            className="guide-toggle"
+                            disabled={locked}
+                            aria-expanded={guideExpanded}
+                            onClick={() => setGuideExpanded((value) => !value)}
+                        >
+                            {guideExpanded ? 'Hide guidance' : 'Show guidance'}
+                            <ChevronDown size={14} />
+                        </button>
+                    )}
+                    {mode === 'guided' && guideExpanded && (
+                        <>
+                            <div className="target-settings">
+                                <div>
+                                    <span className={`target-check ${match.lengthOk ? 'met' : ''}`}>
+                                        {match.lengthOk && <Check size={12} />}
+                                    </span>
+                                    <span>
+                                        Length <b>{target.lengthM.toFixed(2)} m</b>
+                                    </span>
+                                </div>
+                                <div>
+                                    <span className={`target-check ${match.massOk ? 'met' : ''}`}>
+                                        {match.massOk && <Check size={12} />}
+                                    </span>
+                                    <span>
+                                        Bob mass <b>{target.massKg * 1000} g</b>
+                                    </span>
+                                </div>
+                                <div>
+                                    <span className="target-angle">θ</span>
+                                    <span>
+                                        Requested release <b>{target.releaseAngleDeg}°</b>
+                                    </span>
+                                </div>
+                            </div>
+                            <ol className="step-list">
+                                {STAGES.map((title, index) => (
+                                    <li
+                                        key={title}
+                                        className={
+                                            index < step ? 'done' : index === step ? 'current' : ''
+                                        }
+                                    >
+                                        <span>
+                                            {index < step ? <Check size={12} /> : index + 1}
+                                        </span>
+                                        {title}
+                                    </li>
+                                ))}
+                            </ol>
+                        </>
+                    )}
+                    {phase === 'armed' && (
+                        <div
+                            ref={bobControl}
+                            role="slider"
+                            tabIndex={0}
+                            aria-label="Bob release angle"
+                            aria-valuemin={-10}
+                            aria-valuemax={10}
+                            aria-valuenow={Number(radToDeg(snapshot.angleRad).toFixed(1))}
+                            aria-valuetext={`${Math.abs(radToDeg(snapshot.angleRad)).toFixed(1)} degrees`}
+                            className="bob-keyboard-control"
+                            onKeyDown={(event) => {
+                                if (['ArrowLeft', 'ArrowRight', 'Enter'].includes(event.key))
+                                    event.preventDefault();
+                                if (event.key === 'ArrowLeft')
+                                    drag(snapshot.angleRad - degToRad(0.5));
+                                if (event.key === 'ArrowRight')
+                                    drag(snapshot.angleRad + degToRad(0.5));
+                                if (event.key === 'Enter') release();
+                            }}
+                        >
+                            <span>
+                                Bob angle{' '}
+                                <strong>{Math.abs(radToDeg(snapshot.angleRad)).toFixed(1)}°</strong>
+                            </span>
+                            <small>Drag the bob, or use ← / → here and Enter to release.</small>
+                        </div>
+                    )}
+                    {guideExpanded && (
+                        <div className="guidance-tip">
+                            <Info size={16} />
+                            <p>
+                                {locked
+                                    ? phase === 'armed'
+                                        ? 'Run is armed. The stopwatch stays at zero until you release the bob and start the timer.'
+                                        : 'Only the stopwatch is available. Other experiment interactions are locked.'
+                                    : 'Every confirmed trial is a snapshot. Retry keeps all confirmed measurements.'}
+                            </p>
+                        </div>
+                    )}
+                    {guideExpanded && (
+                        <div className="guidance-assumptions">
+                            <span className="eyebrow">THE LAB MODEL</span>
+                            <span>g = 9.8 m/s² · no damping</span>
+                            <span>Small release angles: 1°–10°</span>
+                        </div>
+                    )}
                 </aside>
+                <aside
+                    className="measurement-panel floating-panel"
+                    data-measuring={phase === 'released' || phase === 'timing'}
+                >
+                    <div className="section-heading">
+                        <h2>
+                            <Settings2 size={17} />
+                            Trial conditions
+                        </h2>
+                        <ChevronDown size={17} />
+                    </div>
+                    {(phase === 'released' || phase === 'timing') && (
+                        <p className="locked-conditions-summary">
+                            l = {snapshot.parameters.lengthM.toFixed(2)} m <span>·</span> m ={' '}
+                            {kilogramsToGrams(snapshot.parameters.massKg).toFixed(0)} g
+                        </p>
+                    )}
+                    <fieldset className="parameter-fields" disabled={phase !== 'setup'}>
+                        <label className="parameter-label" htmlFor="length-input">
+                            <span>
+                                <b>l</b> String length
+                            </span>
+                            {mode === 'guided' && <em>→ {target.lengthM.toFixed(2)} m</em>}
+                        </label>
+                        <input
+                            aria-label="Length slider"
+                            type="range"
+                            min="0.2"
+                            max="1.5"
+                            step="0.01"
+                            value={snapshot.parameters.lengthM}
+                            onChange={(event) =>
+                                applyParameters(
+                                    Number(event.target.value),
+                                    snapshot.parameters.massKg,
+                                )
+                            }
+                        />
+                        <div className={`precision-input ${errors.length ? 'invalid' : ''}`}>
+                            <input
+                                id="length-input"
+                                aria-label="Length in metres"
+                                aria-invalid={!!errors.length}
+                                aria-describedby="length-error"
+                                inputMode="decimal"
+                                value={lengthText}
+                                onChange={(event) => setLengthText(event.target.value)}
+                                onBlur={() => commitField('length')}
+                                onKeyDown={(event) => {
+                                    if (event.key === 'Enter') event.currentTarget.blur();
+                                }}
+                            />
+                            <span>m</span>
+                        </div>
+                        {errors.length && (
+                            <p className="field-error" id="length-error" role="alert">
+                                {errors.length}
+                            </p>
+                        )}
+                        <label className="parameter-label" htmlFor="mass-input">
+                            <span>
+                                <b>m</b> Bob mass
+                            </span>
+                            {mode === 'guided' && <em>→ {target.massKg * 1000} g</em>}
+                        </label>
+                        <input
+                            aria-label="Mass slider"
+                            type="range"
+                            min="50"
+                            max="200"
+                            step="10"
+                            value={kilogramsToGrams(snapshot.parameters.massKg)}
+                            onChange={(event) =>
+                                applyParameters(
+                                    snapshot.parameters.lengthM,
+                                    Number(event.target.value) / 1000,
+                                )
+                            }
+                        />
+                        <div className={`precision-input ${errors.mass ? 'invalid' : ''}`}>
+                            <input
+                                id="mass-input"
+                                aria-label="Mass in grams"
+                                aria-invalid={!!errors.mass}
+                                aria-describedby="mass-error"
+                                inputMode="decimal"
+                                value={massText}
+                                onChange={(event) => setMassText(event.target.value)}
+                                onBlur={() => commitField('mass')}
+                                onKeyDown={(event) => {
+                                    if (event.key === 'Enter') event.currentTarget.blur();
+                                }}
+                            />
+                            <span>g</span>
+                        </div>
+                        {errors.mass && (
+                            <p className="field-error" id="mass-error" role="alert">
+                                {errors.mass}
+                            </p>
+                        )}
+                    </fieldset>
+                    <div className="release-readout">
+                        <span>
+                            θ₀ <span>Release angle</span>
+                        </span>
+                        <b>
+                            {snapshot.releaseAngleRad !== null
+                                ? `${Math.abs(radToDeg(snapshot.releaseAngleRad)).toFixed(1)}°`
+                                : phase === 'armed'
+                                  ? `${Math.abs(radToDeg(snapshot.angleRad)).toFixed(1)}°`
+                                  : 'Set by dragging'}
+                        </b>
+                    </div>
+                    <div className="instruments-heading">
+                        <span className="eyebrow">Instruments</span>
+                        <span>
+                            {locked ? <LockKeyhole size={12} /> : <ChevronDown size={14} />}
+                        </span>
+                    </div>
+                    <button
+                        className="instrument-toggle"
+                        aria-expanded={
+                            timerExpanded ||
+                            phase === 'released' ||
+                            phase === 'timing' ||
+                            phase === 'provisional'
+                        }
+                        disabled={locked}
+                        onClick={() => setTimerExpanded((value) => !value)}
+                    >
+                        <Timer size={16} />
+                        <span>Stopwatch</span>
+                        <ChevronDown size={14} />
+                    </button>
+                    {(timerExpanded ||
+                        phase === 'released' ||
+                        phase === 'timing' ||
+                        phase === 'provisional') && (
+                        <div className="stopwatch-panel">
+                            <div className="section-heading">
+                                <span className="eyebrow">
+                                    <Timer size={14} /> YOUR STOPWATCH
+                                </span>
+                                <kbd>T</kbd>
+                            </div>
+                            <div
+                                className={`stopwatch-cue ${phase === 'timing' ? 'is-timing' : ''}`}
+                                id="stopwatch-instructions"
+                                aria-live="polite"
+                                aria-atomic="true"
+                            >
+                                {phase === 'provisional' ? (
+                                    <>
+                                        <strong>Both the bob and stopwatch are frozen.</strong>
+                                        <p>
+                                            Review this reading, then confirm it or retry the trial.
+                                        </p>
+                                    </>
+                                ) : phase === 'timing' ? (
+                                    <>
+                                        <strong>Press T at the 10th full oscillation.</strong>
+                                        <p>
+                                            Each return through the vertical line from left to right
+                                            counts as 1. Stop on return 10.
+                                        </p>
+                                    </>
+                                ) : (
+                                    <>
+                                        <strong>When should I press T?</strong>
+                                        <p>
+                                            After release, wait for the bob to cross the vertical
+                                            line from left to right. Press T there and count 0.
+                                        </p>
+                                    </>
+                                )}
+                            </div>
+                            <output className="stopwatch-reading" aria-label="Stopwatch reading">
+                                {snapshot.stopwatch.readingS.toFixed(2)}
+                                <small>s</small>
+                            </output>
+                            <div className="timer-meta">
+                                <span>
+                                    {phase === 'provisional'
+                                        ? 'Frozen at your stop'
+                                        : phase === 'timing'
+                                          ? 'Count 10 complete oscillations'
+                                          : 'Manual start and stop'}
+                                </span>
+                                <span>N = {GUIDED_OSCILLATION_COUNT}</span>
+                            </div>
+                            {phase === 'released' || phase === 'timing' ? (
+                                <button
+                                    className={`button full-width ${phase === 'timing' ? 'stop-button' : 'primary'}`}
+                                    aria-describedby="stopwatch-instructions"
+                                    onClick={() => {
+                                        sim.toggleTimer();
+                                        sync();
+                                    }}
+                                >
+                                    <Timer size={16} />
+                                    {phase === 'timing' ? UI.timerStop : UI.timerStart}
+                                    <kbd>T</kbd>
+                                </button>
+                            ) : (
+                                <div className="period-reading">
+                                    <span>
+                                        Measured period <small>t / 10</small>
+                                    </span>
+                                    <strong>
+                                        {canConfirm
+                                            ? measuredPeriod(
+                                                  snapshot.stopwatch.readingS,
+                                                  GUIDED_OSCILLATION_COUNT,
+                                              ).toFixed(3)
+                                            : '—'}{' '}
+                                        <small>s</small>
+                                    </strong>
+                                </div>
+                            )}
+                            {phase !== 'provisional' && (
+                                <div
+                                    className="manual-counting-guide"
+                                    aria-label="Manual oscillation counting guide"
+                                >
+                                    <div className="counting-milestones">
+                                        <span className={phase !== 'timing' ? 'active' : ''}>
+                                            <b>0</b>
+                                            <span>Start · T</span>
+                                        </span>
+                                        <span>
+                                            <b>1 … 9</b>
+                                            <span>Same direction</span>
+                                        </span>
+                                        <span className={phase === 'timing' ? 'active' : ''}>
+                                            <b>10</b>
+                                            <span>Stop · T</span>
+                                        </span>
+                                    </div>
+                                    <p>
+                                        The opposite-direction crossing is only half a cycle. You
+                                        count and stop manually; the app does not stop
+                                        automatically.
+                                    </p>
+                                </div>
+                            )}
+                        </div>
+                    )}
+                    <div className="workspace-records-heading">
+                        <h3>Recorded trials</h3>
+                        <span>{records.length} confirmed</span>
+                    </div>
+                    {records.length > 0 && <TrialDataTable records={records.slice(-2)} compact />}
+                    {records.length > 0 && (
+                        <button
+                            className="text-link view-data-link"
+                            disabled={locked}
+                            onClick={() => setDataOpen(true)}
+                        >
+                            View all recorded data <ArrowRight size={14} />
+                        </button>
+                    )}
+                </aside>
+                <div className="stage-caption">
+                    <span className="caption-dot" />
+                    Prepared 3D apparatus <span>·</span>
+                    {locked ? 'Camera locked during measurement' : 'Drag to orbit · scroll to zoom'}
+                </div>
+                {message && (
+                    <div className="workspace-alert" role="alert">
+                        <Info size={17} />
+                        <span>{message}</span>
+                        <button
+                            className="icon-button"
+                            onClick={() => setMessage('')}
+                            aria-label="Dismiss message"
+                            disabled={locked}
+                        >
+                            <X size={16} />
+                        </button>
+                    </div>
+                )}
+                <div className="lab-action-bar">
+                    <button
+                        className="subtle-button"
+                        disabled={locked}
+                        onClick={() => setResetView((value) => value + 1)}
+                    >
+                        <RotateCcw size={16} />
+                        Default view
+                    </button>
+                    <span className="action-divider" />
+                    <span className="action-status">
+                        {phase === 'setup'
+                            ? mode === 'open' || (match.lengthOk && match.massOk)
+                                ? 'Conditions ready'
+                                : 'Match the required settings'
+                            : phase === 'armed'
+                              ? 'Hold, drag and release the bob'
+                              : phase === 'provisional'
+                                ? 'Confirm or retry this reading'
+                                : phase === 'error'
+                                  ? 'Retry to recover'
+                                  : 'Use the stopwatch above'}
+                    </span>
+                    {phase === 'setup' && (
+                        <button className="button primary" disabled={!canRun} onClick={arm}>
+                            {UI.run}
+                            <ArrowRight size={17} />
+                        </button>
+                    )}
+                    {phase === 'armed' && (
+                        <span className="armed-status">
+                            <LockKeyhole size={15} />
+                            Release prepared
+                        </span>
+                    )}
+                    {(phase === 'provisional' || phase === 'error') && (
+                        <>
+                            <button className="button secondary" onClick={reset}>
+                                <RotateCcw size={15} />
+                                {UI.retry}
+                            </button>
+                            {phase === 'provisional' && (
+                                <button
+                                    className="button primary"
+                                    disabled={!canConfirm}
+                                    onClick={record}
+                                >
+                                    {mode === 'open'
+                                        ? 'Record trial'
+                                        : records.length === 5
+                                          ? UI.confirm
+                                          : UI.next}
+                                    <ArrowRight size={16} />
+                                </button>
+                            )}
+                        </>
+                    )}
+                </div>
+                <button
+                    className="open-lab-trigger"
+                    disabled={
+                        locked ||
+                        (mode === 'guided' && !unlocked) ||
+                        (mode === 'open' && (!records.length || phase === 'provisional'))
+                    }
+                    title={mode === 'guided' && !unlocked ? UI.lockedReason : ''}
+                    onClick={() =>
+                        navigate(mode === 'open' ? '/results/open' : '/lab/pendulum/open')
+                    }
+                >
+                    {mode === 'open' ? (
+                        <>
+                            <FlaskConical size={16} />
+                            View Open Lab results
+                        </>
+                    ) : (
+                        <>
+                            <LockKeyhole size={16} />
+                            {UI.open}
+                            <span>{unlocked ? 'Unlocked' : 'Locked'}</span>
+                        </>
+                    )}
+                </button>
             </section>
-            <footer className="workspace-footer"><span>PHYSIX <b>·</b> PHÒNG THÍ NGHIỆM VẬT LÝ TƯƠNG TÁC</span><span>Mô hình số · g = 9,8 m/s²</span></footer>
-        </main>
+            <footer className="workspace-footer">
+                <span>PhysiX · Explore physics through observation</span>
+                <button disabled={locked} onClick={() => setDialog('restart')}>
+                    <RotateCcw size={13} />
+                    Restart experiment
+                </button>
+                <span>{UI.localSession}</span>
+            </footer>
+            {assistant && (
+                <>
+                    <button
+                        className="drawer-scrim"
+                        aria-label="Close assistant overlay"
+                        onClick={() => setAssistant(false)}
+                    />
+                    <AiContextualChatSidebar
+                        mode={mode}
+                        phase={phase}
+                        onClose={() => setAssistant(false)}
+                        onApply={applyParameters}
+                    />
+                </>
+            )}
+            {dataOpen && (
+                <Modal
+                    title="Confirmed measurements"
+                    className="wide-modal"
+                    onClose={() => setDataOpen(false)}
+                >
+                    <TrialDataTable records={records} />
+                    <PeriodPlot records={records} />
+                    <p className="muted small">
+                        Only confirmed readings are shown. No theoretical answers are displayed
+                        during Guided collection.
+                    </p>
+                    <div className="modal-actions">
+                        <button className="button secondary" onClick={() => setDataOpen(false)}>
+                            Return to experiment
+                        </button>
+                        {mode === 'open' && (
+                            <button
+                                className="button primary"
+                                disabled={phase === 'provisional'}
+                                onClick={() => navigate('/results/open')}
+                            >
+                                View results <ArrowRight size={15} />
+                            </button>
+                        )}
+                    </div>
+                </Modal>
+            )}
+            {dialog && (
+                <Modal
+                    title={
+                        dialog === 'restart' ? 'Restart this experiment?' : 'Leave this experiment?'
+                    }
+                    onClose={() => setDialog(null)}
+                >
+                    <p>
+                        {dialog === 'restart'
+                            ? `This clears the ${records.length} confirmed readings in this ${mode === 'guided' ? 'Guided' : 'Open Lab'} attempt. Retry trial keeps confirmed readings instead.`
+                            : 'Confirmed readings are kept for this browser session. An unconfirmed reading will be discarded. Reloading the page clears this session.'}
+                    </p>
+                    <div className="modal-actions">
+                        <button className="button secondary" onClick={() => setDialog(null)}>
+                            {dialog === 'exit' ? 'Stay here' : UI.cancel}
+                        </button>
+                        <button
+                            className={`button ${dialog === 'restart' ? 'danger' : 'primary'}`}
+                            onClick={() => {
+                                if (dialog === 'restart') {
+                                    useWorksheetStore.getState().restart(mode);
+                                    reset();
+                                    setDialog(null);
+                                } else {
+                                    sim.resetTrial();
+                                    setInteraction(false);
+                                    navigate('/experiments/simple-pendulum');
+                                }
+                            }}
+                        >
+                            {dialog === 'restart' ? UI.restart : 'Leave experiment'}
+                        </button>
+                    </div>
+                </Modal>
+            )}
+        </main>,
     );
 }
-
