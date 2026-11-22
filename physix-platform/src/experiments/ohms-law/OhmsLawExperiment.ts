@@ -18,7 +18,10 @@ import {
 
 import { type OhmsLawTrialPoint } from './ohmsLawGuidedSteps';
 
+export type OhmsLawMode = 'guided' | 'open';
+
 export interface OhmsLawSnapshot {
+    readonly mode: OhmsLawMode;
     readonly voltageSupplyV: number;
     readonly conductor: ConductorId;
     readonly switchClosed: boolean;
@@ -26,19 +29,24 @@ export interface OhmsLawSnapshot {
     readonly realisticMeters: boolean;
     readonly analysis: CircuitAnalysisResult;
     readonly recordedPoints: readonly OhmsLawTrialPoint[];
+    readonly guidedPoints: readonly OhmsLawTrialPoint[];
+    readonly openPoints: readonly OhmsLawTrialPoint[];
 }
 
 export class OhmsLawSimulation {
+    private mode: OhmsLawMode = 'guided';
     private voltageSupplyV = 0.0;
     private conductor: ConductorId = 'X';
     private switchClosed = false;
     private wires: CircuitWire[] = [];
     private realisticMeters = true;
-    private recordedPoints: OhmsLawTrialPoint[] = [];
+    private guidedPoints: OhmsLawTrialPoint[] = [];
+    private openPoints: OhmsLawTrialPoint[] = [];
     private listeners = new Set<(snapshot: OhmsLawSnapshot) => void>();
 
-    constructor(initialConductor: ConductorId = 'X') {
+    constructor(initialConductor: ConductorId = 'X', initialMode: OhmsLawMode = 'guided') {
         this.conductor = initialConductor;
+        this.mode = initialMode;
         // Default to standard valid wiring so users can immediately experiment or rewire
         this.wires = getStandardValidWires();
     }
@@ -54,6 +62,12 @@ export class OhmsLawSimulation {
         for (const l of this.listeners) l(snap);
     }
 
+    public setMode(mode: OhmsLawMode): void {
+        if (this.mode === mode) return;
+        this.mode = mode;
+        this.notify();
+    }
+
     public getSnapshot(): OhmsLawSnapshot {
         const analysis = solveOhmsLawCircuit({
             voltageSupplyV: this.voltageSupplyV,
@@ -63,14 +77,19 @@ export class OhmsLawSimulation {
             realisticMeters: this.realisticMeters,
         });
 
+        const activePoints = this.mode === 'guided' ? this.guidedPoints : this.openPoints;
+
         return {
+            mode: this.mode,
             voltageSupplyV: this.voltageSupplyV,
             conductor: this.conductor,
             switchClosed: this.switchClosed,
             wires: [...this.wires],
             realisticMeters: this.realisticMeters,
             analysis,
-            recordedPoints: [...this.recordedPoints],
+            recordedPoints: [...activePoints],
+            guidedPoints: [...this.guidedPoints],
+            openPoints: [...this.openPoints],
         };
     }
 
@@ -106,7 +125,7 @@ export class OhmsLawSimulation {
         if (from === to) return false;
         // Avoid duplicate wire
         const exists = this.wires.some(
-            (w) => (w.from === from && w.to === to) || (w.from === to && w.to === from)
+            (w) => (w.from === from && w.to === to) || (w.from === to && w.to === from),
         );
         if (exists) return false;
 
@@ -138,8 +157,10 @@ export class OhmsLawSimulation {
             return null;
         }
 
+        const activeList = this.mode === 'guided' ? this.guidedPoints : this.openPoints;
+
         const point: OhmsLawTrialPoint = {
-            trialIndex: this.recordedPoints.length + 1,
+            trialIndex: activeList.length + 1,
             conductor: this.conductor,
             targetVoltageV: this.voltageSupplyV,
             measuredVoltageV: a.voltageV,
@@ -149,13 +170,17 @@ export class OhmsLawSimulation {
             timestamp: Date.now(),
         };
 
-        this.recordedPoints.push(point);
+        activeList.push(point);
         this.notify();
         return point;
     }
 
     public clearRecordedPoints(): void {
-        this.recordedPoints = [];
+        if (this.mode === 'guided') {
+            this.guidedPoints = [];
+        } else {
+            this.openPoints = [];
+        }
         this.notify();
     }
 
@@ -164,7 +189,7 @@ export class OhmsLawSimulation {
         this.switchClosed = false;
         this.conductor = 'X';
         this.autoWire();
-        this.recordedPoints = [];
+        this.clearRecordedPoints();
         this.notify();
     }
 }
