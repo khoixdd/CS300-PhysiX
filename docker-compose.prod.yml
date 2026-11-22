@@ -1,0 +1,9 @@
+services:
+  physix-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: physix-app
+    ports:
+      - "80:80"
+    restart: unless-stopped
