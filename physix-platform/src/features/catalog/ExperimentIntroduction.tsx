@@ -24,7 +24,9 @@ export default function ExperimentIntroduction({
 
     const { experimentId } = useParams();
     const experiment = CATALOG.find((item) => item.id === experimentId);
-    const unlocked = useWorksheetStore((state) => state.openLabUnlocked);
+    const unlocked = useWorksheetStore((state) =>
+        experiment ? state.isExperimentUnlocked(experiment.id) : false,
+    );
     const records = useWorksheetStore((state) => state.guidedRecords);
     const assessment = useWorksheetStore((state) => state.assessment);
     if (!experiment || !experiment.introductionAvailable)
