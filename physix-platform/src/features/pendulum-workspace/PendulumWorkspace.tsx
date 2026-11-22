@@ -62,7 +62,7 @@ export default function PendulumWorkspace() {
     const records = useWorksheetStore((state) =>
         mode === 'guided' ? state.guidedRecords : state.openRecords,
     );
-    const unlocked = useWorksheetStore((state) => state.openLabUnlocked);
+    const unlocked = useWorksheetStore((state) => state.isExperimentUnlocked('simple-pendulum'));
     const assessment = useWorksheetStore((state) => state.assessment);
     const confirmReading = useWorksheetStore((state) => state.confirmReading);
     const setInteraction = useWorksheetStore((state) => state.setInteraction);

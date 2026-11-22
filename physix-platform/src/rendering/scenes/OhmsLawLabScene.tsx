@@ -75,7 +75,10 @@ function DCPowerSupplyMesh({
                     <cylinderGeometry args={[0.04, 0.04, 0.025, 24]} />
                     <meshStandardMaterial color="#4a5568" metalness={0.8} roughness={0.2} />
                 </mesh>
-                <mesh position={[0, 0.025, 0.015]} rotation={[0, 0, (voltage / 12) * Math.PI * 1.5]}>
+                <mesh
+                    position={[0, 0.025, 0.015]}
+                    rotation={[0, 0, (voltage / 12) * Math.PI * 1.5]}
+                >
                     <boxGeometry args={[0.006, 0.025, 0.005]} />
                     <meshStandardMaterial color="#ffffff" />
                 </mesh>
@@ -91,13 +94,7 @@ function DCPowerSupplyMesh({
     );
 }
 
-function KnifeSwitchMesh({
-    closed,
-    onToggle,
-}: {
-    closed: boolean;
-    onToggle?: () => void;
-}) {
+function KnifeSwitchMesh({ closed, onToggle }: { closed: boolean; onToggle?: () => void }) {
     // Rotation of switch arm: 0 rad when closed, ~0.65 rad (37 deg) upward when open
     const bladeAngle = closed ? 0 : 0.65;
 
@@ -199,12 +196,7 @@ function ConductorBoardMesh({
             >
                 {isX ? 'VẬT DẪN X (Rx = 10 Ω)' : 'VẬT DẪN Y (Ry = 50 Ω)'}
             </Text>
-            <Text
-                position={[0, 0.022, 0.13]}
-                fontSize={0.022}
-                color="#4a5568"
-                anchorX="center"
-            >
+            <Text position={[0, 0.022, 0.13]} fontSize={0.022} color="#4a5568" anchorX="center">
                 (Click vào điện trở để đổi vật dẫn X / Y)
             </Text>
         </group>

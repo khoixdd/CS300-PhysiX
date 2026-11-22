@@ -80,11 +80,7 @@ function WireMesh({
                     if (onWireClick) onWireClick(wire.id);
                 }}
             >
-                <meshStandardMaterial
-                    color={hexColor}
-                    roughness={0.5}
-                    metalness={0.1}
-                />
+                <meshStandardMaterial color={hexColor} roughness={0.5} metalness={0.1} />
             </mesh>
         </group>
     );
@@ -121,7 +117,8 @@ export const PortWireConnector: React.FC<PortWireConnectorProps> = ({
                 const pos = portPositions[portId];
                 const isSelected = activePort === portId;
                 const isHovered = hoveredPort === portId;
-                const isPosTerminal = portId.includes('pos') || portId === 'sw_in' || portId === 'res_in';
+                const isPosTerminal =
+                    portId.includes('pos') || portId === 'sw_in' || portId === 'res_in';
 
                 const baseColor = isPosTerminal ? '#e53e3e' : '#1a202c';
                 const ringColor = isSelected ? '#38a169' : isHovered ? '#ecc94b' : baseColor;
@@ -138,7 +135,9 @@ export const PortWireConnector: React.FC<PortWireConnectorProps> = ({
                             <sphereGeometry args={[0.04, 16, 16]} />
                             <meshStandardMaterial
                                 color={ringColor}
-                                emissive={isSelected ? '#38a169' : isHovered ? '#ecc94b' : '#000000'}
+                                emissive={
+                                    isSelected ? '#38a169' : isHovered ? '#ecc94b' : '#000000'
+                                }
                                 emissiveIntensity={isSelected ? 0.6 : isHovered ? 0.4 : 0.0}
                                 roughness={0.3}
                                 metalness={0.7}

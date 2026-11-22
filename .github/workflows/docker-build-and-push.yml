@@ -1,0 +1,38 @@
+name: Docker Build & Container Smoke Test
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docker-build:
+    name: Docker Build & Container Verification
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image
+        run: docker build -t physix-platform:test -f Dockerfile .
+
+      - name: Verify container startup and HTTP response
+        run: |
+          docker run -d --name physix-smoke-test -p 8080:80 physix-platform:test
+          sleep 4
+          curl --fail --retry 3 http://localhost:8080/ || exit 1
+          docker stop physix-smoke-test
+          docker rm physix-smoke-test
