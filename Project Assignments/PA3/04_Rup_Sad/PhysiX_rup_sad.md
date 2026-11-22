@@ -2,7 +2,7 @@
 
 # **Software Architecture Document**
 
-# **Version 2.4**
+# **Version 2.5**
 
 # **Revision History**
 
@@ -17,6 +17,7 @@
 | 15/Nov/2026 | 2.3.2 | Section 2.2 and Decision K3: stated one primary style (Layered, n-tier, client–server); the repository, publish–subscribe and pipes-and-filters patterns are described as tactics inside layers, and microservices was added as a rejected alternative. Section 4.3.5.7: redrew the Guided state machine without the 5% error gate (Retry, Next trial and Confirm measurements as in UC03.1.2); Sequence Diagram 3: corrected the trial 1 values and removed error display during collection. Section 4.5 renamed as the DB component. Module 5 diagram: experiment groups drawn as rectangles instead of use cases. | Phy6 (Group 04) |
 | 15/Nov/2026 | 2.3.3 | Section 3: aligned three use-case labels with the Use-Case Specification v2.5 and referenced its Section 2.24 for the included and extending use cases. Section 4: fixed Mermaid syntax so that all 18 diagrams render (quoted edge labels, line breaks as <br/>, no semicolons in sequence messages). | Phy6 (Group 04) |
 | 15/Nov/2026 | 2.4 | Data persistence (Section 4.5): Tier 2 limited to the browser session (no guest history); ERD and dictionary extended with SAVED_TRIAL_SNAPSHOT and the relationships WORKSHEET_SESSION–SAVED_EXPERIMENT_HISTORY and TRIAL_RECORD–SAVED_TRIAL_SNAPSHOT; removed studentDisplayName and the cross-session Open Lab unlock; added the History read-back path with an example; moved the .physix format to proposed scope and removed exportToJson(). AI adapter (Sections 2.5, 4.3, 4.4.5): timeout aligned with UC05 (15 s), provider selection marked as pending, one rate limit (20 req/min/IP), added the request/response contract and three AI test scenarios. Ohm's law (Section 3.3.2): fixed X = 20 Ω and Y = 100 Ω, the five source settings, a reference table of displayed readings and the assessment rule. | Phy6 (Group 04) |
+| 22/Nov/2026 | 2.5 | PA4 Architectural Completion: (1) Added Section 5 (Deployment View) with formal UML Deployment Diagram, physical node definitions, network protocols, hardware profiles, and runtime topologies; (2) Added Section 6 (Implementation View) documenting the verified source code structure, layer boundaries, unidirectional dependency flow, directory layout matching the working v2 software baseline, and Vite compilation pipeline. | Phy6 (Group 04) |
 
 # **Table of Contents**
 
@@ -2855,10 +2856,221 @@ Example entry in `data/experiment_history.json` after two confirmed trials:
 
 ## 5. **Deployment View** {#deployment}
 
-*Left blank for PA3, as required by the course template. This section will be completed in PA4.*
+### 5.1 Overview and Deployment Strategy
+
+The deployment architecture of **PhysiX** is designed around **Decision K4 (Two-Tier Lightweight Data Architecture)** and **Decision K1 (Authoritative In-Browser Physics Solvers)**. Because all numerical integration (Runge-Kutta 4, Nodal Circuit KCL solver), 3D graphics rendering (Three.js WebGL 2.0), interactive wiring simulation, and transient trial data management execute directly within the client's browser, PhysiX operates primarily as a **Static Web Single Page Application (SPA)** with zero persistent cloud database footprint for core demonstrations.
+
+This architectural strategy eliminates server-side state bottlenecks, guarantees sub-millisecond physics loop updates ($dt = 1/120\text{ s}$ or $1\text{ ms}$ fixed-step), and ensures deterministic behavior for both desktop and laptop web clients in high school computer laboratories.
+
+---
+
+### 5.2 UML Deployment Diagram
+
+The following UML Deployment Diagram illustrates the physical nodes, runtime execution environments, software artifacts, and communication protocols connecting the system.
+
+```mermaid
+flowchart TD
+    subgraph ClientDevice ["«device» Client Workstation / Laptop (Student / Teacher)"]
+        subgraph BrowserEnv ["«executionEnvironment» Modern Web Browser (Chromium / Firefox / Safari)"]
+            subgraph SPAContext ["«process» PhysiX SPA Application Runtime"]
+                ArtifactUI["«artifact»\nphysix-ui-bundle.js\n(React 19 + Tailwind CSS)"]
+                Artifact3D["«artifact»\nthreejs-viewport.js\n(Three.js 0.186 + R3F)"]
+                ArtifactCore["«artifact»\nsimulation-core.js\n(Authoritative Solvers RK4/KCL)"]
+                ArtifactStorage["«artifact»\nHTML5 Local/SessionStorage\n(Transient Worksheets & Session Keys)"]
+            end
+            GPUContext["«device» Graphics Hardware / GPU\n(WebGL 2.0 / Canvas API)"]
+        end
+    end
+
+    subgraph StaticHost ["«device» Static Web Server / Edge CDN Node"]
+        StaticWebServer["«executionEnvironment» NGINX / Cloudflare Edge Worker / GitHub Pages"]
+        StaticFiles["«artifact»\nStatic Assets Container\n(index.html, dist/*.js, dist/*.css,\ntextures, models, locale JSON)"]
+    end
+
+    subgraph ExternalAIServer ["«device» External AI Gateway Node (Release 2 / Optional)"]
+        AIService["«executionEnvironment» Node.js / Python Proxy Server"]
+        LLMProvider["«service» LLM Provider API\n(Gemini / OpenAI REST API)"]
+    end
+
+    subgraph MailServer ["«device» Mail Notification Gateway Node (Future Scope)"]
+        SMTPServer["«service» SMTP / Resend API\n(Bug & Error Report Dispatch)"]
+    end
+
+    %% Network Connections
+    ClientDevice <== "HTTPS / TLS 1.3 (Port 443)\n[Static Asset Fetch: HTML, JS, CSS, Media]" ==> StaticHost
+    ArtifactUI -.-> |"Internal JavaScript Function Calls & State Subscriptions"| ArtifactCore
+    ArtifactCore -.-> |"Authoritative Numerical Snapshot Vectors"| Artifact3D
+    Artifact3D ==> |"WebGL 2.0 API Calls / GPU Shaders"| GPUContext
+    ArtifactUI -.-> |"DOM Storage Web API"| ArtifactStorage
+
+    ArtifactUI == "HTTPS REST API (Port 443)\n[Pedagogical Guidance Prompt & Context Payload]" ==> ExternalAIServer
+    ExternalAIServer -.-> |"Encrypted Upstream API Call"| LLMProvider
+    ArtifactUI == "HTTPS POST (Port 443)\n[Bug Report Submission]" ==> MailServer
+```
+
+---
+
+### 5.3 Physical Node & Execution Environment Specifications
+
+| Node Name | Node Type | Stereotype | Operating System / Runtime | Software Artifacts Hosted | Purpose & Operational Role |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Client Workstation** | Hardware Device | `«device»` | Windows 10/11, macOS 12+, Ubuntu 22.04+ (x86_64 or Apple Silicon) | Modern Web Browser | Student and teacher workstation executing the interactive virtual laboratory. |
+| **Modern Web Browser** | Runtime Environment | `«executionEnvironment»` | Chromium 120+, Firefox 125+, Safari 17+ (ES2022, WebGL 2.0) | `physix-platform/dist/` (Bundled JS/CSS) | Executes the client-side SPA, compiles GLSL shaders, drives 60-120 FPS rendering and fixed-step numerical integration. |
+| **Client GPU** | Hardware Sub-node | `«device»` | Intel Iris Xe / AMD Radeon / NVIDIA GeForce / Apple GPU | GPU Canvas Context | Hardware-accelerated 3D graphics rendering via WebGL 2.0 / WebGPU shaders. |
+| **Edge CDN / Static Web Host** | Server / Cluster | `«device»` | Linux / Cloudflare Edge / NGINX / GitHub Pages | `index.html`, asset chunks, static catalog JSON | Distributes minified JavaScript bundles, CSS stylesheets, procedural textures, and curriculum metadata via geo-distributed points of presence. |
+| **External AI Gateway** | Server Node (Optional) | `«device»` | Linux Container (Docker / Serverless Edge) | AI Reverse Proxy / Context Sanitizer | Sanitizes student queries, enforces 20 req/min rate limits, injects verified experiment state vectors, and calls upstream LLM providers (Decision K5). |
+| **Mail Gateway** | External Service | `«device»` | Cloud API (e.g., Resend / SendGrid / SMTP) | Mail Dispatcher | Dispatches formal bug reports and errata submissions for the Grade 11 physics curriculum. |
+
+---
+
+### 5.4 Network Protocols and Interface Constraints
+
+1. **Static Delivery Link (Client $\leftrightarrow$ Static Web Host):**
+   - **Protocol:** `HTTPS / TLS 1.3` over standard TCP port `443`.
+   - **Payload:** Gzip/Brotli-compressed static assets (`.js`, `.css`, `.html`, `.svg`).
+   - **Caching Policy:** Immutable cache headers (`Cache-Control: public, max-age=31536000, immutable`) for content-hashed Vite chunks (`assets/*-[hash].js`), with revalidation (`max-age=0, must-revalidate`) for `index.html`.
+
+2. **AI Assistance Link (Client $\leftrightarrow$ External AI Gateway):**
+   - **Protocol:** `HTTPS REST / TLS 1.3` over TCP port `443` using JSON payloads.
+   - **Timeout & Failure Handling:** Strict 15-second timeout. If the AI gateway is unreachable, rate-limited, or returns an error, the client application gracefully falls back to deterministic built-in textbook hints without blocking laboratory operation.
+
+3. **Client-Internal Data Interfaces:**
+   - **WebGL 2.0 Context:** Direct driver calls (`gl.drawArrays`, `gl.drawElements`) for 3D meshes and shader execution.
+   - **Web Storage API:** Standard synchronous DOM calls (`sessionStorage.setItem`, `localStorage.setItem`) for local transient persistence.
+
+---
+
+### 5.5 Minimum and Recommended Hardware Profiles
+
+| Resource Specification | Minimum Educational Requirement | Recommended Production Target |
+| :--- | :--- | :--- |
+| **Display Resolution** | $1366 \times 768$ (Standard school laptop) | $1920 \times 1080$ (Full HD desktop monitor) |
+| **Processor (CPU)** | Intel Core i3 (6th Gen) / AMD Ryzen 3 (4 cores, 2.0 GHz) | Intel Core i5 (10th Gen+) / Apple M1+ |
+| **Graphics (GPU)** | Integrated Intel HD Graphics 520 (WebGL 2.0 capable) | Dedicated GPU (NVIDIA GTX 1050+ / Apple M-series) |
+| **System Memory (RAM)** | 4 GB | 8 GB or higher |
+| **Network Bandwidth** | 2 Mbps (initial page load $\approx 1.5\text{ MB}$ compressed) | 10 Mbps or higher |
+| **Input Devices** | Mouse or Trackpad + Standard Keyboard | 2-button scroll wheel mouse + Keyboard |
 
 ---
 
 ## 6. **Implementation View** {#implementation-view}
 
-*Left blank for PA3, as required by the course template. This section will be completed in PA4.*
+### 6.1 Source Code Architecture and Layer Boundaries
+
+The implementation of PhysiX follows the **Layered (n-tier) Architecture (Decision K3)** with strict **unidirectional dependencies**. Inner layers contain zero knowledge of outer presentation frameworks:
+
+```
+[Simulation Core] ◄── [Experiment Domain] ◄── [Store & Adapters] ◄── [3D Rendering & UI Features]
+```
+
+1. **Authoritative Simulation Core (`src/simulation-core/`):**
+   - Pure TypeScript, completely decoupled from React, Three.js, DOM, Zustand, or network APIs.
+   - Houses mathematical integrators (`RungeKutta4Solver`), electrical nodal analyzers (`ohmsLawSolver.ts`), fixed-timestep accumulators (`FixedTimestepAccumulator`), and bounded parameter validators (`parameterBounds.ts`).
+2. **Experiment Domain Models (`src/experiments/`):**
+   - Implements experiment lifecycles, states, fault detection, and step validation.
+   - Sub-modules: `simple-pendulum/` (ODE model, analysis, 6-trial guided steps) and `ohms-law/` (circuit manager, 6-step guided procedure, fault definitions, auto-wire).
+   - Central registry (`registry.ts`) providing discovery and dynamic lookup.
+3. **3D Presentation Engine (`src/rendering/`):**
+   - React Three Fiber (`@react-three/fiber`) and Drei scene graphs.
+   - Procedural 3D apparatus meshes (power supply, knife switch, analog ammeter/voltmeter, banana-plug wire connectors, support stand, swinging pendulum).
+4. **Interactive Feature Workspaces (`src/features/`):**
+   - Full application page views (`catalog/`, `pendulum-workspace/`, `ohms-law-workspace/`, `lab-workspace/`).
+   - SVG graphs, live HUD banners, data measurement tables, and guided pedagogical step checklists.
+5. **State Coordination (`src/store/`):**
+   - Reactive Zustand store (`useWorksheetStore.ts`) managing snapshot preservation, confirmed trial records, and transient guest states.
+6. **Services & Infrastructure Adapters (`src/services/`):**
+   - Client-side PDF generation (`pdfReportService.ts`) producing downloadable laboratory reports without server roundtrips.
+
+---
+
+### 6.2 Source Code Directory Tree (Verified Build 2 Baseline)
+
+The following structure reflects the verified, production-compiled file organization of `physix-platform/`:
+
+```text
+physix-platform/
+├── package.json                          # Package scripts and dependencies
+├── vite.config.ts                         # Vite 8 bundling & build pipeline configuration
+├── vitest.config.ts                       # Vitest testing environment configuration
+├── tsconfig.json                          # TypeScript compiler configuration & path aliases
+├── eslint.config.js                       # ESLint 10 linting & import-sorting rules
+├── index.html                             # Single Page Application entry HTML shell
+├── src/
+│   ├── main.tsx                           # Application bootstrapping & React 19 root mount
+│   ├── App.tsx                            # React Router v7 routes & lazy-loaded workspace code-splitting
+│   ├── simulation-core/                   # Authoritative mathematical & physics solvers (Pure TS)
+│   │   ├── loop/
+│   │   │   ├── FixedTimestepAccumulator.ts# Fixed-dt (120 Hz) accumulator loop
+│   │   │   └── StateInterpolator.ts      # Sub-step interpolation for smooth 60 FPS presentation
+│   │   ├── solvers/
+│   │   │   ├── classical/
+│   │   │   │   └── RungeKutta4Solver.ts   # General RK4 numerical integrator
+│   │   │   └── electrical/
+│   │   │       └── ohmsLawSolver.ts       # DC nodal loop solver & 7-fault circuit topology analyzer
+│   │   └── validation/
+│   │       └── parameterBounds.ts         # Numeric clamping and valid ranges
+│   ├── experiments/                       # Domain logic, state managers, and registry
+│   │   ├── registry.ts                    # Central experiment catalog registry
+│   │   ├── simple-pendulum/               # Simple Pendulum experiment module (UC03.1)
+│   │   │   ├── index.ts                   # Public API exports
+│   │   │   ├── pendulumModel.ts           # SI parameters, bounds, theoretical period
+│   │   │   ├── pendulumSolver.ts          # RK4 stepper & zero-crossing detectors
+│   │   │   ├── PendulumExperiment.ts      # Domain state machine (setup -> armed -> swinging -> frozen)
+│   │   │   ├── pendulumAnalysis.ts        # Measured period, deviation %, pair comparisons
+│   │   │   └── pendulumGuidedSteps.ts     # 6-trial guided plan & conclusion verification
+│   │   └── ohms-law/                      # Ohm's Law experiment module (UC03.2)
+│   │       ├── index.ts                   # Public API exports
+│   │       ├── OhmsLawExperiment.ts       # Domain state machine & snapshot publisher
+│   │       ├── ohmsLawFaults.ts           # Bilingual fault feedback & severity classifications
+│   │       └── ohmsLawGuidedSteps.ts      # 6-step guided wiring, sweep protocol & step validators
+│   ├── rendering/                         # Three.js / React Three Fiber visual scene components
+│   │   ├── controls/
+│   │   │   └── PortWireConnector.tsx      # 3D Catmull-Rom spline banana plug wiring with physical sag
+│   │   └── scenes/
+│   │       ├── labSceneConfig.ts          # Presentation camera & lighting configurations
+│   │       ├── LabEnvironment.tsx         # Photometric lighting & environment map rig
+│   │       ├── LaboratoryRoom.tsx         # Procedural architectural laboratory interior & workbench
+│   │       ├── GuidedLabScene.tsx         # 3D Pendulum laboratory scene & drag controller
+│   │       ├── OhmsLawLabScene.tsx        # 3D Ohm's Law apparatus assembly & animated meters
+│   │       └── ohmsLawLabConfig.ts        # Bench coordinates & terminal port positions
+│   ├── features/                          # User-facing workspaces & screens
+│   │   ├── catalog/                       # Experiment library & introduction screens (UC02)
+│   │   │   ├── Catalogue.tsx              # Grid view, search, category filters, language switcher
+│   │   │   └── ExperimentIntroduction.tsx # Apparatus checklist, objectives & lab entry
+│   │   ├── pendulum-workspace/            # Simple Pendulum workspace (UC03.1.2 - UC03.1.4)
+│   │   │   └── PendulumWorkspace.tsx      # HUD timers, controls, measurement tables, results
+│   │   └── ohms-law-workspace/            # Ohm's Law workspace (UC03.2)
+│   │       ├── OhmsLawWorkspace.tsx       # 6-step guided HUD, multimeter cards, interactive SVG plot
+│   │       └── ohms-law-workspace.css     # Responsive HUD styles & dark laboratory theme
+│   ├── content/                           # Pedagogical curriculum & localization
+│   │   ├── labContent.ts                  # Textbook-aligned experiment metadata (KNTT Grade 11)
+│   │   └── localize.ts                    # English and Vietnamese dictionary strings
+│   ├── store/                             # Application state & transient worksheets
+│   │   └── useWorksheetStore.ts           # Zustand store for trial snapshots and open lab unlock
+│   ├── services/                          # Infrastructure adapters
+│   │   ├── pdfReportService.ts            # Client-side raw PDF vector document writer
+│   │   └── aiService.ts                   # Contextual AI assistant adapter with fallback
+│   └── utils/                             # Mathematics & plotting helpers
+│       └── plotPoints.ts                  # Coordinate mapping for charts
+└── tests/                                 # Verification & testing suites
+    ├── scientific/                        # Pure numerical accuracy & scientific validation
+    │   ├── pendulumOde.test.ts            # RK4 energy conservation & small-angle period (<1% tolerance)
+    │   ├── pendulumGuidedFlow.test.ts     # 6-trial protocol & pair deviation checks
+    │   └── ohmsLawSolver.test.ts          # DC circuit loops, dual meters & fault detection
+    ├── integration/                       # Cross-component & guided workflow integration
+    │   ├── guidedModeFlow.test.tsx        # End-to-end guided flow for Pendulum and Ohm's Law
+    │   └── openLabAssembly.test.tsx       # Open Lab assembly integration tests
+    └── e2e/                               # End-to-end browser walkthroughs (Playwright)
+        ├── catalog.spec.ts                # Catalog discovery & language switching
+        └── pendulum-guided.spec.ts        # Complete automated browser walkthrough
+```
+
+---
+
+### 6.3 Build and Compilation Pipeline
+
+The build system utilizes Vite 8 and TypeScript 6 compiler (`tsc -b && vite build`) to produce an optimized, production-ready bundle:
+
+1. **Compilation & Type Safety:** `tsc -b` performs strict multi-project typechecking across all solvers, scene components, and feature stores before emitting artifacts.
+2. **Dynamic Code-Splitting:** The application leverages React `React.lazy()` and dynamic imports (`import()`) so that 3D scene geometry, environment maps, and heavyweight physics modules are loaded only when the user enters the respective experiment workspace (`/lab/pendulum/*` or `/lab/ohms-law/*`).
+3. **Asset Optimization:** GLSL shader strings, SVG icons, and procedural textures are compiled directly into the binary bundle without requiring external unverified CDN fetch calls.
