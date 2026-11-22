@@ -1,0 +1,288 @@
+.ohms-workspace {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #0f172a;
+    color: #f8fafc;
+    overflow: hidden;
+    font-family: inherit;
+}
+
+.ohms-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.25rem;
+    background: #1e293b;
+    border-bottom: 1px solid #334155;
+    z-index: 20;
+}
+
+.ohms-title-area {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.ohms-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.ohms-badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge-guided {
+    background: #0284c7;
+    color: #ffffff;
+}
+
+.badge-open {
+    background: #16a34a;
+    color: #ffffff;
+}
+
+.ohms-content {
+    display: flex;
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.ohms-scene-area {
+    flex: 1;
+    position: relative;
+    background: #090d16;
+}
+
+.ohms-hud-overlay {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 420px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.ohms-hud-card {
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 1rem;
+    pointer-events: auto;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.ohms-status-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+}
+
+.status-danger {
+    background: rgba(220, 38, 38, 0.25);
+    border: 1px solid #dc2626;
+    color: #fca5a5;
+}
+
+.status-warning {
+    background: rgba(217, 119, 6, 0.25);
+    border: 1px solid #d97706;
+    color: #fcd34d;
+}
+
+.status-success {
+    background: rgba(22, 163, 74, 0.25);
+    border: 1px solid #16a34a;
+    color: #86efac;
+}
+
+.status-info {
+    background: rgba(2, 132, 199, 0.25);
+    border: 1px solid #0284c7;
+    color: #7dd3fc;
+}
+
+.ohms-sidebar {
+    width: 440px;
+    background: #1e293b;
+    border-left: 1px solid #334155;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 15;
+}
+
+.sidebar-section {
+    padding: 1.25rem;
+    border-bottom: 1px solid #334155;
+}
+
+.section-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.voltage-btn-group {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.btn-v {
+    padding: 0.5rem 0.25rem;
+    background: #334155;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    color: #f1f5f9;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-v:hover {
+    background: #475569;
+}
+
+.btn-v.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
+}
+
+.ohms-meter-readout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.meter-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 0.75rem;
+    text-align: center;
+}
+
+.meter-box-label {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.meter-box-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.val-volts {
+    color: #fbbf24;
+}
+
+.val-amps {
+    color: #38bdf8;
+}
+
+.val-res {
+    color: #a78bfa;
+}
+
+.val-power {
+    color: #34d399;
+}
+
+.btn-record {
+    width: 100%;
+    padding: 0.85rem;
+    background: #16a34a;
+    color: white;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    margin-top: 0.75rem;
+    transition: background 0.15s ease;
+}
+
+.btn-record:hover:not(:disabled) {
+    background: #15803d;
+}
+
+.btn-record:disabled {
+    background: #475569;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.data-table-container {
+    max-height: 220px;
+    overflow-y: auto;
+    border: 1px solid #334155;
+    border-radius: 6px;
+}
+
+.ohms-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    text-align: right;
+}
+
+.ohms-table th {
+    background: #0f172a;
+    padding: 0.5rem;
+    color: #94a3b8;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    border-bottom: 1px solid #334155;
+}
+
+.ohms-table td {
+    padding: 0.45rem 0.5rem;
+    border-bottom: 1px solid #1e293b;
+}
+
+.ohms-table tr:hover {
+    background: #334155;
+}
+
+.graph-canvas-container {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}

@@ -60,7 +60,7 @@ export const CATALOG = [
         grade: 11,
         chapter: 'Electric circuits',
         duration: '25–35 min',
-        available: false,
+        available: true,
         description:
             'Connect a circuit, measure voltage and current, and compare the behavior of conductors X and Y.',
         apparatus: ['DC power supply', 'Conductors X / Y', 'Ammeter', 'Voltmeter'],

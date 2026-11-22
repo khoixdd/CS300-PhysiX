@@ -15,7 +15,11 @@ import { CATALOG, UI } from '@/content/labContent';
 import { useLocale } from '@/content/localize';
 import { useWorksheetStore } from '@/store/useWorksheetStore';
 
-export default function ExperimentIntroduction({ onStart }: { onStart: () => void }) {
+export default function ExperimentIntroduction({
+    onStart,
+}: {
+    onStart: (experimentId?: string) => void;
+}) {
     const { localize } = useLocale();
 
     const { experimentId } = useParams();
@@ -103,7 +107,7 @@ export default function ExperimentIntroduction({ onStart }: { onStart: () => voi
                     <button
                         className="button primary intro-start"
                         disabled={!experiment.available}
-                        onClick={onStart}
+                        onClick={() => onStart(experiment.id)}
                     >
                         {!experiment.available
                             ? 'Interactive experiment coming soon'
@@ -164,7 +168,7 @@ export default function ExperimentIntroduction({ onStart }: { onStart: () => voi
                     onClick={(event) => {
                         if (!unlocked || !experiment.available) event.preventDefault();
                     }}
-                    to="/lab/pendulum/open"
+                    to={experiment.id === 'ohms-law' ? '/lab/ohms-law/open' : '/lab/pendulum/open'}
                 >
                     {unlocked && experiment.available ? 'Enter Open Lab' : 'Locked'}
                     <MoveRight size={17} />
