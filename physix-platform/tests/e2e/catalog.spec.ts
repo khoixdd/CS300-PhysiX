@@ -32,8 +32,9 @@ test('library covers every experiment in the current UC registry with honest ava
     );
     await page.screenshot({ path: testInfo.outputPath('catalogue-17-vi.png'), fullPage: true });
     await page.getByRole('checkbox', { name: 'Có thể thực hiện' }).check();
-    await expect(page.locator('.experiment-card')).toHaveCount(1);
+    await expect(page.locator('.experiment-card')).toHaveCount(2);
     await expect(page.getByRole('heading', { name: 'Con lắc đơn', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Định luật Ohm', exact: true })).toBeVisible();
     await page.getByRole('checkbox', { name: 'Có thể thực hiện' }).uncheck();
     await page.getByRole('button', { name: 'Nhiệt học', exact: true }).click();
     await expect(page.locator('.experiment-card')).toHaveCount(5);
