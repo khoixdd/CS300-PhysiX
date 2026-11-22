@@ -23,6 +23,7 @@ import SessionSummaryExport from '@/features/worksheet/SessionSummaryExport';
 import { useWorksheetStore } from '@/store/useWorksheetStore';
 
 const PendulumWorkspace = lazy(() => import('@/features/pendulum-workspace/PendulumWorkspace'));
+const OhmsLawWorkspace = lazy(() => import('@/features/ohms-law-workspace/OhmsLawWorkspace'));
 
 function LaboratoryApp() {
     const { localize } = useLocale();
@@ -32,7 +33,11 @@ function LaboratoryApp() {
     const workspace = location.pathname.startsWith('/lab/');
     const [help, setHelp] = useState(false);
     const [restart, setRestart] = useState(false);
-    const start = () => {
+    const start = (experimentId?: string) => {
+        if (experimentId === 'ohms-law') {
+            navigate('/lab/ohms-law/guided');
+            return;
+        }
         if (useWorksheetStore.getState().assessment) setRestart(true);
         else navigate('/lab/pendulum/guided');
     };
@@ -86,6 +91,14 @@ function LaboratoryApp() {
                     <Route
                         path="/lab/pendulum/:mode"
                         element={<PendulumWorkspace key={location.pathname} />}
+                    />
+                    <Route
+                        path="/lab/ohms-law/:mode"
+                        element={<OhmsLawWorkspace key={location.pathname} />}
+                    />
+                    <Route
+                        path="/lab/ohms-law"
+                        element={<Navigate to="/lab/ohms-law/guided" replace />}
                     />
                     <Route
                         path="/results/:mode"
