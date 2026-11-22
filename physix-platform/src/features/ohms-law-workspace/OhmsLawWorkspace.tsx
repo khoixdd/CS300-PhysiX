@@ -9,10 +9,11 @@ import {
     Info,
     PlusCircle,
     RotateCcw,
+    Sparkles,
     Zap,
 } from 'lucide-react';
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 
 import LanguageSwitcher from '@/components/lab/LanguageSwitcher';
 import { useLocale } from '@/content/localize';
@@ -25,28 +26,51 @@ import {
 } from '@/experiments/ohms-law';
 import { OhmsLawSimulation } from '@/experiments/ohms-law/OhmsLawExperiment';
 import { OhmsLawLabScene } from '@/rendering/scenes/OhmsLawLabScene';
+import { useWorksheetStore } from '@/store/useWorksheetStore';
 
 export const OhmsLawWorkspace: React.FC = () => {
     const { mode } = useParams<{ mode?: string }>();
     const isGuided = mode !== 'open';
+    const isUnlocked = useWorksheetStore((state) => state.isExperimentUnlocked('ohms-law'));
+    const unlockExperiment = useWorksheetStore((state) => state.unlockExperiment);
+
     const { locale } = useLocale();
     const isVi = locale === 'vi';
 
     // Simulation domain instance
-    const sim = useMemo(() => new OhmsLawSimulation('X'), []);
+    const sim = useMemo(
+        () => new OhmsLawSimulation('X', isGuided ? 'guided' : 'open'),
+        [isGuided]
+    );
     const [snapshot, setSnapshot] = useState<OhmsLawSnapshot>(() => sim.getSnapshot());
     const [currentStep, setCurrentStep] = useState<number>(1);
     const [activeTab, setActiveTab] = useState<'X' | 'Y'>('X');
+
+    useEffect(() => {
+        sim.setMode(isGuided ? 'guided' : 'open');
+    }, [sim, isGuided]);
 
     useEffect(() => {
         const unsubscribe = sim.subscribe((next) => setSnapshot(next));
         return () => unsubscribe();
     }, [sim]);
 
+    // Protect direct navigation to Open Lab if locked
+    if (!isGuided && !isUnlocked) {
+        return <Navigate to="/experiments/ohms-law" replace />;
+    }
+
     const activeFault = FAULT_DESCRIPTIONS[snapshot.analysis.faultCode];
     const activeStepDef = OHMS_LAW_STEPS.find((s) => s.stepIndex === currentStep) || OHMS_LAW_STEPS[0];
     const canAdvance = isStepCompleted(
         currentStep,
+        snapshot.analysis,
+        snapshot.recordedPoints,
+        snapshot.conductor,
+        snapshot.switchClosed
+    );
+    const isGuidedAllCompleted = isStepCompleted(
+        6,
         snapshot.analysis,
         snapshot.recordedPoints,
         snapshot.conductor,
@@ -172,7 +196,7 @@ export const OhmsLawWorkspace: React.FC = () => {
                 {/* Right Control & Telemetry Sidebar */}
                 <div className="ohms-sidebar">
                     {/* Guided Procedure Stepper (if Guided mode) */}
-                    {isGuided && (
+                    {isGuided ? (
                         <div className="sidebar-section" style={{ background: '#172554' }}>
                             <div className="section-title" style={{ color: '#93c5fd' }}>
                                 <span>{isVi ? activeStepDef.titleVi : activeStepDef.titleEn}</span>
@@ -197,6 +221,69 @@ export const OhmsLawWorkspace: React.FC = () => {
                                     onClick={() => setCurrentStep((s) => Math.min(6, s + 1))}
                                 >
                                     {isVi ? 'Tiếp theo' : 'Next Step'} <ChevronRight size={16} />
+                                </button>
+                            </div>
+
+                            {/* Unlock Open Lab Card upon completing all 6 Guided steps */}
+                            {isGuidedAllCompleted && (
+                                <div style={{ borderTop: '1px solid rgba(147, 197, 253, 0.3)', marginTop: '0.75rem', paddingTop: '0.75rem' }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#4ade80', fontSize: '0.85rem', fontWeight: 600 }}>
+                                        <CheckCircle2 size={16} />
+                                        <span>{isVi ? 'Đã hoàn thành bài thực hành!' : 'Guided Protocol Complete!'}</span>
+                                    </div>
+                                    <p style={{ fontSize: '0.8rem', color: '#cbd5e1', margin: '0.3rem 0' }}>
+                                        {isVi
+                                            ? 'Bạn đã đo đủ 5 điểm cho cả 2 vật dẫn. Hãy mở khóa Phòng thí nghiệm mở để tự do nghiên cứu.'
+                                            : 'All measurement points confirmed. Unlock Open Lab to freely explore circuit configurations.'}
+                                    </p>
+                                    <div style={{ marginTop: '0.5rem' }}>
+                                        {!isUnlocked ? (
+                                            <button
+                                                className="button primary"
+                                                style={{ fontSize: '0.8rem', padding: '0.4rem 0.8rem', width: '100%', justifyContent: 'center' }}
+                                                onClick={() => unlockExperiment('ohms-law')}
+                                            >
+                                                <Sparkles size={15} /> {isVi ? 'Mở khóa Open Lab' : 'Unlock Open Lab'}
+                                            </button>
+                                        ) : (
+                                            <Link
+                                                to="/lab/ohms-law/open"
+                                                className="button primary"
+                                                style={{ fontSize: '0.8rem', padding: '0.4rem 0.8rem', width: '100%', justifyContent: 'center' }}
+                                            >
+                                                {isVi ? 'Vào phòng thí nghiệm mở' : 'Enter Open Lab'} <ChevronRight size={15} />
+                                            </Link>
+                                        )}
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    ) : (
+                        /* Open Lab Mode Control Hub */
+                        <div className="sidebar-section" style={{ background: '#0f2942', border: '1px solid #0284c7' }}>
+                            <div className="section-title" style={{ color: '#38bdf8' }}>
+                                <span>{isVi ? 'Phòng thí nghiệm mở (Open Lab)' : 'Open Lab Workspace'}</span>
+                                <span style={{ fontSize: '0.75rem', color: '#4ade80', fontWeight: 600 }}>● UNLOCKED</span>
+                            </div>
+                            <p style={{ fontSize: '0.8rem', lineHeight: '1.4', color: '#cbd5e1' }}>
+                                {isVi
+                                    ? 'Khám phá tự do: Tùy chỉnh nguồn điện 0-12V, tự do nối/tháo dây, đổi vật dẫn X và Y. Dữ liệu thí nghiệm mở lưu độc lập với bài thực hành có hướng dẫn.'
+                                    : 'Explore freely: adjust power supply (0-12V), wire terminals, swap conductors X and Y. Open Lab records are kept separate from Guided progress.'}
+                            </p>
+                            <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.75rem' }}>
+                                <Link
+                                    to="/lab/ohms-law/guided"
+                                    className="button secondary"
+                                    style={{ fontSize: '0.8rem', padding: '0.35rem 0.6rem', flex: 1, justifyContent: 'center' }}
+                                >
+                                    <ChevronLeft size={15} /> {isVi ? 'Về Hướng dẫn' : 'Guided Mode'}
+                                </Link>
+                                <button
+                                    className="button secondary"
+                                    style={{ fontSize: '0.8rem', padding: '0.35rem 0.6rem', flex: 1, justifyContent: 'center' }}
+                                    onClick={() => sim.clearRecordedPoints()}
+                                >
+                                    {isVi ? 'Xóa số liệu mở' : 'Clear Data'}
                                 </button>
                             </div>
                         </div>
