@@ -155,7 +155,7 @@ graph LR
 
 ### 2.7 Mapping to PhysiX Architecture and MVP Scope
 
-- **Simulation Engine (`src/simulation-core/`):** Implements closed-circuit Ohm's Law and linear DC nodal solver; output updates at fixed $dt = 1/120\text{ s}$.
+- **Simulation Engine (`src/simulation-core/`):** Implements closed-circuit Ohm's Law and linear DC nodal solver; the committed pendulum physics step is a fixed $dt = 1\text{ ms}$.
 - **Measurement Subsystem (UC04):** Consumes $U(t)$ and $I(t)$ to populate dynamic data rows (matching Tables 26.1 and 26.2).
 - **Comparison Graphing:** Streams dynamic $U = f(I)$ characteristic curves, enabling side-by-side overlay of old vs. new cells (depleted cell exhibits steeper negative slope due to significantly higher internal resistance $r_{\text{old}} \gg r_{\text{new}}$).
 

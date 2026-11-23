@@ -6,10 +6,10 @@ import {
 } from '@/simulation-core/solvers/electrical/ohmsLawSolver';
 
 describe("Ohm's Law Solver — Reference & Acceptance Tests", () => {
-    describe('Standard Valid Circuit — Conductor X (10 Ω)', () => {
+    describe('Standard Valid Circuit — Conductor X (20 Ω)', () => {
         const wires = getStandardValidWires();
 
-        it('ideal meters: U = 6.0 V => I = 0.600 A (600 mA), R = 10.0 Ω exactly', () => {
+        it('ideal meters: U = 6.0 V => I = 0.300 A (300 mA), R = 20.0 Ω exactly', () => {
             const res = solveOhmsLawCircuit({
                 voltageSupplyV: 6.0,
                 conductor: 'X',
@@ -21,10 +21,10 @@ describe("Ohm's Law Solver — Reference & Acceptance Tests", () => {
             expect(res.isValid).toBe(true);
             expect(res.faultCode).toBe('NONE');
             expect(res.voltageV).toBeCloseTo(6.0, 3);
-            expect(res.currentA).toBeCloseTo(0.6, 3);
-            expect(res.currentMA).toBeCloseTo(600.0, 1);
-            expect(res.resistanceOhm).toBe(10.0);
-            expect(res.powerW).toBeCloseTo(3.6, 2);
+            expect(res.currentA).toBeCloseTo(0.3, 3);
+            expect(res.currentMA).toBeCloseTo(300.0, 1);
+            expect(res.resistanceOhm).toBe(20.0);
+            expect(res.powerW).toBeCloseTo(1.8, 2);
         });
 
         it('realistic meters: R_A = 0.05 Ω, R_V = 10 MΩ => slight burden voltage and current', () => {
@@ -39,11 +39,11 @@ describe("Ohm's Law Solver — Reference & Acceptance Tests", () => {
             expect(res.isValid).toBe(true);
             expect(res.voltageV).toBeGreaterThan(5.8);
             expect(res.voltageV).toBeLessThanOrEqual(6.0);
-            expect(res.currentMA).toBeGreaterThan(580);
-            expect(res.currentMA).toBeLessThanOrEqual(600);
-            // Measured ratio U / I should equal 10 Ω within 1%
+            expect(res.currentMA).toBeGreaterThan(280);
+            expect(res.currentMA).toBeLessThanOrEqual(300);
+            // Measured ratio U / I should equal 20 Ω within 1%
             const measuredR = res.voltageV / res.currentA;
-            expect(Math.abs(measuredR - 10.0) / 10.0).toBeLessThan(0.01);
+            expect(Math.abs(measuredR - 20.0) / 20.0).toBeLessThan(0.01);
         });
 
         it('5-point voltage sweep (2V, 4V, 6V, 8V, 10V) exhibits strict linearity', () => {
@@ -64,15 +64,15 @@ describe("Ohm's Law Solver — Reference & Acceptance Tests", () => {
                 const dV = data[i].v - data[i - 1].v;
                 const dI = data[i].i - data[i - 1].i;
                 const slope = dV / dI;
-                expect(Math.abs(slope - 10.0) / 10.0).toBeLessThan(0.01);
+                expect(Math.abs(slope - 20.0) / 20.0).toBeLessThan(0.01);
             }
         });
     });
 
-    describe('Standard Valid Circuit — Conductor Y (50 Ω)', () => {
+    describe('Standard Valid Circuit — Conductor Y (100 Ω)', () => {
         const wires = getStandardValidWires();
 
-        it('ideal meters: U = 10.0 V => I = 0.200 A (200 mA), R = 50.0 Ω', () => {
+        it('ideal meters: U = 10.0 V => I = 0.100 A (100 mA), R = 100.0 Ω', () => {
             const res = solveOhmsLawCircuit({
                 voltageSupplyV: 10.0,
                 conductor: 'Y',
@@ -83,13 +83,13 @@ describe("Ohm's Law Solver — Reference & Acceptance Tests", () => {
 
             expect(res.isValid).toBe(true);
             expect(res.voltageV).toBeCloseTo(10.0, 3);
-            expect(res.currentA).toBeCloseTo(0.2, 3);
-            expect(res.currentMA).toBeCloseTo(200.0, 1);
-            expect(res.resistanceOhm).toBe(50.0);
-            expect(res.powerW).toBeCloseTo(2.0, 2);
+            expect(res.currentA).toBeCloseTo(0.1, 3);
+            expect(res.currentMA).toBeCloseTo(100.0, 1);
+            expect(res.resistanceOhm).toBe(100.0);
+            expect(res.powerW).toBeCloseTo(1.0, 2);
         });
 
-        it('comparing Conductor X (10 Ω) vs Y (50 Ω) under same voltage gives ratio I_X / I_Y = 5.0', () => {
+        it('comparing Conductor X (20 Ω) vs Y (100 Ω) under same voltage gives ratio I_X / I_Y = 5.0', () => {
             const resX = solveOhmsLawCircuit({
                 voltageSupplyV: 6.0,
                 conductor: 'X',

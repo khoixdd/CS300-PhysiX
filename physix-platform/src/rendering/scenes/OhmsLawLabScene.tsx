@@ -194,7 +194,7 @@ function ConductorBoardMesh({
                 anchorX="center"
                 anchorY="bottom"
             >
-                {isX ? 'VẬT DẪN X (Rx = 10 Ω)' : 'VẬT DẪN Y (Ry = 50 Ω)'}
+                {isX ? 'VẬT DẪN X (Rx = 20 Ω)' : 'VẬT DẪN Y (Ry = 100 Ω)'}
             </Text>
             <Text position={[0, 0.022, 0.13]} fontSize={0.022} color="#4a5568" anchorX="center">
                 (Click vào điện trở để đổi vật dẫn X / Y)

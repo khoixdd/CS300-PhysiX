@@ -489,11 +489,11 @@ export const OhmsLawWorkspace: React.FC = () => {
                             >
                                 {snapshot.conductor === 'X'
                                     ? isVi
-                                        ? 'Vật dẫn X (10 Ω)'
-                                        : 'Conductor X (10 Ω)'
+                                        ? 'Vật dẫn X (20 Ω)'
+                                        : 'Conductor X (20 Ω)'
                                     : isVi
-                                      ? 'Vật dẫn Y (50 Ω)'
-                                      : 'Conductor Y (50 Ω)'}
+                                      ? 'Vật dẫn Y (100 Ω)'
+                                      : 'Conductor Y (100 Ω)'}
                             </button>
                         </div>
 
@@ -703,11 +703,11 @@ export const OhmsLawWorkspace: React.FC = () => {
                                 })}
 
                                 {/* Theoretical reference slopes */}
-                                {/* Line X: R=10 => I(10V) = 1000 mA */}
+                                {/* Line X: R=20 => I(10V) = 500 mA */}
                                 {(() => {
                                     const p0 = toSvgCoords(0, 0);
-                                    const pX = toSvgCoords(10, 1000);
-                                    const pY = toSvgCoords(10, 200);
+                                    const pX = toSvgCoords(10, 500);
+                                    const pY = toSvgCoords(10, 100);
                                     return (
                                         <>
                                             <line
@@ -781,8 +781,8 @@ export const OhmsLawWorkspace: React.FC = () => {
                                     color: '#94a3b8',
                                 }}
                             >
-                                <span style={{ color: '#ef4444' }}>● Conductor X (10 Ω)</span>
-                                <span style={{ color: '#3b82f6' }}>● Conductor Y (50 Ω)</span>
+                                <span style={{ color: '#ef4444' }}>● Conductor X (20 Ω)</span>
+                                <span style={{ color: '#3b82f6' }}>● Conductor Y (100 Ω)</span>
                             </div>
                         </div>
 

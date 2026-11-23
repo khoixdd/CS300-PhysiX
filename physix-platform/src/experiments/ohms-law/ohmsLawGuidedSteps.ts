@@ -38,9 +38,9 @@ export const OHMS_LAW_STEPS: readonly OhmsLawStep[] = [
         titleEn: 'Step 1: Inspect Apparatus & Prepare Circuit',
         titleVi: 'Bước 1: Quan sát dụng cụ & Chuẩn bị mạch',
         instructionEn:
-            'Identify the DC power supply, knife switch, ammeter, voltmeter, and Conductor X (10 Ω). Make sure the power supply is set to 0V and switch is open.',
+            'Identify the DC power supply, knife switch, ammeter, voltmeter, and Conductor X (20 Ω). Make sure the power supply is set to 0V and switch is open.',
         instructionVi:
-            'Nhận diện nguồn điện DC, khóa K, ampe kế, vôn kế và Vật dẫn X (10 Ω). Đảm bảo nguồn điện để 0V và khóa K đang mở.',
+            'Nhận diện nguồn điện DC, khóa K, ampe kế, vôn kế và Vật dẫn X (20 Ω). Đảm bảo nguồn điện để 0V và khóa K đang mở.',
         hintEn: 'Click apparatus items in the 3D scene to inspect their specifications.',
         hintVi: 'Nhấp vào các thiết bị trên bàn 3D để xem thông số kỹ thuật.',
         targetConductor: 'X',
@@ -74,9 +74,9 @@ export const OHMS_LAW_STEPS: readonly OhmsLawStep[] = [
         titleEn: 'Step 4: Open Switch & Swap to Conductor Y',
         titleVi: 'Bước 4: Ngắt khóa K & Đổi sang Vật dẫn Y',
         instructionEn:
-            'Open the switch for safety. Switch the test subject from Conductor X (10 Ω) to Conductor Y (50 Ω).',
+            'Open the switch for safety. Switch the test subject from Conductor X (20 Ω) to Conductor Y (100 Ω).',
         instructionVi:
-            'Ngắt khóa K để đảm bảo an toàn. Chuyển đối tượng đo từ Vật dẫn X (10 Ω) sang Vật dẫn Y (50 Ω).',
+            'Ngắt khóa K để đảm bảo an toàn. Chuyển đối tượng đo từ Vật dẫn X (20 Ω) sang Vật dẫn Y (100 Ω).',
         hintEn: 'Click the switch to open it, then select "Conductor Y" on the control panel.',
         hintVi: 'Bấm mở khóa K, sau đó chọn "Vật dẫn Y" trên bảng điều khiển.',
         targetConductor: 'Y',
@@ -84,7 +84,7 @@ export const OHMS_LAW_STEPS: readonly OhmsLawStep[] = [
     {
         stepIndex: 5,
         titleEn: 'Step 5: Voltage Sweep & Measurements (Conductor Y)',
-        titleVi: 'Bước 5: Đo đạc với Vật dẫn Y (50 Ω)',
+        titleVi: 'Bước 5: Đo đạc với Vật dẫn Y (100 Ω)',
         instructionEn:
             'Close the switch again. Sweep voltages (2V, 4V, 6V, 8V, 10V) and record the corresponding (U, I) data points for Conductor Y.',
         instructionVi:

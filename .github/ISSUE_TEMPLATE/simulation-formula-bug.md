@@ -51,7 +51,7 @@ assignees: ''
 ## 💻 Environment & Solver Details
 - **Browser & Version:** [e.g., Chrome 130, Edge 130, Firefox 132]
 - **OS:** [e.g., Windows 11, macOS Sequoia, Ubuntu 24.04]
-- **Solver Pipeline:** Pure TS Authoritative Solver (`src/simulation-core/solvers/`) at fixed $\Delta t = 1/120 \text{ s}$
+- **Solver Pipeline:** Pure TS Authoritative Solver (`src/simulation-core/solvers/`) at fixed $\Delta t = 1 \text{ ms}$ (1000 Hz)
 - **Console / Telemetry Output:**
   ```text
   [Paste any numerical logs or console errors here]

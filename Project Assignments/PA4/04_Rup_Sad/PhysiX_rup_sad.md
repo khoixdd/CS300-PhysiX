@@ -2,7 +2,7 @@
 
 # **Software Architecture Document**
 
-# **Version 2.5**
+# **Version 2.5.1**
 
 # **Revision History**
 
@@ -18,12 +18,13 @@
 | 15/Nov/2026 | 2.3.3 | Section 3: aligned three use-case labels with the Use-Case Specification v2.5 and referenced its Section 2.24 for the included and extending use cases. Section 4: fixed Mermaid syntax so that all 18 diagrams render (quoted edge labels, line breaks as <br/>, no semicolons in sequence messages). | Phy6 (Group 04) |
 | 15/Nov/2026 | 2.4 | Data persistence (Section 4.5): Tier 2 limited to the browser session (no guest history); ERD and dictionary extended with SAVED_TRIAL_SNAPSHOT and the relationships WORKSHEET_SESSION–SAVED_EXPERIMENT_HISTORY and TRIAL_RECORD–SAVED_TRIAL_SNAPSHOT; removed studentDisplayName and the cross-session Open Lab unlock; added the History read-back path with an example; moved the .physix format to proposed scope and removed exportToJson(). AI adapter (Sections 2.5, 4.3, 4.4.5): timeout aligned with UC05 (15 s), provider selection marked as pending, one rate limit (20 req/min/IP), added the request/response contract and three AI test scenarios. Ohm's law (Section 3.3.2): fixed X = 20 Ω and Y = 100 Ω, the five source settings, a reference table of displayed readings and the assessment rule. | Phy6 (Group 04) |
 | 22/Nov/2026 | 2.5 | PA4 Architectural Completion: (1) Added Section 5 (Deployment View) with formal UML Deployment Diagram, physical node definitions, network protocols, hardware profiles, and runtime topologies; (2) Added Section 6 (Implementation View) documenting the verified source code structure, layer boundaries, unidirectional dependency flow, directory layout matching the working v2 software baseline, and Vite compilation pipeline. | Phy6 (Group 04) |
+| 22/Nov/2026 | 2.5.1 | Code-to-document reconciliation after the Sprint 4 source review: (1) fixed the simulation timestep to the committed value $dt = 1\,\text{ms}$ (1000 Hz) and removed the unsupported 120 Hz / 8.333 ms clock claims in Sections 1.4, 2.1-2.3, 4.3, 4.4 and 5; (2) corrected the implementation status of the Ohm's Law circuit solver and experiment model from [Designed for Build 1] to [Implemented] (they are covered by `tests/scientific/ohmsLawSolver.test.ts` and `tests/integration/guidedModeFlow.test.tsx`), added the matching rows to the Section 1.4.1 baseline, and removed the obsolete note that the Ohm's Law test file was only a placeholder; (3) corrected the file references (`rk4Solver.ts`, `pendulumModel.ts`, `localize.tsx`, `aiAssistantService.ts`, `ExperimentGrid.tsx`) in Sections 6.1-6.2; (4) repaired the broken reference links and version numbers in Section 1.5 and aligned the Use-Case Specification reference with v2.5.1. | Phy6 (Group 04) |
 
 # **Table of Contents**
 
 - [**PhysiX**](#physix)
 - [**Software Architecture Document**](#software-architecture-document)
-- [**Version 2.2**](#version-22)
+- [**Version 2.5.1**](#version-251)
 - [**Revision History**](#revision-history)
 - [**Table of Contents**](#table-of-contents)
 - [**Software Architecture Document**](#software-architecture-document-1)
@@ -32,7 +33,7 @@
     - [1.2 Scope](#12-scope)
     - [1.3 Architectural Approach (C4 Model \& UML Standards)](#13-architectural-approach-c4-model--uml-standards)
     - [1.4 Definitions, Abbreviations and Status Conventions](#14-definitions-abbreviations-and-status-conventions)
-      - [1.4.1 Implementation Status Baseline (verified 15/Nov/2026)](#141-implementation-status-baseline-verified-15nov2026)
+      - [1.4.1 Implementation Status Baseline (verified 22/Nov/2026)](#141-implementation-status-baseline-verified-22nov2026)
     - [1.5 References and Traceability](#15-references-and-traceability)
   - [2. **Architectural Goals, Styles, and Decisions** {#architectural-goals-and-constraints}](#2-architectural-goals-styles-and-decisions-architectural-goals-and-constraints)
     - [2.1 Architectural Goals](#21-architectural-goals)
@@ -191,14 +192,14 @@ All diagrams throughout this document adhere strictly to the notation good pract
 | **Trial Snapshot** | Immutable frozen record of physical parameters and measurements saved during a valid experiment trial. |
 | **Level 2 AI** | Contextual AI assistant aware of active experiment ID and guided step index; advisory only, cannot bypass physics validation. |
 | **R3F / Drei** | React Three Fiber (React reconciler for Three.js) and Drei (helper library). |
-| **Fixed Timestep ($dt$)** | Numerical physics integration step fixed at $1/120\text{ s}$ ($8.33\text{ ms}$) or $1\text{ ms}$ independent of display refresh rate. |
+| **Fixed Timestep ($dt$)** | Numerical physics integration step fixed at $1\text{ ms}$ ($1000\text{ Hz}$) independent of display refresh rate. |
 | **SI Units** | International System of Units (meters, kilograms, seconds, amperes, volts, ohms, radians). |
-| **`[Implemented]`** | Code exists on the `main` branch and is covered by automated tests in `physix-platform/tests/scientific` (re-verified on 15/Nov/2026: 26 tests passing). Design names may differ from code identifiers; see §1.4.1. |
+| **`[Implemented]`** | Code exists on the `main` branch and is covered by automated tests in `physix-platform/tests` (re-verified on 22/Nov/2026: 59 tests passing). Design names may differ from code identifiers; see §1.4.1. |
 | **`[Prototype]`** | Code exists on the `main` branch and runs in the browser, but has no automated test yet. |
 | **`[Designed for Build 1]`** | Architecturally specified and scheduled for integration during Build 1 / Sprint 3. |
 | **`[Future / Deferred]`** | Formally planned for future releases (Sprint 4+ / PA4). |
 
-#### 1.4.1 Implementation Status Baseline (verified 15/Nov/2026)
+#### 1.4.1 Implementation Status Baseline (verified 22/Nov/2026)
 
 This table is the reference for every status tag in this document. Sections 4.3 and 4.4 describe the target structure; where code already exists, it may use a different identifier from the design name.
 
@@ -210,17 +211,20 @@ This table is the reference for every status tag in this document. Sections 4.3 
 | `ParameterBoundsValidator` | `checkBound`, `validateAgainstBounds` in `src/simulation-core/validation/parameterBounds.ts` | group "input validation" | `[Implemented]` |
 | Guided measurement assessment (part of the `WorksheetStore` design) | `evaluateTrial`, `evaluatePair`, `assessGuidedMeasurements` in `src/experiments/simple-pendulum/pendulumAnalysis.ts`; `GUIDED_TRIAL_PLAN` in `pendulumModel.ts` | group "Guided measurement assessment (UC03.1.4)" | `[Implemented]` |
 | 3D viewport, orbit camera, pendulum apparatus mesh, bob drag, parameter sliders, pause | `src/features/pendulum-workspace/PendulumWorkspace.tsx` (React Three Fiber `Canvas`, Drei `OrbitControls`) | manual run only; no automated test | `[Prototype]` |
-| All other components and classes in Sections 4.3–4.4 (catalog, session store, guided step machine, command dispatcher, trial table, graph, AI adapter, storage, export, accounts) | not on `main` (empty scaffold files or absent) | — | `[Designed for Build 1]` or `[Future / Deferred]` |
+| `NodalCircuitSolver` (Ohm's Law circuit analysis, fault detection) | `solveOhmsLawCircuit`, `CONDUCTOR_SPECS` in `src/simulation-core/solvers/electrical/ohmsLawSolver.ts` | `tests/scientific/ohmsLawSolver.test.ts` (conductors X = $20\,\Omega$ and Y = $100\,\Omega$, switch states, fault detection) | `[Implemented]` |
+| `OhmsLawExperimentModel` (wiring, switch, realistic/ideal meters, trial snapshots) | `OhmsLawSimulation` in `src/experiments/ohms-law/OhmsLawExperiment.ts`; guided steps in `ohmsLawGuidedSteps.ts` | `tests/integration/guidedModeFlow.test.tsx`, group "3. Ohms Law End-to-End Guided Workflow Integration" | `[Implemented]` |
+| Ohm's Law workspace, 3D bench, live meters, graph and trial table | `src/features/ohms-law-workspace/OhmsLawWorkspace.tsx`; `src/rendering/scenes/OhmsLawLabScene.tsx` | manual run only; no automated UI test | `[Prototype]` |
+| All other components and classes in Sections 4.3-4.4 (session store, command dispatcher, AI adapter, storage, export, accounts) | not on `main` (empty scaffold files or absent) | - | `[Designed for Build 1]` or `[Future / Deferred]` |
 
-The Ohm's Law test file contains only a `describe.todo` placeholder (planned for Sprint 4) and is not counted as a passing test. A Guided Pendulum user interface (library, step list, trial table, results and PDF preview) exists on the branch `Huy/ui-guided-pendulum` and is under review; it is not counted as implemented until it is merged into `main`.
+Both final-demo solvers are covered by automated tests: `tests/scientific/pendulumOde.test.ts`, `tests/scientific/pendulumGuidedFlow.test.ts`, `tests/scientific/ohmsLawSolver.test.ts`, `tests/integration/guidedModeFlow.test.tsx` and `tests/integration/openLabAssembly.test.tsx` (59 tests passing on 22/Nov/2026).
 
 ### 1.5 References and Traceability
 
 - Faculty of Information Technology - HCMUS, *LN06: Software Architecture*, CS300 Software Engineering, 2026.
 - Faculty of Information Technology - HCMUS, *LN07: UML and C4 Introduction*, CS300 Software Engineering, 2026.
-- [PhysiX Vision Document, Version 2.3](../02_Vision/PhysiX_Vision.md)
-- [PhysiX Use-Case Specification, Version 2.4](../03_UseCase_Specs/PhysiX_UseCase_Specs.md)
-- [PhysiX Software Development Plan, Version 2.1](../01_Project_Plan/PhysiX_Project_Plan.md)
+- [PhysiX Vision Document, Version 2.4](../../PA3/02_Vision/PhysiX_Vision.md)
+- [PhysiX Use-Case Specification, Version 2.5.1](../../PA3/03_UseCase_Specs/PhysiX_UseCase_Specs.md)
+- [PhysiX Software Development Plan, Version 2.2](../../PA3/01_Project_Plan/PhysiX_Project_Plan.md)
 - Simon Brown, *Software Architecture for Developers* & C4 Model Guide ([C4Model.com](https://c4model.com/)).
 
 ---
@@ -231,7 +235,7 @@ The Ohm's Law test file contains only a `describe.todo` placeholder (planned for
 
 1. **Deterministic & Pure Scientific Computation:** Physical laws, differential equations, and electrical circuit network solutions are computed inside pure TypeScript modules (`src/simulation-core/`). These modules are completely decoupled from React, Three.js, DOM APIs, and network protocols, guaranteeing 100% reproducible scientific results across all execution platforms.
 2. **Single Authoritative Source of Truth:** The 3D graphics presentation, virtual instrument readouts, data tables, and graphs act strictly as passive visual consumers of the authoritative simulation state. No rendering layer or UI component is permitted to advance independent physics calculations.
-3. **Decoupled Simulation & Presentation Frequencies:** Physics integration executes on a strict fixed-frequency clock ($120\text{ Hz}$, $dt = 1/120\text{ s} \approx 8.333\text{ ms}$, with $1\text{ ms}$ sub-stepping for Pendulum) using an accumulator pattern, while rendering executes at the browser's native refresh rate ($60\text{ Hz} - 144\text{ Hz}$) with state interpolation ($\alpha$), preventing physics numerical instabilities during frame rate drops.
+3. **Decoupled Simulation & Presentation Frequencies:** Physics integration executes on a strict fixed-frequency clock ($1\text{ ms}$, $1000\text{ Hz}$) using an accumulator pattern, while rendering executes at the browser's native refresh rate ($60\text{ Hz} - 144\text{ Hz}$) with state interpolation ($\alpha$), preventing physics numerical instabilities during frame rate drops.
 4. **Resilient & Recoverable Interaction:** Every user interaction (slider movement, apparatus drag, cable connection) is modeled as a typed command that must pass through an authoritative validation pipeline. Invalid actions (e.g., negative length, short circuits) are rejected with constructive feedback, preserving the last known valid state.
 5. **Data Preservation Invariant:** Resetting a current trial run (`Reset Current Trial`) restores the initial apparatus setup but strictly preserves all previously confirmed and recorded trial snapshots.
 6. **Graceful Degradation & Network Independence:** If network connectivity drops or the external AI service encounters outages, the laboratory remains fully functional using built-in deterministic step guides and local validation.
@@ -259,7 +263,7 @@ flowchart TD
     end
 
     subgraph DomainCoreTier["4. Authoritative Physics Core (Pure TypeScript)"]
-        FixedRunner["Fixed-Timestep Accumulator (120 Hz dt)"]
+        FixedRunner["Fixed-Timestep Accumulator (1 ms dt)"]
         RK4Solver["Runge-Kutta 4th-Order ODE Solver"]
         NodalSolver["Linear Nodal Circuit Solver"]
     end
@@ -299,7 +303,7 @@ flowchart TD
    - The 3D scene meshes, digital chronometer readouts, data tables, and graph canvases operate as passive data accessors/observers of this repository. They do not compute independent physics trajectories, preventing visual desynchronization.
 3. **Pattern inside the Coordination layer — Publish–Subscribe (Selective Broadcasting) Connectors (LN06 slides 46–48):**
    - Zustand selector hooks (`useSimulationStore(s => s.parameter)`) serve as reactive event connectors.
-   - When the numerical solver writes a new state, only components subscribed to changed slices are notified, preventing unnecessary React re-renders during 120Hz physics stepping.
+   - When the numerical solver writes a new state, only components subscribed to changed slices are notified, preventing unnecessary React re-renders during 1 ms (1000 Hz) physics stepping.
 4. **Pattern at the entry of the Domain layer — Pipes and Filters (LN06 slides 41–44):**
    - Every physical parameter alteration undergoes a sequential data transformation pipeline:
      $$\text{Raw Input} \longrightarrow \text{[Sanitize Filter]} \longrightarrow \text{[Bounds Filter]} \longrightarrow \text{[Constraint Filter]} \longrightarrow \text{[Step Gating Filter]} \longrightarrow \text{Committed Value}$$
@@ -315,7 +319,7 @@ In alignment with the IEEE/RUP architectural design decision template taught in 
 
 #### Decision K1: Pure TypeScript In-Browser Authoritative Physics Solvers
 - **Issue:** Where and how should physical laws and differential equations be solved to guarantee scientific precision, low latency, and zero installation?
-- **Decision:** Implement all authoritative numerical ODE integrators (RK4, Euler-Cromer) and DC circuit nodal solvers as pure TypeScript algorithms executing locally in the client browser.
+- **Decision:** Implement all authoritative numerical ODE integrators (RK4, Euler-Cromer) and the DC circuit solver as pure TypeScript algorithms executing locally in the client browser.
 - **Assumptions:** Target client machines run modern desktop browsers with hardware-accelerated JavaScript JIT engines (V8, SpiderMonkey, JavaScriptCore) capable of running $120\text{ Hz}$ physics stepping with $<1\text{ ms}$ compute overhead per step.
 - **Rationale:** Eliminates network round-trip latency ($50\text{–}200\text{ ms}$) associated with server-side physics; eliminates compilation toolchain friction and binary payload overhead associated with WebAssembly (Wasm); allows 100% offline functionality in Vietnamese secondary school computer labs.
 - **Alternatives Considered:**
@@ -325,7 +329,7 @@ In alignment with the IEEE/RUP architectural design decision template taught in 
 
 #### Decision K2: In-Memory Repository & Fixed-Timestep Accumulator Loop
 - **Issue:** How to prevent visual stuttering, simulation glitching, or numerical divergence across client displays with varying refresh rates ($60\text{ Hz}$, $120\text{ Hz}$, $144\text{ Hz}$)?
-- **Decision:** Decouple physics calculation from visual rendering using a Fixed-Timestep Accumulator loop ($dt = 1/120\text{ s} \approx 8.333\text{ ms}$, with $1\text{ ms}$ sub-stepping for Pendulum) and linear state interpolation ($\alpha$) on the render thread.
+- **Decision:** Decouple physics calculation from visual rendering using a Fixed-Timestep Accumulator loop ($dt = 1\text{ ms}$, $1000\text{ Hz}$) and linear state interpolation ($\alpha$) on the render thread.
 - **Assumptions:** Browser supports `requestAnimationFrame` and high-resolution timing (`performance.now()`).
 - **Rationale:** Variable timestep integration ($\Delta t = \text{frameTime}$) causes non-deterministic simulation paths and energy drift in non-linear ODEs. A fixed $dt$ guarantees that physics calculations are 100% reproducible regardless of screen frame rate.
 - **Alternatives Considered:**
@@ -340,7 +344,7 @@ In alignment with the IEEE/RUP architectural design decision template taught in 
 - **Rationale:** Maximizes separation of concerns; keeps the physics core 100% testable without a headless DOM or WebGL context.
 - **Alternatives Considered:**
   1. *Pure Model-View-Controller (MVC):* Insufficient for high-frequency 3D WebGL rendering loops.
-  2. *Monolithic React State (Context API):* Triggers massive re-render cascades across the entire component tree during 120Hz physics stepping.
+  2. *Monolithic React State (Context API):* Triggers massive re-render cascades across the entire component tree during 1 ms (1000 Hz) physics stepping.
   3. *Microservices:* Rejected; one small team, one client application and a stateless AI proxy do not justify independently deployed services.
 - **Implications / Trade-offs:** Developers must adhere strictly to import boundaries; UI components must use Zustand selectors rather than subscribing to the full simulation store.
 
@@ -381,9 +385,9 @@ In system architecture design, satisfying one quality attribute often requires a
 
 | Quality Attribute A | Quality Attribute B | Architectural Conflict & Resolution | Chosen Design Strategy |
 | :--- | :--- | :--- | :--- |
-| **Physics Accuracy ($\le 1\%$ error)** | **CPU Budget / Frame Rate ($60\text{ FPS}$)** | High-order numerical solvers (RK4) require multiple derivative evaluations per step, competing with WebGL rendering for the single JavaScript thread. | Fixed $dt = 1/120\text{ s}$ with accumulator clamping (max $250$ sub-steps) prevents CPU starvation while maintaining $<0.1\%$ error for small-angle oscillations. |
+| **Physics Accuracy ($\le 1\%$ error)** | **CPU Budget / Frame Rate ($60\text{ FPS}$)** | High-order numerical solvers (RK4) require multiple derivative evaluations per step, competing with WebGL rendering for the single JavaScript thread. | Fixed $dt = 1\text{ ms}$ with accumulator clamping (max $250$ sub-steps per frame) prevents CPU starvation while maintaining $<0.1\%$ error for small-angle oscillations. |
 | **Portability (Zero-Install)** | **Raw Numerical Performance** | Running in standard web browsers limits execution to JavaScript/WebGL, foregoing native C++ SIMD optimizations. | Pure TypeScript algorithms are heavily optimized with flat TypedArrays and zero memory allocations inside the hot integration loop. |
-| **Real-Time Responsiveness ($<100\text{ ms}$)** | **Scientific Determinism** | Display refresh rates vary ($60\text{–}144\text{ Hz}$). Stepping physics per frame creates non-deterministic results across devices. | Physics steps at a fixed 120Hz; leftover time is smoothed via state interpolation ($\alpha$) on the GPU render thread. |
+| **Real-Time Responsiveness ($<100\text{ ms}$)** | **Scientific Determinism** | Display refresh rates vary ($60\text{–}144\text{ Hz}$). Stepping physics per frame creates non-deterministic results across devices. | Physics steps at a fixed 1 ms (1000 Hz); leftover time is smoothed via state interpolation ($\alpha$) on the GPU render thread. |
 | **Student Privacy & Offline Capability** | **Cloud Synchronization** | Cloud databases enable seamless cross-device syncing but expose student data to privacy regulations and network failure in schools. | Release 1 keeps laboratory data in the browser session with no server storage; Release 2 stores only account-related data in a minimal server JSON store (Decision K4). |
 | **AI Pedagogical Interactivity** | **Scientific & Educational Integrity** | Generative AI models can hallucinate physical constants or take over student problem-solving steps. | Non-agentic architecture with strict server sanitization and mandatory human confirmation guard prevents unverified state mutation. |
 
@@ -406,7 +410,7 @@ In system architecture design, satisfying one quality attribute often requires a
 
 ### 3.1 Use-Case Model Overview & Actor Hierarchy {#31-use-case-model-overview}
 
-In accordance with RUP architecture standards and FIT HCMUS CS300 coursework guidelines, the **Use-Case Model** establishes the behavioral boundaries of PhysiX by mapping user capabilities directly to the system features defined in the Vision document and specified in `PhysiX_UseCase_Specs.md` v2.3.
+In accordance with RUP architecture standards and FIT HCMUS CS300 coursework guidelines, the **Use-Case Model** establishes the behavioral boundaries of PhysiX by mapping user capabilities directly to the system features defined in the Vision document and specified in `PhysiX_UseCase_Specs.md` v2.5.1.
 
 #### 3.1.1 Actor Hierarchy and Differentiated Capabilities
 
@@ -923,7 +927,7 @@ flowchart TB
     end
 
     subgraph ClientEnvironment["Client Browser Execution Environment (Desktop / Laptop)"]
-        SPA["fa:fa-window-maximize Single-Page Web Application<br/>[Container: React 19, TypeScript, Three.js, R3F, Zustand]<br/>Runs the interactive 3D lab, authoritative 120Hz physics loop,<br/>UI coordination, and local state management<br/>[Status: Prototype (Pendulum workspace) / Designed for Build 1]"]
+        SPA["fa:fa-window-maximize Single-Page Web Application<br/>[Container: React 19, TypeScript, Three.js, R3F, Zustand]<br/>Runs the interactive 3D lab, authoritative 1 ms (1000 Hz) physics loop,<br/>UI coordination, and local state management<br/>[Status: Prototype (Pendulum and Ohm's Law workspaces)]"]
         
         LocalStorage["fa:fa-database Client Web Storage & File System<br/>[Container: LocalStorage / IndexedDB / Browser File API]<br/>Holds active session state, confirmed trial snapshots,<br/>and per-experiment Open Lab unlocks for the current session<br/>[Status: Designed for Build 1]"]
     end
@@ -980,7 +984,7 @@ flowchart TB
 
 | Container Name | Type & Execution Technology | Primary Responsibility & Contents | Communication Protocols | Implementation Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Single-Page Application (SPA)** | Client Browser Web Application *(React 19, TypeScript, Three.js, R3F, Zustand)* | Renders interactive 3D lab workbench, runs authoritative 120Hz physics simulation loop, handles user interactions, and renders charts/tables. | In-memory calls, WebGL 2.0 GPU pipeline, HTTPS outbound to AI proxy and static CDN. | `[Prototype]` (Pendulum)<br>`[Designed for Build 1]` (Ohm) |
+| **Single-Page Application (SPA)** | Client Browser Web Application *(React 19, TypeScript, Three.js, R3F, Zustand)* | Renders interactive 3D lab workbench, runs authoritative 1 ms (1000 Hz) physics simulation loop, handles user interactions, and renders charts/tables. | In-memory calls, WebGL 2.0 GPU pipeline, HTTPS outbound to AI proxy and static CDN. | `[Prototype]` (Pendulum and Ohm's Law) |
 | **Client Storage & File System** | Browser Client Storage *(LocalStorage, IndexedDB, File System Access API)* | Holds active session state and confirmed trial snapshots; generates the client-side PDF lab report (Release 2). | Web Storage API, HTML5 Blob API, direct memory serialization. | `[Designed for Build 1]` |
 | **Static Host / Edge CDN** | Edge Web Server / CDN *(Vercel Edge, GitHub Pages, Cloudflare)* | Delivers compiled HTML/JS/CSS assets, optimized 3D glTF/GLB models, texture maps, and curriculum definition JSON catalogs. | HTTPS / HTTP/2 over TLS 1.3 (Port 443). | `[Future / Deferred]` |
 | **Server-Side AI Proxy Adapter** | Serverless Edge Function *(Node.js / Express / Cloudflare Worker)* | Securely proxies AI requests, injects private API keys, validates rate limits (max 20 req/min/IP), strips telemetry PII, and returns pedagogical hints. | HTTPS POST JSON-RPC from SPA; HTTPS REST outbound to external LLM provider. | `[Designed for Build 1]` |
@@ -1005,17 +1009,17 @@ To directly answer the mandatory coursework requirements in `PA3.pdf` (*"How com
 | Component Name | Architectural Layer & Container | Programming Language & Standards | Communication Connectors & Protocols | Interconnected Components | Implementation Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Lab Workspace Views** (`AppNavigation`, `ExperimentCatalogView`, `LabWorkspaceLayout`, `GuidedStepTracker`, `DataTablePlotter`) | Presentation Layer<br>*(Client Browser SPA)* | **TypeScript 5.x + TSX**<br>*(React 19, Tailwind CSS, KaTeX)* | • React props & DOM pointer events<br>• Zustand reactive selector subscriptions (`useSimulationStore`, `useWorksheetStore`) | Subscribes to `ExperimentSessionStore`, dispatches actions to `CommandDispatcher` | `[Designed for Build 1]` |
-| **3D Lab Viewport & Apparatus Meshes** (`LabViewportCanvas`, `CameraRigController`, `PendulumStandMesh`, `CircuitBreadboardMesh`, `PortWireConnector`) | 3D Presentation Engine<br>*(Client Browser SPA)* | **TypeScript 5.x + TSX**<br>*(Three.js r128+, React Three Fiber, Drei)* | • WebGL 2.0 GPU pipeline<br>• Direct GPU matrix transform in `useFrame()` (RAF 60–144Hz)<br>• Three.js Raycaster for pointer hit-tests | Reads interpolated state $\theta_{\text{render}}$ from `StateInterpolator`; emits pointer events to `DragManipulator` | `[Prototype]` (Pendulum, `PendulumWorkspace.tsx`)<br>`[Designed for Build 1]` (Ohm's Law) |
+| **3D Lab Viewport & Apparatus Meshes** (`LabViewportCanvas`, `CameraRigController`, `PendulumStandMesh`, `CircuitBreadboardMesh`, `PortWireConnector`) | 3D Presentation Engine<br>*(Client Browser SPA)* | **TypeScript 5.x + TSX**<br>*(Three.js r128+, React Three Fiber, Drei)* | • WebGL 2.0 GPU pipeline<br>• Direct GPU matrix transform in `useFrame()` (RAF 60–144Hz)<br>• Three.js Raycaster for pointer hit-tests | Reads interpolated state $\theta_{\text{render}}$ from `StateInterpolator`; emits pointer events to `DragManipulator` | `[Prototype]` (Pendulum `PendulumWorkspace.tsx`; Ohm's Law `OhmsLawWorkspace.tsx`, `OhmsLawLabScene.tsx`) |
 | **Interaction Manipulators** (`DragManipulator`, `TerminalSnapDetector`) | Gesture Adapter Layer<br>*(Client Browser SPA)* | **TypeScript 5.x**<br>*(Three.js Math, Plane Projection)* | • Synchronous in-memory event dispatching<br>• Bounding-box snapping calculations | Translates 2D pointer coordinates into 3D world deltas; emits `SetParameter` to `CommandDispatcher` | `[Prototype]` (bob drag only) |
 | **Digital Readout Instruments** (`DigitalTimerMesh`, `MultimeterLCDMesh`) | Instrument Presentation<br>*(Client Browser SPA)* | **TypeScript 5.x**<br>*(HTML5 2D CanvasTexture projection)* | • Synchronous in-memory state query<br>• Zero visual interpolation (reads un-interpolated authoritative state) | Reads directly from `MeasurementProjector` in `simulation-core` | `[Designed for Build 1]` |
 | **Experiment Session & State Hub** (`ExperimentSessionStore`, `useLabModeStore`) | Coordination Layer<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Zustand 5.x state manager)* | • Synchronous in-memory pub-sub<br>• Shallow-equality selector broadcasting | Bridges UI views, guided step machine, and domain simulation models | `[Designed for Build 1]` |
 | **Guided Step State Machine** (`GuidedStepStateMachine`, `guidedStepEvaluator`) | Pedagogical Coordination<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Finite State Machine pattern)* | • Synchronous in-memory condition evaluation<br>• Step prerequisite gating | Validates active step rules loaded from `CatalogEngine`; gates student commands | `[Designed for Build 1]` |
 | **Central Command Dispatcher** (`CommandDispatcher`) | Gateway & Validation Router<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Pipes-and-Filters pattern)* | • Synchronous typed command invocation<br>• Sequential filter pipeline execution | Receives commands from UI/AI; pipes through `ParameterBoundsValidator` to domain model | `[Designed for Build 1]` |
 | **Worksheet & Trial Repository** (`WorksheetStore`, `useWorksheetStore`) | In-Memory Repository<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Immutable data store)* | • In-memory array append<br>• Browser `localStorage` serialization (JSON)<br>• Blob download triggering | Stores confirmed `TrialSnapshot` records; preserves rows across trial resets | `[Designed for Build 1]` |
-| **Fixed-Timestep Simulation Runner** (`FixedTimestepRunner`, `StateInterpolator`) | Simulation Clock Loop<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Zero framework dependencies)* | • Invoked via browser `requestAnimationFrame`<br>• Fixed $dt = 1/120\text{ s} \approx 8.333\text{ ms}$ (with $1\text{ ms}$ sub-steps)<br>• Accumulator pattern with temporal remainder $\alpha$ | Advances domain solvers; feeds interpolated pose to 3D scene meshes | `[Implemented]` |
+| **Fixed-Timestep Simulation Runner** (`FixedTimestepRunner`, `StateInterpolator`) | Simulation Clock Loop<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Zero framework dependencies)* | • Invoked via browser `requestAnimationFrame`<br>• Fixed $dt = 1\text{ ms}$ ($1000\text{ Hz}$)<br>• Accumulator pattern with temporal remainder $\alpha$ | Advances domain solvers; feeds interpolated pose to 3D scene meshes | `[Implemented]` |
 | **Parameter & Constraint Validators** (`ParameterBoundsValidator`, `PhysicalConstraintChecker`) | Validation Pipeline<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Zero framework dependencies)* | • Pure functional validation algorithms<br>• Floating-point $\epsilon = 10^{-9}$ interval checks | Filters parameters; returns typed `ValidationResult` with diagnostic issues | `[Implemented]` (bounds)<br>`[Designed for Build 1]` (constraints) |
-| **Numerical Physical Solvers** (`RungeKutta4Solver`, `EulerCromerSolver`, `NodalCircuitSolver`) | Authoritative Mathematics Core<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Zero framework dependencies)* | • Pure algorithmic function calls<br>• Flat typed vector operations ($\mathcal{O}(dt^4)$ error for RK4) | Evaluates non-linear ODEs ($\theta'' = -\frac{g}{l}\sin\theta$) and nodal Kirchhoff matrices | `[Implemented]` (RK4)<br>`[Designed for Build 1]` (Nodal) |
-| **Domain Experiment Models** (`PendulumExperimentModel`, `OhmsLawExperimentModel`) | Scientific Domain Logic<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Realizes `IExperimentDefinition`)* | • Pure functional state transitions: `step(state, dt) -> state`<br>• SI unit standard calculations | Owns authoritative physics state vector $\mathbf{y}(t)$; projects measurements | `[Implemented]` (Pendulum)<br>`[Designed for Build 1]` (Ohm's Law) |
+| **Numerical Physical Solvers** (`RungeKutta4Solver`, `EulerCromerSolver`, `NodalCircuitSolver`) | Authoritative Mathematics Core<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Zero framework dependencies)* | • Pure algorithmic function calls<br>• Flat typed vector operations ($\mathcal{O}(dt^4)$ error for RK4) | Evaluates non-linear ODEs ($\theta'' = -\frac{g}{l}\sin\theta$) and series-circuit Ohm/Kirchhoff analysis with topology fault detection | `[Implemented]` (RK4 and circuit solver) |
+| **Domain Experiment Models** (`PendulumExperimentModel`, `OhmsLawExperimentModel`) | Scientific Domain Logic<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Realizes `IExperimentDefinition`)* | • Pure functional state transitions: `step(state, dt) -> state`<br>• SI unit standard calculations | Owns authoritative physics state vector $\mathbf{y}(t)$; projects measurements | `[Implemented]` (Pendulum and Ohm's Law) |
 | **Curriculum Content Engine** (`CatalogEngine`, `SchemaValidator`) | Curriculum Data Service<br>*(Client Browser SPA)* | **TypeScript 5.x + JSON**<br>*(JSON Schema Draft 2020-12)* | • Static file asset import / HTTP/2 fetch<br>• Ajv JSON Schema validation | Supplies validated experiment rules, bounds, and 3D apparatus registries | `[Designed for Build 1]` |
 | **Contextual AI Client & Modal Guard** (`AIAssistantClient`, `ConfirmationModalController`) | AI Adapter Layer<br>*(Client Browser SPA)* | **TypeScript 5.x + TSX**<br>*(Human-in-the-Loop pattern)* | • Asynchronous HTTPS POST (JSON) over TLS 1.3<br>• Modal dialog promise-based user confirmation | Transmits sanitized context to AI proxy; routes confirmed `SuggestedAction` to `CommandDispatcher` | `[Designed for Build 1]` |
 | **Server-Side AI Proxy Adapter** (`ServerSideAIProxy`) | Serverless Backend Container<br>*(Node.js Edge Function)* | **TypeScript 5.x on Node.js 20+**<br>*(Express / Vercel Edge Serverless)* | • Inbound: HTTPS POST (JSON-RPC) on Port 443<br>• Outbound: HTTPS REST (TLS 1.3) to the selected LLM provider API (`[NEEDS-VERIFICATION]`)<br>• In-memory token bucket rate limiter | Scrubs PII; binds system prompts; injects private server API secrets; strips raw state mutations | `[Designed for Build 1]` |
@@ -1093,8 +1097,8 @@ The **Simulation Core** (`src/simulation-core/`) is the pure mathematical heart 
 ```mermaid
 flowchart TD
     %% Title: C4 Level 3: Authoritative Simulation Core Subsystem
-    subgraph ExecutionLoop["Fixed-Timestep Simulation Runner (120 Hz)"]
-        Clock["Simulation Clock<br/>(120 Hz / dt = 8.333 ms, 1 ms sub-steps)<br/>[Status: Implemented]"]
+    subgraph ExecutionLoop["Fixed-Timestep Simulation Runner (1 ms / 1000 Hz)"]
+        Clock["Simulation Clock<br/>(fixed dt = 1 ms, 1000 Hz)<br/>[Status: Implemented]"]
         Accumulator["Accumulator Loop<br/>[FixedTimestepAccumulator.ts]<br/>(Prevents spiral-of-death, caps max sub-steps)<br/>[Status: Implemented]"]
         Interpolator["State Interpolator<br/>[StateInterpolator.ts]<br/>(Computes visual state at alpha between steps)<br/>[Status: Implemented]"]
     end
@@ -1107,18 +1111,18 @@ flowchart TD
     subgraph NumericalSolvers["Pure Numerical & Analytical Solvers"]
         RK4["fa:fa-calculator Runge-Kutta 4th Order (RK4)<br/>[rk4Solver.ts]<br/>(Solves non-linear ODEs for pendulum & oscillations)<br/>[Status: Implemented]"]
         Verlet["Verlet / Euler-Cromer Solver<br/>[verletSolver.ts]<br/>(Energy-conserving symplectic integrator)<br/>[Status: Designed for Build 1]"]
-        NodalSolver["Nodal Electrical Circuit Solver<br/>[ohmsLawSolver.ts]<br/>(Applies Kirchhoff's Laws & matrix nodal analysis)<br/>[Status: Designed for Build 1]"]
+        NodalSolver["Nodal Electrical Circuit Solver<br/>[ohmsLawSolver.ts]<br/>(Graph topology checks + analytical series-circuit Ohm/Kirchhoff analysis)<br/>[Status: Implemented]"]
         ErrorModel["Instrument Uncertainty Engine<br/>[instrumentUncertainty.ts]<br/>(Simulates calibration error & digital quantization)<br/>[Status: Designed for Build 1]"]
     end
 
     subgraph ExperimentModels["Concrete Experiment Implementations"]
         PendulumModel["fa:fa-ring PendulumExperimentModel<br/>[PendulumExperiment.ts: PendulumSimulation]<br/>(State: angle, angular velocity, tension, period T)<br/>[Status: Implemented]"]
-        OhmsLawModel["fa:fa-bolt OhmsLawExperimentModel<br/>[OhmsLawExperiment.ts]<br/>(State: node potentials, branch currents, power)<br/>[Status: Designed for Build 1]"]
+        OhmsLawModel["fa:fa-bolt OhmsLawExperimentModel<br/>[OhmsLawExperiment.ts]<br/>(State: node potentials, branch currents, power)<br/>[Status: Implemented]"]
     end
 
     Clock --> Accumulator
-    Accumulator -->|"Fixed dt step (8.33ms / 1ms)"| PendulumModel
-    Accumulator -->|"Fixed dt step (8.33ms)"| OhmsLawModel
+    Accumulator -->|"Fixed dt step (1 ms)"| PendulumModel
+    Accumulator -->|"Solved on parameter change"| OhmsLawModel
     Accumulator -->|"Alpha (0..1) temporal remainder"| Interpolator
 
     ParamValidator -->|Pre-validation filter| PendulumModel
@@ -1364,14 +1368,14 @@ When `SetParameter` passes validation:
 A frequent point of architectural failure in web labs is coupling physics stepping to the browser's render loop. PhysiX strictly isolates these frequencies through a three-stage pipeline:
 
 ```
-[Browser RAF 60-144Hz] ──▶ [Accumulator consume()] ──▶ [Fixed Steps 120Hz (RK4)] ──▶ [State Interpolator α]
+[Browser RAF 60-144Hz] ──▶ [Accumulator consume()] ──▶ [Fixed Steps 1 ms / 1000 Hz (RK4)] ──▶ [State Interpolator α]
                                                                │                                 │
                                                                ▼ (Authoritative State)           ▼ (Visual Transform)
                                                    [Digital Instruments 3D]               [Three.js Meshes]
                                                    [DataTable & Graph Plotter]
 ```
 
-1. **High-Frequency Physics Stepping ($120\text{ Hz}$ / $dt = 1/120\text{ s} \approx 8.333\text{ ms}$, or $1\text{ ms}$ for Pendulum):**
+1. **High-Frequency Physics Stepping ($1\text{ ms}$ / $1000\text{ Hz}$):**
    - In each browser animation frame, `FixedTimestepAccumulator.consume(realDeltaS)` receives the elapsed wall-clock time $\Delta t$.
    - The accumulator computes the integer number of fixed steps to execute:
      $$\text{steps} = \min\left(\left\lfloor \frac{t_{\text{accumulated}}}{dt} \right\rfloor, \text{maxStepsPerFrame}\right)$$
@@ -1556,7 +1560,7 @@ This section provides the concrete object-oriented design and detailed structura
 #### 4.4.1 Component: Authoritative Simulation Core & Solvers {#441-component-authoritative-simulation-core--solvers}
 
 ##### Architectural Role & Responsibilities
-The **Simulation Core** (`src/simulation-core/`) is a pure TypeScript domain library. It has zero dependencies on React, Three.js, DOM APIs, or external network adapters. It provides the mathematical foundation of PhysiX: numerical integration of non-linear differential equations, nodal electrical network analysis, parameter bounds enforcement, and decoupled fixed-frequency execution.
+The **Simulation Core** (`src/simulation-core/`) is a pure TypeScript domain library. It has zero dependencies on React, Three.js, DOM APIs, or external network adapters. It provides the mathematical foundation of PhysiX: numerical integration of non-linear differential equations, DC circuit analysis, parameter bounds enforcement, and decoupled fixed-frequency execution.
 
 ###### 8-Question Architectural Alignment Summary
 
@@ -1566,7 +1570,7 @@ The **Simulation Core** (`src/simulation-core/`) is a pure TypeScript domain lib
 | **Q2** | **Input Payloads & Types** | Strongly typed parameter maps in SI units: `lengthM: number` ($[0.2, 1.5]\text{ m}$), `massKg: number` ($[0.05, 0.2]\text{ kg}$), `initialAngleDeg: number` ($[1^\circ, 10^\circ]$), `dt: number` ($0.001\text{ s}$). |
 | **Q3** | **Validation Rules & Gating** | Closed intervals with floating-point tolerance $\epsilon = 10^{-9}$; Kirchhoff loop closure checks; small-angle regime checks. |
 | **Q4** | **Error Handling & Feedback** | Returns structured `ValidationResult` with `ValidationIssue[]`; non-destructive rejection preserving last valid state. |
-| **Q5** | **Computation Pipeline** | Classical 4th-order Runge-Kutta ODE integration for pendulum; Gaussian nodal conductance matrix solver for DC circuits. |
+| **Q5** | **Computation Pipeline** | Classical 4th-order Runge-Kutta ODE integration for pendulum; analytical series-circuit Ohm/Kirchhoff solver with topology validation for DC circuits. |
 | **Q6** | **Downstream Propagation** | Un-interpolated state to digital instruments; temporal remainder $\alpha$ to visual interpolator; discrete snapshots to `WorksheetStore`. |
 | **Q7** | **State Preservation / Reset** | Clock and pose reset on `ResetCurrentTrial`; all confirmed rows in `recordedTrials` preserved permanently. |
 | **Q8** | **Class & Type Design** | Standardized `IExperimentDefinition` strategy interface, `RungeKutta4Solver`, `FixedTimestepRunner` (see UML below). |
@@ -1664,14 +1668,14 @@ classDiagram
         +measureCurrent() Number
     }
 
-    IExperimentDefinition <|.. PendulumExperimentModel : realizes [Designed for Build 1]
-    IExperimentDefinition <|.. OhmsLawExperimentModel : realizes [Designed for Build 1]
-    FixedTimestepRunner "1" o-- "1" IExperimentDefinition : drives [Designed for Build 1]
+    IExperimentDefinition <|.. PendulumExperimentModel : realizes [Implemented]
+    IExperimentDefinition <|.. OhmsLawExperimentModel : realizes [Implemented]
+    FixedTimestepRunner "1" o-- "1" IExperimentDefinition : drives [Implemented]
     FixedTimestepRunner ..> StepResult : produces
     StateInterpolator ..> StepResult : consumes
-    PendulumExperimentModel "1" o-- "1" ISolver : delegates [Designed for Build 1]
-    ISolver <|.. RungeKutta4Solver : realizes [Designed for Build 1]
-    OhmsLawExperimentModel "1" o-- "1" NodalCircuitSolver : delegates [Designed for Build 1]
+    PendulumExperimentModel "1" o-- "1" ISolver : delegates [Implemented]
+    ISolver <|.. RungeKutta4Solver : realizes [Implemented]
+    OhmsLawExperimentModel "1" o-- "1" NodalCircuitSolver : delegates [Implemented]
     IExperimentDefinition "1" *-- "1..*" ParameterBound : configures
     IExperimentDefinition ..> ValidationResult : returns
     ValidationResult "1" *-- "0..*" ValidationIssue : contains
@@ -1732,10 +1736,10 @@ classDiagram
   - `measureCurrent(): number`: Returns current $I = U / R$ in Amperes ($\text{A}$).
 
 ###### 6. `NodalCircuitSolver` (Class)
-- **Design Role:** Pure linear circuit analysis solver. Formulates conductance matrix $[G]$ and solves node voltage vector $\mathbf{v}$ via Gaussian elimination: $[G]\mathbf{v} = \mathbf{i}$.
-- **Methods:**
-  - `solveVoltages(nodes: List<CircuitNode>, branches: List<CircuitBranch>): Map<string, number>`: Computes electrical potentials at all circuit junctions.
-  - `calculateCurrents(nodeVoltages: Map<string, number>): Map<string, number>`: Derives branch currents $I_{ij} = (V_i - V_j) / R_{ij}$. Handles short-circuit detection ($R \approx 0 \implies I \to \infty$) by safely tripping a virtual circuit breaker.
+- **Design Role:** Pure DC circuit analysis solver. Validates the wiring topology with a port adjacency graph, then applies Ohm's law and Kirchhoff's voltage law to the resulting series loop. It is implemented as `solveOhmsLawCircuit` in `src/simulation-core/solvers/electrical/ohmsLawSolver.ts`.
+- **Methods (implemented as pure functions):**
+  - `solveOhmsLawCircuit(params): CircuitAnalysisResult`: Returns the supply voltage, measured voltage, current, power, equivalent resistance and a bilingual diagnostic for the seven fault states (open circuit, open switch, short circuit, ammeter in parallel, voltmeter in series, reversed polarity, incomplete wiring).
+  - `getStandardValidWires(): CircuitWire[]`: Returns the reference series wiring used by the Guided flow.
 
 ---
 
@@ -2858,9 +2862,9 @@ Example entry in `data/experiment_history.json` after two confirmed trials:
 
 ### 5.1 Overview and Deployment Strategy
 
-The deployment architecture of **PhysiX** is designed around **Decision K4 (Two-Tier Lightweight Data Architecture)** and **Decision K1 (Authoritative In-Browser Physics Solvers)**. Because all numerical integration (Runge-Kutta 4, Nodal Circuit KCL solver), 3D graphics rendering (Three.js WebGL 2.0), interactive wiring simulation, and transient trial data management execute directly within the client's browser, PhysiX operates primarily as a **Static Web Single Page Application (SPA)** with zero persistent cloud database footprint for core demonstrations.
+The deployment architecture of **PhysiX** is designed around **Decision K4 (Two-Tier Lightweight Data Architecture)** and **Decision K1 (Authoritative In-Browser Physics Solvers)**. Because all numerical integration (Runge-Kutta 4), DC circuit analysis (`ohmsLawSolver.ts`), 3D graphics rendering (Three.js WebGL 2.0), interactive wiring simulation, and transient trial data management execute directly within the client's browser, PhysiX operates primarily as a **Static Web Single Page Application (SPA)** with zero persistent cloud database footprint for core demonstrations.
 
-This architectural strategy eliminates server-side state bottlenecks, guarantees sub-millisecond physics loop updates ($dt = 1/120\text{ s}$ or $1\text{ ms}$ fixed-step), and ensures deterministic behavior for both desktop and laptop web clients in high school computer laboratories.
+This architectural strategy eliminates server-side state bottlenecks, guarantees millisecond-scale physics loop updates ($dt = 1\text{ ms}$ fixed-step), and ensures deterministic behavior for both desktop and laptop web clients in high school computer laboratories.
 
 ---
 
@@ -2965,7 +2969,7 @@ The implementation of PhysiX follows the **Layered (n-tier) Architecture (Decisi
 
 1. **Authoritative Simulation Core (`src/simulation-core/`):**
    - Pure TypeScript, completely decoupled from React, Three.js, DOM, Zustand, or network APIs.
-   - Houses mathematical integrators (`RungeKutta4Solver`), electrical nodal analyzers (`ohmsLawSolver.ts`), fixed-timestep accumulators (`FixedTimestepAccumulator`), and bounded parameter validators (`parameterBounds.ts`).
+   - Houses mathematical integrators (`rk4Step`), DC circuit analyzers (`ohmsLawSolver.ts`), fixed-timestep accumulators (`FixedTimestepAccumulator`), and bounded parameter validators (`parameterBounds.ts`).
 2. **Experiment Domain Models (`src/experiments/`):**
    - Implements experiment lifecycles, states, fault detection, and step validation.
    - Sub-modules: `simple-pendulum/` (ODE model, analysis, 6-trial guided steps) and `ohms-law/` (circuit manager, 6-step guided procedure, fault definitions, auto-wire).
@@ -3000,13 +3004,13 @@ physix-platform/
 │   ├── App.tsx                            # React Router v7 routes & lazy-loaded workspace code-splitting
 │   ├── simulation-core/                   # Authoritative mathematical & physics solvers (Pure TS)
 │   │   ├── loop/
-│   │   │   ├── FixedTimestepAccumulator.ts# Fixed-dt (120 Hz) accumulator loop
+│   │   │   ├── FixedTimestepAccumulator.ts # Fixed-dt (1 ms) accumulator loop
 │   │   │   └── StateInterpolator.ts      # Sub-step interpolation for smooth 60 FPS presentation
 │   │   ├── solvers/
-│   │   │   ├── classical/
-│   │   │   │   └── RungeKutta4Solver.ts   # General RK4 numerical integrator
+│   │   │   ├── ode/
+│   │   │   │   └── rk4Solver.ts           # General RK4 numerical integrator (rk4Step)
 │   │   │   └── electrical/
-│   │   │       └── ohmsLawSolver.ts       # DC nodal loop solver & 7-fault circuit topology analyzer
+│   │   │       └── ohmsLawSolver.ts       # DC series-circuit solver & 7-fault circuit topology analyzer
 │   │   └── validation/
 │   │       └── parameterBounds.ts         # Numeric clamping and valid ranges
 │   ├── experiments/                       # Domain logic, state managers, and registry
@@ -3035,7 +3039,7 @@ physix-platform/
 │   │       └── ohmsLawLabConfig.ts        # Bench coordinates & terminal port positions
 │   ├── features/                          # User-facing workspaces & screens
 │   │   ├── catalog/                       # Experiment library & introduction screens (UC02)
-│   │   │   ├── Catalogue.tsx              # Grid view, search, category filters, language switcher
+│   │   │   ├── ExperimentGrid.tsx         # Grid view, search, category filters, language switcher
 │   │   │   └── ExperimentIntroduction.tsx # Apparatus checklist, objectives & lab entry
 │   │   ├── pendulum-workspace/            # Simple Pendulum workspace (UC03.1.2 - UC03.1.4)
 │   │   │   └── PendulumWorkspace.tsx      # HUD timers, controls, measurement tables, results
@@ -3044,12 +3048,12 @@ physix-platform/
 │   │       └── ohms-law-workspace.css     # Responsive HUD styles & dark laboratory theme
 │   ├── content/                           # Pedagogical curriculum & localization
 │   │   ├── labContent.ts                  # Textbook-aligned experiment metadata (KNTT Grade 11)
-│   │   └── localize.ts                    # English and Vietnamese dictionary strings
+│   │   └── localize.tsx                   # English and Vietnamese dictionary strings
 │   ├── store/                             # Application state & transient worksheets
 │   │   └── useWorksheetStore.ts           # Zustand store for trial snapshots and open lab unlock
 │   ├── services/                          # Infrastructure adapters
 │   │   ├── pdfReportService.ts            # Client-side raw PDF vector document writer
-│   │   └── aiService.ts                   # Contextual AI assistant adapter with fallback
+│   │   └── aiAssistantService.ts          # Contextual AI assistant adapter with fallback
 │   └── utils/                             # Mathematics & plotting helpers
 │       └── plotPoints.ts                  # Coordinate mapping for charts
 └── tests/                                 # Verification & testing suites

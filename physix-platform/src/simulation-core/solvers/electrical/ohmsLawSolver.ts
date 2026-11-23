@@ -10,8 +10,8 @@
  *  - Ideal mode: R_A = 0 Ω, R_V = ∞
  *  - Power supply: DC 0–12 V
  *  - Conductors:
- *      Conductor X: R_X = 10.0 Ω
- *      Conductor Y: R_Y = 50.0 Ω
+ *      Conductor X: R_X = 20.0 Ω
+ *      Conductor Y: R_Y = 100.0 Ω
  *  - Circuit fault detection: Short-circuit, Open-circuit, Inverted polarity,
  *    Ammeter parallel / Voltmeter series miswiring.
  */
@@ -52,14 +52,14 @@ export const CONDUCTOR_SPECS: Record<ConductorId, ConductorSpec> = {
         id: 'X',
         nameEn: 'Conductor X (Constantan)',
         nameVi: 'Vật dẫn X (Constantan)',
-        resistanceOhm: 10.0,
+        resistanceOhm: 20.0,
         tolerancePercent: 1.0,
     },
     Y: {
         id: 'Y',
         nameEn: 'Conductor Y (Nichrome)',
         nameVi: 'Vật dẫn Y (Nichrome)',
-        resistanceOhm: 50.0,
+        resistanceOhm: 100.0,
         tolerancePercent: 1.0,
     },
 };
