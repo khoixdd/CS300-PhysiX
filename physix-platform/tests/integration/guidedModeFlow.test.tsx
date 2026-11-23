@@ -159,7 +159,7 @@ describe('Guided Mode Cross-Experiment Integration Suite', () => {
             // Check circuit validation with switch open
             expect(latestSnapshot.analysis.faultCode).toBe('SWITCH_OPEN');
 
-            // Step 3: Sweep 5 voltage points for Conductor X (Rx = 10 Ohm, realistic loop ~10.11 Ohm)
+            // Step 3: Sweep 5 voltage points for Conductor X (Rx = 20 Ohm, realistic loop ~20.11 Ohm)
             expect(checkStep(3)).toBe(false);
             const targetVoltages = [2, 4, 6, 8, 10];
             sim.setSwitch(true);
@@ -169,8 +169,8 @@ describe('Guided Mode Cross-Experiment Integration Suite', () => {
                 expect(latestSnapshot.analysis.isValid).toBe(true);
                 expect(latestSnapshot.analysis.faultCode).toBe('NONE');
 
-                // Realistic current includes ammeter (0.05 Ohm) and 6 wires (0.06 Ohm): ~10.11 Ohm
-                const expectedCurrentMA = (v / 10.11) * 1000;
+                // Realistic current includes ammeter (0.05 Ohm) and 6 wires (0.06 Ohm): ~20.11 Ohm
+                const expectedCurrentMA = (v / 20.11) * 1000;
                 expect(latestSnapshot.analysis.currentMA).toBeCloseTo(expectedCurrentMA, 0);
 
                 const point = sim.recordCurrentPoint();
@@ -180,13 +180,13 @@ describe('Guided Mode Cross-Experiment Integration Suite', () => {
             expect(latestSnapshot.recordedPoints).toHaveLength(5);
             expect(checkStep(3)).toBe(true);
 
-            // Step 4: Open switch & Swap to Conductor Y (Ry = 50 Ohm)
+            // Step 4: Open switch & Swap to Conductor Y (Ry = 100 Ohm)
             sim.setSwitch(false); // Safety practice: open switch before swapping resistor
             sim.setConductor('Y');
             expect(latestSnapshot.conductor).toBe('Y');
             expect(checkStep(4)).toBe(true);
 
-            // Step 5: Voltage Sweep & Measurements (Conductor Y, realistic loop ~50.11 Ohm)
+            // Step 5: Voltage Sweep & Measurements (Conductor Y, realistic loop ~100.11 Ohm)
             expect(checkStep(5)).toBe(false);
             sim.setSwitch(true);
 
@@ -194,8 +194,8 @@ describe('Guided Mode Cross-Experiment Integration Suite', () => {
                 sim.setVoltageSupply(v);
                 expect(latestSnapshot.analysis.isValid).toBe(true);
 
-                // Realistic current: v / 50.11 A * 1000 mA
-                const expectedCurrentMA = (v / 50.11) * 1000;
+                // Realistic current: v / 100.11 A * 1000 mA
+                const expectedCurrentMA = (v / 100.11) * 1000;
                 expect(latestSnapshot.analysis.currentMA).toBeCloseTo(expectedCurrentMA, 0);
 
                 const point = sim.recordCurrentPoint();
