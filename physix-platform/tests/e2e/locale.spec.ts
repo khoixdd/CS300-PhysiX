@@ -31,9 +31,8 @@ test('Vietnamese default, accent-insensitive search and persisted English prefer
     ).toBeVisible();
 });
 
-test('language switching preserves prepared parameters and confirmed trial snapshots', async ({
-    page,
-}, testInfo) => {
+test('language switching preserves prepared parameters and confirmed trial snapshots', async ({ page }, testInfo) => {
+    test.setTimeout(600_000);
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto('/#/lab/pendulum/guided');

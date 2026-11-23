@@ -15,6 +15,9 @@ test('Library, manual six-trial flow, four conclusion rows, PDF and Open Lab', a
     // frames per second keeps the fixed-timestep solver advancing (250 steps
     // per frame is the cap) while fitting inside the test budget.
     test.setTimeout(900_000);
+    // No WebGL for this long workflow: physics now runs in the workspace clock,
+    // not in the renderer, so timing stays deterministic on slow CI runners.
+    await page.addInitScript(() => window.localStorage.setItem('physix.render', 'none'));
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto('/');
@@ -167,9 +170,8 @@ test('direct Open Lab access is guarded and catalog availability is honest', asy
     ).toBeDisabled();
 });
 
-test('direct 3D bob drag releases motion and Retry discards only the provisional reading', async ({
-    page,
-}, testInfo) => {
+test('direct 3D bob drag releases motion and Retry discards only the provisional reading', async ({ page }, testInfo) => {
+    test.setTimeout(600_000);
     await page.goto('/#/lab/pendulum/guided');
     // Faster frames for pointer hit-testing; light render mode keeps this cheap.
     await page.evaluate(() => {

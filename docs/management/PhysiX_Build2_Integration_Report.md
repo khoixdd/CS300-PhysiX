@@ -23,6 +23,7 @@ This report documents the end-to-end integration of **PhysiX Working Software v2
    - **Automated Test Suite:** **59/59 tests passed** (47 scientific solver tests + 3 cross-experiment integration tests + 9 Open Lab integration tests).
 4. **Architecture Documentation Completed:** Updated **SAD Section 5 (Deployment View)** with formal UML Deployment Diagram and **SAD Section 6 (Implementation View)** with verified source code structure matching `PA4.pdf` requirements.
 5. **Custom Backend (23 Nov 2026):** Added `physix-server/`, a zero-dependency Node.js 22 service that replaces the rejected Supabase/BaaS direction. It provides the advisory AI proxy (PII scrubbing, 20 req/min, deterministic offline fallback) and atomic JSON content-error reports, with 6 `node:test` tests passing. The browser adapter `aiAssistantService.ts` keeps the laboratory usable when the API is unavailable; Docker Compose and CI now include the backend.
+6. **E2E hardening:** the pendulum fixed-step loop now runs in the workspace clock instead of `useFrame`, so meshes and instruments are pure consumers of authoritative state. Headless tests use a no-WebGL render mode for the long six-trial walkthrough; all 6 active Playwright tests pass in ~4 minutes.
 
 ---
 

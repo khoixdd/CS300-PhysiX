@@ -89,6 +89,28 @@ export default function PendulumWorkspace() {
             next.status === 'frozen',
         );
     }, [sim, setInteraction]);
+    // Authoritative stepping is renderer-independent: the workspace owns the
+    // clock so meshes and instruments are pure consumers of the simulation.
+    useEffect(() => {
+        let frame = 0;
+        let previous = performance.now();
+        let uiElapsed = 0;
+        const tick = (now: number) => {
+            const deltaS = Math.max(0, Math.min((now - previous) / 1000, 0.25));
+            previous = now;
+            if (sim.getSnapshot().status === 'swinging') {
+                sim.advance(deltaS);
+                uiElapsed += deltaS;
+                if (uiElapsed >= 1 / 12) {
+                    uiElapsed = 0;
+                    sync();
+                }
+            }
+            frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
+        return () => cancelAnimationFrame(frame);
+    }, [sim, sync]);
     const phase = getTrialPhase(snapshot);
     const locked = phase === 'armed' || phase === 'released' || phase === 'timing';
     const target = GUIDED_TRIAL_PLAN[Math.min(records.length, 5)];
@@ -366,7 +388,6 @@ export default function PendulumWorkspace() {
                     <GuidedLabScene
                         simulation={sim}
                         snapshot={snapshot}
-                        onTick={sync}
                         onDragStart={beginDrag}
                         onDrag={drag}
                         onDragEnd={release}

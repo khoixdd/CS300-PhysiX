@@ -96,31 +96,6 @@ function LabelSprite({
     );
 }
 
-function SimulationDriver({
-    simulation,
-    paused,
-    onTick,
-}: {
-    simulation: PendulumSimulation;
-    paused: boolean;
-    onTick: () => void;
-}) {
-    const uiUpdateAccumulator = useRef(0);
-    useFrame((_, delta) => {
-        if (paused || simulation.getSnapshot().status !== 'swinging') return;
-        simulation.advance(delta);
-        uiUpdateAccumulator.current += delta;
-        if (
-            uiUpdateAccumulator.current >= 1 / 12 ||
-            simulation.getSnapshot().status !== 'swinging'
-        ) {
-            uiUpdateAccumulator.current = 0;
-            onTick();
-        }
-    });
-    return null;
-}
-
 function PendulumRig({
     snapshot,
     simulation,
@@ -390,16 +365,34 @@ function CameraReset({ token }: { token: number }) {
 
 export default function GuidedLabScene(
     props: PendulumRigProps & {
-        onTick: () => void;
         resetView: number;
         cameraEnabled: boolean;
         quality: SceneQuality;
     },
 ) {
     const debug = new URLSearchParams(window.location.search).get('sceneDebug');
-    const lightRender =
-        typeof window !== 'undefined' &&
-        window.localStorage.getItem('physix.render') === 'light';
+    const renderMode = typeof window !== 'undefined' ? window.localStorage.getItem('physix.render') : null;
+    // Headless E2E can skip WebGL entirely; physics is driven by the workspace,
+    // not by the renderer, so the experiment still advances normally.
+    if (renderMode === 'none') {
+        return (
+            <div
+                className="scene-placeholder"
+                data-testid="scene-placeholder"
+                style={{
+                    minHeight: 360,
+                    display: 'grid',
+                    placeItems: 'center',
+                    color: '#64748b',
+                    background: 'linear-gradient(180deg,#eef2f7,#dde5ef)',
+                    borderRadius: 12,
+                }}
+            >
+                Prepared 3D apparatus (headless test mode)
+            </div>
+        );
+    }
+    const lightRender = renderMode === 'light';
     return (
         <Canvas
             shadows={!lightRender}
@@ -417,7 +410,6 @@ export default function GuidedLabScene(
             }}
         >
             <LabEnvironment quality={props.quality} wireframe={debug === 'wireframe'} />
-            <SimulationDriver simulation={props.simulation} paused={false} onTick={props.onTick} />
             <PendulumRig {...props} />
             <OrbitControls
                 makeDefault
