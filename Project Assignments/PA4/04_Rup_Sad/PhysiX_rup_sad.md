@@ -3001,6 +3001,7 @@ physix-platform/
 ├── tsconfig.json / tsconfig.app.json / tsconfig.node.json   # Strict multi-project TypeScript setup
 ├── eslint.config.js                       # ESLint 10 flat config with import sorting
 ├── .prettierrc / .prettierignore          # Prettier formatting rules
+├── README.md                              # Package-level commands and layout
 ├── index.html                             # Single Page Application entry shell
 ├── src/
 │   ├── main.tsx                           # React 19 root mount
@@ -3019,7 +3020,7 @@ physix-platform/
 │   │   ├── vi.ts                          # Vietnamese copy overrides
 │   │   ├── catalog/                       # (scaffold) topics-index.json, apparatus-registry.json
 │   │   ├── experiments-json/              # (scaffold) grade-11-ohms-law.v1.json, grade-12-simple-pendulum.v1.json
-│   │   └── schemas/                       # (scaffold) apparatus, curriculum and worksheet JSON Schemas
+│   │   └── schemas/                       # apparatus-catalog.schema.json, experiment-curriculum.schema.json, worksheet-template.schema.json
 │   ├── experiments/
 │   │   ├── registry.ts                    # Experiment registry and Guided routes
 │   │   ├── simple-pendulum/               # Pendulum domain module (UC03.1)
@@ -3037,7 +3038,7 @@ physix-platform/
 │   │   ├── free-fall/FreeFallExperiment.ts            # (scaffold) future experiment
 │   │   └── light-refraction/RefractionExperiment.ts   # (scaffold) future experiment
 │   ├── rendering/
-│   │   ├── canvas/                        # (scaffold) CameraRig, GuidedSpotlightEffect, LabViewportCanvas
+│   │   ├── canvas/                        # (scaffold) CameraRig.tsx, GuidedSpotlightEffect.tsx, LabViewportCanvas.tsx
 │   │   ├── controls/PortWireConnector.tsx # Catmull-Rom wiring with physical sag
 │   │   ├── instruments/                   # reserved for digital instruments (keeps .gitkeep)
 │   │   └── scenes/
@@ -3049,13 +3050,16 @@ physix-platform/
 │   │       └── ohmsLawLabConfig.ts        # Bench coordinates and terminal ports
 │   ├── features/
 │   │   ├── catalog/                       # ExperimentGrid.tsx, ExperimentIntroduction.tsx, ExperimentArtwork.tsx
-│   │   ├── pendulum-workspace/            # PendulumWorkspace.tsx and its CSS
-│   │   ├── ohms-law-workspace/            # OhmsLawWorkspace.tsx and its CSS
+│   │   ├── pendulum-workspace/            # PendulumWorkspace.tsx, pendulum-workspace.css
+│   │   ├── ohms-law-workspace/            # OhmsLawWorkspace.tsx, ohms-law-workspace.css
 │   │   ├── worksheet/                     # PendulumResults.tsx, TrialDataTable.tsx, SessionSummaryExport.tsx; SgkWorksheetDrawer.tsx (scaffold)
 │   │   ├── ai-assistant/                  # AiContextualChatSidebar.tsx; AiFloatingTrigger.tsx and AiEquipmentPrepModal.tsx (scaffold)
 │   │   ├── feedback/ReportFormulaIssueModal.tsx        # (scaffold)
 │   │   └── telemetry-charts/LiveMeasurementSidebar.tsx # (scaffold)
-│   ├── physics-rapier/                    # (scaffold) optional Rapier adapter, collisions and joints
+│   ├── physics-rapier/                    # (scaffold) optional Rapier behavior
+│   │   ├── RapierWorldAdapter.ts          # (scaffold) world adapter
+│   │   ├── collisions/contactEvents.ts    # (scaffold) collision events
+│   │   └── constraints/jointBuilders.ts   # (scaffold) joint builders
 │   ├── services/
 │   │   ├── pdfReportService.ts            # Client-side PDF report writer
 │   │   ├── aiAssistantService.ts          # (scaffold) contextual AI adapter
@@ -3071,12 +3075,15 @@ physix-platform/
 │   │   │   └── optics/snellsLawRaytracer.ts     # (scaffold)
 │   │   ├── validation/                    # parameterBounds.ts; compatibilityMatrix.ts and guidedStepEvaluator.ts (scaffold)
 │   │   └── error-models/                  # reserved for instrument uncertainty (keeps .gitkeep)
-│   ├── store/                             # Zustand: useWorksheetStore.ts, useLocaleStore.ts; four (scaffold) stores
+│   ├── store/                             # useWorksheetStore.ts, useLocaleStore.ts; (scaffold) useAiAssistantStore.ts, useLabModeStore.ts, useSimulationStore.ts, useTelemetryStore.ts
 │   └── utils/                             # plotPoints.ts; performanceLogger.ts and unitsFormatter.ts (scaffold)
+├── docs/                                  # Application engineering notes
+│   ├── physics/simple-pendulum-model.md   # Model assumptions, equations, 1 ms RK4 stepping
+│   └── verification/textbook-reference-log.md # Textbook verification records (none recorded yet)
 └── tests/
-    ├── scientific/                        # pendulumOde, pendulumGuidedFlow, ohmsLawSolver
-    ├── integration/                       # guidedModeFlow, openLabAssembly
-    ├── e2e/                               # catalog, locale, pendulum-guided, mvpDemoWalkthrough (Playwright)
+    ├── scientific/                        # pendulumOde.test.ts, pendulumGuidedFlow.test.ts, ohmsLawSolver.test.ts
+    ├── integration/                       # guidedModeFlow.test.tsx, openLabAssembly.test.tsx
+    ├── e2e/                               # catalog.spec.ts, locale.spec.ts, pendulum-guided.spec.ts, mvpDemoWalkthrough.spec.ts (Playwright)
     └── performance/                       # reserved for benchmarks (keeps .gitkeep)
 ```
 
