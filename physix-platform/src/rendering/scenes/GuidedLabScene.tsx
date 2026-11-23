@@ -371,7 +371,8 @@ export default function GuidedLabScene(
     },
 ) {
     const debug = new URLSearchParams(window.location.search).get('sceneDebug');
-    const renderMode = typeof window !== 'undefined' ? window.localStorage.getItem('physix.render') : null;
+    const renderMode =
+        typeof window !== 'undefined' ? window.localStorage.getItem('physix.render') : null;
     // Headless E2E can skip WebGL entirely; physics is driven by the workspace,
     // not by the renderer, so the experiment still advances normally.
     if (renderMode === 'none') {
