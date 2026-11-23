@@ -6,6 +6,7 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
     testDir: './tests/e2e',
     timeout: 300_000,
+    expect: { timeout: 15_000 },
     workers: 1,
     outputDir: path.join(os.tmpdir(), 'physix-ui-evidence'),
     use: {
@@ -17,8 +18,11 @@ export default defineConfig({
         trace: 'retain-on-failure',
     },
     webServer: {
-        command: 'npm run dev -- --host 127.0.0.1 --port 5173',
+        // Serve the production bundle: a cold Vite dev transform of the 3D
+        // workspace takes longer than a Playwright assertion timeout on CI.
+        command: 'npm run build && npm run preview -- --host 127.0.0.1 --port 5173',
         url: 'http://127.0.0.1:5173',
+        timeout: 120_000,
         reuseExistingServer: true,
     },
 });
