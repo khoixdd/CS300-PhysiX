@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { PerspectiveCamera, Vector3 } from 'three';
 
 import { LAB_CAMERA } from '../../src/rendering/scenes/labSceneConfig';
+import { setBobAngle } from './support/bobControl';
 import { installFrameThrottle } from './support/frameThrottle';
 
 test.beforeEach(async ({ page }) => {
@@ -9,9 +10,11 @@ test.beforeEach(async ({ page }) => {
     await installFrameThrottle(page);
 });
 
-test('Library, manual six-trial flow, four conclusion rows, PDF and Open Lab', async ({
-    page,
-}, testInfo) => {
+test('Library, manual six-trial flow, four conclusion rows, PDF and Open Lab', async ({ page }, testInfo) => {
+    // Software WebGL on CI makes each rendered frame expensive; four virtual
+    // frames per second keeps the fixed-timestep solver advancing (250 steps
+    // per frame is the cap) while fitting inside the test budget.
+    test.setTimeout(900_000);
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto('/');
@@ -23,7 +26,7 @@ test('Library, manual six-trial flow, four conclusion rows, PDF and Open Lab', a
         'aria-disabled',
         'true',
     );
-    await page.screenshot({ path: testInfo.outputPath('introduction.png'), fullPage: true });
+    await page.screenshot({ path: testInfo.outputPath('introduction.png'), fullPage: false });
     await page.getByRole('button', { name: 'Start Guided', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Run', exact: true })).toBeDisabled();
     await page.getByRole('textbox', { name: 'Length in metres' }).fill('bad');
@@ -36,16 +39,16 @@ test('Library, manual six-trial flow, four conclusion rows, PDF and Open Lab', a
     await page.getByRole('button', { name: 'Confirm & apply' }).click();
     await page.getByRole('button', { name: 'Close assistant', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Run', exact: true })).toBeEnabled();
-    await page.screenshot({ path: testInfo.outputPath('setup.png'), fullPage: true });
+    await page.screenshot({ path: testInfo.outputPath('setup.png'), fullPage: false });
     // Virtual wall-clock controls browser RAFs; the actual domain solver still advances.
     await page.clock.install();
-    // Schedule 10 rendering frames/s for repeatable virtual-clock intervals,
-    // overriding the throttled loop installed for headless WebGL. Every 100 ms
-    // frame still advances the real fixed-timestep solver; no measurement
-    // records or application state are injected by this test.
+    // Schedule four rendering frames/s for repeatable virtual-clock intervals,
+    // overriding the throttled loop installed for headless WebGL. Each frame
+    // advances at most 250 solver steps (0.25 s), so the stopwatch still reaches
+    // the planned manual timing; no records or physics state are injected.
     await page.evaluate(() => {
         window.requestAnimationFrame = (callback) =>
-            window.setTimeout(() => callback(performance.now()), 100);
+            window.setTimeout(() => callback(performance.now()), 250);
         window.cancelAnimationFrame = (handle) => window.clearTimeout(handle);
     });
     const plan = [
@@ -72,7 +75,7 @@ test('Library, manual six-trial flow, four conclusion rows, PDF and Open Lab', a
         ).toBeDisabled();
         await expect(page.getByRole('textbox', { name: 'Length in metres' })).toBeDisabled();
         const bob = page.getByRole('slider', { name: 'Bob release angle' });
-        for (let step = 0; step < angle * 2; step++) await bob.press('ArrowRight');
+        await setBobAngle(page, angle);
         await bob.press('Enter');
         await page.clock.runFor(300);
         await expect(page.getByLabel('Stopwatch reading')).toHaveText('0.00s');
@@ -81,7 +84,7 @@ test('Library, manual six-trial flow, four conclusion rows, PDF and Open Lab', a
         await page.keyboard.press('t');
         await expect(page.getByLabel('Stopwatch reading')).not.toHaveText('0.00s');
         if (index === 0) {
-            await page.screenshot({ path: testInfo.outputPath('frozen.png'), fullPage: true });
+            await page.screenshot({ path: testInfo.outputPath('frozen.png'), fullPage: false });
             await expect(page.locator('.workspace-records-heading')).toContainText('0 confirmed');
         }
         await page
@@ -100,7 +103,7 @@ test('Library, manual six-trial flow, four conclusion rows, PDF and Open Lab', a
     await expect(page).toHaveURL(/results\/guided/);
     await expect(page.locator('.conclusion-table tbody>tr')).toHaveCount(4);
     await expect(page.getByRole('button', { name: 'Submit conclusions' })).toBeDisabled();
-    await page.screenshot({ path: testInfo.outputPath('results-before.png'), fullPage: true });
+    await page.screenshot({ path: testInfo.outputPath('results-before.png'), fullPage: false });
     for (const [name, value] of Object.entries({
         'length.sqrt': 'true',
         'length.double': 'false',
@@ -117,19 +120,19 @@ test('Library, manual six-trial flow, four conclusion rows, PDF and Open Lab', a
         page.getByRole('heading', { name: 'Guided investigation completed' }),
     ).toBeVisible();
     await page.clock.runFor(800);
-    await page.screenshot({ path: testInfo.outputPath('results-passed.png'), fullPage: true });
+    await page.screenshot({ path: testInfo.outputPath('results-passed.png'), fullPage: false });
     await page.getByRole('link', { name: 'Export report' }).click();
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
     const file = await download;
     await file.saveAs(testInfo.outputPath('pendulum-report.pdf'));
     await expect(page.getByRole('status')).toContainText('offered for download');
-    await page.screenshot({ path: testInfo.outputPath('export.png'), fullPage: true });
+    await page.screenshot({ path: testInfo.outputPath('export.png'), fullPage: false });
     await page.getByRole('link', { name: 'Back to results' }).click();
     await page.getByRole('link', { name: 'Enter Open Lab' }).click();
     await expect(page.locator('.open-lab-banner')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Run', exact: true })).toBeEnabled();
-    await page.screenshot({ path: testInfo.outputPath('open-lab.png'), fullPage: true });
+    await page.screenshot({ path: testInfo.outputPath('open-lab.png'), fullPage: false });
     await page.getByRole('combobox', { name: 'Language' }).selectOption('vi');
     await page.evaluate(() => {
         location.hash = '/results/guided';
@@ -139,7 +142,7 @@ test('Library, manual six-trial flow, four conclusion rows, PDF and Open Lab', a
     ).toBeVisible();
     await expect(page.locator('.results-title-meta .grade-pill')).toHaveText('6 lượt đo đã ghi');
     await expect(page.locator('.conclusion-table tbody>tr')).toHaveCount(4);
-    await page.screenshot({ path: testInfo.outputPath('results-vi.png'), fullPage: true });
+    await page.screenshot({ path: testInfo.outputPath('results-vi.png'), fullPage: false });
     await testInfo.attach('results-vi-copy', {
         body: await page.locator('main').innerText(),
         contentType: 'text/plain',
@@ -152,6 +155,12 @@ test('direct Open Lab access is guarded and catalog availability is honest', asy
     await expect(page).toHaveURL(/experiments\/simple-pendulum/);
     await page.getByRole('link', { name: 'Back to library' }).click();
     await page.getByRole('button', { name: 'Electricity', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Ohm’s Law', exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Explore experiment' })).toHaveCount(1);
+    // The one Electricity experiment is available; a planned experiment with an
+    // introduction is the honest "coming soon" case.
+    await page.getByRole('button', { name: 'All experiments', exact: true }).click();
+    await page.getByRole('textbox', { name: 'Search experiments' }).fill('sound');
     await page.getByRole('link', { name: 'Explore experiment' }).click();
     await expect(
         page.getByRole('button', { name: 'Interactive experiment coming soon' }),
@@ -162,6 +171,12 @@ test('direct 3D bob drag releases motion and Retry discards only the provisional
     page,
 }, testInfo) => {
     await page.goto('/#/lab/pendulum/guided');
+    // Faster frames for pointer hit-testing; light render mode keeps this cheap.
+    await page.evaluate(() => {
+        window.requestAnimationFrame = (callback) =>
+            window.setTimeout(() => callback(performance.now()), 50);
+        window.cancelAnimationFrame = (handle) => window.clearTimeout(handle);
+    });
     const field = page.getByRole('textbox', { name: 'Length in metres' });
     await field.fill('0.555');
     await field.press('Tab');
@@ -190,6 +205,7 @@ test('direct 3D bob drag releases motion and Retry discards only the provisional
     await page.mouse.down();
     await page.mouse.move(x + 50, y, { steps: 12 });
     await page.mouse.up();
+    await page.waitForTimeout(300);
     await expect(page.getByRole('button', { name: /^Start timer/ })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Lab assistant', exact: true })).toBeDisabled();
     await page.getByRole('button', { name: /^Start timer/ }).click();
@@ -212,7 +228,7 @@ test('direct 3D bob drag releases motion and Retry discards only the provisional
     await page.getByRole('button', { name: 'Stopwatch', exact: true }).click();
     await expect(page.getByLabel('Stopwatch reading')).toHaveText('0.00s');
     await page.setViewportSize({ width: 1366, height: 900 });
-    await page.screenshot({ path: testInfo.outputPath('laptop-1366.png'), fullPage: true });
+    await page.screenshot({ path: testInfo.outputPath('laptop-1366.png'), fullPage: false });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
     );

@@ -25,10 +25,10 @@ npm run test:e2e     # Playwright browser walkthroughs (not part of the default 
 - `src/features/` — experiment workspaces, catalog screens and worksheet panels.
 - `src/store/` — Zustand coordination stores.
 - `src/content/` — curriculum metadata and EN/VI localization.
-- `src/services/` — client-side PDF report writer; AI and Supabase adapters are placeholders.
+- `src/services/` — client-side PDF report writer and the browser adapter for the custom backend (`aiAssistantService.ts`); without a configured backend URL the lab uses deterministic built-in guidance.
 - `tests/scientific/`, `tests/integration/`, `tests/e2e/` — verification suites.
 - `docs/` — engineering notes (pendulum model, textbook reference log).
 
 ## Stack
 
-React 19, TypeScript 6, Vite 8, Three.js 0.186 through React Three Fiber 9, Zustand 5, Tailwind CSS 4, Vitest 5 and Playwright. The committed physics step is a fixed 1 ms (1000 Hz) accumulator; see `docs/physics/simple-pendulum-model.md`.
+React 19, TypeScript 6, Vite 8, Three.js 0.186 through React Three Fiber 9, Zustand 5, Tailwind CSS 4, Vitest 5 and Playwright. The committed physics step is a fixed 1 ms (1000 Hz) accumulator; see `docs/physics/simple-pendulum-model.md`. The optional backend is the separate `../physix-server/` Node.js package.

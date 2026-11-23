@@ -145,7 +145,7 @@ graph LR
 1. **Internal Resistance Constancy:** The internal resistance $r$ is assumed constant across the brief measurement window of an individual trial.
 2. **Current-Induced Depletion Prevention:** The textbook explicitly warns: *"Tại sao trong khi tiến hành thí nghiệm không nên đóng mạch điện trong thời gian dài?"* (Why should the circuit not remain closed for long periods?). 
    - *Physical Reason:* Continuous current draw causes internal electrochemical polarization and Joule heating ($Q = I^2 r t$), which elevates internal resistance and rapidly discharges the cell, causing non-linear drift in measured $U$.
-   - *PhysiX Simulation Implementation:* The virtual lab models switch $K$ state; holding the circuit closed for $> 30\text{ s}$ displays an educational hint reminding students to open switch $K$ between trials.
+   - *PhysiX Simulation Implementation:* `[NEEDS-VERIFICATION / PROPOSED]` The current Ohm's Law workspace warns when the switch is left closed between trials; a specific timed hint after $>30\text{ s}$ is not implemented and is not part of the committed demo.
 3. **Meter Impedance Ideality:**
    - Virtual voltmeter input resistance is modeled as quasi-infinite ($R_V \ge 10\text{ M}\Omega$).
    - Virtual ammeter internal shunt resistance is modeled as negligible ($R_A \le 0.05\ \Omega$).
@@ -155,7 +155,7 @@ graph LR
 
 ### 2.7 Mapping to PhysiX Architecture and MVP Scope
 
-- **Simulation Engine (`src/simulation-core/`):** Implements closed-circuit Ohm's Law and linear DC nodal solver; the committed pendulum physics step is a fixed $dt = 1\text{ ms}$.
-- **Measurement Subsystem (UC04):** Consumes $U(t)$ and $I(t)$ to populate dynamic data rows (matching Tables 26.1 and 26.2).
+- **Simulation Engine (`src/simulation-core/`):** Implements closed-circuit Ohm's Law as an analytical series-circuit solver with topology fault detection; the committed pendulum physics step is a fixed $dt = 1\text{ ms}$. The cell-internal-resistance experiment in this inventory is documented only, not implemented.
+- **Measurement Subsystem (UC03.2):** Consumes $U(t)$ and $I(t)$ to populate dynamic data rows (matching Tables 26.1 and 26.2).
 - **Comparison Graphing:** Streams dynamic $U = f(I)$ characteristic curves, enabling side-by-side overlay of old vs. new cells (depleted cell exhibits steeper negative slope due to significantly higher internal resistance $r_{\text{old}} \gg r_{\text{new}}$).
 

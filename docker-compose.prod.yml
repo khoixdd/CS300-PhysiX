@@ -7,3 +7,22 @@ services:
     ports:
       - "80:80"
     restart: unless-stopped
+    depends_on:
+      - physix-api
+
+  physix-api:
+    build:
+      context: ./physix-server
+      dockerfile: Dockerfile
+    container_name: physix-api
+    ports:
+      - "8787:8787"
+    restart: unless-stopped
+    environment:
+      - PHYSIX_ALLOWED_ORIGINS=http://localhost
+      - PHYSIX_DATA_DIR=/app/data
+    volumes:
+      - physix-api-data:/app/data
+
+volumes:
+  physix-api-data:

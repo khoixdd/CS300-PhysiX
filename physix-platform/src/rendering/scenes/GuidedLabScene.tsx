@@ -397,10 +397,13 @@ export default function GuidedLabScene(
     },
 ) {
     const debug = new URLSearchParams(window.location.search).get('sceneDebug');
+    const lightRender =
+        typeof window !== 'undefined' &&
+        window.localStorage.getItem('physix.render') === 'light';
     return (
         <Canvas
-            shadows
-            dpr={[1, props.quality === 'high' ? 1.75 : 1.25]}
+            shadows={!lightRender}
+            dpr={lightRender ? 1 : [1, props.quality === 'high' ? 1.75 : 1.25]}
             camera={{
                 position: LAB_CAMERA.position,
                 fov: LAB_CAMERA.fov,
@@ -408,8 +411,8 @@ export default function GuidedLabScene(
                 far: LAB_CAMERA.far,
             }}
             gl={{
-                antialias: true,
-                toneMapping: THREE.ACESFilmicToneMapping,
+                antialias: !lightRender,
+                toneMapping: lightRender ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping,
                 toneMappingExposure: 1.05,
             }}
         >

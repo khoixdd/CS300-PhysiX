@@ -22,6 +22,7 @@ This report documents the end-to-end integration of **PhysiX Working Software v2
    - **TypeScript Compilation & Production Build:** `tsc -b && vite build` built all client bundles cleanly in **1.61s**.
    - **Automated Test Suite:** **59/59 tests passed** (47 scientific solver tests + 3 cross-experiment integration tests + 9 Open Lab integration tests).
 4. **Architecture Documentation Completed:** Updated **SAD Section 5 (Deployment View)** with formal UML Deployment Diagram and **SAD Section 6 (Implementation View)** with verified source code structure matching `PA4.pdf` requirements.
+5. **Custom Backend (23 Nov 2026):** Added `physix-server/`, a zero-dependency Node.js 22 service that replaces the rejected Supabase/BaaS direction. It provides the advisory AI proxy (PII scrubbing, 20 req/min, deterministic offline fallback) and atomic JSON content-error reports, with 6 `node:test` tests passing. The browser adapter `aiAssistantService.ts` keeps the laboratory usable when the API is unavailable; Docker Compose and CI now include the backend.
 
 ---
 
@@ -109,7 +110,7 @@ npm run lint
 # 2. Production build compilation (1.61s)
 npm run build
 
-# 3. Scientific and integration automated test suite (50 passed)
+# 3. Scientific and integration automated test suite (59 passed)
 npx vitest run
 ```
 
