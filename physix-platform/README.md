@@ -1,75 +1,34 @@
-# React + TypeScript + Vite
+# PhysiX Platform (application package)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Browser application for **PhysiX** (Phy6 — Group 04, CS300). The repository [README](../README.md) covers the project overview, approved scope and setup audit; [AGENTS.md](../AGENTS.md) covers contributor rules.
 
-Currently, two official plugins are available:
+## Commands
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Run every command from this directory:
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```powershell
+npm ci
+npm run dev          # Vite dev server
+npm run build        # tsc -b && vite build
+npm run preview      # serve the production build
+npm run lint         # ESLint
+npm test             # Vitest: scientific + integration suites (59 tests)
+npm run test:scientific
+npm run test:e2e     # Playwright browser walkthroughs (not part of the default run)
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Layout
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- `src/simulation-core/` — pure TypeScript solvers, fixed-timestep loop and validation; no React, Three.js or DOM imports.
+- `src/experiments/` — Simple Pendulum and Ohm's Law domain modules plus the experiment registry.
+- `src/rendering/` — React Three Fiber scenes, the laboratory room and wiring controls.
+- `src/features/` — experiment workspaces, catalog screens and worksheet panels.
+- `src/store/` — Zustand coordination stores.
+- `src/content/` — curriculum metadata and EN/VI localization.
+- `src/services/` — client-side PDF report writer; AI and Supabase adapters are placeholders.
+- `tests/scientific/`, `tests/integration/`, `tests/e2e/` — verification suites.
+- `docs/` — engineering notes (pendulum model, textbook reference log).
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Stack
 
-```
+React 19, TypeScript 6, Vite 8, Three.js 0.186 through React Three Fiber 9, Zustand 5, Tailwind CSS 4, Vitest 5 and Playwright. The committed physics step is a fixed 1 ms (1000 Hz) accumulator; see `docs/physics/simple-pendulum-model.md`.

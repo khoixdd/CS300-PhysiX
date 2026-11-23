@@ -18,7 +18,7 @@
 | 15/Nov/2026 | 2.3.3 | Section 3: aligned three use-case labels with the Use-Case Specification v2.5 and referenced its Section 2.24 for the included and extending use cases. Section 4: fixed Mermaid syntax so that all 18 diagrams render (quoted edge labels, line breaks as <br/>, no semicolons in sequence messages). | Phy6 (Group 04) |
 | 15/Nov/2026 | 2.4 | Data persistence (Section 4.5): Tier 2 limited to the browser session (no guest history); ERD and dictionary extended with SAVED_TRIAL_SNAPSHOT and the relationships WORKSHEET_SESSION–SAVED_EXPERIMENT_HISTORY and TRIAL_RECORD–SAVED_TRIAL_SNAPSHOT; removed studentDisplayName and the cross-session Open Lab unlock; added the History read-back path with an example; moved the .physix format to proposed scope and removed exportToJson(). AI adapter (Sections 2.5, 4.3, 4.4.5): timeout aligned with UC05 (15 s), provider selection marked as pending, one rate limit (20 req/min/IP), added the request/response contract and three AI test scenarios. Ohm's law (Section 3.3.2): fixed X = 20 Ω and Y = 100 Ω, the five source settings, a reference table of displayed readings and the assessment rule. | Phy6 (Group 04) |
 | 22/Nov/2026 | 2.5 | PA4 Architectural Completion: (1) Added Section 5 (Deployment View) with formal UML Deployment Diagram, physical node definitions, network protocols, hardware profiles, and runtime topologies; (2) Added Section 6 (Implementation View) documenting the verified source code structure, layer boundaries, unidirectional dependency flow, directory layout matching the working v2 software baseline, and Vite compilation pipeline. | Phy6 (Group 04) |
-| 22/Nov/2026 | 2.5.1 | Code-to-document reconciliation after the Sprint 4 source review: (1) fixed the simulation timestep to the committed value $dt = 1\,\text{ms}$ (1000 Hz) and removed the unsupported 120 Hz / 8.333 ms clock claims in Sections 1.4, 2.1-2.3, 4.3, 4.4 and 5; (2) corrected the implementation status of the Ohm's Law circuit solver and experiment model from [Designed for Build 1] to [Implemented] (they are covered by `tests/scientific/ohmsLawSolver.test.ts` and `tests/integration/guidedModeFlow.test.tsx`), added the matching rows to the Section 1.4.1 baseline, and removed the obsolete note that the Ohm's Law test file was only a placeholder; (3) corrected the file references (`rk4Solver.ts`, `pendulumModel.ts`, `localize.tsx`, `aiAssistantService.ts`, `ExperimentGrid.tsx`) in Sections 6.1-6.2; (4) repaired the broken reference links and version numbers in Section 1.5 and aligned the Use-Case Specification reference with v2.5.1. | Phy6 (Group 04) |
+| 22/Nov/2026 | 2.5.1 | Code-to-document reconciliation after the Sprint 4 source review: (1) fixed the simulation timestep to the committed value $dt = 1\,\text{ms}$ (1000 Hz) and removed the unsupported 120 Hz / 8.333 ms clock claims in Sections 1.4, 2.1-2.3, 4.3, 4.4 and 5; (2) corrected the implementation status of the Ohm's Law circuit solver and experiment model from [Designed for Build 1] to [Implemented] (they are covered by `tests/scientific/ohmsLawSolver.test.ts` and `tests/integration/guidedModeFlow.test.tsx`), added the matching rows to the Section 1.4.1 baseline, and removed the obsolete note that the Ohm's Law test file was only a placeholder; (3) corrected the file references (`rk4Solver.ts`, `pendulumModel.ts`, `localize.tsx`, `aiAssistantService.ts`, `ExperimentGrid.tsx`) in Sections 6.1-6.2; (4) repaired the broken reference links and version numbers in Section 1.5 and aligned the Use-Case Specification reference with v2.5.1; (5) rewrote the Section 6.2 directory tree against the files tracked on the `main` branch and marked every committed placeholder file as *(scaffold)*. | Phy6 (Group 04) |
 
 # **Table of Contents**
 
@@ -800,7 +800,7 @@ The two committed flagship experiments exemplify this unified architecture:
   $$T = 2\pi\sqrt{\frac{l}{g}}$$
   Students systematically test the hypotheses: Does period depend on string length $l$? On bob mass $m$? On initial release angle $\alpha_0$?
 - **Controlled Variable Methodology (3 Pairs = 6 Trials):**
-  In strict alignment with `PhysiX_UseCase_Specs.md` v2.3 (UC03.1.2), the guided workflow enforces a rigorous 6-trial protocol structured into 3 controlled pairs where $g = 9.8\text{ m/s}^2$ (standard GDPT 2018 gravitational acceleration) and all angles remain within the small-angle domain ($\alpha_0 \in [1^\circ, 10^\circ]$):
+  In strict alignment with `PhysiX_UseCase_Specs.md` v2.5.1 (UC03.1.2), the guided workflow enforces a rigorous 6-trial protocol structured into 3 controlled pairs where $g = 9.8\text{ m/s}^2$ (standard GDPT 2018 gravitational acceleration) and all angles remain within the small-angle domain ($\alpha_0 \in [1^\circ, 10^\circ]$):
 
 | Trial # | Pair Group | Length $l$ ($\text{m}$) | Mass $m$ ($\text{g}$) | Release Angle $\alpha_0$ | Reference Period $T_{\text{ref}}$ ($\text{s}$) | Scientific Inquiry Purpose & Verification Rule |
 | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -2989,84 +2989,95 @@ The implementation of PhysiX follows the **Layered (n-tier) Architecture (Decisi
 
 ### 6.2 Source Code Directory Tree (Verified Build 2 Baseline)
 
-The following structure reflects the verified, production-compiled file organization of `physix-platform/`:
+The following structure reflects the tracked file organization of `physix-platform/` on the `main` branch (verified 23/Nov/2026). Files marked *(scaffold)* are committed placeholders that contain no implementation yet; every other file is either compiled into the production bundle or exercised by the test suites.
 
 ```text
 physix-platform/
-├── package.json                          # Package scripts and dependencies
-├── vite.config.ts                         # Vite 8 bundling & build pipeline configuration
-├── vitest.config.ts                       # Vitest testing environment configuration
-├── tsconfig.json                          # TypeScript compiler configuration & path aliases
-├── eslint.config.js                       # ESLint 10 linting & import-sorting rules
-├── index.html                             # Single Page Application entry HTML shell
+├── package.json                           # Scripts (dev, build, lint, test, test:scientific, test:e2e) and dependencies
+├── package-lock.json                      # Locked dependency graph used by npm ci
+├── vite.config.ts                         # Vite 8 bundling and path aliases
+├── vitest.config.ts                       # Vitest (jsdom) configuration
+├── playwright.config.ts                   # Playwright end-to-end configuration
+├── tsconfig.json / tsconfig.app.json / tsconfig.node.json   # Strict multi-project TypeScript setup
+├── eslint.config.js                       # ESLint 10 flat config with import sorting
+├── .prettierrc / .prettierignore          # Prettier formatting rules
+├── index.html                             # Single Page Application entry shell
 ├── src/
-│   ├── main.tsx                           # Application bootstrapping & React 19 root mount
-│   ├── App.tsx                            # React Router v7 routes & lazy-loaded workspace code-splitting
-│   ├── simulation-core/                   # Authoritative mathematical & physics solvers (Pure TS)
-│   │   ├── loop/
-│   │   │   ├── FixedTimestepAccumulator.ts # Fixed-dt (1 ms) accumulator loop
-│   │   │   └── StateInterpolator.ts      # Sub-step interpolation for smooth 60 FPS presentation
-│   │   ├── solvers/
-│   │   │   ├── ode/
-│   │   │   │   └── rk4Solver.ts           # General RK4 numerical integrator (rk4Step)
-│   │   │   └── electrical/
-│   │   │       └── ohmsLawSolver.ts       # DC series-circuit solver & 7-fault circuit topology analyzer
-│   │   └── validation/
-│   │       └── parameterBounds.ts         # Numeric clamping and valid ranges
-│   ├── experiments/                       # Domain logic, state managers, and registry
-│   │   ├── registry.ts                    # Central experiment catalog registry
-│   │   ├── simple-pendulum/               # Simple Pendulum experiment module (UC03.1)
-│   │   │   ├── index.ts                   # Public API exports
-│   │   │   ├── pendulumModel.ts           # SI parameters, bounds, theoretical period
-│   │   │   ├── pendulumSolver.ts          # RK4 stepper & zero-crossing detectors
-│   │   │   ├── PendulumExperiment.ts      # Domain state machine (setup -> armed -> swinging -> frozen)
-│   │   │   ├── pendulumAnalysis.ts        # Measured period, deviation %, pair comparisons
-│   │   │   └── pendulumGuidedSteps.ts     # 6-trial guided plan & conclusion verification
-│   │   └── ohms-law/                      # Ohm's Law experiment module (UC03.2)
-│   │       ├── index.ts                   # Public API exports
-│   │       ├── OhmsLawExperiment.ts       # Domain state machine & snapshot publisher
-│   │       ├── ohmsLawFaults.ts           # Bilingual fault feedback & severity classifications
-│   │       └── ohmsLawGuidedSteps.ts      # 6-step guided wiring, sweep protocol & step validators
-│   ├── rendering/                         # Three.js / React Three Fiber visual scene components
-│   │   ├── controls/
-│   │   │   └── PortWireConnector.tsx      # 3D Catmull-Rom spline banana plug wiring with physical sag
-│   │   └── scenes/
-│   │       ├── labSceneConfig.ts          # Presentation camera & lighting configurations
-│   │       ├── LabEnvironment.tsx         # Photometric lighting & environment map rig
-│   │       ├── LaboratoryRoom.tsx         # Procedural architectural laboratory interior & workbench
-│   │       ├── GuidedLabScene.tsx         # 3D Pendulum laboratory scene & drag controller
-│   │       ├── OhmsLawLabScene.tsx        # 3D Ohm's Law apparatus assembly & animated meters
-│   │       └── ohmsLawLabConfig.ts        # Bench coordinates & terminal port positions
-│   ├── features/                          # User-facing workspaces & screens
-│   │   ├── catalog/                       # Experiment library & introduction screens (UC02)
-│   │   │   ├── ExperimentGrid.tsx         # Grid view, search, category filters, language switcher
-│   │   │   └── ExperimentIntroduction.tsx # Apparatus checklist, objectives & lab entry
-│   │   ├── pendulum-workspace/            # Simple Pendulum workspace (UC03.1.2 - UC03.1.4)
-│   │   │   └── PendulumWorkspace.tsx      # HUD timers, controls, measurement tables, results
-│   │   └── ohms-law-workspace/            # Ohm's Law workspace (UC03.2)
-│   │       ├── OhmsLawWorkspace.tsx       # 6-step guided HUD, multimeter cards, interactive SVG plot
-│   │       └── ohms-law-workspace.css     # Responsive HUD styles & dark laboratory theme
-│   ├── content/                           # Pedagogical curriculum & localization
+│   ├── main.tsx                           # React 19 root mount
+│   ├── App.tsx                            # Routes, lazy-loaded workspaces, global layout
+│   ├── App.css / index.css                # Global and workspace-independent styles
+│   ├── app/
+│   │   ├── router.tsx                     # (scaffold) routing currently lives in App.tsx
+│   │   └── providers/                     # (scaffold) AuthProvider.tsx, TelemetryProvider.tsx
+│   ├── components/
+│   │   ├── lab/                           # LanguageSwitcher.tsx, Modal.tsx, PeriodPlot.tsx
+│   │   └── math/KatexFormula.tsx          # (scaffold) KaTeX wrapper
+│   ├── content/
 │   │   ├── labContent.ts                  # Textbook-aligned experiment metadata (KNTT Grade 11)
-│   │   └── localize.tsx                   # English and Vietnamese dictionary strings
-│   ├── store/                             # Application state & transient worksheets
-│   │   └── useWorksheetStore.ts           # Zustand store for trial snapshots and open lab unlock
-│   ├── services/                          # Infrastructure adapters
-│   │   ├── pdfReportService.ts            # Client-side raw PDF vector document writer
-│   │   └── aiAssistantService.ts          # Contextual AI assistant adapter with fallback
-│   └── utils/                             # Mathematics & plotting helpers
-│       └── plotPoints.ts                  # Coordinate mapping for charts
-└── tests/                                 # Verification & testing suites
-    ├── scientific/                        # Pure numerical accuracy & scientific validation
-    │   ├── pendulumOde.test.ts            # RK4 energy conservation & small-angle period (<1% tolerance)
-    │   ├── pendulumGuidedFlow.test.ts     # 6-trial protocol & pair deviation checks
-    │   └── ohmsLawSolver.test.ts          # DC circuit loops, dual meters & fault detection
-    ├── integration/                       # Cross-component & guided workflow integration
-    │   ├── guidedModeFlow.test.tsx        # End-to-end guided flow for Pendulum and Ohm's Law
-    │   └── openLabAssembly.test.tsx       # Open Lab assembly integration tests
-    └── e2e/                               # End-to-end browser walkthroughs (Playwright)
-        ├── catalog.spec.ts                # Catalog discovery & language switching
-        └── pendulum-guided.spec.ts        # Complete automated browser walkthrough
+│   │   ├── plannedExperiments.ts          # Catalog entries for experiments without a lab
+│   │   ├── localize.tsx                   # EN/VI dictionary and LocaleProvider
+│   │   ├── vi.ts                          # Vietnamese copy overrides
+│   │   ├── catalog/                       # (scaffold) topics-index.json, apparatus-registry.json
+│   │   ├── experiments-json/              # (scaffold) grade-11-ohms-law.v1.json, grade-12-simple-pendulum.v1.json
+│   │   └── schemas/                       # (scaffold) apparatus, curriculum and worksheet JSON Schemas
+│   ├── experiments/
+│   │   ├── registry.ts                    # Experiment registry and Guided routes
+│   │   ├── simple-pendulum/               # Pendulum domain module (UC03.1)
+│   │   │   ├── index.ts                   # Public API exports
+│   │   │   ├── pendulumModel.ts           # SI parameters, bounds, 1 ms step, theoretical period
+│   │   │   ├── pendulumSolver.ts          # RK4 stepping and measurement helpers
+│   │   │   ├── PendulumExperiment.ts      # Run lifecycle, stopwatch, trial snapshots
+│   │   │   ├── pendulumAnalysis.ts        # Period deviation, pair comparison, assessment
+│   │   │   └── pendulumGuidedSteps.ts     # 6-trial plan and conclusion groups
+│   │   ├── ohms-law/                      # Ohm's Law domain module (UC03.2)
+│   │   │   ├── index.ts                   # Public API exports
+│   │   │   ├── OhmsLawExperiment.ts       # Wiring, switch, meter mode, trial snapshots
+│   │   │   ├── ohmsLawFaults.ts           # Bilingual fault descriptions and severity
+│   │   │   └── ohmsLawGuidedSteps.ts      # 6-step guided wiring and voltage sweep
+│   │   ├── free-fall/FreeFallExperiment.ts            # (scaffold) future experiment
+│   │   └── light-refraction/RefractionExperiment.ts   # (scaffold) future experiment
+│   ├── rendering/
+│   │   ├── canvas/                        # (scaffold) CameraRig, GuidedSpotlightEffect, LabViewportCanvas
+│   │   ├── controls/PortWireConnector.tsx # Catmull-Rom wiring with physical sag
+│   │   ├── instruments/                   # reserved for digital instruments (keeps .gitkeep)
+│   │   └── scenes/
+│   │       ├── labSceneConfig.ts          # Camera and lighting presets
+│   │       ├── LabEnvironment.tsx         # Lighting and environment rig
+│   │       ├── LaboratoryRoom.tsx         # Procedural room and workbench
+│   │       ├── GuidedLabScene.tsx         # Pendulum scene, bob drag, measurement labels
+│   │       ├── OhmsLawLabScene.tsx        # Ohm's Law bench, meters, conductor board
+│   │       └── ohmsLawLabConfig.ts        # Bench coordinates and terminal ports
+│   ├── features/
+│   │   ├── catalog/                       # ExperimentGrid.tsx, ExperimentIntroduction.tsx, ExperimentArtwork.tsx
+│   │   ├── pendulum-workspace/            # PendulumWorkspace.tsx and its CSS
+│   │   ├── ohms-law-workspace/            # OhmsLawWorkspace.tsx and its CSS
+│   │   ├── worksheet/                     # PendulumResults.tsx, TrialDataTable.tsx, SessionSummaryExport.tsx; SgkWorksheetDrawer.tsx (scaffold)
+│   │   ├── ai-assistant/                  # AiContextualChatSidebar.tsx; AiFloatingTrigger.tsx and AiEquipmentPrepModal.tsx (scaffold)
+│   │   ├── feedback/ReportFormulaIssueModal.tsx        # (scaffold)
+│   │   └── telemetry-charts/LiveMeasurementSidebar.tsx # (scaffold)
+│   ├── physics-rapier/                    # (scaffold) optional Rapier adapter, collisions and joints
+│   ├── services/
+│   │   ├── pdfReportService.ts            # Client-side PDF report writer
+│   │   ├── aiAssistantService.ts          # (scaffold) contextual AI adapter
+│   │   ├── experimentHistoryService.ts    # (scaffold) future history persistence
+│   │   └── supabaseClient.ts              # (scaffold) future backend client
+│   ├── simulation-core/                   # Pure TypeScript: no React, Three.js, DOM or Zustand
+│   │   ├── contracts/                     # Solver.ts; ApparatusGraph.ts and Experiment.ts (scaffold)
+│   │   ├── loop/                          # FixedTimestepAccumulator.ts (1 ms), StateInterpolator.ts
+│   │   ├── solvers/
+│   │   │   ├── ode/                       # rk4Solver.ts; verletSolver.ts (scaffold)
+│   │   │   ├── electrical/ohmsLawSolver.ts # Series-circuit solver and fault topology checks
+│   │   │   ├── analytical/kinematicsSolver.ts   # (scaffold)
+│   │   │   └── optics/snellsLawRaytracer.ts     # (scaffold)
+│   │   ├── validation/                    # parameterBounds.ts; compatibilityMatrix.ts and guidedStepEvaluator.ts (scaffold)
+│   │   └── error-models/                  # reserved for instrument uncertainty (keeps .gitkeep)
+│   ├── store/                             # Zustand: useWorksheetStore.ts, useLocaleStore.ts; four (scaffold) stores
+│   └── utils/                             # plotPoints.ts; performanceLogger.ts and unitsFormatter.ts (scaffold)
+└── tests/
+    ├── scientific/                        # pendulumOde, pendulumGuidedFlow, ohmsLawSolver
+    ├── integration/                       # guidedModeFlow, openLabAssembly
+    ├── e2e/                               # catalog, locale, pendulum-guided, mvpDemoWalkthrough (Playwright)
+    └── performance/                       # reserved for benchmarks (keeps .gitkeep)
 ```
 
 ---

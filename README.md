@@ -28,7 +28,7 @@ npm run lint
 
 These commands run inside `physix-platform/`. `build` runs TypeScript and generates `dist/`; `preview` serves that build locally. There is no root npm package or configured npm workspace.
 
-The `.env.dev.example` and `.env.prod.example` files are empty. They do not yet define a usable configuration. When configuration is implemented, align environment filenames with Vite modes: ordinary `dev` and `build` use development and production modes, while `dev`/`prod` mode names require explicit configuration. Keep private credentials server-side; `VITE_*` values are public browser configuration.
+The `.env.dev.example` and `.env.prod.example` files are comment-only templates: the current build reads no environment variables, so they define no usable configuration yet. When configuration is implemented, align environment filenames with Vite modes: ordinary `dev` and `build` use development and production modes, while `dev`/`prod` mode names require explicit configuration. Keep private credentials server-side; `VITE_*` values are public browser configuration.
 
 ## Repository layout
 

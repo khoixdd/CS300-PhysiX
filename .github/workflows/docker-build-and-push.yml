@@ -1,4 +1,4 @@
-name: Docker Build & Container Smoke Test
+name: Docker Build, Push & Container Smoke Test
 
 on:
   push:
@@ -14,9 +14,17 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: cs300-physix
+
 jobs:
   docker-build:
-    name: Docker Build & Container Verification
+    name: Docker Build, Publish & Container Verification
     runs-on: ubuntu-latest
 
     steps:
@@ -33,6 +41,29 @@ jobs:
         run: |
           docker run -d --name physix-smoke-test -p 8080:80 physix-platform:test
           sleep 4
-          curl --fail --retry 3 http://localhost:8080/ || exit 1
+          status=0
+          curl --fail --retry 3 http://localhost:8080/ || status=1
           docker stop physix-smoke-test
           docker rm physix-smoke-test
+          exit "$status"
+
+      - name: Log in to GitHub Container Registry
+        if: github.event_name == 'push'
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tag and push image
+        if: github.event_name == 'push'
+        run: |
+          IMAGE="${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}"
+          docker tag physix-platform:test "$IMAGE:${{ github.sha }}"
+          docker tag physix-platform:test "$IMAGE:${{ github.ref_name }}"
+          docker push "$IMAGE:${{ github.sha }}"
+          docker push "$IMAGE:${{ github.ref_name }}"
+          if [ "${{ github.ref_name }}" = "main" ]; then
+            docker tag physix-platform:test "$IMAGE:latest"
+            docker push "$IMAGE:latest"
+          fi
