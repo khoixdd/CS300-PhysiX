@@ -2,6 +2,12 @@ import { readFileSync } from 'node:fs';
 
 import { expect, test } from '@playwright/test';
 
+import { installFrameThrottle } from './support/frameThrottle';
+
+test.beforeEach(async ({ page }) => {
+    await installFrameThrottle(page);
+});
+
 const useCases = [
     ...readFileSync(
         new URL(

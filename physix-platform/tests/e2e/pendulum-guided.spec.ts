@@ -2,9 +2,11 @@ import { expect, test } from '@playwright/test';
 import { PerspectiveCamera, Vector3 } from 'three';
 
 import { LAB_CAMERA } from '../../src/rendering/scenes/labSceneConfig';
+import { installFrameThrottle } from './support/frameThrottle';
 
 test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('physix.locale', 'en'));
+    await installFrameThrottle(page);
 });
 
 test('Library, manual six-trial flow, four conclusion rows, PDF and Open Lab', async ({
@@ -37,9 +39,10 @@ test('Library, manual six-trial flow, four conclusion rows, PDF and Open Lab', a
     await page.screenshot({ path: testInfo.outputPath('setup.png'), fullPage: true });
     // Virtual wall-clock controls browser RAFs; the actual domain solver still advances.
     await page.clock.install();
-    // Schedule 10 rendering frames/s for repeatable virtual-clock intervals.
-    // Every 100 ms frame still advances the real fixed-timestep solver; no
-    // measurement records or application state are injected by this test.
+    // Schedule 10 rendering frames/s for repeatable virtual-clock intervals,
+    // overriding the throttled loop installed for headless WebGL. Every 100 ms
+    // frame still advances the real fixed-timestep solver; no measurement
+    // records or application state are injected by this test.
     await page.evaluate(() => {
         window.requestAnimationFrame = (callback) =>
             window.setTimeout(() => callback(performance.now()), 100);

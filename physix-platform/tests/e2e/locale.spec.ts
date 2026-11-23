@@ -1,5 +1,11 @@
 import { expect, test } from '@playwright/test';
 
+import { installFrameThrottle } from './support/frameThrottle';
+
+test.beforeEach(async ({ page }) => {
+    await installFrameThrottle(page);
+});
+
 test('Vietnamese default, accent-insensitive search and persisted English preference', async ({
     page,
 }, testInfo) => {
