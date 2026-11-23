@@ -5,7 +5,7 @@
 | Jira | SCRUM-19 [PA3] Implement the first experiment physics model |
 | Owner | Nguyễn Văn Lê Bảo (Physics Developer) |
 | Reviewers | Trần Thiên Phúc (integration), Trần Đặng Lê Huy (measurement display) |
-| Requirements | Vision 2.1 Feature 3; Use-Case Specification 2.3, UC03.1.1–UC03.1.4 |
+| Requirements | Vision 2.4 Feature 3; Use-Case Specification 2.5.1, UC03.1.1–UC03.1.4 |
 | Code | `src/experiments/simple-pendulum/`, `src/simulation-core/` |
 | Status | Implemented, unit-tested; not yet reviewed by the physics content expert |
 
@@ -128,4 +128,4 @@ Run status: `setup → armed → swinging → frozen`, plus `error` if the solve
 
 ## 8. Verification
 
-`npm run test:scientific` runs `tests/scientific/pendulumOde.test.ts`: exact-period and small-angle checks on a 5 × 3 grid of lengths and angles, energy conservation, frame-rate determinism, catch-up limit, input validation, run lifecycle and the Guided assessment arithmetic. The full reference suite with hand-calculated tables is SCRUM-20.
+`npm run test:scientific` runs every file in `tests/scientific/` (`pendulumOde.test.ts`, `pendulumGuidedFlow.test.ts`, `ohmsLawSolver.test.ts`): exact-period and small-angle checks on a 5 × 3 grid of lengths and angles, energy conservation, frame-rate determinism, catch-up limit, input validation, run lifecycle and the Guided assessment arithmetic. The full reference suite with hand-calculated tables is SCRUM-20.

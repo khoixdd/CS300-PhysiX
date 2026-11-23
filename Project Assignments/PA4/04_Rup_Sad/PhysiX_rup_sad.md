@@ -2,7 +2,7 @@
 
 # **Software Architecture Document**
 
-# **Version 2.5.1**
+# **Version 2.5.2**
 
 # **Revision History**
 
@@ -19,12 +19,13 @@
 | 15/Nov/2026 | 2.4 | Data persistence (Section 4.5): Tier 2 limited to the browser session (no guest history); ERD and dictionary extended with SAVED_TRIAL_SNAPSHOT and the relationships WORKSHEET_SESSION–SAVED_EXPERIMENT_HISTORY and TRIAL_RECORD–SAVED_TRIAL_SNAPSHOT; removed studentDisplayName and the cross-session Open Lab unlock; added the History read-back path with an example; moved the .physix format to proposed scope and removed exportToJson(). AI adapter (Sections 2.5, 4.3, 4.4.5): timeout aligned with UC05 (15 s), provider selection marked as pending, one rate limit (20 req/min/IP), added the request/response contract and three AI test scenarios. Ohm's law (Section 3.3.2): fixed X = 20 Ω and Y = 100 Ω, the five source settings, a reference table of displayed readings and the assessment rule. | Phy6 (Group 04) |
 | 22/Nov/2026 | 2.5 | PA4 Architectural Completion: (1) Added Section 5 (Deployment View) with formal UML Deployment Diagram, physical node definitions, network protocols, hardware profiles, and runtime topologies; (2) Added Section 6 (Implementation View) documenting the verified source code structure, layer boundaries, unidirectional dependency flow, directory layout matching the working v2 software baseline, and Vite compilation pipeline. | Phy6 (Group 04) |
 | 22/Nov/2026 | 2.5.1 | Code-to-document reconciliation after the Sprint 4 source review: (1) fixed the simulation timestep to the committed value $dt = 1\,\text{ms}$ (1000 Hz) and removed the unsupported 120 Hz / 8.333 ms clock claims in Sections 1.4, 2.1-2.3, 4.3, 4.4 and 5; (2) corrected the implementation status of the Ohm's Law circuit solver and experiment model from [Designed for Build 1] to [Implemented] (they are covered by `tests/scientific/ohmsLawSolver.test.ts` and `tests/integration/guidedModeFlow.test.tsx`), added the matching rows to the Section 1.4.1 baseline, and removed the obsolete note that the Ohm's Law test file was only a placeholder; (3) corrected the file references (`rk4Solver.ts`, `pendulumModel.ts`, `localize.tsx`, `aiAssistantService.ts`, `ExperimentGrid.tsx`) in Sections 6.1-6.2; (4) repaired the broken reference links and version numbers in Section 1.5 and aligned the Use-Case Specification reference with v2.5.1; (5) rewrote the Section 6.2 directory tree against the files tracked on the `main` branch and marked every committed placeholder file as *(scaffold)*. | Phy6 (Group 04) |
+| 23/Nov/2026 | 2.5.2 | Replaced the rejected Supabase/BaaS direction with an implemented custom backend: added `physix-server/` (Node.js 22, zero dependencies) with the contextual AI proxy (PII scrubbing, 20 req/min, provider fallback), atomic JSON error-report store and six `node:test` tests; added `aiAssistantService.ts` as the browser adapter with deterministic offline fallback; removed the Supabase dependency, empty scaffold and unused chart dependencies. Reconciled documentation: corrected AI proxy and backend status tags, container/deployment diagrams, PDF writer name and status, residual 8.333 ms/240 Hz claims, `TypeScript 5.x` references, curriculum JSON filenames (Grade 11), Open Lab scene wording, and the SAD §6.2 tree. Updated README and AGENTS.md to the Build 2 + custom-backend baseline. | Phy6 (Group 04) |
 
 # **Table of Contents**
 
 - [**PhysiX**](#physix)
 - [**Software Architecture Document**](#software-architecture-document)
-- [**Version 2.5.1**](#version-251)
+- [**Version 2.5.2**](#version-252)
 - [**Revision History**](#revision-history)
 - [**Table of Contents**](#table-of-contents)
 - [**Software Architecture Document**](#software-architecture-document-1)
@@ -136,7 +137,7 @@
       - [4.5.3 Entity-Relationship \& Data Object Diagram](#453-entity-relationship--data-object-diagram)
         - [Data Entity Dictionary and Relationship Specification](#data-entity-dictionary-and-relationship-specification)
       - [4.5.4 Concrete JSON Schemas and Data Formats](#454-concrete-json-schemas-and-data-formats)
-        - [1. Curriculum Experiment Definition Schema (`grade11-oscillations-pendulum.json`)](#1-curriculum-experiment-definition-schema-grade11-oscillations-pendulumjson)
+        - [1. Curriculum Experiment Definition Schema (`grade-11-simple-pendulum.v1.json`)](#1-curriculum-experiment-definition-schema-grade-11-simple-pendulumv1json)
         - [2. Proposed Future Format: Workspace Archive (`.physix`)](#2-proposed-future-format-workspace-archive-physix)
         - [3. Server User Accounts Store (`data/users.json`)](#3-server-user-accounts-store-datausersjson)
         - [4. Content Error Report Store (`data/error_reports.json`)](#4-content-error-report-store-dataerror_reportsjson)
@@ -163,7 +164,7 @@ Key operational characteristics of PhysiX include:
 - **Open Laboratory (Secondary Lab Mode):** A bounded exploratory environment unlocked following successful guided trials, enabling students to configure supported apparatus freely within physical constraints.
 - **Approved Demonstration Experiments:** The committed executable demonstrations are **Simple Pendulum** (*Con lắc đơn*) and **Ohm’s Law** (*Định luật Ohm*).
 - **Mandatory Level 2 Contextual AI Assistant:** An integrated intelligent pedagogical assistant that observes the selected experiment and active guided step, provides explanations, suggests corrective actions, and requires explicit user confirmation before applying adjustments. The laboratory maintains 100% deterministic functionality when the AI service is disconnected.
-- **Architectural Footprint:** The application is engineered as a zero-installation, privacy-first single-page application. Release 1 keeps all laboratory data in the browser and uses no server-side storage; Release 2 adds a lightweight server-side JSON file store for accounts, experiment history and content error reports (Decision K4). No relational database management system (RDBMS) is used in either release.
+- **Architectural Footprint:** The application is engineered as a zero-installation, privacy-first single-page application. Release 1 keeps all laboratory data in the browser; the custom `physix-server/` backend now implements the advisory AI proxy and atomic JSON error-report storage. Accounts, password reset tokens and cloud history remain Release 2 design (Decision K4). No RDBMS or BaaS is used.
 
 ### 1.3 Architectural Approach (C4 Model & UML Standards)
 
@@ -194,7 +195,7 @@ All diagrams throughout this document adhere strictly to the notation good pract
 | **R3F / Drei** | React Three Fiber (React reconciler for Three.js) and Drei (helper library). |
 | **Fixed Timestep ($dt$)** | Numerical physics integration step fixed at $1\text{ ms}$ ($1000\text{ Hz}$) independent of display refresh rate. |
 | **SI Units** | International System of Units (meters, kilograms, seconds, amperes, volts, ohms, radians). |
-| **`[Implemented]`** | Code exists on the `main` branch and is covered by automated tests in `physix-platform/tests` (re-verified on 22/Nov/2026: 59 tests passing). Design names may differ from code identifiers; see §1.4.1. |
+| **`[Implemented]`** | Code exists on the `main` branch and is covered by automated tests in `physix-platform/tests` (re-verified on 23/Nov/2026: 59 Vitest tests plus 6 `node:test` backend tests passing). Design names may differ from code identifiers; see §1.4.1. |
 | **`[Prototype]`** | Code exists on the `main` branch and runs in the browser, but has no automated test yet. |
 | **`[Designed for Build 1]`** | Architecturally specified and scheduled for integration during Build 1 / Sprint 3. |
 | **`[Future / Deferred]`** | Formally planned for future releases (Sprint 4+ / PA4). |
@@ -214,7 +215,9 @@ This table is the reference for every status tag in this document. Sections 4.3 
 | `NodalCircuitSolver` (Ohm's Law circuit analysis, fault detection) | `solveOhmsLawCircuit`, `CONDUCTOR_SPECS` in `src/simulation-core/solvers/electrical/ohmsLawSolver.ts` | `tests/scientific/ohmsLawSolver.test.ts` (conductors X = $20\,\Omega$ and Y = $100\,\Omega$, switch states, fault detection) | `[Implemented]` |
 | `OhmsLawExperimentModel` (wiring, switch, realistic/ideal meters, trial snapshots) | `OhmsLawSimulation` in `src/experiments/ohms-law/OhmsLawExperiment.ts`; guided steps in `ohmsLawGuidedSteps.ts` | `tests/integration/guidedModeFlow.test.tsx`, group "3. Ohms Law End-to-End Guided Workflow Integration" | `[Implemented]` |
 | Ohm's Law workspace, 3D bench, live meters, graph and trial table | `src/features/ohms-law-workspace/OhmsLawWorkspace.tsx`; `src/rendering/scenes/OhmsLawLabScene.tsx` | manual run only; no automated UI test | `[Prototype]` |
-| All other components and classes in Sections 4.3-4.4 (session store, command dispatcher, AI adapter, storage, export, accounts) | not on `main` (empty scaffold files or absent) | - | `[Designed for Build 1]` or `[Future / Deferred]` |
+| Custom backend (`ServerSideAIProxy` + JSON file store) | `physix-server/src/` (`index.js`, `ai.js`, `jsonStore.js`, `rateLimit.js`, `pii.js`, `validation.js`); browser adapter `src/services/aiAssistantService.ts` | `physix-server/tests/api.test.js` (health, advisory fallback, validation, PII, atomic feedback persistence) | `[Implemented]` |
+| Client-side PDF report writer | `src/services/pdfReportService.ts` | manual browser download exercised by the Playwright walkthrough | `[Prototype]` |
+| All other components and classes in Sections 4.3-4.4 (session store, command dispatcher, guided-step machine, AI confirmation modal, accounts, cloud history) | not on `main` (empty scaffold files or absent) | - | `[Designed for Build 1]` or `[Future / Deferred]` |
 
 Both final-demo solvers are covered by automated tests: `tests/scientific/pendulumOde.test.ts`, `tests/scientific/pendulumGuidedFlow.test.ts`, `tests/scientific/ohmsLawSolver.test.ts`, `tests/integration/guidedModeFlow.test.tsx` and `tests/integration/openLabAssembly.test.tsx` (59 tests passing on 22/Nov/2026).
 
@@ -393,9 +396,9 @@ In system architecture design, satisfying one quality attribute often requires a
 
 ### 2.5 Technical Constraints and Implementation Baselines {#25-technical-constraints-and-decisions}
 
-- **Client Technology Stack:** Modern Single-Page Application (SPA) built with React 19, TypeScript 5.x, Vite, React Three Fiber (R3F), Three.js, and Zustand for state orchestration.
+- **Client Technology Stack:** Modern Single-Page Application (SPA) built with React 19, TypeScript 6, Vite, React Three Fiber (R3F), Three.js, and Zustand for state orchestration.
 - **Rendering & Hardware:** Hardware-accelerated WebGL 2.0 targeting modern desktop/laptop browsers (Google Chrome 120+, Mozilla Firefox 120+, Microsoft Edge 120+, Apple Safari 17+). Mobile viewports are out of scope for the desktop lab MVP.
-- **Server-Side AI Proxy:** A lightweight, stateless serverless proxy (Node.js) is deployed solely to hold external AI provider API keys (Google Gemini / OpenAI), sanitize client prompts, rate-limit requests, and strip potential personally identifiable information (PII). No student data is stored on this server.
+- **Server-Side AI Proxy:** A stateless custom Node.js service in `physix-server/` holds external AI provider API keys, scrubs PII, enforces 20 requests/minute per client, and returns advisory guidance only. The browser adapter is `src/services/aiAssistantService.ts`; when the backend is unreachable or unconfigured the deterministic built-in guidance is authoritative. No student data is stored by the AI proxy.
 - **Physics Engine Isolation:** Rapier physics is optional and isolated strictly to complex rigid-body collisions or cable sag visuals. Authoritative numerical measurements for educational experiments (e.g., pendulum period $T$, circuit current $I$) are calculated directly by dedicated analytical and Runge-Kutta 4th-order ODE solvers.
 - **Verification and Quality Target Metrics:**
   - *Physics Accuracy:* $\le 1.0\%$ error against theoretical equations across defined small-angle domains ($1^\circ - 10^\circ$).
@@ -595,7 +598,7 @@ UC05 -- AI
 Module 3 models the committed flagship experiments: **Simple Pendulum (`UC03.1`)** and **Ohm’s Law (`UC03.2`)**.
 - **Simple Pendulum Workflow:**
   - `UC03.1.2` includes setting the six prescribed trial conditions ($l = 0.50/1.00/0.80\text{ m}$, $m = 50/100/200\text{ g}$), displacing the bob to the release angle ($10^\circ$ or $5^\circ$, within $1^\circ\text{–}10^\circ$), and timing 10 oscillations with the manual stopwatch (no automatic stop).
-  - Precedes `UC03.1.4`, where the six trials are assessed for individual deviation and pair-ratio deviation ($\sqrt{l}$ law; independence of mass and angle) together with four conclusion groups.
+  - Precedes `UC03.1.4`, where the six trials are assessed for individual deviation and pair-ratio deviation ($\sqrt{l}$ law; independence of mass and angle) together with three conclusion groups.
   - Open Lab (`UC03.1.3`) is unlocked only after a passing assessment in `UC03.1.4`. The unlock covers this experiment and its apparatus only, lasts for the current browser session, and is available to guest users.
 - **Ohm's Law Workflow:**
   - `UC03.2.2` includes terminal wiring, voltage adjustment ($0\text{–}12\text{ V}$, at least 5 distinct nonzero points for each of Conductors X and Y), and recording meter telemetry.
@@ -937,7 +940,7 @@ flowchart TB
         
         AIProxy["fa:fa-shield-halved Server-Side AI Proxy Adapter<br/>[Container: Node.js / Serverless Edge Function]<br/>Securely proxies AI requests, injects provider secrets,<br/>rate limits queries, and scrubs telemetry<br/>[Status: Designed for Build 1]"]
 
-        ServerBackend["fa:fa-server Server Backend & JSON File Store<br/>[Container: Node.js / Serverless REST API + JSON Files]<br/>Handles user authentication, password reset tokens,<br/>cloud experiment history sync, and content error reports<br/>[Status: Designed for Release 2]"]
+        ServerBackend["fa:fa-server PhysiX Custom Backend<br/>[Container: Node.js 22 / Built-in http + JSON Files]<br/>Serves the contextual AI proxy and content error reports;<br/>accounts and cloud history remain Release 2 design<br/>[Status: Implemented (AI proxy + reports)]"]
     end
 
     subgraph ThirdParty["External Cloud Services"]
@@ -988,7 +991,7 @@ flowchart TB
 | **Client Storage & File System** | Browser Client Storage *(LocalStorage, IndexedDB, File System Access API)* | Holds active session state and confirmed trial snapshots; generates the client-side PDF lab report (Release 2). | Web Storage API, HTML5 Blob API, direct memory serialization. | `[Designed for Build 1]` |
 | **Static Host / Edge CDN** | Edge Web Server / CDN *(Vercel Edge, GitHub Pages, Cloudflare)* | Delivers compiled HTML/JS/CSS assets, optimized 3D glTF/GLB models, texture maps, and curriculum definition JSON catalogs. | HTTPS / HTTP/2 over TLS 1.3 (Port 443). | `[Future / Deferred]` |
 | **Server-Side AI Proxy Adapter** | Serverless Edge Function *(Node.js / Express / Cloudflare Worker)* | Securely proxies AI requests, injects private API keys, validates rate limits (max 20 req/min/IP), strips telemetry PII, and returns pedagogical hints. | HTTPS POST JSON-RPC from SPA; HTTPS REST outbound to external LLM provider. | `[Designed for Build 1]` |
-| **Server Backend & JSON File Store** | Lightweight Serverless REST API & File Storage *(Node.js, Flat JSON Files)* | Handles user registration/sign-in, bcrypt password hashing, 30-minute password reset tokens, multi-session history sync, and error report tracking. | HTTPS REST (JSON) from SPA; dispatches email triggers to SMTP/SendGrid. | `[Designed for Release 2]` |
+| **Server Backend & JSON File Store** | Custom Node.js 22 service & file storage *(`physix-server/`, built-in http, flat JSON files)* | **Implemented:** contextual AI proxy (PII scrub, rate limit, key handling) and content error report persistence. **Designed for Release 2:** registration, password reset tokens and cloud history sync. | HTTPS REST (JSON) from SPA (`VITE_PHYSIX_API_URL`); optional outbound LLM provider call. | `[Implemented]` (AI proxy + reports)<br>`[Designed for Release 2]` (accounts/history) |
 | **External AI Provider** | Cloud AI Service *(candidates: Google Gemini or OpenAI; selection `[NEEDS-VERIFICATION]`)* | Generates context-aware conceptual explanations and pedagogical guidance based on verified lab state summaries. | HTTPS REST API over TLS 1.3 (Port 443). | `[External Cloud]` |
 | **Email Notification Service** | Transactional Email Service *(SendGrid API / Postmark / SMTP)* | Dispatches password reset emails and official email acknowledgments for content error reports. | HTTPS REST API over TLS 1.3 (Port 443). | `[External Cloud]` |
 
@@ -1008,22 +1011,22 @@ To directly answer the mandatory coursework requirements in `PA3.pdf` (*"How com
 
 | Component Name | Architectural Layer & Container | Programming Language & Standards | Communication Connectors & Protocols | Interconnected Components | Implementation Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Lab Workspace Views** (`AppNavigation`, `ExperimentCatalogView`, `LabWorkspaceLayout`, `GuidedStepTracker`, `DataTablePlotter`) | Presentation Layer<br>*(Client Browser SPA)* | **TypeScript 5.x + TSX**<br>*(React 19, Tailwind CSS, KaTeX)* | • React props & DOM pointer events<br>• Zustand reactive selector subscriptions (`useSimulationStore`, `useWorksheetStore`) | Subscribes to `ExperimentSessionStore`, dispatches actions to `CommandDispatcher` | `[Designed for Build 1]` |
-| **3D Lab Viewport & Apparatus Meshes** (`LabViewportCanvas`, `CameraRigController`, `PendulumStandMesh`, `CircuitBreadboardMesh`, `PortWireConnector`) | 3D Presentation Engine<br>*(Client Browser SPA)* | **TypeScript 5.x + TSX**<br>*(Three.js r128+, React Three Fiber, Drei)* | • WebGL 2.0 GPU pipeline<br>• Direct GPU matrix transform in `useFrame()` (RAF 60–144Hz)<br>• Three.js Raycaster for pointer hit-tests | Reads interpolated state $\theta_{\text{render}}$ from `StateInterpolator`; emits pointer events to `DragManipulator` | `[Prototype]` (Pendulum `PendulumWorkspace.tsx`; Ohm's Law `OhmsLawWorkspace.tsx`, `OhmsLawLabScene.tsx`) |
-| **Interaction Manipulators** (`DragManipulator`, `TerminalSnapDetector`) | Gesture Adapter Layer<br>*(Client Browser SPA)* | **TypeScript 5.x**<br>*(Three.js Math, Plane Projection)* | • Synchronous in-memory event dispatching<br>• Bounding-box snapping calculations | Translates 2D pointer coordinates into 3D world deltas; emits `SetParameter` to `CommandDispatcher` | `[Prototype]` (bob drag only) |
-| **Digital Readout Instruments** (`DigitalTimerMesh`, `MultimeterLCDMesh`) | Instrument Presentation<br>*(Client Browser SPA)* | **TypeScript 5.x**<br>*(HTML5 2D CanvasTexture projection)* | • Synchronous in-memory state query<br>• Zero visual interpolation (reads un-interpolated authoritative state) | Reads directly from `MeasurementProjector` in `simulation-core` | `[Designed for Build 1]` |
-| **Experiment Session & State Hub** (`ExperimentSessionStore`, `useLabModeStore`) | Coordination Layer<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Zustand 5.x state manager)* | • Synchronous in-memory pub-sub<br>• Shallow-equality selector broadcasting | Bridges UI views, guided step machine, and domain simulation models | `[Designed for Build 1]` |
-| **Guided Step State Machine** (`GuidedStepStateMachine`, `guidedStepEvaluator`) | Pedagogical Coordination<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Finite State Machine pattern)* | • Synchronous in-memory condition evaluation<br>• Step prerequisite gating | Validates active step rules loaded from `CatalogEngine`; gates student commands | `[Designed for Build 1]` |
-| **Central Command Dispatcher** (`CommandDispatcher`) | Gateway & Validation Router<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Pipes-and-Filters pattern)* | • Synchronous typed command invocation<br>• Sequential filter pipeline execution | Receives commands from UI/AI; pipes through `ParameterBoundsValidator` to domain model | `[Designed for Build 1]` |
-| **Worksheet & Trial Repository** (`WorksheetStore`, `useWorksheetStore`) | In-Memory Repository<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Immutable data store)* | • In-memory array append<br>• Browser `localStorage` serialization (JSON)<br>• Blob download triggering | Stores confirmed `TrialSnapshot` records; preserves rows across trial resets | `[Designed for Build 1]` |
-| **Fixed-Timestep Simulation Runner** (`FixedTimestepRunner`, `StateInterpolator`) | Simulation Clock Loop<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Zero framework dependencies)* | • Invoked via browser `requestAnimationFrame`<br>• Fixed $dt = 1\text{ ms}$ ($1000\text{ Hz}$)<br>• Accumulator pattern with temporal remainder $\alpha$ | Advances domain solvers; feeds interpolated pose to 3D scene meshes | `[Implemented]` |
-| **Parameter & Constraint Validators** (`ParameterBoundsValidator`, `PhysicalConstraintChecker`) | Validation Pipeline<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Zero framework dependencies)* | • Pure functional validation algorithms<br>• Floating-point $\epsilon = 10^{-9}$ interval checks | Filters parameters; returns typed `ValidationResult` with diagnostic issues | `[Implemented]` (bounds)<br>`[Designed for Build 1]` (constraints) |
-| **Numerical Physical Solvers** (`RungeKutta4Solver`, `EulerCromerSolver`, `NodalCircuitSolver`) | Authoritative Mathematics Core<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Zero framework dependencies)* | • Pure algorithmic function calls<br>• Flat typed vector operations ($\mathcal{O}(dt^4)$ error for RK4) | Evaluates non-linear ODEs ($\theta'' = -\frac{g}{l}\sin\theta$) and series-circuit Ohm/Kirchhoff analysis with topology fault detection | `[Implemented]` (RK4 and circuit solver) |
-| **Domain Experiment Models** (`PendulumExperimentModel`, `OhmsLawExperimentModel`) | Scientific Domain Logic<br>*(Client Browser SPA)* | **Pure TypeScript 5.x**<br>*(Realizes `IExperimentDefinition`)* | • Pure functional state transitions: `step(state, dt) -> state`<br>• SI unit standard calculations | Owns authoritative physics state vector $\mathbf{y}(t)$; projects measurements | `[Implemented]` (Pendulum and Ohm's Law) |
-| **Curriculum Content Engine** (`CatalogEngine`, `SchemaValidator`) | Curriculum Data Service<br>*(Client Browser SPA)* | **TypeScript 5.x + JSON**<br>*(JSON Schema Draft 2020-12)* | • Static file asset import / HTTP/2 fetch<br>• Ajv JSON Schema validation | Supplies validated experiment rules, bounds, and 3D apparatus registries | `[Designed for Build 1]` |
-| **Contextual AI Client & Modal Guard** (`AIAssistantClient`, `ConfirmationModalController`) | AI Adapter Layer<br>*(Client Browser SPA)* | **TypeScript 5.x + TSX**<br>*(Human-in-the-Loop pattern)* | • Asynchronous HTTPS POST (JSON) over TLS 1.3<br>• Modal dialog promise-based user confirmation | Transmits sanitized context to AI proxy; routes confirmed `SuggestedAction` to `CommandDispatcher` | `[Designed for Build 1]` |
-| **Server-Side AI Proxy Adapter** (`ServerSideAIProxy`) | Serverless Backend Container<br>*(Node.js Edge Function)* | **TypeScript 5.x on Node.js 20+**<br>*(Express / Vercel Edge Serverless)* | • Inbound: HTTPS POST (JSON-RPC) on Port 443<br>• Outbound: HTTPS REST (TLS 1.3) to the selected LLM provider API (`[NEEDS-VERIFICATION]`)<br>• In-memory token bucket rate limiter | Scrubs PII; binds system prompts; injects private server API secrets; strips raw state mutations | `[Designed for Build 1]` |
-| **Client Storage & File Exporter** (`useWorksheetStore`, `fileExportService`) | Local Storage & File Container<br>*(Browser Sandbox & Disk)* | **TypeScript 5.x**<br>*(Browser Web Storage & File API)* | • Synchronous Web Storage API (`localStorage` / `IndexedDB`)<br>• Browser Blob URL generation for the PDF report download | Persists active session state; generates export files directly on student client disk | `[Future / Deferred]` (PDF export, Release 2) |
+| **Lab Workspace Views** (`AppNavigation`, `ExperimentCatalogView`, `LabWorkspaceLayout`, `GuidedStepTracker`, `DataTablePlotter`) | Presentation Layer<br>*(Client Browser SPA)* | **TypeScript 6 + TSX**<br>*(React 19, Tailwind CSS, KaTeX)* | • React props & DOM pointer events<br>• Zustand reactive selector subscriptions (`useSimulationStore`, `useWorksheetStore`) | Subscribes to `ExperimentSessionStore`, dispatches actions to `CommandDispatcher` | `[Designed for Build 1]` |
+| **3D Lab Viewport & Apparatus Meshes** (`LabViewportCanvas`, `CameraRigController`, `PendulumStandMesh`, `CircuitBreadboardMesh`, `PortWireConnector`) | 3D Presentation Engine<br>*(Client Browser SPA)* | **TypeScript 6 + TSX**<br>*(Three.js r128+, React Three Fiber, Drei)* | • WebGL 2.0 GPU pipeline<br>• Direct GPU matrix transform in `useFrame()` (RAF 60–144Hz)<br>• Three.js Raycaster for pointer hit-tests | Reads interpolated state $\theta_{\text{render}}$ from `StateInterpolator`; emits pointer events to `DragManipulator` | `[Prototype]` (Pendulum `PendulumWorkspace.tsx`; Ohm's Law `OhmsLawWorkspace.tsx`, `OhmsLawLabScene.tsx`) |
+| **Interaction Manipulators** (`DragManipulator`, `TerminalSnapDetector`) | Gesture Adapter Layer<br>*(Client Browser SPA)* | **TypeScript 6**<br>*(Three.js Math, Plane Projection)* | • Synchronous in-memory event dispatching<br>• Bounding-box snapping calculations | Translates 2D pointer coordinates into 3D world deltas; emits `SetParameter` to `CommandDispatcher` | `[Prototype]` (bob drag only) |
+| **Digital Readout Instruments** (`DigitalTimerMesh`, `MultimeterLCDMesh`) | Instrument Presentation<br>*(Client Browser SPA)* | **TypeScript 6**<br>*(HTML5 2D CanvasTexture projection)* | • Synchronous in-memory state query<br>• Zero visual interpolation (reads un-interpolated authoritative state) | Reads directly from `MeasurementProjector` in `simulation-core` | `[Designed for Build 1]` |
+| **Experiment Session & State Hub** (`ExperimentSessionStore`, `useLabModeStore`) | Coordination Layer<br>*(Client Browser SPA)* | **Pure TypeScript 6**<br>*(Zustand 5.x state manager)* | • Synchronous in-memory pub-sub<br>• Shallow-equality selector broadcasting | Bridges UI views, guided step machine, and domain simulation models | `[Designed for Build 1]` |
+| **Guided Step State Machine** (`GuidedStepStateMachine`, `guidedStepEvaluator`) | Pedagogical Coordination<br>*(Client Browser SPA)* | **Pure TypeScript 6**<br>*(Finite State Machine pattern)* | • Synchronous in-memory condition evaluation<br>• Step prerequisite gating | Validates active step rules loaded from `CatalogEngine`; gates student commands | `[Designed for Build 1]` |
+| **Central Command Dispatcher** (`CommandDispatcher`) | Gateway & Validation Router<br>*(Client Browser SPA)* | **Pure TypeScript 6**<br>*(Pipes-and-Filters pattern)* | • Synchronous typed command invocation<br>• Sequential filter pipeline execution | Receives commands from UI/AI; pipes through `ParameterBoundsValidator` to domain model | `[Designed for Build 1]` |
+| **Worksheet & Trial Repository** (`WorksheetStore`, `useWorksheetStore`) | In-Memory Repository<br>*(Client Browser SPA)* | **Pure TypeScript 6**<br>*(Immutable data store)* | • In-memory array append<br>• Browser `localStorage` serialization (JSON)<br>• Blob download triggering | Stores confirmed `TrialSnapshot` records; preserves rows across trial resets | `[Designed for Build 1]` |
+| **Fixed-Timestep Simulation Runner** (`FixedTimestepRunner`, `StateInterpolator`) | Simulation Clock Loop<br>*(Client Browser SPA)* | **Pure TypeScript 6**<br>*(Zero framework dependencies)* | • Invoked via browser `requestAnimationFrame`<br>• Fixed $dt = 1\text{ ms}$ ($1000\text{ Hz}$)<br>• Accumulator pattern with temporal remainder $\alpha$ | Advances domain solvers; feeds interpolated pose to 3D scene meshes | `[Implemented]` |
+| **Parameter & Constraint Validators** (`ParameterBoundsValidator`, `PhysicalConstraintChecker`) | Validation Pipeline<br>*(Client Browser SPA)* | **Pure TypeScript 6**<br>*(Zero framework dependencies)* | • Pure functional validation algorithms<br>• Floating-point $\epsilon = 10^{-9}$ interval checks | Filters parameters; returns typed `ValidationResult` with diagnostic issues | `[Implemented]` (bounds)<br>`[Designed for Build 1]` (constraints) |
+| **Numerical Physical Solvers** (`RungeKutta4Solver`, `EulerCromerSolver`, `NodalCircuitSolver`) | Authoritative Mathematics Core<br>*(Client Browser SPA)* | **Pure TypeScript 6**<br>*(Zero framework dependencies)* | • Pure algorithmic function calls<br>• Flat typed vector operations ($\mathcal{O}(dt^4)$ error for RK4) | Evaluates non-linear ODEs ($\theta'' = -\frac{g}{l}\sin\theta$) and series-circuit Ohm/Kirchhoff analysis with topology fault detection | `[Implemented]` (RK4 and circuit solver) |
+| **Domain Experiment Models** (`PendulumExperimentModel`, `OhmsLawExperimentModel`) | Scientific Domain Logic<br>*(Client Browser SPA)* | **Pure TypeScript 6**<br>*(Realizes `IExperimentDefinition`)* | • Pure functional state transitions: `step(state, dt) -> state`<br>• SI unit standard calculations | Owns authoritative physics state vector $\mathbf{y}(t)$; projects measurements | `[Implemented]` (Pendulum and Ohm's Law) |
+| **Curriculum Content Engine** (`CatalogEngine`, `SchemaValidator`) | Curriculum Data Service<br>*(Client Browser SPA)* | **TypeScript 6 + JSON**<br>*(JSON Schema Draft 2020-12)* | • Static file asset import / HTTP/2 fetch<br>• Ajv JSON Schema validation | Supplies validated experiment rules, bounds, and 3D apparatus registries | `[Designed for Build 1]` |
+| **Contextual AI Client & Modal Guard** (`AIAssistantClient`, `ConfirmationModalController`) | AI Adapter Layer<br>*(Client Browser SPA)* | **TypeScript 6 + TSX**<br>*(Human-in-the-Loop pattern)* | • Asynchronous HTTPS POST (JSON) over TLS 1.3<br>• Modal dialog promise-based user confirmation | Transmits sanitized context to AI proxy; routes confirmed `SuggestedAction` to `CommandDispatcher` | `[Designed for Build 1]` |
+| **Server-Side AI Proxy Adapter** (`ServerSideAIProxy`) | Serverless Backend Container<br>*(Node.js Edge Function)* | **TypeScript 6 on Node.js 20+**<br>*(Express / Vercel Edge Serverless)* | • Inbound: HTTPS POST (JSON-RPC) on Port 443<br>• Outbound: HTTPS REST (TLS 1.3) to the selected LLM provider API (`[NEEDS-VERIFICATION]`)<br>• In-memory token bucket rate limiter | Scrubs PII; binds system prompts; injects private server API secrets; strips raw state mutations | `[Designed for Build 1]` |
+| **Client Storage & File Exporter** (`useWorksheetStore`, `pdfReportService.ts`) | Local Storage & File Container<br>*(Browser Sandbox & Disk)* | **TypeScript 6**<br>*(Browser Web Storage & File API)* | • Synchronous Web Storage API (`localStorage` / `IndexedDB`)<br>• Browser Blob URL generation for the PDF report download | Persists active session state; generates export files directly on student client disk | `[Prototype]` (client-side PDF writer; server-backed history/accounts export remains deferred) |
 
 ---
 
@@ -1170,7 +1173,7 @@ flowchart TD
 
     subgraph SceneAssembler["Scene Composition"]
         Bench["WorkbenchEnvironment<br/>(Lab table, grid snap planes, measurement markers)<br/>[Status: Designed for Build 1]"]
-        ActiveScene["LabSceneComposer<br/>(Dynamically mounts GuidedLabScene or OpenLabScene)<br/>[Status: Designed for Build 1]"]
+        ActiveScene["ExperimentScene<br/>(one scene per experiment, reused for Guided and Open Lab modes)<br/>[Status: Prototype]"]
     end
 
     subgraph ApparatusMeshes["Interactive Apparatus & 3D Instruments"]
@@ -1692,9 +1695,9 @@ classDiagram
   - `measure(state: SimulationState): Map<string, number>`: Projects authoritative physical readings (period $T$, current $I$, voltage $U$) in SI units.
 
 ###### 2. `FixedTimestepAccumulator` (Class)
-- **Design Role:** Numerical clock decoupler. Ensures simulation determinism across variable hardware refresh rates ($60\text{ Hz} - 240\text{ Hz}$).
+- **Design Role:** Numerical clock decoupler. Ensures simulation determinism across variable hardware refresh rates ($60\text{ Hz}-144\text{ Hz}$).
 - **Attributes:**
-  - `stepS: number` (SI: `s`): Fixed timestep duration ($0.001\text{ s}$ for pendulum, $0.00833\text{ s}$ for circuits).
+  - `stepS: number` (SI: `s`): Fixed timestep duration ($0.001\text{ s}$ for the pendulum). Circuit analysis is analytical and runs on parameter change, not on a time step.
   - `maxStepsPerConsume: number`: Upper safety clamp (default: $250$) preventing the browser from freezing ("spiral of death") when waking from a background tab.
   - `accumulatedS: number` (SI: `s`): Residual unconsumed time buffer.
 - **Methods:**
@@ -2433,8 +2436,8 @@ physix-platform/
 │   │   ├── apparatus-catalog.schema.json      <-- JSON Schema for apparatus definitions
 │   │   └── worksheet-template.schema.json     <-- JSON Schema for student lab worksheets
 │   └── experiments-json/
-│       ├── grade11-oscillations-pendulum.json <-- Guided steps, bounds, formulas for Pendulum
-│       └── grade11-electricity-ohmslaw.json   <-- Guided steps, bounds, formulas for Ohm's Law
+│       ├── grade-11-simple-pendulum.v1.json <-- Guided steps, bounds, formulas for Pendulum
+│       └── grade-11-ohms-law.v1.json   <-- Guided steps, bounds, formulas for Ohm's Law
 │
 ├── Client Session State (Release 1)          <-- Tier 2: Active session and confirmed trials (Client Browser)
 │   ├── "physix_active_session"                <-- Active experiment ID, mode, current step, Open Lab unlocks of this session
@@ -2630,7 +2633,7 @@ To satisfy requirement **d** of PA3 (*"design ER models for the database of the 
 | Entity Name | Primary Key | Foreign Keys | Key Attributes & Types | Relationship & Multiplicity | Storage Tier & Physical Representation |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **`CURRICULUM_TOPIC`** | `topicId` (string) | None | • `title`: string<br>• `gradeLevel`: int (11)<br>• `chapterNumber`: int | 1 topic contains $0..*$ experiment definitions (`1 : N`). | **Tier 1:** Static JSON catalog (`topics-index.json`). |
-| **`EXPERIMENT_DEFINITION`** | `experimentId` (string) | `topicId` $\to$ `CURRICULUM_TOPIC` | • `title`: string<br>• `lessonReference`: string<br>• `theoreticalFormula`: string<br>• `independentVariable`: string<br>• `dependentVariable`: string | Master entity for physics experiments. Has $1..*$ bounds, $1..*$ steps, and $0..*$ sessions (`1 : N`). | **Tier 1:** Static JSON files (`grade11-oscillations-pendulum.json`). |
+| **`EXPERIMENT_DEFINITION`** | `experimentId` (string) | `topicId` $\to$ `CURRICULUM_TOPIC` | • `title`: string<br>• `lessonReference`: string<br>• `theoreticalFormula`: string<br>• `independentVariable`: string<br>• `dependentVariable`: string | Master entity for physics experiments. Has $1..*$ bounds, $1..*$ steps, and $0..*$ sessions (`1 : N`). | **Tier 1:** Static JSON files (`grade-11-simple-pendulum.v1.json`). |
 | **`PARAMETER_BOUND`** | `boundId` (string) | `experimentId` $\to$ `EXPERIMENT_DEFINITION` | • `parameterKey`: string<br>• `minValue`: float<br>• `maxValue`: float<br>• `stepValue`: float<br>• `unitSI`: string | Owned by an experiment definition via composition (`N : 1`). | **Tier 1:** Embedded array inside experiment JSON. |
 | **`GUIDED_STEP`** | `stepId` (string) | `experimentId` $\to$ `EXPERIMENT_DEFINITION` | • `stepNumber`: int<br>• `title`: string<br>• `instructionText`: string<br>• `requiredActionType`: string<br>• `verificationRule`: string | Defines the pedagogical sequence for guided lab trials (`N : 1`). | **Tier 1:** Embedded array inside experiment JSON. |
 | **`APPARATUS_REGISTRY`** | `apparatusId` (string) | None | • `modelName`: string<br>• `meshFileUri`: string<br>• `category`: string | Satisfies apparatus requirements for multiple experiments (`1 : N`). | **Tier 1:** Static catalog (`apparatus-registry.json`). |
@@ -2686,7 +2689,7 @@ Example entry in `data/experiment_history.json` after two confirmed trials:
 
 #### 4.5.4 Concrete JSON Schemas and Data Formats
 
-##### 1. Curriculum Experiment Definition Schema (`grade11-oscillations-pendulum.json`)
+##### 1. Curriculum Experiment Definition Schema (`grade-11-simple-pendulum.v1.json`)
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2891,8 +2894,9 @@ flowchart TD
         StaticFiles["«artifact»\nStatic Assets Container\n(index.html, dist/*.js, dist/*.css,\ntextures, models, locale JSON)"]
     end
 
-    subgraph ExternalAIServer ["«device» External AI Gateway Node (Release 2 / Optional)"]
-        AIService["«executionEnvironment» Node.js / Python Proxy Server"]
+    subgraph ExternalAIServer ["«device» PhysiX Backend Node (custom Node.js service)"]
+        AIService["«executionEnvironment» physix-server (Node.js 22, built-in http)"]
+        JsonStore["artifact content-error-reports.json (atomic JSON file store)"]
         LLMProvider["«service» LLM Provider API\n(Gemini / OpenAI REST API)"]
     end
 
@@ -2909,7 +2913,7 @@ flowchart TD
 
     ArtifactUI == "HTTPS REST API (Port 443)\n[Pedagogical Guidance Prompt & Context Payload]" ==> ExternalAIServer
     ExternalAIServer -.-> |"Encrypted Upstream API Call"| LLMProvider
-    ArtifactUI == "HTTPS POST (Port 443)\n[Bug Report Submission]" ==> MailServer
+    ArtifactUI == "HTTPS POST (Port 443)\n[Content error report]" ==> BackendNode
 ```
 
 ---
@@ -2922,7 +2926,7 @@ flowchart TD
 | **Modern Web Browser** | Runtime Environment | `«executionEnvironment»` | Chromium 120+, Firefox 125+, Safari 17+ (ES2022, WebGL 2.0) | `physix-platform/dist/` (Bundled JS/CSS) | Executes the client-side SPA, compiles GLSL shaders, drives 60-120 FPS rendering and fixed-step numerical integration. |
 | **Client GPU** | Hardware Sub-node | `«device»` | Intel Iris Xe / AMD Radeon / NVIDIA GeForce / Apple GPU | GPU Canvas Context | Hardware-accelerated 3D graphics rendering via WebGL 2.0 / WebGPU shaders. |
 | **Edge CDN / Static Web Host** | Server / Cluster | `«device»` | Linux / Cloudflare Edge / NGINX / GitHub Pages | `index.html`, asset chunks, static catalog JSON | Distributes minified JavaScript bundles, CSS stylesheets, procedural textures, and curriculum metadata via geo-distributed points of presence. |
-| **External AI Gateway** | Server Node (Optional) | `«device»` | Linux Container (Docker / Serverless Edge) | AI Reverse Proxy / Context Sanitizer | Sanitizes student queries, enforces 20 req/min rate limits, injects verified experiment state vectors, and calls upstream LLM providers (Decision K5). |
+| **PhysiX Backend** | Server Node (Optional) | `«device»` | Linux Container (Docker / Serverless Edge) | physix-server (Node.js 22, built-in http) | Custom backend: health, advisory AI proxy (PII scrub, 20 req/min) and atomic JSON error-report store. Accounts and cloud history remain Release 2 design. |
 | **Mail Gateway** | External Service | `«device»` | Cloud API (e.g., Resend / SendGrid / SMTP) | Mail Dispatcher | Dispatches formal bug reports and errata submissions for the Grade 11 physics curriculum. |
 
 ---
@@ -2934,7 +2938,7 @@ flowchart TD
    - **Payload:** Gzip/Brotli-compressed static assets (`.js`, `.css`, `.html`, `.svg`).
    - **Caching Policy:** Immutable cache headers (`Cache-Control: public, max-age=31536000, immutable`) for content-hashed Vite chunks (`assets/*-[hash].js`), with revalidation (`max-age=0, must-revalidate`) for `index.html`.
 
-2. **AI Assistance Link (Client $\leftrightarrow$ External AI Gateway):**
+2. **AI Assistance Link (Client $\leftrightarrow$ PhysiX Backend):**
    - **Protocol:** `HTTPS REST / TLS 1.3` over TCP port `443` using JSON payloads.
    - **Timeout & Failure Handling:** Strict 15-second timeout. If the AI gateway is unreachable, rate-limited, or returns an error, the client application gracefully falls back to deterministic built-in textbook hints without blocking laboratory operation.
 
@@ -3019,7 +3023,7 @@ physix-platform/
 │   │   ├── localize.tsx                   # EN/VI dictionary and LocaleProvider
 │   │   ├── vi.ts                          # Vietnamese copy overrides
 │   │   ├── catalog/                       # (scaffold) topics-index.json, apparatus-registry.json
-│   │   ├── experiments-json/              # (scaffold) grade-11-ohms-law.v1.json, grade-12-simple-pendulum.v1.json
+│   │   ├── experiments-json/              # (scaffold) grade-11-ohms-law.v1.json, grade-11-simple-pendulum.v1.json
 │   │   └── schemas/                       # apparatus-catalog.schema.json, experiment-curriculum.schema.json, worksheet-template.schema.json
 │   ├── experiments/
 │   │   ├── registry.ts                    # Experiment registry and Guided routes
@@ -3062,9 +3066,8 @@ physix-platform/
 │   │   └── constraints/jointBuilders.ts   # (scaffold) joint builders
 │   ├── services/
 │   │   ├── pdfReportService.ts            # Client-side PDF report writer
-│   │   ├── aiAssistantService.ts          # (scaffold) contextual AI adapter
-│   │   ├── experimentHistoryService.ts    # (scaffold) future history persistence
-│   │   └── supabaseClient.ts              # (scaffold) future backend client
+│   │   ├── aiAssistantService.ts          # Browser adapter for the custom backend (offline fallback)
+│   │   └── experimentHistoryService.ts    # (scaffold) future cloud history persistence
 │   ├── simulation-core/                   # Pure TypeScript: no React, Three.js, DOM or Zustand
 │   │   ├── contracts/                     # Solver.ts; ApparatusGraph.ts and Experiment.ts (scaffold)
 │   │   ├── loop/                          # FixedTimestepAccumulator.ts (1 ms), StateInterpolator.ts
@@ -3085,6 +3088,24 @@ physix-platform/
     ├── integration/                       # guidedModeFlow.test.tsx, openLabAssembly.test.tsx
     ├── e2e/                               # catalog.spec.ts, locale.spec.ts, pendulum-guided.spec.ts, mvpDemoWalkthrough.spec.ts (Playwright)
     └── performance/                       # reserved for benchmarks (keeps .gitkeep)
+```
+
+The custom backend is a sibling package — no BaaS and no third-party dependencies:
+
+```text
+physix-server/
+├── src/
+│   ├── index.js                           # Node http routes: health, AI assist, feedback
+│   ├── config.js                          # Server-only env; private keys never exposed to VITE_*
+│   ├── ai.js                              # Provider adapter + deterministic built-in fallback
+│   ├── pii.js                             # Email/phone/student-id scrubbing
+│   ├── rateLimit.js                       # 20 requests/minute per client IP
+│   ├── jsonStore.js                       # Atomic temp-file + rename JSON persistence
+│   └── validation.js                      # Bounded request contracts
+├── tests/api.test.js                      # node:test API and persistence tests (6 passing)
+├── .env.example                           # Server configuration names
+├── README.md                              # Run guide and boundaries
+└── package.json                           # Node 22 ESM, zero dependencies
 ```
 
 ---

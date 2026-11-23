@@ -1,5 +1,7 @@
 # PhysiX UI Design — Build 1, direction A
 
+> **Historical snapshot (15 Nov 2026).** Statements below describe Build 1 only. The current Build 2 baseline adds a working Ohm's Law workspace, 11 Ohm solver tests and 59 passing Vitest tests; see the [Build 2 integration report](../management/PhysiX_Build2_Integration_Report.md).
+
 ## Status and revision evidence
 
 | Revision | Date | Change | Review status |

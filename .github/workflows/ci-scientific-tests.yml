@@ -42,3 +42,23 @@ jobs:
 
       - name: Run scientific and integration tests
         run: npm test -- --reporter=verbose
+
+  backend-tests:
+    name: Custom Backend (node:test)
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: physix-server
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run backend API tests
+        run: npm test

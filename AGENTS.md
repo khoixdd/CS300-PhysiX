@@ -1,6 +1,6 @@
 # PhysiX contributor instructions
 
-These instructions apply throughout this repository. Read the relevant source and assignment documents before changing behavior. The repository currently contains a Vite starter and an architectural scaffold; empty files are not implemented features.
+These instructions apply throughout this repository. Read the relevant source and assignment documents before changing behavior. The current baseline is a working Build 2 browser application with two 3D experiment workspaces and a custom Node.js backend; some empty placeholder files remain and are not implemented features.
 
 ## Project context and sources
 
@@ -11,12 +11,12 @@ PhysiX is the Phy6 / Group 04 CS300 project: a browser-based interactive physics
 - Course deliverables come from [PA0 instructions](<Project Assignments/PA0/PA0-24A01-Group-Registration-Tools-Setup.md>), [PA1 rubric](<Project Assignments/PA1/PA1.pdf>), and [PA2 rubric](<Project Assignments/PA2/PA2.pdf>).
 - Product evidence lives in [the PA0 proposal](<Project Assignments/PA0/PA0_PhysiX_Proposal.md>), [PA2 Vision](<Project Assignments/PA2/02_Vision/PhysiX_Vision.md>), [PA2 plan](<Project Assignments/PA2/01_Project_Plan/PhysiX_Project_Plan.md>), and [PA2 use cases](<Project Assignments/PA2/03_UseCase_Specs/PhysiX_UseCase_Specs.md>).
 - **[APPROVED]** The final executable demos are **Simple Pendulum and Ohm's Law**. Free Fall and Light Refraction are not committed final-demo requirements. PA2 documentation must cover all *verified* experimental activities in Grade 11 Kết nối tri thức, but that does not require implementing every documented experiment.
-- **[APPROVED]** No account registration, class management, grading, LMS, homework submission, or CSV export in the current core. Teachers use the same lab UI, not a separate portal. English UI copy first with localization-friendly structure.
+- **[APPROVED]** No account registration, class management, grading, LMS, homework submission, or CSV export in the current core. Teachers use the same lab UI, not a separate portal. Vietnamese is the default UI language with a remembered VI/EN selector; source copy stays localization-friendly.
 - Surface conflicts with the approved baseline and official coursework instead of treating historical PA1 statements or unapproved drafts as current decisions. Preserve assignment artifacts unless their revision is part of the task.
 
 ## Repository and commands
 
-The application package is `physix-platform/`; this is currently a single-package repository, not an npm workspace. Run npm commands there. GitHub workflows belong in the repository-root `.github/workflows/` and must set the application working directory explicitly.
+Two packages exist without an npm workspace: the browser application in `physix-platform/` and the custom backend in `physix-server/`. Run npm commands inside each package. GitHub workflows belong in the repository-root `.github/workflows/` and must set the working directory explicitly.
 
 ```powershell
 cd physix-platform
@@ -39,7 +39,7 @@ Only `dev`, `build`, `lint`, `preview`, and the test/format scripts defined in `
 - `src/rendering/`: Three.js / React Three Fiber / Drei scene presentation, cameras, instruments, and pointer interactions. Translate gestures into validated simulation actions.
 - `src/store/`: application coordination and bounded telemetry buffers. Avoid tying numerical integration or high-frequency samples to React render frequency.
 - `src/content/`: versioned curriculum, apparatus catalog, and schemas. Validate JSON and references; record actual textbook verification rather than copying example sign-offs.
-- `src/services/`: external adapters, including future AI integration as needed. The final demo requires contextual Level 2 AI, but the experiment must continue with deterministic built-in instructions if AI/network access fails. `supabase/` is scaffolded, not proof that auth/persistence is core or implemented.
+- `src/services/`: external adapters — client-side PDF writing and the custom-backend adapter (`aiAssistantService.ts`). The backend lives in `physix-server/` (Node.js built-in http, AI proxy and atomic JSON file store); Supabase/BaaS was rejected by SAD Decision K4 and removed from dependencies and scaffolds. Provider keys stay in server environment variables only.
 - Add `physics-rapier/`, feature modules, and assets when implemented. Rapier is optional for collision/joint behavior and should load only where needed; do not make it the unverified authority for scientific measurements.
 
 The committed pendulum solver steps at a fixed `dt = 1 ms` (1000 Hz), independently of render frequency, with interpolation for presentation; keep the stepping time source consistent across models. Bound catch-up work and define pause/reset behavior. Use SI units internally, explicit display conversions, finite parameter bounds, and reproducible initial conditions. Seed noise when testing error-aware measurements.
@@ -59,7 +59,7 @@ Scientific tests must specify reference equations, assumptions, input ranges, an
 
 For code changes, run the build and lint checks, plus meaningful tests for affected behavior once available. For solver changes, include independent reference and edge-case checks; for user workflows, cover state transitions and reset/data preservation. Document commands run, failures, and untested behavior honestly.
 
-For documentation-only edits, check local links and consistency with the repository. **Sprint 2** is for requirements, prototypes, research, and small feasibility spikes; official feature implementation begins in **Sprint 3**. The scaffold is not a working 3D demo. Distinguish planned, scaffolded, implemented, and verified work. Never invent benchmark scores, interview evidence, teacher approval, Jira progress, or test results.
+For documentation-only edits, check local links and consistency with the repository. **Sprint 2** was for requirements, prototypes, research and spikes; implementation now follows the Build 1/Build 2 baselines. Two 3D experiment workspaces and the custom backend are implemented; distinguish planned, scaffolded, implemented and verified work. Never invent benchmark scores, interview evidence, teacher approval, Jira progress, or test results.
 
 Keep scope, use-case identifiers, UI labels, and acceptance criteria aligned across current working documents. Course artifacts must retain revision history; PA2 submission formatting requires blue text for revisions in the submitted documents. Markdown exports alone do not prove that formatting is present.
 
