@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { PerspectiveCamera, Vector3 } from 'three';
 
-import { LAB_CAMERA } from '../../src/rendering/scenes/labSceneConfig';
+import { LAB_CAMERA, pendulumBobWorld } from '../../src/rendering/scenes/labSceneConfig';
 import { setBobAngle } from './support/bobControl';
 import { installFrameThrottle } from './support/frameThrottle';
 
@@ -10,7 +10,9 @@ test.beforeEach(async ({ page }) => {
     await installFrameThrottle(page);
 });
 
-test('Library, manual six-trial flow, four conclusion rows, PDF and Open Lab', async ({ page }, testInfo) => {
+test('Library, manual six-trial flow, four conclusion rows, PDF and Open Lab', async ({
+    page,
+}, testInfo) => {
     // Software WebGL on CI makes each rendered frame expensive; four virtual
     // frames per second keeps the fixed-timestep solver advancing (250 steps
     // per frame is the cap) while fitting inside the test budget.
@@ -170,7 +172,9 @@ test('direct Open Lab access is guarded and catalog availability is honest', asy
     ).toBeDisabled();
 });
 
-test('direct 3D bob drag releases motion and Retry discards only the provisional reading', async ({ page }, testInfo) => {
+test('direct 3D bob drag releases motion and Retry discards only the provisional reading', async ({
+    page,
+}, testInfo) => {
     test.setTimeout(600_000);
     await page.goto('/#/lab/pendulum/guided');
     // Faster frames for pointer hit-testing; light render mode keeps this cheap.
@@ -200,7 +204,8 @@ test('direct 3D bob drag releases motion and Retry discards only the provisional
     camera.position.set(...LAB_CAMERA.position);
     camera.lookAt(...LAB_CAMERA.target);
     camera.updateMatrixWorld();
-    const point = new Vector3(0.55, 3.08 - 0.5 * 1.45, 0.35).project(camera);
+    // Bob centre at rest for the 0.5 m string, from the shared rig datums (metres).
+    const point = new Vector3(...pendulumBobWorld(0, -0.5)).project(camera);
     const x = bounds.x + ((point.x + 1) * bounds.width) / 2;
     const y = bounds.y + ((1 - point.y) * bounds.height) / 2;
     await page.mouse.move(x, y);

@@ -28,7 +28,7 @@ npm run lint
 
 Use the committed `package-lock.json`. The installed Vite/Vitest versions inspected on 2026-10-26 support Node 22.12+ within Node 22; the audit ran on Node 22.15.0. A shared runtime pin remains to be added.
 
-Only `dev`, `build`, `lint`, `preview`, and the test/format scripts defined in `physix-platform/package.json` exist. `npm test` (Vitest) currently passes 59 tests across `tests/scientific` and `tests/integration`; `tests/e2e` holds Playwright specs that are not part of the default run. Do not report suites as passing without running them. Docker, Compose and the GitHub workflows under `.github/workflows/` are implemented; the `.env.*.example` files are comment-only templates and no code reads `import.meta.env` yet.
+Only `dev`, `build`, `lint`, `preview`, and the test/format scripts defined in `physix-platform/package.json` exist. `npm test` (Vitest) currently passes 76 tests across `tests/scientific` and `tests/integration` (including the 3D scene spatial contract in `tests/integration/labSceneLayout.test.ts`); `tests/e2e` holds Playwright specs that are not part of the default run. Do not report suites as passing without running them. Docker, Compose and the GitHub workflows under `.github/workflows/` are implemented; the `.env.*.example` files are comment-only templates and no code reads `import.meta.env` yet.
 
 `src/main.tsx` currently mounts `src/App.tsx`. Do not create a second disconnected entry point under `src/app/`. Coordinate any move with `index.html` and imports.
 
