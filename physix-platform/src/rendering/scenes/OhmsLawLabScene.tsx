@@ -11,6 +11,7 @@ import {
     type OhmsLawSnapshot,
     type PortId,
 } from '@/experiments/ohms-law';
+import AspectCameraFit from '@/rendering/controls/AspectCameraFit';
 import { PortWireConnector } from '@/rendering/controls/PortWireConnector';
 import RoomCameraConstraint from '@/rendering/controls/RoomCameraConstraint';
 import {
@@ -212,6 +213,8 @@ export const OhmsLawLabScene: React.FC<OhmsLawLabSceneProps> = ({
                 captureKey={`${snapshot.wires.map((wire) => wire.id).join(',')}|${snapshot.conductor}|${snapshot.switchClosed}`}
             />
             {labels && <ApparatusLabels snapshot={snapshot} />}
+            {/* The Ohm's Law bench is wide: keep it framed on portrait canvases. */}
+            <AspectCameraFit preset={OHMS_CAMERA} designAspect={1.25} />
             <RoomCameraConstraint />
             <SceneDebugBridge modes={debugModes} />
         </Canvas>

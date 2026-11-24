@@ -1,7 +1,75 @@
+/*
+ * PhysiX design tokens — the single source for type, colour, spacing,
+ * radius and elevation. Every page and both laboratory workspaces use these.
+ */
 :root {
-    font-family: 'Segoe UI', system-ui, sans-serif;
-    color: #233047;
-    background: #f6f8fc;
+    /* Type: one system stack, a compact modular scale and a mono for readings. */
+    --font-sans:
+        'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial,
+        sans-serif;
+    --font-display:
+        'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial,
+        sans-serif;
+    --font-mono: 'Cascadia Mono', 'SF Mono', Consolas, 'Liberation Mono', monospace;
+    --text-2xs: 11px;
+    --text-xs: 12px;
+    --text-sm: 13px;
+    --text-base: 14px;
+    --text-md: 15px;
+    --text-lg: 17px;
+    --text-xl: 20px;
+    --text-2xl: 26px;
+    --text-3xl: clamp(28px, 3.2vw, 36px);
+    --leading-tight: 1.25;
+    --leading-normal: 1.55;
+
+    /* Colour: ink scale, one brand blue, semantic states, neutral surfaces. */
+    --ink: #1f2d45;
+    --ink-2: #3d4d66;
+    --muted: #66758d;
+    --subtle: #8e9bb0;
+    --blue: #3f6fe6;
+    --blue-hover: #325fd3;
+    --blue-soft: #edf2fe;
+    --blue-line: #d9e3fb;
+    --canvas: #f5f7fb;
+    --surface: #ffffff;
+    --surface-2: #f8fafd;
+    --line: #e4e9f2;
+    --line-strong: #d5ddea;
+    --pale: #f0f4fb;
+    --success: #23805f;
+    --success-soft: #e8f5ef;
+    --warning: #9a6512;
+    --warning-soft: #fdf4e3;
+    --danger: #b9383f;
+    --danger-soft: #fdeced;
+    --volt: #b26b00;
+    --amp: #1f6fbf;
+    --ohm: #6d4cc2;
+    --watt: #23805f;
+
+    /* Spacing (4 px grid), radius and elevation. */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --gutter: clamp(16px, 3vw, 32px);
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 2px #1f2d450d;
+    --shadow: 0 6px 20px #1f2d4512;
+    --shadow-lg: 0 12px 32px #1f2d451a;
+
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    color: var(--ink);
+    background: var(--canvas);
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -13,7 +81,7 @@
 }
 body {
     margin: 0;
-    min-width: 360px;
+    min-width: 320px;
 }
 button,
 input,
@@ -49,18 +117,21 @@ p {
 h1,
 h2,
 h3 {
-    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-family: var(--font-display);
+    line-height: var(--leading-tight);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
 }
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 [tabindex]:focus-visible {
-    outline: 3px solid #93b8ff;
-    outline-offset: 3px;
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
 }
 input[type='checkbox'],
 input[type='radio'] {
-    accent-color: #2864eb;
+    accent-color: var(--blue);
     width: 16px;
     height: 16px;
     flex-shrink: 0;

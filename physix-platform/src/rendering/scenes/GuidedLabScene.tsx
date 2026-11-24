@@ -189,7 +189,8 @@ function PendulumRig({
         placeLabel(
             standLabelRef,
             PENDULUM_RIG.rodX,
-            (PENDULUM_RIG.base.topY + PENDULUM_RIG.armY) / 2 - 0.25,
+            // Low on the rod, near the base: clear of the bob label for guided lengths.
+            PENDULUM_RIG.base.topY + 0.22,
             PENDULUM_RIG.rodZ,
             -0.09,
             0,
