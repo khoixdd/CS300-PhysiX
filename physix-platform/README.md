@@ -12,7 +12,7 @@ npm run dev          # Vite dev server
 npm run build        # tsc -b && vite build
 npm run preview      # serve the production build
 npm run lint         # ESLint
-npm test             # Vitest: scientific + integration suites (59 tests)
+npm test             # Vitest: scientific + integration suites (76 tests)
 npm run test:scientific
 npm run test:e2e     # Playwright browser walkthroughs (not part of the default run)
 ```
@@ -21,13 +21,13 @@ npm run test:e2e     # Playwright browser walkthroughs (not part of the default 
 
 - `src/simulation-core/` — pure TypeScript solvers, fixed-timestep loop and validation; no React, Three.js or DOM imports.
 - `src/experiments/` — Simple Pendulum and Ohm's Law domain modules plus the experiment registry.
-- `src/rendering/` — React Three Fiber scenes, the laboratory room and wiring controls.
+- `src/rendering/` — React Three Fiber scenes, the metric laboratory room, apparatus models and wiring controls; see `docs/rendering/lab-scene-layout.md`.
 - `src/features/` — experiment workspaces, catalog screens and worksheet panels.
 - `src/store/` — Zustand coordination stores.
 - `src/content/` — curriculum metadata and EN/VI localization.
 - `src/services/` — client-side PDF report writer and the browser adapter for the custom backend (`aiAssistantService.ts`); without a configured backend URL the lab uses deterministic built-in guidance.
 - `tests/scientific/`, `tests/integration/`, `tests/e2e/` — verification suites.
-- `docs/` — engineering notes (pendulum model, textbook reference log).
+- `docs/` — engineering notes (pendulum model, 3D scene layout, textbook reference log).
 
 ## Stack
 
