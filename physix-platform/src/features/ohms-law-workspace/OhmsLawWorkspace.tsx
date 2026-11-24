@@ -6,7 +6,9 @@ import {
     CheckCircle2,
     ChevronLeft,
     ChevronRight,
+    FlaskConical,
     Info,
+    Lightbulb,
     PlusCircle,
     RotateCcw,
     Sparkles,
@@ -28,6 +30,16 @@ import { OhmsLawSimulation } from '@/experiments/ohms-law/OhmsLawExperiment';
 import { OhmsLawLabScene } from '@/rendering/scenes/OhmsLawLabScene';
 import { useWorksheetStore } from '@/store/useWorksheetStore';
 
+/** I–U characteristic plot frame (SVG user units; the SVG scales to its card). */
+const PLOT = { width: 320, height: 168, left: 34, right: 10, top: 12, bottom: 26 };
+const PLOT_MAX_U = 12;
+const PLOT_MAX_I = 1200;
+
+const toPlot = (u: number, iMA: number) => ({
+    x: PLOT.left + (u / PLOT_MAX_U) * (PLOT.width - PLOT.left - PLOT.right),
+    y: PLOT.height - PLOT.bottom - (iMA / PLOT_MAX_I) * (PLOT.height - PLOT.top - PLOT.bottom),
+});
+
 export const OhmsLawWorkspace: React.FC = () => {
     const { mode } = useParams<{ mode?: string }>();
     const isGuided = mode !== 'open';
@@ -36,6 +48,7 @@ export const OhmsLawWorkspace: React.FC = () => {
 
     const { locale } = useLocale();
     const isVi = locale === 'vi';
+    const tr = (en: string, vi: string) => (isVi ? vi : en);
 
     // Simulation domain instance
     const sim = useMemo(() => new OhmsLawSimulation('X', isGuided ? 'guided' : 'open'), [isGuided]);
@@ -78,622 +91,443 @@ export const OhmsLawWorkspace: React.FC = () => {
     const pointsX = snapshot.recordedPoints.filter((p) => p.conductor === 'X');
     const pointsY = snapshot.recordedPoints.filter((p) => p.conductor === 'Y');
     const activePoints = activeTab === 'X' ? pointsX : pointsY;
-
-    // SVG plotting coordinates for I-U characteristics
-    // U axis: 0 to 12 V (width: 320 px)
-    // I axis: 0 to 1200 mA (height: 180 px)
-    const graphWidth = 320;
-    const graphHeight = 160;
-    const padding = 30;
-
-    const toSvgCoords = (u: number, iMA: number) => {
-        const x = padding + (u / 12) * (graphWidth - padding * 1.5);
-        const y = graphHeight - padding - (iMA / 1200) * (graphHeight - padding * 1.5);
-        return { x, y };
-    };
+    const canRecord =
+        snapshot.switchClosed && snapshot.analysis.isValid && snapshot.analysis.currentA > 0;
+    const calculatedR =
+        snapshot.analysis.currentA > 0
+            ? (snapshot.analysis.voltageV / snapshot.analysis.currentA).toFixed(1)
+            : '—';
+    const FaultIcon =
+        activeFault.severity === 'danger'
+            ? AlertCircle
+            : activeFault.severity === 'success'
+              ? CheckCircle2
+              : Info;
+    const conductorLabel = (id: 'X' | 'Y') =>
+        id === 'X'
+            ? tr('Conductor X (20 Ω)', 'Vật dẫn X (20 Ω)')
+            : tr('Conductor Y (100 Ω)', 'Vật dẫn Y (100 Ω)');
+    const origin = toPlot(0, 0);
+    const refX = toPlot(10, 500);
+    const refY = toPlot(10, 100);
 
     return (
-        <div className="ohms-workspace">
-            {/* Top Navigation Bar */}
-            <header className="ohms-topbar">
-                <div className="ohms-title-area">
-                    <Link
-                        to="/"
-                        className="icon-button"
-                        title={isVi ? 'Quay lại Thư viện' : 'Back to Library'}
-                    >
-                        <ArrowLeft size={20} />
-                    </Link>
-                    <div>
-                        <div className="ohms-title">
-                            {isVi
-                                ? 'Định luật Ohm — Đo điện trở vật dẫn'
-                                : 'Ohm’s Law — Circuit & Resistance Measurement'}
-                        </div>
-                        <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
-                            {isVi
-                                ? 'Vật lý 11 · Kết nối tri thức với cuộc sống'
-                                : 'Grade 11 Physics · Electric Circuits'}
-                        </div>
+        <main className="ohms-workspace">
+            <header className="ohms-header">
+                <Link
+                    to="/"
+                    className="back-link"
+                    title={tr('Back to Library', 'Quay lại Thư viện')}
+                >
+                    <ArrowLeft size={16} />
+                    <span className="ohms-back-label">{tr('Library', 'Thư viện')}</span>
+                </Link>
+                <span className="ohms-divider" aria-hidden="true" />
+                <div className="ohms-title">
+                    <FlaskConical size={17} aria-hidden="true" />
+                    <div className="ohms-title-text">
+                        <strong>
+                            {tr(
+                                'Ohm’s Law — Circuit & Resistance Measurement',
+                                'Định luật Ohm — Đo điện trở vật dẫn',
+                            )}
+                        </strong>
+                        <span>
+                            {tr(
+                                'Grade 11 Physics · Electric Circuits',
+                                'Vật lý 11 · Kết nối tri thức với cuộc sống',
+                            )}
+                        </span>
                     </div>
-                    <span className={`ohms-badge ${isGuided ? 'badge-guided' : 'badge-open'}`}>
+                    <span className={`ohms-mode ${isGuided ? '' : 'is-open'}`}>
                         {isGuided
-                            ? isVi
-                                ? 'Thực hành có hướng dẫn'
-                                : 'Guided Lab'
-                            : isVi
-                              ? 'Phòng thí nghiệm mở'
-                              : 'Open Lab'}
+                            ? tr('Guided Lab', 'Thực hành có hướng dẫn')
+                            : tr('Open Lab', 'Phòng thí nghiệm mở')}
                     </span>
                 </div>
-
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <div className="ohms-header-actions">
                     <LanguageSwitcher />
                     <button
-                        className="button secondary"
-                        style={{ padding: '0.4rem 0.8rem', fontSize: '0.85rem' }}
+                        className="button secondary small-button"
                         onClick={() => sim.resetExperiment()}
                     >
-                        <RotateCcw size={15} />
-                        {isVi ? 'Đặt lại bàn thí nghiệm' : 'Reset Bench'}
+                        <RotateCcw size={14} />
+                        {tr('Reset Bench', 'Đặt lại bàn thí nghiệm')}
                     </button>
                 </div>
             </header>
 
-            {/* Main Interactive Workbench Area */}
-            <div className="ohms-content">
-                {/* 3D Scene Viewport */}
-                <div className="ohms-scene-area">
-                    <OhmsLawLabScene
-                        simulation={sim}
-                        snapshot={snapshot}
-                        onToggleSwitch={() => sim.toggleSwitch()}
-                        onSelectConductor={(c) => sim.setConductor(c)}
-                    />
+            <div className="ohms-body">
+                <section
+                    className="ohms-stage"
+                    aria-label={tr(
+                        "Ohm's Law experiment workspace",
+                        'Bàn thí nghiệm định luật Ohm',
+                    )}
+                >
+                    <div className="ohms-scene">
+                        <OhmsLawLabScene
+                            simulation={sim}
+                            snapshot={snapshot}
+                            onToggleSwitch={() => sim.toggleSwitch()}
+                            onSelectConductor={(c) => sim.setConductor(c)}
+                        />
+                    </div>
 
-                    {/* Left Floating HUD: Circuit Status & Guidance */}
-                    <div className="ohms-hud-overlay">
-                        {/* Circuit Diagnostics Banner */}
-                        <div className={`ohms-status-banner status-${activeFault.severity}`}>
-                            {activeFault.severity === 'danger' ? (
-                                <AlertCircle size={22} style={{ flexShrink: 0 }} />
-                            ) : activeFault.severity === 'success' ? (
-                                <CheckCircle2 size={22} style={{ flexShrink: 0 }} />
-                            ) : (
-                                <Info size={22} style={{ flexShrink: 0 }} />
-                            )}
+                    <div className="ohms-hud">
+                        <div
+                            className={`ohms-status status-${activeFault.severity}`}
+                            role="status"
+                            aria-live="polite"
+                        >
+                            <FaultIcon size={18} aria-hidden="true" />
                             <div>
-                                <div style={{ fontWeight: 700, marginBottom: '0.2rem' }}>
-                                    {isVi ? activeFault.titleVi : activeFault.titleEn}
-                                </div>
-                                <div style={{ opacity: 0.95 }}>
+                                <strong>{isVi ? activeFault.titleVi : activeFault.titleEn}</strong>
+                                <p>
                                     {isVi ? activeFault.descriptionVi : activeFault.descriptionEn}
-                                </div>
-                                <div
-                                    style={{
-                                        marginTop: '0.35rem',
-                                        fontStyle: 'italic',
-                                        fontSize: '0.8rem',
-                                    }}
-                                >
-                                    💡{' '}
+                                </p>
+                                <p className="ohms-status-hint">
+                                    <Lightbulb size={13} aria-hidden="true" />
                                     {isVi ? activeFault.remediationVi : activeFault.remediationEn}
-                                </div>
+                                </p>
                             </div>
                         </div>
 
-                        {/* Interactive Wiring Guidance */}
-                        <div className="ohms-hud-card">
-                            <div
-                                style={{
-                                    fontSize: '0.85rem',
-                                    color: '#94a3b8',
-                                    marginBottom: '0.4rem',
-                                }}
-                            >
-                                {isVi ? 'Cách nối dây mạch điện:' : 'Wiring Instructions:'}
-                            </div>
-                            <div style={{ fontSize: '0.8rem', lineHeight: '1.4' }}>
-                                •{' '}
-                                {isVi
-                                    ? 'Nhấp lần lượt vào 2 chốt cắm (terminal) trên bàn để nối dây.'
-                                    : 'Click 2 terminals on the bench to connect a wire.'}
-                                <br />•{' '}
-                                {isVi
-                                    ? 'Nhấp vào dây đã nối để gỡ bỏ dây đó.'
-                                    : 'Click on any existing wire to disconnect it.'}
-                            </div>
-                            <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.6rem' }}>
+                        <div className="ohms-card ohms-wiring">
+                            <span className="eyebrow">
+                                {tr('Wiring instructions', 'Cách nối dây mạch điện')}
+                            </span>
+                            <ul>
+                                <li>
+                                    {tr(
+                                        'Click 2 terminals on the bench to connect a wire.',
+                                        'Nhấp lần lượt vào 2 chốt cắm (terminal) trên bàn để nối dây.',
+                                    )}
+                                </li>
+                                <li>
+                                    {tr(
+                                        'Click on any existing wire to disconnect it.',
+                                        'Nhấp vào dây đã nối để gỡ bỏ dây đó.',
+                                    )}
+                                </li>
+                            </ul>
+                            <div className="ohms-button-row">
                                 <button
-                                    className="button secondary"
-                                    style={{ fontSize: '0.75rem', padding: '0.3rem 0.6rem' }}
+                                    className="button secondary small-button"
                                     onClick={() => sim.autoWire()}
                                 >
-                                    {isVi ? 'Nối dây tự động (Chuẩn)' : 'Auto-Wire Circuit'}
+                                    {tr('Auto-Wire Circuit', 'Nối dây tự động (Chuẩn)')}
                                 </button>
                                 <button
-                                    className="button secondary"
-                                    style={{ fontSize: '0.75rem', padding: '0.3rem 0.6rem' }}
+                                    className="button secondary small-button"
                                     onClick={() => sim.clearWires()}
                                 >
-                                    {isVi ? 'Tháo hết dây' : 'Clear Wires'}
+                                    {tr('Clear Wires', 'Tháo hết dây')}
                                 </button>
                             </div>
                         </div>
                     </div>
-                </div>
+                </section>
 
-                {/* Right Control & Telemetry Sidebar */}
-                <div className="ohms-sidebar">
-                    {/* Guided Procedure Stepper (if Guided mode) */}
+                <aside
+                    className="ohms-sidebar"
+                    aria-label={tr('Lab controls', 'Điều khiển thí nghiệm')}
+                >
                     {isGuided ? (
-                        <div className="sidebar-section" style={{ background: '#172554' }}>
-                            <div className="section-title" style={{ color: '#93c5fd' }}>
-                                <span>{isVi ? activeStepDef.titleVi : activeStepDef.titleEn}</span>
-                                <span style={{ fontSize: '0.8rem' }}>{currentStep}/6</span>
+                        <section className="ohms-card ohms-step">
+                            <div className="ohms-card-heading">
+                                <span className="eyebrow">
+                                    {tr('Guided procedure', 'Các bước thực hành')}
+                                </span>
+                                <span className="ohms-step-count">{currentStep}/6</span>
                             </div>
-                            <p
-                                style={{
-                                    fontSize: '0.85rem',
-                                    lineHeight: '1.45',
-                                    color: '#e0f2fe',
-                                }}
-                            >
+                            <div className="ohms-step-track" aria-hidden="true">
+                                {OHMS_LAW_STEPS.map((step) => (
+                                    <span
+                                        key={step.stepIndex}
+                                        className={
+                                            step.stepIndex < currentStep
+                                                ? 'is-done'
+                                                : step.stepIndex === currentStep
+                                                  ? 'is-current'
+                                                  : ''
+                                        }
+                                    />
+                                ))}
+                            </div>
+                            <h2>{isVi ? activeStepDef.titleVi : activeStepDef.titleEn}</h2>
+                            <p>
                                 {isVi ? activeStepDef.instructionVi : activeStepDef.instructionEn}
                             </p>
-                            <div
-                                style={{
-                                    display: 'flex',
-                                    justifyContent: 'space-between',
-                                    marginTop: '0.75rem',
-                                }}
-                            >
+                            <div className="ohms-step-nav">
                                 <button
-                                    className="button secondary"
-                                    style={{ padding: '0.3rem 0.6rem', fontSize: '0.8rem' }}
+                                    className="button secondary small-button"
                                     disabled={currentStep <= 1}
                                     onClick={() => setCurrentStep((s) => Math.max(1, s - 1))}
                                 >
-                                    <ChevronLeft size={16} /> {isVi ? 'Bước trước' : 'Previous'}
+                                    <ChevronLeft size={15} /> {tr('Previous', 'Bước trước')}
                                 </button>
                                 <button
-                                    className={`button ${canAdvance ? 'primary' : 'secondary'}`}
-                                    style={{ padding: '0.3rem 0.6rem', fontSize: '0.8rem' }}
+                                    className={`button small-button ${canAdvance ? 'primary' : 'secondary'}`}
                                     disabled={currentStep >= 6 || !canAdvance}
                                     onClick={() => setCurrentStep((s) => Math.min(6, s + 1))}
                                 >
-                                    {isVi ? 'Tiếp theo' : 'Next Step'} <ChevronRight size={16} />
+                                    {tr('Next Step', 'Tiếp theo')} <ChevronRight size={15} />
                                 </button>
                             </div>
 
-                            {/* Unlock Open Lab Card upon completing all 6 Guided steps */}
                             {isGuidedAllCompleted && (
-                                <div
-                                    style={{
-                                        borderTop: '1px solid rgba(147, 197, 253, 0.3)',
-                                        marginTop: '0.75rem',
-                                        paddingTop: '0.75rem',
-                                    }}
-                                >
-                                    <div
-                                        style={{
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            gap: '0.4rem',
-                                            color: '#4ade80',
-                                            fontSize: '0.85rem',
-                                            fontWeight: 600,
-                                        }}
-                                    >
+                                <div className="ohms-complete">
+                                    <strong>
                                         <CheckCircle2 size={16} />
-                                        <span>
-                                            {isVi
-                                                ? 'Đã hoàn thành bài thực hành!'
-                                                : 'Guided Protocol Complete!'}
-                                        </span>
-                                    </div>
-                                    <p
-                                        style={{
-                                            fontSize: '0.8rem',
-                                            color: '#cbd5e1',
-                                            margin: '0.3rem 0',
-                                        }}
-                                    >
-                                        {isVi
-                                            ? 'Bạn đã đo đủ 5 điểm cho cả 2 vật dẫn. Hãy mở khóa Phòng thí nghiệm mở để tự do nghiên cứu.'
-                                            : 'All measurement points confirmed. Unlock Open Lab to freely explore circuit configurations.'}
-                                    </p>
-                                    <div style={{ marginTop: '0.5rem' }}>
-                                        {!isUnlocked ? (
-                                            <button
-                                                className="button primary"
-                                                style={{
-                                                    fontSize: '0.8rem',
-                                                    padding: '0.4rem 0.8rem',
-                                                    width: '100%',
-                                                    justifyContent: 'center',
-                                                }}
-                                                onClick={() => unlockExperiment('ohms-law')}
-                                            >
-                                                <Sparkles size={15} />{' '}
-                                                {isVi ? 'Mở khóa Open Lab' : 'Unlock Open Lab'}
-                                            </button>
-                                        ) : (
-                                            <Link
-                                                to="/lab/ohms-law/open"
-                                                className="button primary"
-                                                style={{
-                                                    fontSize: '0.8rem',
-                                                    padding: '0.4rem 0.8rem',
-                                                    width: '100%',
-                                                    justifyContent: 'center',
-                                                }}
-                                            >
-                                                {isVi
-                                                    ? 'Vào phòng thí nghiệm mở'
-                                                    : 'Enter Open Lab'}{' '}
-                                                <ChevronRight size={15} />
-                                            </Link>
+                                        {tr(
+                                            'Guided Protocol Complete!',
+                                            'Đã hoàn thành bài thực hành!',
                                         )}
-                                    </div>
+                                    </strong>
+                                    <p>
+                                        {tr(
+                                            'All measurement points confirmed. Unlock Open Lab to freely explore circuit configurations.',
+                                            'Bạn đã đo đủ 5 điểm cho cả 2 vật dẫn. Hãy mở khóa Phòng thí nghiệm mở để tự do nghiên cứu.',
+                                        )}
+                                    </p>
+                                    {!isUnlocked ? (
+                                        <button
+                                            className="button primary full-width"
+                                            onClick={() => unlockExperiment('ohms-law')}
+                                        >
+                                            <Sparkles size={15} />
+                                            {tr('Unlock Open Lab', 'Mở khóa Open Lab')}
+                                        </button>
+                                    ) : (
+                                        <Link
+                                            to="/lab/ohms-law/open"
+                                            className="button primary full-width"
+                                        >
+                                            {tr('Enter Open Lab', 'Vào phòng thí nghiệm mở')}
+                                            <ChevronRight size={15} />
+                                        </Link>
+                                    )}
                                 </div>
                             )}
-                        </div>
+                        </section>
                     ) : (
-                        /* Open Lab Mode Control Hub */
-                        <div
-                            className="sidebar-section"
-                            style={{ background: '#0f2942', border: '1px solid #0284c7' }}
-                        >
-                            <div className="section-title" style={{ color: '#38bdf8' }}>
-                                <span>
-                                    {isVi ? 'Phòng thí nghiệm mở (Open Lab)' : 'Open Lab Workspace'}
+                        <section className="ohms-card ohms-step is-open">
+                            <div className="ohms-card-heading">
+                                <span className="eyebrow">
+                                    {tr('Open Lab Workspace', 'Phòng thí nghiệm mở (Open Lab)')}
                                 </span>
-                                <span
-                                    style={{
-                                        fontSize: '0.75rem',
-                                        color: '#4ade80',
-                                        fontWeight: 600,
-                                    }}
-                                >
-                                    ● UNLOCKED
+                                <span className="ohms-pill is-success">
+                                    {tr('Unlocked', 'Đã mở khóa')}
                                 </span>
                             </div>
-                            <p style={{ fontSize: '0.8rem', lineHeight: '1.4', color: '#cbd5e1' }}>
-                                {isVi
-                                    ? 'Khám phá tự do: Tùy chỉnh nguồn điện 0-12V, tự do nối/tháo dây, đổi vật dẫn X và Y. Dữ liệu thí nghiệm mở lưu độc lập với bài thực hành có hướng dẫn.'
-                                    : 'Explore freely: adjust power supply (0-12V), wire terminals, swap conductors X and Y. Open Lab records are kept separate from Guided progress.'}
+                            <p>
+                                {tr(
+                                    'Explore freely: adjust power supply (0-12V), wire terminals, swap conductors X and Y. Open Lab records are kept separate from Guided progress.',
+                                    'Khám phá tự do: Tùy chỉnh nguồn điện 0-12V, tự do nối/tháo dây, đổi vật dẫn X và Y. Dữ liệu thí nghiệm mở lưu độc lập với bài thực hành có hướng dẫn.',
+                                )}
                             </p>
-                            <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.75rem' }}>
+                            <div className="ohms-step-nav">
                                 <Link
                                     to="/lab/ohms-law/guided"
-                                    className="button secondary"
-                                    style={{
-                                        fontSize: '0.8rem',
-                                        padding: '0.35rem 0.6rem',
-                                        flex: 1,
-                                        justifyContent: 'center',
-                                    }}
+                                    className="button secondary small-button"
                                 >
-                                    <ChevronLeft size={15} />{' '}
-                                    {isVi ? 'Về Hướng dẫn' : 'Guided Mode'}
+                                    <ChevronLeft size={15} />
+                                    {tr('Guided Mode', 'Về Hướng dẫn')}
                                 </Link>
                                 <button
-                                    className="button secondary"
-                                    style={{
-                                        fontSize: '0.8rem',
-                                        padding: '0.35rem 0.6rem',
-                                        flex: 1,
-                                        justifyContent: 'center',
-                                    }}
+                                    className="button secondary small-button"
                                     onClick={() => sim.clearRecordedPoints()}
                                 >
-                                    {isVi ? 'Xóa số liệu mở' : 'Clear Data'}
+                                    {tr('Clear Data', 'Xóa số liệu mở')}
                                 </button>
                             </div>
-                        </div>
+                        </section>
                     )}
 
-                    {/* Apparatus & Parameter Controls */}
-                    <div className="sidebar-section">
-                        <div className="section-title">
-                            <span>
-                                {isVi ? 'Điều khiển nguồn & Dụng cụ' : 'Power & Apparatus Controls'}
-                            </span>
+                    <section className="ohms-card">
+                        <h2 className="ohms-card-title">
+                            {tr('Power & Apparatus Controls', 'Điều khiển nguồn & Dụng cụ')}
+                        </h2>
+                        <div className="ohms-field-row">
+                            <label htmlFor="ohms-supply">
+                                {tr('DC Voltage Supply', 'Điện áp nguồn DC')}
+                            </label>
+                            <output className="ohms-value value-volt" htmlFor="ohms-supply">
+                                {snapshot.voltageSupplyV.toFixed(1)} V
+                            </output>
                         </div>
-
-                        {/* Voltage Selection */}
-                        <div style={{ marginBottom: '0.75rem' }}>
-                            <div
-                                style={{
-                                    display: 'flex',
-                                    justifyContent: 'space-between',
-                                    fontSize: '0.85rem',
-                                    marginBottom: '0.3rem',
-                                }}
-                            >
-                                <span>{isVi ? 'Điện áp nguồn DC:' : 'DC Voltage Supply:'}</span>
-                                <strong style={{ color: '#fbbf24' }}>
-                                    {snapshot.voltageSupplyV.toFixed(1)} V
-                                </strong>
-                            </div>
-                            <div className="voltage-btn-group">
-                                {TARGET_VOLTAGE_POINTS.map((v) => (
-                                    <button
-                                        key={v}
-                                        className={`btn-v ${Math.abs(snapshot.voltageSupplyV - v) < 0.1 ? 'active' : ''}`}
-                                        onClick={() => sim.setVoltageSupply(v)}
-                                    >
-                                        {v}V
-                                    </button>
-                                ))}
-                                <button
-                                    className={`btn-v ${snapshot.voltageSupplyV === 0 ? 'active' : ''}`}
-                                    onClick={() => sim.setVoltageSupply(0)}
-                                >
-                                    0V
-                                </button>
-                            </div>
-                            <input
-                                type="range"
-                                min={0}
-                                max={12}
-                                step={0.2}
-                                value={snapshot.voltageSupplyV}
-                                onChange={(e) => sim.setVoltageSupply(parseFloat(e.target.value))}
-                                style={{ width: '100%', accentColor: '#0284c7' }}
-                            />
-                        </div>
-
-                        {/* Switch & Conductor Selection */}
                         <div
-                            style={{
-                                display: 'grid',
-                                gridTemplateColumns: '1fr 1fr',
-                                gap: '0.5rem',
-                                marginBottom: '0.75rem',
-                            }}
+                            className="ohms-segmented"
+                            role="group"
+                            aria-label={tr('Voltage presets', 'Mức điện áp')}
                         >
+                            {[0, ...TARGET_VOLTAGE_POINTS].map((v) => (
+                                <button
+                                    key={v}
+                                    className={
+                                        Math.abs(snapshot.voltageSupplyV - v) < 0.1
+                                            ? 'is-active'
+                                            : ''
+                                    }
+                                    aria-pressed={Math.abs(snapshot.voltageSupplyV - v) < 0.1}
+                                    onClick={() => sim.setVoltageSupply(v)}
+                                >
+                                    {v}V
+                                </button>
+                            ))}
+                        </div>
+                        <input
+                            id="ohms-supply"
+                            className="ohms-range"
+                            type="range"
+                            min={0}
+                            max={12}
+                            step={0.2}
+                            value={snapshot.voltageSupplyV}
+                            onChange={(e) => sim.setVoltageSupply(parseFloat(e.target.value))}
+                        />
+                        <div className="ohms-toggle-grid">
                             <button
-                                className="button"
-                                style={{
-                                    background: snapshot.switchClosed ? '#dc2626' : '#16a34a',
-                                    color: 'white',
-                                    fontSize: '0.85rem',
-                                    padding: '0.6rem 0.4rem',
-                                    justifyContent: 'center',
-                                }}
+                                className={`button ${snapshot.switchClosed ? 'secondary ohms-switch-closed' : 'primary'}`}
+                                aria-pressed={snapshot.switchClosed}
                                 onClick={() => sim.toggleSwitch()}
                             >
-                                <Zap size={16} />
+                                <Zap size={15} />
                                 {snapshot.switchClosed
-                                    ? isVi
-                                        ? 'Ngắt khóa K'
-                                        : 'Open Switch'
-                                    : isVi
-                                      ? 'Đóng khóa K'
-                                      : 'Close Switch'}
+                                    ? tr('Open Switch', 'Ngắt khóa K')
+                                    : tr('Close Switch', 'Đóng khóa K')}
                             </button>
-
                             <button
-                                className="button secondary"
-                                style={{
-                                    borderColor: snapshot.conductor === 'X' ? '#ef4444' : '#3b82f6',
-                                    fontSize: '0.85rem',
-                                    padding: '0.6rem 0.4rem',
-                                    justifyContent: 'center',
-                                }}
+                                className={`button secondary ohms-conductor is-${snapshot.conductor.toLowerCase()}`}
                                 onClick={() =>
                                     sim.setConductor(snapshot.conductor === 'X' ? 'Y' : 'X')
                                 }
                             >
-                                {snapshot.conductor === 'X'
-                                    ? isVi
-                                        ? 'Vật dẫn X (20 Ω)'
-                                        : 'Conductor X (20 Ω)'
-                                    : isVi
-                                      ? 'Vật dẫn Y (100 Ω)'
-                                      : 'Conductor Y (100 Ω)'}
+                                <span className="ohms-swatch" aria-hidden="true" />
+                                {conductorLabel(snapshot.conductor)}
                             </button>
                         </div>
-
-                        {/* Realistic vs Ideal meters toggle */}
-                        <label
-                            style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: '0.5rem',
-                                fontSize: '0.8rem',
-                                color: '#94a3b8',
-                                cursor: 'pointer',
-                            }}
-                        >
+                        <label className="ohms-check">
                             <input
                                 type="checkbox"
                                 checked={snapshot.realisticMeters}
                                 onChange={() => sim.toggleRealisticMeters()}
-                                style={{ accentColor: '#0284c7' }}
                             />
-                            {isVi
-                                ? 'Mô phỏng điện trở nội thực tế (R_A = 0.05 Ω, R_V = 10 MΩ)'
-                                : 'Realistic meter internal resistance'}
+                            {tr(
+                                'Realistic meter internal resistance',
+                                'Mô phỏng điện trở nội thực tế (R_A = 0.05 Ω, R_V = 10 MΩ)',
+                            )}
                         </label>
-                    </div>
+                    </section>
 
-                    {/* Live Multimeter Readout */}
-                    <div className="sidebar-section">
-                        <div className="section-title">
-                            <span>
-                                {isVi ? 'Số liệu đo trực tiếp' : 'Live Instrument Readings'}
-                            </span>
+                    <section className="ohms-card">
+                        <div className="ohms-card-heading">
+                            <h2 className="ohms-card-title">
+                                {tr('Live Instrument Readings', 'Số liệu đo trực tiếp')}
+                            </h2>
                             <span
-                                style={{
-                                    fontSize: '0.8rem',
-                                    color: snapshot.switchClosed ? '#4ade80' : '#f87171',
-                                }}
+                                className={`ohms-pill ${snapshot.switchClosed ? 'is-success' : 'is-muted'}`}
                             >
-                                {snapshot.switchClosed ? '● ACTIVE' : '○ DISCONNECTED'}
+                                {snapshot.switchClosed
+                                    ? tr('Active', 'Đang đo')
+                                    : tr('Disconnected', 'Ngắt mạch')}
                             </span>
                         </div>
-
-                        <div className="ohms-meter-readout">
-                            <div className="meter-box">
-                                <div className="meter-box-label">
-                                    {isVi ? 'Hiệu điện thế (Vôn kế)' : 'Voltage (V)'}
-                                </div>
-                                <div className="meter-box-value val-volts">
+                        <dl className="ohms-readings">
+                            <div>
+                                <dt>{tr('Voltage (V)', 'Hiệu điện thế (Vôn kế)')}</dt>
+                                <dd className="value-volt">
                                     {snapshot.analysis.voltageV.toFixed(2)}
-                                </div>
-                                <div style={{ fontSize: '0.75rem', color: '#64748b' }}>V</div>
+                                    <small>V</small>
+                                </dd>
                             </div>
-                            <div className="meter-box">
-                                <div className="meter-box-label">
-                                    {isVi ? 'Dòng điện (Ampe kế)' : 'Current (mA)'}
-                                </div>
-                                <div className="meter-box-value val-amps">
+                            <div>
+                                <dt>{tr('Current (mA)', 'Dòng điện (Ampe kế)')}</dt>
+                                <dd className="value-amp">
                                     {snapshot.analysis.currentMA.toFixed(1)}
-                                </div>
-                                <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
-                                    mA ({snapshot.analysis.currentA.toFixed(4)} A)
-                                </div>
+                                    <small>mA</small>
+                                </dd>
+                                <span className="ohms-reading-note">
+                                    {snapshot.analysis.currentA.toFixed(4)} A
+                                </span>
                             </div>
-                        </div>
-
-                        <div className="ohms-meter-readout" style={{ marginTop: '0.5rem' }}>
-                            <div className="meter-box">
-                                <div className="meter-box-label">
-                                    {isVi ? 'Điện trở tính toán' : 'Calculated R = U/I'}
-                                </div>
-                                <div className="meter-box-value val-res">
-                                    {snapshot.analysis.currentA > 0
-                                        ? (
-                                              snapshot.analysis.voltageV /
-                                              snapshot.analysis.currentA
-                                          ).toFixed(1)
-                                        : '—'}
-                                </div>
-                                <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Ω</div>
+                            <div>
+                                <dt>{tr('Calculated R = U/I', 'Điện trở tính toán')}</dt>
+                                <dd className="value-ohm">
+                                    {calculatedR}
+                                    <small>Ω</small>
+                                </dd>
                             </div>
-                            <div className="meter-box">
-                                <div className="meter-box-label">
-                                    {isVi ? 'Công suất tiêu thụ' : 'Power P = U·I'}
-                                </div>
-                                <div className="meter-box-value val-power">
+                            <div>
+                                <dt>{tr('Power P = U·I', 'Công suất tiêu thụ')}</dt>
+                                <dd className="value-watt">
                                     {(snapshot.analysis.powerW * 1000).toFixed(0)}
-                                </div>
-                                <div style={{ fontSize: '0.75rem', color: '#64748b' }}>mW</div>
+                                    <small>mW</small>
+                                </dd>
                             </div>
-                        </div>
-
+                        </dl>
                         <button
-                            className="btn-record"
-                            disabled={
-                                !snapshot.switchClosed ||
-                                !snapshot.analysis.isValid ||
-                                snapshot.analysis.currentA <= 0
-                            }
+                            className="button primary full-width"
+                            disabled={!canRecord}
                             onClick={() => sim.recordCurrentPoint()}
                         >
-                            <PlusCircle size={18} />
-                            {isVi ? 'Ghi số liệu vào bảng' : 'Record Measurement'}
+                            <PlusCircle size={16} />
+                            {tr('Record Measurement', 'Ghi số liệu vào bảng')}
                         </button>
-                    </div>
+                    </section>
 
-                    {/* Data Table & I-U Characteristic Plot */}
-                    <div className="sidebar-section" style={{ flex: 1 }}>
-                        <div
-                            style={{
-                                display: 'flex',
-                                justifyContent: 'space-between',
-                                alignItems: 'center',
-                                marginBottom: '0.75rem',
-                            }}
-                        >
-                            <div className="section-title" style={{ margin: 0 }}>
-                                <span>{isVi ? 'Bảng số liệu & Đồ thị' : 'Data Table & Plot'}</span>
-                            </div>
-                            <div style={{ display: 'flex', gap: '0.25rem' }}>
-                                <button
-                                    className={`btn-v ${activeTab === 'X' ? 'active' : ''}`}
-                                    style={{ padding: '0.2rem 0.5rem', fontSize: '0.75rem' }}
-                                    onClick={() => setActiveTab('X')}
-                                >
-                                    Vật dẫn X ({pointsX.length})
-                                </button>
-                                <button
-                                    className={`btn-v ${activeTab === 'Y' ? 'active' : ''}`}
-                                    style={{ padding: '0.2rem 0.5rem', fontSize: '0.75rem' }}
-                                    onClick={() => setActiveTab('Y')}
-                                >
-                                    Vật dẫn Y ({pointsY.length})
-                                </button>
+                    <section className="ohms-card">
+                        <div className="ohms-card-heading">
+                            <h2 className="ohms-card-title">
+                                {tr('Data Table & Plot', 'Bảng số liệu & Đồ thị')}
+                            </h2>
+                            <div
+                                className="ohms-tabs"
+                                role="group"
+                                aria-label={tr('Conductor', 'Vật dẫn')}
+                            >
+                                {(['X', 'Y'] as const).map((id) => (
+                                    <button
+                                        key={id}
+                                        className={activeTab === id ? 'is-active' : ''}
+                                        aria-pressed={activeTab === id}
+                                        onClick={() => setActiveTab(id)}
+                                    >
+                                        {tr('Conductor', 'Vật dẫn')} {id} (
+                                        {id === 'X' ? pointsX.length : pointsY.length})
+                                    </button>
+                                ))}
                             </div>
                         </div>
 
-                        {/* Interactive SVG I-U Chart */}
-                        <div className="graph-canvas-container" style={{ marginBottom: '0.75rem' }}>
-                            <div
-                                style={{
-                                    fontSize: '0.75rem',
-                                    color: '#94a3b8',
-                                    alignSelf: 'flex-start',
-                                    marginBottom: '0.3rem',
-                                }}
-                            >
-                                Đồ thị I (mA) theo U (V) — Định luật Ohm:
-                            </div>
+                        <figure className="ohms-plot">
+                            <figcaption>
+                                {tr(
+                                    'Current I (mA) versus voltage U (V)',
+                                    'Đồ thị I (mA) theo U (V)',
+                                )}
+                            </figcaption>
                             <svg
-                                width={graphWidth}
-                                height={graphHeight}
-                                style={{ background: '#090d16', borderRadius: '4px' }}
+                                viewBox={`0 0 ${PLOT.width} ${PLOT.height}`}
+                                role="img"
+                                aria-label={tr('I–U characteristic', 'Đặc tuyến I–U')}
                             >
-                                {/* Axes */}
-                                <line
-                                    x1={padding}
-                                    y1={graphHeight - padding}
-                                    x2={graphWidth - 10}
-                                    y2={graphHeight - padding}
-                                    stroke="#475569"
-                                    strokeWidth="1.5"
-                                />
-                                <line
-                                    x1={padding}
-                                    y1={graphHeight - padding}
-                                    x2={padding}
-                                    y2={10}
-                                    stroke="#475569"
-                                    strokeWidth="1.5"
-                                />
-                                <text
-                                    x={graphWidth - 20}
-                                    y={graphHeight - padding - 6}
-                                    fill="#94a3b8"
-                                    fontSize="10"
-                                >
-                                    U (V)
-                                </text>
-                                <text x={padding + 5} y={15} fill="#94a3b8" fontSize="10">
-                                    I (mA)
-                                </text>
-
-                                {/* Grid lines */}
-                                {[2, 4, 6, 8, 10].map((v) => {
-                                    const { x } = toSvgCoords(v, 0);
+                                {[2, 4, 6, 8, 10, 12].map((v) => {
+                                    const { x } = toPlot(v, 0);
                                     return (
                                         <g key={v}>
                                             <line
+                                                className="plot-grid"
                                                 x1={x}
-                                                y1={graphHeight - padding}
+                                                y1={PLOT.top}
                                                 x2={x}
-                                                y2={10}
-                                                stroke="#1e293b"
-                                                strokeDasharray="2,2"
+                                                y2={origin.y}
                                             />
                                             <text
+                                                className="plot-label"
                                                 x={x}
-                                                y={graphHeight - padding + 14}
-                                                fill="#64748b"
-                                                fontSize="9"
+                                                y={origin.y + 14}
                                                 textAnchor="middle"
                                             >
                                                 {v}
@@ -701,97 +535,98 @@ export const OhmsLawWorkspace: React.FC = () => {
                                         </g>
                                     );
                                 })}
-
-                                {/* Theoretical reference slopes */}
-                                {/* Line X: R=20 => I(10V) = 500 mA */}
-                                {(() => {
-                                    const p0 = toSvgCoords(0, 0);
-                                    const pX = toSvgCoords(10, 500);
-                                    const pY = toSvgCoords(10, 100);
+                                {[300, 600, 900, 1200].map((i) => {
+                                    const { y } = toPlot(0, i);
                                     return (
-                                        <>
+                                        <g key={i}>
                                             <line
-                                                x1={p0.x}
-                                                y1={p0.y}
-                                                x2={pX.x}
-                                                y2={pX.y}
-                                                stroke="#f87171"
-                                                strokeWidth="1.5"
-                                                strokeDasharray="3,3"
-                                                opacity="0.6"
+                                                className="plot-grid"
+                                                x1={PLOT.left}
+                                                y1={y}
+                                                x2={PLOT.width - PLOT.right}
+                                                y2={y}
                                             />
-                                            <line
-                                                x1={p0.x}
-                                                y1={p0.y}
-                                                x2={pY.x}
-                                                y2={pY.y}
-                                                stroke="#60a5fa"
-                                                strokeWidth="1.5"
-                                                strokeDasharray="3,3"
-                                                opacity="0.6"
-                                            />
-                                        </>
+                                            <text
+                                                className="plot-label"
+                                                x={PLOT.left - 5}
+                                                y={y + 3}
+                                                textAnchor="end"
+                                            >
+                                                {i}
+                                            </text>
+                                        </g>
                                     );
-                                })()}
-
-                                {/* Plotted measurement dots for Conductor X */}
+                                })}
+                                <line
+                                    className="plot-axis"
+                                    x1={PLOT.left}
+                                    y1={origin.y}
+                                    x2={PLOT.width - PLOT.right}
+                                    y2={origin.y}
+                                />
+                                <line
+                                    className="plot-axis"
+                                    x1={PLOT.left}
+                                    y1={PLOT.top}
+                                    x2={PLOT.left}
+                                    y2={origin.y}
+                                />
+                                <line
+                                    className="plot-ref is-x"
+                                    x1={origin.x}
+                                    y1={origin.y}
+                                    x2={refX.x}
+                                    y2={refX.y}
+                                />
+                                <line
+                                    className="plot-ref is-y"
+                                    x1={origin.x}
+                                    y1={origin.y}
+                                    x2={refY.x}
+                                    y2={refY.y}
+                                />
                                 {pointsX.map((pt, idx) => {
-                                    const { x, y } = toSvgCoords(
+                                    const { x, y } = toPlot(
                                         pt.measuredVoltageV,
                                         pt.measuredCurrentMA,
                                     );
                                     return (
                                         <circle
                                             key={`x_${idx}`}
+                                            className="plot-point is-x"
                                             cx={x}
                                             cy={y}
                                             r="4"
-                                            fill="#ef4444"
-                                            stroke="#ffffff"
-                                            strokeWidth="1"
                                         />
                                     );
                                 })}
-
-                                {/* Plotted measurement dots for Conductor Y */}
                                 {pointsY.map((pt, idx) => {
-                                    const { x, y } = toSvgCoords(
+                                    const { x, y } = toPlot(
                                         pt.measuredVoltageV,
                                         pt.measuredCurrentMA,
                                     );
                                     return (
                                         <circle
                                             key={`y_${idx}`}
+                                            className="plot-point is-y"
                                             cx={x}
                                             cy={y}
                                             r="4"
-                                            fill="#3b82f6"
-                                            stroke="#ffffff"
-                                            strokeWidth="1"
                                         />
                                     );
                                 })}
                             </svg>
-                            <div
-                                style={{
-                                    display: 'flex',
-                                    gap: '1rem',
-                                    fontSize: '0.7rem',
-                                    marginTop: '0.3rem',
-                                    color: '#94a3b8',
-                                }}
-                            >
-                                <span style={{ color: '#ef4444' }}>● Conductor X (20 Ω)</span>
-                                <span style={{ color: '#3b82f6' }}>● Conductor Y (100 Ω)</span>
+                            <div className="ohms-legend">
+                                <span className="is-x">{conductorLabel('X')}</span>
+                                <span className="is-y">{conductorLabel('Y')}</span>
                             </div>
-                        </div>
+                        </figure>
 
-                        {/* Measurement Data Table */}
-                        <div className="data-table-container">
+                        <div className="ohms-table-wrap">
                             <table className="ohms-table">
                                 <thead>
                                     <tr>
-                                        <th style={{ textAlign: 'center' }}>#</th>
+                                        <th>#</th>
                                         <th>U (V)</th>
                                         <th>I (mA)</th>
                                         <th>R = U/I (Ω)</th>
@@ -800,37 +635,24 @@ export const OhmsLawWorkspace: React.FC = () => {
                                 <tbody>
                                     {activePoints.length === 0 ? (
                                         <tr>
-                                            <td
-                                                colSpan={4}
-                                                style={{
-                                                    textAlign: 'center',
-                                                    color: '#64748b',
-                                                    padding: '1rem',
-                                                }}
-                                            >
-                                                {isVi
-                                                    ? 'Chưa có số liệu. Bấm "Ghi số liệu" để lưu điểm đo.'
-                                                    : 'No data recorded yet.'}
+                                            <td colSpan={4} className="ohms-table-empty">
+                                                {tr(
+                                                    'No data recorded yet.',
+                                                    'Chưa có số liệu. Bấm "Ghi số liệu" để lưu điểm đo.',
+                                                )}
                                             </td>
                                         </tr>
                                     ) : (
                                         activePoints.map((p, idx) => (
                                             <tr key={idx}>
-                                                <td
-                                                    style={{
-                                                        textAlign: 'center',
-                                                        color: '#94a3b8',
-                                                    }}
-                                                >
-                                                    {idx + 1}
-                                                </td>
-                                                <td style={{ color: '#fbbf24', fontWeight: 600 }}>
+                                                <td>{idx + 1}</td>
+                                                <td className="value-volt">
                                                     {p.measuredVoltageV.toFixed(2)}
                                                 </td>
-                                                <td style={{ color: '#38bdf8' }}>
+                                                <td className="value-amp">
                                                     {p.measuredCurrentMA.toFixed(1)}
                                                 </td>
-                                                <td style={{ color: '#a78bfa', fontWeight: 600 }}>
+                                                <td className="value-ohm">
                                                     {p.calculatedResistanceOhm.toFixed(1)}
                                                 </td>
                                             </tr>
@@ -839,10 +661,10 @@ export const OhmsLawWorkspace: React.FC = () => {
                                 </tbody>
                             </table>
                         </div>
-                    </div>
-                </div>
+                    </section>
+                </aside>
             </div>
-        </div>
+        </main>
     );
 };
 

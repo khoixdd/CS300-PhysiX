@@ -27,7 +27,7 @@ npm run test:e2e     # Playwright browser walkthroughs (not part of the default 
 - `src/content/` — curriculum metadata and EN/VI localization.
 - `src/services/` — client-side PDF report writer and the browser adapter for the custom backend (`aiAssistantService.ts`); without a configured backend URL the lab uses deterministic built-in guidance.
 - `tests/scientific/`, `tests/integration/`, `tests/e2e/` — verification suites.
-- `docs/` — engineering notes (pendulum model, 3D scene layout, textbook reference log).
+- `docs/` — engineering notes (pendulum model, 3D scene layout, UI design system, textbook reference log).
 
 ## Stack
 
