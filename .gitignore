@@ -2,3 +2,22 @@
 node_modules/
 dist/
 dist-ssr/
+
+# Generated test results
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Local document exports and audit handoff packages
+/outputs/
+/PA4_AUDIT_HANDOFF/
+/PA4_INCREMENTAL_HANDOFF/
+/PHYSIX_PA4_*_HANDOFF.zip
+
+# Office lock files and operating-system metadata
+~$*.docx
+~$*.xlsx
+~$*.pptx
+.DS_Store
+Thumbs.db
