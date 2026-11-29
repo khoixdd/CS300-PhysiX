@@ -25,10 +25,13 @@ import PeriodPlot from '@/components/lab/PeriodPlot';
 import { PHASE_COPY, UI } from '@/content/labContent';
 import { useLocale } from '@/content/localize';
 import {
+    CONTROL_REASONS,
     degToRad,
+    getPendulumControls,
     getTrialPhase,
     GUIDED_OSCILLATION_COUNT,
     GUIDED_TRIAL_PLAN,
+    isMeasurementLocked,
     kilogramsToGrams,
     type LabMode,
     matchesGuidedSetting,
@@ -112,7 +115,9 @@ export default function PendulumWorkspace() {
         return () => cancelAnimationFrame(frame);
     }, [sim, sync]);
     const phase = getTrialPhase(snapshot);
-    const locked = phase === 'armed' || phase === 'released' || phase === 'timing';
+    const locked = isMeasurementLocked(phase);
+    /** Tooltip for every control locked during the measuring interval (PA3 UI Design 6.3). */
+    const lockTitle = locked ? UI.measurementLock : undefined;
     const target = GUIDED_TRIAL_PLAN[Math.min(records.length, 5)];
     const pair = PAIR_TOPICS[Math.min(2, Math.floor(records.length / 2))];
     const copy = PHASE_COPY[phase];
@@ -122,9 +127,13 @@ export default function PendulumWorkspace() {
         massText.trim() !== '' &&
         Math.abs(Number(lengthText) - snapshot.parameters.lengthM) < 1e-12 &&
         Math.abs(Number(massText) / 1000 - snapshot.parameters.massKg) < 1e-12;
-    const canRun =
-        phase === 'setup' && draftValid && (mode === 'open' || (match.lengthOk && match.massOk));
-    const canConfirm = phase === 'provisional' && snapshot.stopwatch.readingS > 0;
+    const controls = getPendulumControls(phase, {
+        settingsMatch: mode === 'open' || (match.lengthOk && match.massOk),
+        draftValid,
+        readingS: snapshot.stopwatch.readingS,
+    });
+    const canRun = controls.run.enabled;
+    const canConfirm = controls.confirm.enabled;
     const step = Math.max(
         0,
         ['setup', 'armed', 'released', 'timing', 'provisional'].indexOf(phase),
@@ -154,6 +163,23 @@ export default function PendulumWorkspace() {
             sim.toggleTimer();
             sync();
         };
+        // Pause/Resume is not provided (PA3 UI Design 6.3). Learners who try a
+        // common pause key get the reason instead of a silent no-op.
+        const pauseAttempt = (event: KeyboardEvent) => {
+            if (event.code !== 'KeyP' && event.code !== 'Space') return;
+            if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+            if (
+                event.target instanceof HTMLElement &&
+                event.target.closest(
+                    'button, input, textarea, select, [role="slider"], [contenteditable="true"]',
+                )
+            )
+                return;
+            const status = sim.getSnapshot().status;
+            if (status !== 'armed' && status !== 'swinging') return;
+            event.preventDefault();
+            setMessage(CONTROL_REASONS.noPause);
+        };
         const visibility = () => {
             if (document.hidden && sim.getSnapshot().status === 'swinging') {
                 sim.resetTrial();
@@ -164,9 +190,11 @@ export default function PendulumWorkspace() {
             }
         };
         window.addEventListener('keydown', key);
+        window.addEventListener('keydown', pauseAttempt);
         document.addEventListener('visibilitychange', visibility);
         return () => {
             window.removeEventListener('keydown', key);
+            window.removeEventListener('keydown', pauseAttempt);
             document.removeEventListener('visibilitychange', visibility);
             sim.resetTrial();
             setInteraction(false);
@@ -277,13 +305,14 @@ export default function PendulumWorkspace() {
                     </span>
                 </div>
                 <div className="lab-header-actions">
-                    <LanguageSwitcher disabled={locked} />
+                    <LanguageSwitcher disabled={locked} title={lockTitle} />
                     <label className="scene-quality">
                         <span className="sr-only">Quality</span>
                         <select
                             aria-label="Quality"
                             value={quality}
                             disabled={locked}
+                            title={lockTitle}
                             onChange={(event) =>
                                 setQuality(event.target.value === 'high' ? 'high' : 'standard')
                             }
@@ -295,6 +324,7 @@ export default function PendulumWorkspace() {
                     <button
                         className="subtle-button"
                         disabled={locked}
+                        title={lockTitle}
                         onClick={() => setResetView((value) => value + 1)}
                     >
                         <RotateCcw size={15} />
@@ -303,6 +333,7 @@ export default function PendulumWorkspace() {
                     <button
                         className={`subtle-button ${labels ? 'selected' : ''}`}
                         disabled={locked}
+                        title={lockTitle}
                         aria-pressed={labels}
                         onClick={() => setLabels((value) => !value)}
                     >
@@ -312,6 +343,7 @@ export default function PendulumWorkspace() {
                     <button
                         className="icon-button"
                         disabled={locked}
+                        title={lockTitle}
                         aria-label="Fullscreen"
                         onClick={() => {
                             if (document.fullscreenElement) void document.exitFullscreen();
@@ -429,6 +461,7 @@ export default function PendulumWorkspace() {
                         <button
                             className="guide-toggle"
                             disabled={locked}
+                            title={lockTitle}
                             aria-expanded={guideExpanded}
                             onClick={() => setGuideExpanded((value) => !value)}
                         >
@@ -655,6 +688,7 @@ export default function PendulumWorkspace() {
                             phase === 'provisional'
                         }
                         disabled={locked}
+                        title={lockTitle}
                         onClick={() => setTimerExpanded((value) => !value)}
                     >
                         <Timer size={16} />
@@ -783,6 +817,7 @@ export default function PendulumWorkspace() {
                         <button
                             className="text-link view-data-link"
                             disabled={locked}
+                            title={lockTitle}
                             onClick={() => setDataOpen(true)}
                         >
                             View all recorded data <ArrowRight size={14} />
@@ -812,6 +847,7 @@ export default function PendulumWorkspace() {
                     <button
                         className="subtle-button"
                         disabled={locked}
+                        title={lockTitle}
                         onClick={() => setResetView((value) => value + 1)}
                     >
                         <RotateCcw size={16} />
@@ -832,10 +868,21 @@ export default function PendulumWorkspace() {
                                   : 'Use the stopwatch above'}
                     </span>
                     {phase === 'setup' && (
-                        <button className="button primary" disabled={!canRun} onClick={arm}>
+                        <button
+                            className="button primary"
+                            disabled={!canRun}
+                            title={controls.run.reason ?? undefined}
+                            onClick={arm}
+                        >
                             {UI.run}
                             <ArrowRight size={17} />
                         </button>
+                    )}
+                    {(phase === 'released' || phase === 'timing') && (
+                        <span className="locked-interval-note" role="note">
+                            <LockKeyhole size={14} />
+                            No pause during measurement · Stop, then Retry if you lost count
+                        </span>
                     )}
                     {phase === 'armed' && (
                         <span className="armed-status">
@@ -853,6 +900,7 @@ export default function PendulumWorkspace() {
                                 <button
                                     className="button primary"
                                     disabled={!canConfirm}
+                                    title={controls.confirm.reason ?? undefined}
                                     onClick={record}
                                 >
                                     {mode === 'open'
@@ -873,7 +921,13 @@ export default function PendulumWorkspace() {
                         (mode === 'guided' && !unlocked) ||
                         (mode === 'open' && (!records.length || phase === 'provisional'))
                     }
-                    title={mode === 'guided' && !unlocked ? UI.lockedReason : ''}
+                    title={
+                        locked
+                            ? UI.measurementLock
+                            : mode === 'guided' && !unlocked
+                              ? UI.lockedReason
+                              : undefined
+                    }
                     onClick={() =>
                         navigate(mode === 'open' ? '/results/open' : '/lab/pendulum/open')
                     }
@@ -894,7 +948,7 @@ export default function PendulumWorkspace() {
             </section>
             <footer className="workspace-footer">
                 <span>PhysiX · Explore physics through observation</span>
-                <button disabled={locked} onClick={() => setDialog('restart')}>
+                <button disabled={locked} title={lockTitle} onClick={() => setDialog('restart')}>
                     <RotateCcw size={13} />
                     Restart experiment
                 </button>
