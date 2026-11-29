@@ -530,4 +530,23 @@ export const VI: Readonly<Record<string, string>> = {
     Standard: 'Tiêu chuẩn',
     High: 'Cao',
     'English PDF report': 'Báo cáo PDF hiện dùng tiếng Anh',
+    'Set the required length and mass for this trial before Run.':
+        'Đặt đúng chiều dài và khối lượng của lượt đo này rồi mới bấm Chuẩn bị.',
+    'Enter a valid length and mass before Run.':
+        'Nhập chiều dài và khối lượng hợp lệ rồi mới bấm Chuẩn bị.',
+    'Release the bob first. The stopwatch starts only after release.':
+        'Hãy thả quả nặng trước. Đồng hồ chỉ bấm được sau khi thả.',
+    'The stopwatch is not running yet.': 'Đồng hồ chưa chạy.',
+    'The stopwatch is already running. Stop it at the 10th full oscillation.':
+        'Đồng hồ đang chạy. Hãy dừng ở dao động toàn phần thứ 10.',
+    'There is no reading to discard yet.': 'Chưa có kết quả nào để đo lại.',
+    'Stop the stopwatch with a reading greater than zero first.':
+        'Hãy dừng đồng hồ với số chỉ lớn hơn 0 trước.',
+    'The bob and stopwatch are frozen. Retry trial or confirm this reading.':
+        'Con lắc và đồng hồ đã dừng. Chọn Đo lại hoặc xác nhận kết quả này.',
+    'Retry trial to recover from this error.': 'Chọn Đo lại để khắc phục lỗi.',
+    'Pause and Resume are not available: pausing would interrupt the measured interval. Stop the timer, then select Retry trial if you lost count.':
+        'Không thể tạm dừng khi đang đo vì sẽ làm gián đoạn khoảng thời gian đo. Hãy dừng đồng hồ, rồi chọn Đo lại nếu bạn đếm sai.',
+    'No pause during measurement · Stop, then Retry if you lost count':
+        'Không tạm dừng khi đang đo · Đếm sai thì dừng đồng hồ rồi chọn Đo lại',
 };

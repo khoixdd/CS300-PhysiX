@@ -637,6 +637,16 @@
     color: #7d96bc;
     padding: 8px;
 }
+.locked-interval-note {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #9a6b1f;
+    background: #fff7e8;
+    border-radius: 8px;
+    padding: 6px 10px;
+}
 .open-lab-trigger {
     position: absolute;
     right: 24px;
