@@ -4,6 +4,7 @@
  */
 
 export * from './pendulumAnalysis';
+export * from './pendulumControls';
 export * from './PendulumExperiment';
 export * from './pendulumGuidedSteps';
 export * from './pendulumModel';
