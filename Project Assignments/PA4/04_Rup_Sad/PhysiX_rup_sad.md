@@ -1,3 +1,5 @@
+> Repository reference note: this is the historical working SAD v2.5.2. The current supplied PA4 architecture document is [PhysiX_SAD_v2.6.docx](../PA4-Group04/PhysiX_SAD_v2.6.docx), listed in the [PA4 document register](../README.md). Its Word revisions are not automatically reflected in this Markdown copy.
+
 # **PhysiX**
 
 # **Software Architecture Document**

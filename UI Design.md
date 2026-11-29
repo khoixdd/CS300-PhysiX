@@ -1,5 +1,7 @@
 # UI Design
 
+> Historical PA3 design alternatives. The current PA4 final selection and usability evaluation are in [PhysiX_UI_Design.docx](<Project Assignments/PA4/PA4-Group04/PhysiX_UI_Design.docx>), indexed in the [PA4 document register](<Project Assignments/PA4/README.md>).
+
 **PhysiX - Group 04 - PA3, phần e: Design User Interface**
 
 **Phạm vi:** ba màn chính, mỗi màn hai phương án: Thư viện → Guided Con lắc → Kết quả. Ngôn ngữ hiển thị tiếng Việt theo yêu cầu chủ phần việc. Bản này ghi nhận các đề xuất thiết kế; không tuyên bố đã được giáo viên hoặc nhóm phê duyệt.

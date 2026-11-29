@@ -1,0 +1,14 @@
+# PhysiX documentation
+
+Start with the [current PA4 document register](<../Project Assignments/PA4/README.md>) for the supplied requirements, architecture, final UI, test plan and cases, tracking, and weekly reports. The register links to one copy of each supplied document and identifies the earlier working files.
+
+## Course references and implementation records
+
+- [Assignment documents and earlier coursework](<../Project Assignments/>) retain the PA0–PA4 briefs and previous milestones. Use the PA4 register for the current supplied document set.
+- [Requirements notes](requirements/) contain the Grade 11 curriculum inventory and supporting research.
+- [Analysis and design notes](analysis-and-design/) contain the earlier Build 1 UI documentation and screenshots.
+- [Management records](management/) contain the Build 1 source audit and Build 2 integration report. Read each report with its recorded date and code baseline.
+- [Application engineering documentation](../physix-platform/docs/) contains physics model notes and the textbook verification log.
+- [Custom backend documentation](../physix-server/README.md) explains backend setup and boundaries.
+
+Local audit handoffs, screenshots from temporary evaluations, and generated document exports are kept outside the versioned document set. They do not replace the PA4 artifacts or their recorded test evidence.
