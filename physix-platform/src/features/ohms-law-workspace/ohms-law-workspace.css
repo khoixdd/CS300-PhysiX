@@ -543,6 +543,289 @@
     color: var(--muted);
 }
 
+/* ------------------------------------------------- Guided step tracker */
+.ohms-step-list {
+    display: grid;
+    gap: 4px;
+    margin: 0 0 4px;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-xs);
+}
+.ohms-step-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--subtle);
+    line-height: 1.35;
+}
+.ohms-step-list li.is-done {
+    color: var(--muted);
+}
+.ohms-step-list li.is-current {
+    color: var(--ink);
+    font-weight: 600;
+}
+.ohms-step-dot {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--pale);
+    color: var(--subtle);
+    font-size: 10px;
+    font-weight: 700;
+}
+.is-done > .ohms-step-dot {
+    background: var(--success-soft);
+    color: var(--success);
+}
+.is-current > .ohms-step-dot {
+    background: var(--blue);
+    color: #fff;
+}
+.ohms-step .ohms-step-hint {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: var(--text-xs);
+}
+.ohms-step-hint > svg {
+    flex: none;
+    margin-top: 2px;
+}
+.ohms-step .ohms-step-status {
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--warning-soft);
+    color: var(--warning);
+    font-size: var(--text-xs);
+    font-weight: 600;
+}
+.ohms-step .ohms-step-status.is-ok {
+    background: var(--success-soft);
+    color: var(--success);
+}
+
+/* ------------------------------------------------- notices and checks */
+.ohms-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid #f2d0d2;
+    border-radius: var(--radius);
+    background: #fff5f5f2;
+    color: var(--danger);
+    font-size: var(--text-sm);
+    box-shadow: var(--shadow);
+}
+.ohms-notice > svg {
+    flex: none;
+    margin-top: 2px;
+}
+.ohms-notice p {
+    flex: 1;
+    margin: 0;
+    line-height: 1.45;
+}
+.ohms-notice .icon-button {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    color: inherit;
+}
+.ohms-checklist {
+    display: grid;
+    gap: 3px;
+    margin: 8px 0 0;
+    padding: 8px 10px;
+    list-style: none;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    font-size: var(--text-xs);
+}
+.ohms-wiring ul.ohms-checklist {
+    padding-left: 10px;
+}
+.ohms-checklist li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.ohms-checklist .is-ok {
+    color: var(--success);
+}
+.ohms-checklist .is-bad {
+    color: var(--danger);
+}
+.ohms-check-issue {
+    margin: 6px 0 0;
+    color: var(--danger);
+    font-size: var(--text-xs);
+}
+.ohms-next-target {
+    margin: -2px 0 8px;
+    color: var(--ink-2);
+    font-size: var(--text-xs);
+}
+.ohms-next-target strong {
+    color: var(--blue);
+}
+.ohms-segmented .is-target:not(.is-active) {
+    box-shadow: inset 0 0 0 1.5px var(--blue);
+    color: var(--blue);
+}
+.ohms-record-reason {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: var(--text-xs);
+    line-height: 1.45;
+}
+.ohms-retry {
+    margin-top: 8px;
+}
+.ohms-table-title {
+    margin: 0 0 6px;
+    color: var(--ink-2);
+    font-size: var(--text-xs);
+    font-weight: 600;
+}
+.ohms-table tr.is-pending td {
+    color: var(--subtle);
+}
+.ohms-table tr.is-next td {
+    background: var(--blue-soft);
+}
+.ohms-plot .plot-axis-title {
+    fill: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 600;
+}
+.ohms-plot .plot-fit {
+    stroke-width: 1.6;
+    opacity: 0.8;
+}
+.ohms-plot .plot-fit.is-x {
+    stroke: var(--conductor-x);
+}
+.ohms-plot .plot-fit.is-y {
+    stroke: var(--conductor-y);
+}
+.ohms-plot.is-large .plot-label {
+    font-size: 11px;
+}
+.ohms-plot.is-large .plot-axis-title {
+    font-size: 12px;
+}
+
+/* --------------------------------------------------------- results page */
+.ohms-results {
+    --conductor-x: #c2414f;
+    --conductor-y: #3f6fe6;
+    padding-bottom: 48px;
+}
+.ohms-results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 16px 0 8px;
+}
+.ohms-results-chart {
+    grid-column: 1 / -1;
+    padding: 16px;
+}
+.ohms-results-chart .ohms-plot {
+    margin: 0;
+    max-width: 760px;
+}
+.ohms-results-series {
+    padding: 16px;
+    overflow: visible;
+}
+.ohms-results-series .ohms-table-wrap {
+    max-height: none;
+}
+.ohms-series-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    font-size: var(--text-md);
+    font-weight: 600;
+}
+.ohms-series-title::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--conductor-x);
+}
+.ohms-series-title.is-y::before {
+    background: var(--conductor-y);
+}
+.ohms-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+    margin: 12px 0 0;
+}
+.ohms-summary dt {
+    color: var(--muted);
+    font-size: var(--text-2xs);
+}
+.ohms-summary dd {
+    margin: 2px 0 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+.ohms-summary .check-result {
+    font-family: var(--font-sans);
+}
+.ohms-results-empty {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    padding: 20px;
+    margin-top: 16px;
+}
+.ohms-conclusion-group {
+    padding: 16px 18px 4px;
+    margin-bottom: 12px;
+    overflow: visible;
+}
+.ohms-conclusion-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.ohms-conclusion-head > div {
+    display: grid;
+    gap: 2px;
+}
+.ohms-submission strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.ohms-submission.is-passed strong {
+    color: var(--success);
+}
+
+@media (max-width: 760px) {
+    .ohms-results-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* ------------------------------------------------------------ responsive */
 @media (max-width: 1100px) {
     .ohms-workspace {

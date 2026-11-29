@@ -155,6 +155,53 @@ class CircuitGraph {
     }
 }
 
+/** Topology facts derived only from the wire graph (switch state not included). */
+export interface CircuitTopology {
+    /** Supply terminals joined by wires alone. */
+    readonly supplyShorted: boolean;
+    /** Source → switch → ammeter → conductor → source loop (either meter side). */
+    readonly loopComplete: boolean;
+    readonly ammeterInSeries: boolean;
+    readonly voltmeterInParallel: boolean;
+    /** Voltmeter red (+) terminal on the conductor's negative side. */
+    readonly voltmeterReversed: boolean;
+    /** A jumper bypasses the conductor, the ammeter or the switch. */
+    readonly bypassed: boolean;
+}
+
+export function inspectCircuitTopology(wires: readonly CircuitWire[]): CircuitTopology {
+    const graph = new CircuitGraph(wires);
+    const ammeterInSeries =
+        (graph.isConnected('amm_neg', 'res_in') && graph.isConnected('amm_pos', 'sw_out')) ||
+        (graph.isConnected('amm_pos', 'res_in') && graph.isConnected('amm_neg', 'sw_out')) ||
+        (graph.isConnected('amm_neg', 'res_out') && graph.isConnected('amm_pos', 'ps_neg')) ||
+        (graph.isConnected('amm_pos', 'res_out') && graph.isConnected('amm_neg', 'ps_neg'));
+    const voltmeterInParallel =
+        (graph.isConnected('volt_pos', 'res_in') && graph.isConnected('volt_neg', 'res_out')) ||
+        (graph.isConnected('volt_neg', 'res_in') && graph.isConnected('volt_pos', 'res_out'));
+    const loopComplete =
+        (graph.isConnected('ps_pos', 'sw_in') &&
+            graph.isConnected('sw_out', 'amm_pos') &&
+            graph.isConnected('amm_neg', 'res_in') &&
+            graph.isConnected('res_out', 'ps_neg')) ||
+        (graph.isConnected('ps_pos', 'sw_in') &&
+            graph.isConnected('sw_out', 'res_in') &&
+            graph.isConnected('res_out', 'amm_pos') &&
+            graph.isConnected('amm_neg', 'ps_neg'));
+    return {
+        supplyShorted: graph.isConnected('ps_pos', 'ps_neg'),
+        loopComplete,
+        ammeterInSeries,
+        voltmeterInParallel,
+        voltmeterReversed:
+            graph.isConnected('volt_pos', 'res_out') && graph.isConnected('volt_neg', 'res_in'),
+        bypassed:
+            graph.isConnected('res_in', 'res_out') ||
+            graph.isConnected('amm_pos', 'amm_neg') ||
+            graph.isConnected('sw_in', 'sw_out'),
+    };
+}
+
 /**
  * Authoritative circuit topology analyzer and physics solver.
  */

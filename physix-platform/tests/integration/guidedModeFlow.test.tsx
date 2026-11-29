@@ -2,9 +2,9 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { CATALOG } from '../../src/content/labContent';
 import {
-    isStepCompleted,
     OhmsLawSimulation,
     type OhmsLawSnapshot,
+    TARGET_VOLTAGE_POINTS,
 } from '../../src/experiments/ohms-law';
 import { EXPERIMENT_REGISTRY } from '../../src/experiments/registry';
 import {
@@ -122,112 +122,83 @@ describe('Guided Mode Cross-Experiment Integration Suite', () => {
     });
 
     describe('3. Ohms Law End-to-End Guided Workflow Integration', () => {
-        it('validates step-by-step wiring, switch toggling, dual-conductor sweeps, and fault recovery', () => {
+        it('walks the six gated Guided steps, records both five-point series and recovers from faults', () => {
             const sim = new OhmsLawSimulation();
-            // Start fresh with no wires for the step-by-step guided assembly
-            sim.clearWires();
-
-            let latestSnapshot: OhmsLawSnapshot = sim.getSnapshot();
+            let latest: OhmsLawSnapshot = sim.getSnapshot();
             const unsubscribe = sim.subscribe((s) => {
-                latestSnapshot = s;
+                latest = s;
             });
 
-            // Initial state: 0V, switch open, conductor X, 0 wires
-            expect(latestSnapshot.voltageSupplyV).toBe(0);
-            expect(latestSnapshot.switchClosed).toBe(false);
-            expect(latestSnapshot.conductor).toBe('X');
-            expect(latestSnapshot.wires).toHaveLength(0);
+            // Guided starts unwired: 0 V, switch open, conductor X, step 1.
+            expect(latest.voltageSupplyV).toBe(0);
+            expect(latest.switchClosed).toBe(false);
+            expect(latest.conductor).toBe('X');
+            expect(latest.wires).toHaveLength(0);
+            expect(latest.guidedStep).toBe(1);
+            expect(latest.stepCompleted).toBe(false);
 
-            const checkStep = (step: number) =>
-                isStepCompleted(
-                    step,
-                    latestSnapshot.analysis,
-                    latestSnapshot.recordedPoints,
-                    latestSnapshot.conductor,
-                    latestSnapshot.switchClosed,
-                );
-
-            // Step 1: Open switch check
-            expect(checkStep(1)).toBe(true);
-
-            // Step 2: Wiring
-            expect(checkStep(2)).toBe(false);
+            // Step 1: wiring. The switch cannot close on an unwired bench.
+            expect(sim.setSwitch(true).ok).toBe(false);
             sim.autoWire();
-            expect(latestSnapshot.wires).toHaveLength(6);
-            expect(checkStep(2)).toBe(true);
+            expect(latest.readiness.ready).toBe(true);
+            expect(latest.stepCompleted).toBe(true);
+            expect(sim.advanceStep().ok).toBe(true);
 
-            // Check circuit validation with switch open
-            expect(latestSnapshot.analysis.faultCode).toBe('SWITCH_OPEN');
+            // Step 2: close K.
+            expect(latest.guidedStep).toBe(2);
+            expect(sim.setSwitch(true).ok).toBe(true);
+            expect(sim.advanceStep().ok).toBe(true);
 
-            // Step 3: Sweep 5 voltage points for Conductor X (Rx = 20 Ohm, realistic loop ~20.11 Ohm)
-            expect(checkStep(3)).toBe(false);
-            const targetVoltages = [2, 4, 6, 8, 10];
-            sim.setSwitch(true);
-
-            for (const v of targetVoltages) {
+            // Step 3: X at 2, 4, 6, 8, 10 V (realistic loop ~20.11 Ω).
+            expect(latest.guidedStep).toBe(3);
+            for (const v of TARGET_VOLTAGE_POINTS) {
+                expect(latest.nextTargetVoltageV).toBe(v);
                 sim.setVoltageSupply(v);
-                expect(latestSnapshot.analysis.isValid).toBe(true);
-                expect(latestSnapshot.analysis.faultCode).toBe('NONE');
-
-                // Realistic current includes ammeter (0.05 Ohm) and 6 wires (0.06 Ohm): ~20.11 Ohm
-                const expectedCurrentMA = (v / 20.11) * 1000;
-                expect(latestSnapshot.analysis.currentMA).toBeCloseTo(expectedCurrentMA, 0);
-
-                const point = sim.recordCurrentPoint();
-                expect(point).toBeDefined();
+                expect(latest.analysis.faultCode).toBe('NONE');
+                expect(latest.analysis.currentMA).toBeCloseTo((v / 20.11) * 1000, 0);
+                expect(sim.recordCurrentPoint()).not.toBeNull();
             }
+            expect(latest.recordedPoints).toHaveLength(5);
+            expect(sim.advanceStep().ok).toBe(true);
 
-            expect(latestSnapshot.recordedPoints).toHaveLength(5);
-            expect(checkStep(3)).toBe(true);
+            // Step 4: open K, 0 V, then Y.
+            expect(sim.setConductor('Y').ok).toBe(false); // K still closed
+            sim.setSwitch(false);
+            expect(sim.setConductor('Y').ok).toBe(false); // source not at 0 V
+            sim.setVoltageSupply(0);
+            expect(sim.setConductor('Y').ok).toBe(true);
+            expect(sim.advanceStep().ok).toBe(true);
 
-            // Step 4: Open switch & Swap to Conductor Y (Ry = 100 Ohm)
-            sim.setSwitch(false); // Safety practice: open switch before swapping resistor
-            sim.setConductor('Y');
-            expect(latestSnapshot.conductor).toBe('Y');
-            expect(checkStep(4)).toBe(true);
-
-            // Step 5: Voltage Sweep & Measurements (Conductor Y, realistic loop ~100.11 Ohm)
-            expect(checkStep(5)).toBe(false);
+            // Step 5: Y at 2, 4, 6, 8, 10 V (realistic loop ~100.11 Ω).
             sim.setSwitch(true);
-
-            for (const v of targetVoltages) {
+            for (const v of TARGET_VOLTAGE_POINTS) {
                 sim.setVoltageSupply(v);
-                expect(latestSnapshot.analysis.isValid).toBe(true);
-
-                // Realistic current: v / 100.11 A * 1000 mA
-                const expectedCurrentMA = (v / 100.11) * 1000;
-                expect(latestSnapshot.analysis.currentMA).toBeCloseTo(expectedCurrentMA, 0);
-
-                const point = sim.recordCurrentPoint();
-                expect(point).toBeDefined();
+                expect(latest.analysis.currentMA).toBeCloseTo((v / 100.11) * 1000, 0);
+                expect(sim.recordCurrentPoint()).not.toBeNull();
             }
+            expect(latest.recordedPoints).toHaveLength(10);
+            expect(sim.advanceStep().ok).toBe(true);
 
-            // Total 10 recorded trials across both conductors
-            expect(latestSnapshot.recordedPoints).toHaveLength(10);
-            expect(checkStep(5)).toBe(true);
+            // Step 6: open K to finish.
+            expect(latest.guidedStep).toBe(6);
+            expect(latest.stepCompleted).toBe(false);
+            sim.setSwitch(false);
+            expect(latest.stepCompleted).toBe(true);
 
-            // Step 6: Full verification of both series complete
-            expect(checkStep(6)).toBe(true);
-
-            // Test Fault Recovery: Inject Short Circuit
+            // Fault recovery: a short circuit blocks closing; removing it restores the circuit.
             sim.addWire('ps_pos', 'ps_neg', 'red');
-            expect(latestSnapshot.analysis.faultCode).toBe('SHORT_CIRCUIT');
-            expect(latestSnapshot.analysis.isShortCircuit).toBe(true);
-            expect(latestSnapshot.analysis.isBreakerTripped).toBe(true); // Breaker tripped
-
-            // Remove short-circuit wire and verify recovery
-            const faultWire = latestSnapshot.wires.find(
+            expect(latest.analysis.faultCode).toBe('SHORT_CIRCUIT');
+            expect(latest.readiness.issue).toBe('SHORT_CIRCUIT');
+            const faultWire = latest.wires.find(
                 (w) =>
                     (w.from === 'ps_pos' && w.to === 'ps_neg') ||
                     (w.from === 'ps_neg' && w.to === 'ps_pos'),
             );
             expect(faultWire).toBeDefined();
             sim.removeWire(faultWire!.id);
+            expect(latest.readiness.ready).toBe(true);
+            expect(latest.analysis.faultCode).toBe('SWITCH_OPEN');
 
-            expect(latestSnapshot.analysis.faultCode).toBe('NONE');
-            expect(latestSnapshot.analysis.currentMA).toBeGreaterThan(0);
-
-            // Cleanup
             unsubscribe();
         });
     });

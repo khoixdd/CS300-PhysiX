@@ -129,9 +129,12 @@ describe('Experiment-Specific Open Lab Mode Integration Suite (SCRUM-92)', () =>
 
         it('separates Ohm Law Open Lab points and preserves Guided progress', () => {
             const sim = new OhmsLawSimulation('X', 'guided');
+            sim.autoWire();
+            sim.advanceStep();
             sim.setSwitch(true);
+            sim.advanceStep();
 
-            // Record 2 points in Guided mode
+            // Record 2 points in Guided mode (planned settings 2 V and 4 V)
             sim.setVoltageSupply(2.0);
             sim.recordCurrentPoint();
             sim.setVoltageSupply(4.0);
@@ -141,9 +144,11 @@ describe('Experiment-Specific Open Lab Mode Integration Suite (SCRUM-92)', () =>
             expect(snap.guidedPoints).toHaveLength(2);
             expect(snap.openPoints).toHaveLength(0);
 
-            // Switch to Open Lab mode
+            // Switch to Open Lab mode: the switch opens, any conductor/setting is allowed
             sim.setMode('open');
-            sim.setConductor('Y');
+            expect(sim.getSnapshot().switchClosed).toBe(false);
+            expect(sim.setConductor('Y').ok).toBe(true);
+            sim.setSwitch(true);
             sim.setVoltageSupply(6.0);
             sim.recordCurrentPoint();
 
@@ -153,6 +158,7 @@ describe('Experiment-Specific Open Lab Mode Integration Suite (SCRUM-92)', () =>
             expect(snap.openPoints).toHaveLength(1);
             expect(snap.recordedPoints).toHaveLength(1); // Returns active mode points
             expect(snap.recordedPoints[0].conductor).toBe('Y');
+            expect(snap.recordedPoints[0].mode).toBe('open');
 
             // Resetting in Open Lab clears only open points
             sim.clearRecordedPoints();
@@ -191,14 +197,20 @@ describe('Experiment-Specific Open Lab Mode Integration Suite (SCRUM-92)', () =>
             expect(snap.analysis.isValid).toBe(true);
             expect(snap.analysis.faultCode).toBe('NONE');
 
+            // Rewiring a live circuit is refused (open K first, UC03.2.3)
+            expect(sim.addWire('ps_pos', 'ps_neg', 'red')).toBe(false);
+            expect(sim.getSnapshot().notice?.code).toBe('SWITCH_MUST_BE_OPEN');
+
             // User makes an invalid connection in Open Lab: direct short circuit
-            sim.addWire('ps_pos', 'ps_neg', 'red');
+            sim.setSwitch(false);
+            expect(sim.addWire('ps_pos', 'ps_neg', 'red')).toBe(true);
             snap = sim.getSnapshot();
             expect(snap.analysis.isShortCircuit).toBe(true);
             expect(snap.analysis.isBreakerTripped).toBe(true);
             expect(snap.analysis.faultCode).toBe('SHORT_CIRCUIT');
 
-            // Cannot record measurement during unsafe short circuit
+            // The switch cannot close on a short circuit, and nothing is recorded
+            expect(sim.setSwitch(true).ok).toBe(false);
             const pt = sim.recordCurrentPoint();
             expect(pt).toBeNull();
         });
