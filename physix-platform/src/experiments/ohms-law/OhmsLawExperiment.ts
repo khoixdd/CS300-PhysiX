@@ -49,7 +49,8 @@ export type OhmsNoticeCode =
     | 'RECORD_INVALID_READING'
     | 'WRONG_VOLTAGE'
     | 'SERIES_COMPLETE'
-    | 'NOTHING_TO_RETRY'
+    | 'PENDING_READING'
+    | 'NOTHING_PENDING'
     | 'STEP_INCOMPLETE'
     | 'ALREADY_ASSESSED';
 
@@ -77,6 +78,11 @@ export interface OhmsLawSnapshot {
     readonly recordedPoints: readonly OhmsLawTrialPoint[];
     readonly guidedPoints: readonly OhmsLawTrialPoint[];
     readonly openPoints: readonly OhmsLawTrialPoint[];
+    /**
+     * Provisional reading taken by Record and not yet confirmed. It is not part
+     * of any series, table or graph until Confirm; Measure again discards it.
+     */
+    readonly pendingPoint: OhmsLawTrialPoint | null;
     /** Current Guided step (1–6). Ignored in Open Lab. */
     readonly guidedStep: number;
     readonly stepCompleted: boolean;
@@ -92,6 +98,20 @@ export interface OhmsLawSnapshot {
 
 const OK: OhmsActionResult = { ok: true };
 
+/**
+ * Confirmed bench state kept in the browser session (see sessionStorageAdapter).
+ * A provisional reading and a closed switch are never restored.
+ */
+export interface OhmsLawPersistedBench {
+    readonly conductor: ConductorId;
+    readonly wires: readonly CircuitWire[];
+    readonly realisticMeters: boolean;
+    readonly guidedPoints: readonly OhmsLawTrialPoint[];
+    readonly openPoints: readonly OhmsLawTrialPoint[];
+    readonly guidedStep: number;
+    readonly guidedLocked: boolean;
+}
+
 export class OhmsLawSimulation {
     private mode: OhmsLawMode = 'guided';
     private voltageSupplyV = 0.0;
@@ -103,6 +123,7 @@ export class OhmsLawSimulation {
     private openPoints: OhmsLawTrialPoint[] = [];
     private guidedStep = 1;
     private guidedLocked = false;
+    private pendingPoint: OhmsLawTrialPoint | null = null;
     private notice: OhmsNotice | null = null;
     private listeners = new Set<(snapshot: OhmsLawSnapshot) => void>();
 
@@ -147,6 +168,11 @@ export class OhmsLawSimulation {
         return evaluateCircuitReadiness(inspectCircuitTopology(this.wires));
     }
 
+    /** Refusal while a provisional reading waits for Confirm or Measure again. */
+    private blockedByPending(): OhmsActionResult | null {
+        return this.pendingPoint ? this.refuse({ code: 'PENDING_READING' }) : null;
+    }
+
     private stepConductor(): ConductorId {
         return OHMS_LAW_STEPS[this.guidedStep - 1].targetConductor;
     }
@@ -155,6 +181,7 @@ export class OhmsLawSimulation {
         if (this.mode === mode) return;
         this.mode = mode;
         this.notice = null;
+        this.pendingPoint = null;
         // Open Lab loads a ready circuit; never carry a live circuit across modes.
         this.switchClosed = false;
         if (mode === 'open' && this.wires.length === 0) this.wires = getStandardValidWires();
@@ -192,6 +219,7 @@ export class OhmsLawSimulation {
             recordedPoints: [...activePoints],
             guidedPoints: [...this.guidedPoints],
             openPoints: [...this.openPoints],
+            pendingPoint: this.pendingPoint,
             guidedStep: this.guidedStep,
             stepCompleted: isStepCompleted(this.guidedStep, stepState),
             stepRequirement: pendingRequirement(this.guidedStep, stepState),
@@ -210,6 +238,7 @@ export class OhmsLawSimulation {
         analysis: CircuitAnalysisResult,
         readiness: CircuitReadiness,
     ): OhmsNotice | null {
+        if (this.pendingPoint) return { code: 'PENDING_READING' };
         if (this.isGuided) {
             if (this.guidedLocked) return { code: 'ALREADY_ASSESSED' };
             if (this.guidedStep !== 3 && this.guidedStep !== 5)
@@ -234,6 +263,8 @@ export class OhmsLawSimulation {
     }
 
     public setVoltageSupply(v: number): OhmsActionResult {
+        const pending = this.blockedByPending();
+        if (pending) return pending;
         if (!Number.isFinite(v)) return this.refuse({ code: 'RECORD_INVALID_READING' });
         const clamped = Math.max(0, Math.min(12, v));
         this.voltageSupplyV = Number(clamped.toFixed(2));
@@ -243,6 +274,8 @@ export class OhmsLawSimulation {
     /** UC03.2.2 alternative flow 2: change the conductor only with K open and the source safe. */
     public setConductor(conductor: ConductorId): OhmsActionResult {
         if (this.conductor === conductor) return OK;
+        const pending = this.blockedByPending();
+        if (pending) return pending;
         if (this.switchClosed) return this.refuse({ code: 'SWITCH_MUST_BE_OPEN' });
         if (this.isGuided) {
             if (!matchesVoltage(this.voltageSupplyV, 0))
@@ -262,6 +295,8 @@ export class OhmsLawSimulation {
     /** Closing is allowed only for a validated circuit (and, in Guided, a measuring step). */
     public setSwitch(closed: boolean): OhmsActionResult {
         if (this.switchClosed === closed) return OK;
+        const pending = this.blockedByPending();
+        if (pending) return pending;
         if (closed) {
             const readiness = this.readiness();
             if (!readiness.ready)
@@ -285,11 +320,17 @@ export class OhmsLawSimulation {
     }
 
     public toggleRealisticMeters(): void {
+        if (this.pendingPoint) {
+            this.refuse({ code: 'PENDING_READING' });
+            return;
+        }
         this.realisticMeters = !this.realisticMeters;
         this.notify();
     }
 
     private canRewire(): OhmsActionResult | null {
+        const pending = this.blockedByPending();
+        if (pending) return pending;
         return this.switchClosed ? this.refuse({ code: 'SWITCH_MUST_BE_OPEN' }) : null;
     }
 
@@ -331,6 +372,8 @@ export class OhmsLawSimulation {
     /** Move to the next Guided step only when the current one is complete. */
     public advanceStep(): OhmsActionResult {
         if (!this.isGuided || this.guidedStep >= GUIDED_STEP_COUNT) return OK;
+        const pending = this.blockedByPending();
+        if (pending) return pending;
         const snap = this.getSnapshot();
         if (!snap.stepCompleted)
             return this.refuse({ code: 'STEP_INCOMPLETE', requirement: snap.stepRequirement });
@@ -338,7 +381,11 @@ export class OhmsLawSimulation {
         return this.accept();
     }
 
-    /** Record the live meter readings as a snapshot row. Returns null when refused. */
+    /**
+     * Record: freeze the live meter readings as a provisional row (UC03.2.2
+     * step 6). The row joins the series only after `confirmPendingPoint`.
+     * Returns null when refused.
+     */
     public recordCurrentPoint(): OhmsLawTrialPoint | null {
         const snap = this.getSnapshot();
         if (snap.recordBlock) {
@@ -359,29 +406,29 @@ export class OhmsLawSimulation {
             realisticMeters: this.realisticMeters,
             timestamp: Date.now(),
         });
-        activeList.push(point);
+        this.pendingPoint = point;
         this.accept();
         return point;
     }
 
+    /** Confirm: the provisional row becomes an immutable recorded snapshot. */
+    public confirmPendingPoint(): OhmsActionResult {
+        const point = this.pendingPoint;
+        if (!point) return this.refuse({ code: 'NOTHING_PENDING' });
+        if (this.isGuided && this.guidedLocked) return this.refuse({ code: 'ALREADY_ASSESSED' });
+        if (this.isGuided) this.guidedPoints.push(point);
+        else this.openPoints.push(point);
+        this.pendingPoint = null;
+        return this.accept();
+    }
+
     /**
-     * Retry: discard the last recorded row of the series being measured, so
-     * that setting can be measured again. Earlier rows are never touched.
+     * Measure again (Reset Trial): discard only the provisional row. Confirmed
+     * rows are never touched; removing them requires Restart with confirmation.
      */
-    public retryLastPoint(): OhmsActionResult {
-        const activeList = this.isGuided ? this.guidedPoints : this.openPoints;
-        if (this.isGuided) {
-            if (this.guidedLocked) return this.refuse({ code: 'ALREADY_ASSESSED' });
-            if (this.guidedStep !== 3 && this.guidedStep !== 5)
-                return this.refuse({ code: 'NOTHING_TO_RETRY' });
-            const series = seriesPoints(this.guidedPoints, this.stepConductor());
-            if (series.length === 0) return this.refuse({ code: 'NOTHING_TO_RETRY' });
-            const last = series[series.length - 1];
-            this.guidedPoints = this.guidedPoints.filter((p) => p !== last);
-            return this.accept();
-        }
-        if (activeList.length === 0) return this.refuse({ code: 'NOTHING_TO_RETRY' });
-        this.openPoints = this.openPoints.slice(0, -1);
+    public discardPendingPoint(): OhmsActionResult {
+        if (!this.pendingPoint) return this.refuse({ code: 'NOTHING_PENDING' });
+        this.pendingPoint = null;
         return this.accept();
     }
 
@@ -398,6 +445,7 @@ export class OhmsLawSimulation {
     }
 
     public clearRecordedPoints(): void {
+        this.pendingPoint = null;
         if (this.isGuided) {
             this.guidedPoints = [];
         } else {
@@ -416,6 +464,7 @@ export class OhmsLawSimulation {
         this.switchClosed = false;
         this.conductor = 'X';
         this.notice = null;
+        this.pendingPoint = null;
         if (this.isGuided) {
             this.wires = [];
             this.guidedPoints = [];
@@ -425,6 +474,48 @@ export class OhmsLawSimulation {
             this.wires = getStandardValidWires();
             this.openPoints = [];
         }
+        this.notify();
+    }
+
+    /** Confirmed state to keep in the browser session. */
+    public toPersisted(): OhmsLawPersistedBench {
+        return {
+            conductor: this.conductor,
+            wires: this.wires.map((w) => ({ ...w })),
+            realisticMeters: this.realisticMeters,
+            guidedPoints: [...this.guidedPoints],
+            openPoints: [...this.openPoints],
+            guidedStep: this.guidedStep,
+            guidedLocked: this.guidedLocked,
+        };
+    }
+
+    /**
+     * Restore confirmed rows after a page reload. The bench comes back in a
+     * safe state (switch open, source at 0 V, no provisional row). The Guided
+     * step is clamped so it can never run ahead of the recorded series.
+     */
+    public restore(state: OhmsLawPersistedBench): void {
+        const freeze = (p: OhmsLawTrialPoint) => Object.freeze({ ...p });
+        this.guidedPoints = state.guidedPoints.map(freeze);
+        this.openPoints = state.openPoints.map(freeze);
+        this.conductor = state.conductor;
+        this.wires = state.wires.map((w) => ({ ...w }));
+        this.realisticMeters = state.realisticMeters;
+        this.guidedLocked = state.guidedLocked;
+        this.switchClosed = false;
+        this.voltageSupplyV = 0;
+        this.pendingPoint = null;
+        this.notice = null;
+        const xDone = seriesPoints(this.guidedPoints, 'X').length >= POINTS_PER_SERIES;
+        const yDone = seriesPoints(this.guidedPoints, 'Y').length >= POINTS_PER_SERIES;
+        const maxStep = yDone ? GUIDED_STEP_COUNT : xDone ? 5 : 3;
+        const requested = Math.trunc(state.guidedStep);
+        this.guidedStep = Math.max(
+            1,
+            Math.min(maxStep, Number.isFinite(requested) ? requested : 1),
+        );
+        if (this.mode === 'open' && this.wires.length === 0) this.wires = getStandardValidWires();
         this.notify();
     }
 

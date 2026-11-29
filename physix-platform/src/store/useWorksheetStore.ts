@@ -9,31 +9,71 @@ import {
     type PendulumSnapshot,
     type PendulumTrialRecord,
 } from '@/experiments/simple-pendulum';
+import {
+    loadExperimentTrials,
+    loadOpenLabUnlocks,
+    saveExperimentTrials,
+    saveOpenLabUnlocks,
+} from '@/services/sessionStorageAdapter';
+import { pendulumFromStored, pendulumToStored } from '@/services/trialRecordMapping';
 
-const SESSION_STORAGE_KEY = 'physix_unlocked_experiments';
+const EXPERIMENT_ID = 'simple-pendulum';
+const EXPERIMENT_VERSION = '1.0';
 
-function loadSessionUnlocked(): Record<string, boolean> {
-    try {
-        if (typeof window !== 'undefined' && window.sessionStorage) {
-            const raw = window.sessionStorage.getItem(SESSION_STORAGE_KEY);
-            if (raw) {
-                return JSON.parse(raw);
-            }
-        }
-    } catch {
-        // Fallback for private browsing or restricted environments
-    }
-    return {};
+interface PendulumWorksheetPersisted {
+    readonly answers: ConclusionAnswers;
+    /** Whether the Guided attempt was submitted; the assessment is recomputed on load. */
+    readonly submitted: boolean;
 }
 
-function saveSessionUnlocked(unlockedMap: Record<string, boolean>): void {
-    try {
-        if (typeof window !== 'undefined' && window.sessionStorage) {
-            window.sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(unlockedMap));
+/** recordedAt of each stored trial, so a later save keeps the original time. */
+const recordedAtById = new Map<string, string>();
+
+function readAnswers(value: unknown): ConclusionAnswers {
+    if (typeof value !== 'object' || value === null) return {};
+    const out: Record<string, string> = {};
+    for (const [k, v] of Object.entries(value)) if (typeof v === 'string') out[k] = v;
+    return out;
+}
+
+function loadPersistedPendulum() {
+    const stored = loadExperimentTrials<PendulumWorksheetPersisted>(EXPERIMENT_ID);
+    if (!stored) return { guidedRecords: [], openRecords: [], answers: {}, assessment: null };
+    for (const t of stored.trials) recordedAtById.set(t.trialId, t.recordedAt);
+    const guidedRecords = Object.freeze(pendulumFromStored(stored.trials, 'guided'));
+    const openRecords = Object.freeze(pendulumFromStored(stored.trials, 'open'));
+    const answers = readAnswers(stored.worksheet?.answers);
+    let assessment: FinalAssessment | null = null;
+    if (stored.worksheet?.submitted === true) {
+        try {
+            assessment = assessGuidedAttempt(guidedRecords, answers);
+        } catch {
+            assessment = null;
         }
-    } catch {
-        // Fallback
     }
+    return { guidedRecords, openRecords, answers, assessment };
+}
+
+function savePersistedPendulum(state: {
+    guidedRecords: readonly PendulumTrialRecord[];
+    openRecords: readonly PendulumTrialRecord[];
+    answers: ConclusionAnswers;
+    assessment: FinalAssessment | null;
+}): void {
+    const now = new Date().toISOString();
+    const rows = [
+        ...state.guidedRecords.map((r) => ({ r, mode: 'guided' as const })),
+        ...state.openRecords.map((r) => ({ r, mode: 'open' as const })),
+    ].map(({ r, mode }) => {
+        const draft = pendulumToStored(r, mode, now);
+        const recordedAt = recordedAtById.get(draft.trialId) ?? now;
+        recordedAtById.set(draft.trialId, recordedAt);
+        return { ...draft, recordedAt };
+    });
+    saveExperimentTrials<PendulumWorksheetPersisted>(EXPERIMENT_ID, EXPERIMENT_VERSION, rows, {
+        answers: state.answers,
+        submitted: state.assessment !== null,
+    });
 }
 
 interface WorksheetState {
@@ -54,14 +94,17 @@ interface WorksheetState {
     setInteraction: (locked: boolean, pending?: boolean) => void;
 }
 
-const initialUnlocked = loadSessionUnlocked();
+const initialUnlocked = loadOpenLabUnlocks();
+const initialPendulum = loadPersistedPendulum();
 
-/** Build 1 & Build 2 session memory. Supports guest users with browser sessionStorage. */
+/**
+ * Pendulum worksheet and per-experiment Open Lab unlocks for the browser
+ * session. Confirmed trials, answers and the submitted flag are written to
+ * sessionStorage (SAD 4.5, Tier 2) so a reload (F5) in the same tab shows the
+ * same confirmed rows; a provisional reading is never stored.
+ */
 export const useWorksheetStore = create<WorksheetState>((set, get) => ({
-    guidedRecords: [],
-    openRecords: [],
-    answers: {},
-    assessment: null,
+    ...initialPendulum,
     unlockedExperiments: initialUnlocked,
     openLabUnlocked: !!initialUnlocked['simple-pendulum'],
     interactionLocked: false,
@@ -73,7 +116,7 @@ export const useWorksheetStore = create<WorksheetState>((set, get) => ({
 
     unlockExperiment: (experimentId: string) => {
         const next = { ...get().unlockedExperiments, [experimentId]: true };
-        saveSessionUnlocked(next);
+        saveOpenLabUnlocks(next);
         set({
             unlockedExperiments: next,
             openLabUnlocked: !!next['simple-pendulum'],
@@ -124,3 +167,11 @@ export const useWorksheetStore = create<WorksheetState>((set, get) => ({
         }
     },
 }));
+
+let lastSaved: unknown[] = [];
+useWorksheetStore.subscribe((state) => {
+    const watched = [state.guidedRecords, state.openRecords, state.answers, state.assessment];
+    if (watched.every((v, i) => v === lastSaved[i])) return;
+    lastSaved = watched;
+    savePersistedPendulum(state);
+});

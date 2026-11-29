@@ -686,8 +686,33 @@
     font-size: var(--text-xs);
     line-height: 1.45;
 }
-.ohms-retry {
-    margin-top: 8px;
+.ohms-pending-card {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border: 1px dashed var(--warning);
+    border-radius: 8px;
+    background: var(--warning-soft);
+}
+.ohms-pending-card p {
+    margin: 0 0 8px;
+    color: var(--warning);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1.45;
+}
+.ohms-pending-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-bottom: 10px;
+    color: var(--ink-2);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+}
+.ohms-pending-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
 }
 .ohms-table-title {
     margin: 0 0 6px;
@@ -697,6 +722,23 @@
 }
 .ohms-table tr.is-pending td {
     color: var(--subtle);
+}
+.ohms-table th small {
+    display: block;
+    font-weight: 500;
+    white-space: nowrap;
+}
+.ohms-table tr.is-provisional td {
+    background: var(--warning-soft);
+    font-style: italic;
+}
+.ohms-provisional-tag {
+    display: block;
+    color: var(--warning);
+    font-size: 9px;
+    font-style: normal;
+    font-weight: 700;
+    text-transform: uppercase;
 }
 .ohms-table tr.is-next td {
     background: var(--blue-soft);

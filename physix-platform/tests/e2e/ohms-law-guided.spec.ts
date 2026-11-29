@@ -16,7 +16,8 @@ const SETTINGS = [2, 4, 6, 8, 10];
 async function recordSeries(page: Page) {
     for (const v of SETTINGS) {
         await page.getByRole('button', { name: `${v}V`, exact: true }).click();
-        await page.getByRole('button', { name: 'Ghi số liệu vào bảng' }).click();
+        await page.getByRole('button', { name: 'Ghi số đo' }).click();
+        await page.getByRole('button', { name: 'Xác nhận', exact: true }).click();
     }
 }
 
@@ -47,7 +48,7 @@ test('Guided Ohm’s Law: gated steps, both series, results and conclusions', as
 
     // Only the next planned setting can be recorded.
     await page.getByRole('button', { name: '4V', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Ghi số liệu vào bảng' })).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Ghi số đo' })).toBeDisabled();
     await expect(page.getByText('Mức điện áp kế tiếp là 2 V')).toBeVisible();
     await recordSeries(page);
     await expect(page.getByRole('button', { name: 'X (5/5)' })).toBeVisible();

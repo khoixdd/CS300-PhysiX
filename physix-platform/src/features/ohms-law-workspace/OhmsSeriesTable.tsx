@@ -10,7 +10,9 @@ import {
 /**
  * Measurement table for one conductor. In Guided mode the five planned source
  * settings are always listed so missing rows are visible; recorded values are
- * the snapshots exactly as stored (display rounding only).
+ * the snapshots exactly as stored (display rounding only). A provisional
+ * reading (not yet confirmed) is shown in its slot, marked, but it is not part
+ * of the series until Confirm.
  */
 export default function OhmsSeriesTable({
     points,
@@ -19,6 +21,7 @@ export default function OhmsSeriesTable({
     isVi,
     highlightNext = false,
     compact = false,
+    pending = null,
 }: {
     points: readonly OhmsLawTrialPoint[];
     conductor: ConductorId;
@@ -27,8 +30,12 @@ export default function OhmsSeriesTable({
     highlightNext?: boolean;
     /** Narrow sidebar: omit the SI current column (shown on the results page). */
     compact?: boolean;
+    /** Provisional reading awaiting Confirm / Measure again. */
+    pending?: OhmsLawTrialPoint | null;
 }) {
-    const rows = seriesPoints(points, conductor);
+    const confirmed = seriesPoints(points, conductor);
+    const pendingHere = pending && pending.conductor === conductor ? pending : null;
+    const rows = pendingHere ? [...confirmed, pendingHere] : confirmed;
     const planned = guided
         ? TARGET_VOLTAGE_POINTS.map((target, idx) => ({
               target,
@@ -37,6 +44,8 @@ export default function OhmsSeriesTable({
           }))
         : rows.map((point, idx) => ({ target: point.targetVoltageV, point, idx }));
     const nextIdx = guided ? planned.findIndex((r) => r.point === null) : -1;
+    const measured = isVi ? 'đo' : 'measured';
+    const calculated = isVi ? 'tính' : 'calculated';
     const ratio = (p: OhmsLawTrialPoint) => {
         const r = resistanceRatio(p);
         return r === null ? '—' : r.toFixed(2);
@@ -53,11 +62,23 @@ export default function OhmsSeriesTable({
                 <thead>
                     <tr>
                         <th scope="col">#</th>
-                        <th scope="col">{isVi ? 'Nguồn (V)' : 'Source (V)'}</th>
-                        <th scope="col">U (V)</th>
-                        <th scope="col">I (mA)</th>
-                        {!compact && <th scope="col">I (A)</th>}
-                        <th scope="col">U/I (Ω)</th>
+                        <th scope="col">
+                            {isVi ? 'Nguồn' : 'Source'} <small>(V) · {isVi ? 'đặt' : 'set'}</small>
+                        </th>
+                        <th scope="col">
+                            U <small>(V) · {measured}</small>
+                        </th>
+                        <th scope="col">
+                            I <small>(mA) · {measured}</small>
+                        </th>
+                        {!compact && (
+                            <th scope="col">
+                                I <small>(A) · {measured}</small>
+                            </th>
+                        )}
+                        <th scope="col">
+                            U/I <small>(Ω) · {calculated}</small>
+                        </th>
                     </tr>
                 </thead>
                 <tbody>
@@ -65,8 +86,8 @@ export default function OhmsSeriesTable({
                         <tr>
                             <td colSpan={compact ? 5 : 6} className="ohms-table-empty">
                                 {isVi
-                                    ? 'Chưa có số liệu. Bấm "Ghi số liệu" để lưu điểm đo.'
-                                    : 'No data recorded yet. Select Record to store a reading.'}
+                                    ? 'Chưa có số liệu. Bấm "Ghi số đo" rồi "Xác nhận" để lưu điểm đo.'
+                                    : 'No data recorded yet. Select Record reading, then Confirm.'}
                             </td>
                         </tr>
                     ) : (
@@ -74,14 +95,26 @@ export default function OhmsSeriesTable({
                             <tr
                                 key={`${conductor}-${idx}`}
                                 className={
-                                    highlightNext && idx === nextIdx
-                                        ? 'is-next'
-                                        : point === null
-                                          ? 'is-pending'
-                                          : ''
+                                    point !== null && point === pendingHere
+                                        ? 'is-provisional'
+                                        : highlightNext && idx === nextIdx
+                                          ? 'is-next'
+                                          : point === null
+                                            ? 'is-pending'
+                                            : ''
+                                }
+                                data-provisional={
+                                    point !== null && point === pendingHere ? 'true' : undefined
                                 }
                             >
-                                <td>{idx + 1}</td>
+                                <td>
+                                    {idx + 1}
+                                    {point !== null && point === pendingHere && (
+                                        <span className="ohms-provisional-tag">
+                                            {isVi ? 'tạm' : 'provisional'}
+                                        </span>
+                                    )}
+                                </td>
                                 <td>{target.toFixed(1)}</td>
                                 <td className="value-volt">
                                     {point ? point.measuredVoltageV.toFixed(2) : '—'}

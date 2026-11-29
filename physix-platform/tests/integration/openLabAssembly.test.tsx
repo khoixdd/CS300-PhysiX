@@ -9,6 +9,13 @@ import {
 } from '../../src/experiments/simple-pendulum';
 import { useWorksheetStore } from '../../src/store/useWorksheetStore';
 
+/** Record a reading and confirm it (Record → provisional row → Confirm). */
+function recordAndConfirm(sim: { recordCurrentPoint(): unknown; confirmPendingPoint(): unknown }) {
+    const p = sim.recordCurrentPoint();
+    if (p) sim.confirmPendingPoint();
+    return p;
+}
+
 describe('Experiment-Specific Open Lab Mode Integration Suite (SCRUM-92)', () => {
     beforeEach(() => {
         // Clear session storage and reset store
@@ -136,9 +143,9 @@ describe('Experiment-Specific Open Lab Mode Integration Suite (SCRUM-92)', () =>
 
             // Record 2 points in Guided mode (planned settings 2 V and 4 V)
             sim.setVoltageSupply(2.0);
-            sim.recordCurrentPoint();
+            recordAndConfirm(sim);
             sim.setVoltageSupply(4.0);
-            sim.recordCurrentPoint();
+            recordAndConfirm(sim);
 
             let snap = sim.getSnapshot();
             expect(snap.guidedPoints).toHaveLength(2);
@@ -150,7 +157,7 @@ describe('Experiment-Specific Open Lab Mode Integration Suite (SCRUM-92)', () =>
             expect(sim.setConductor('Y').ok).toBe(true);
             sim.setSwitch(true);
             sim.setVoltageSupply(6.0);
-            sim.recordCurrentPoint();
+            recordAndConfirm(sim);
 
             snap = sim.getSnapshot();
             expect(snap.mode).toBe('open');
@@ -211,7 +218,7 @@ describe('Experiment-Specific Open Lab Mode Integration Suite (SCRUM-92)', () =>
 
             // The switch cannot close on a short circuit, and nothing is recorded
             expect(sim.setSwitch(true).ok).toBe(false);
-            const pt = sim.recordCurrentPoint();
+            const pt = recordAndConfirm(sim);
             expect(pt).toBeNull();
         });
     });

@@ -85,11 +85,11 @@ export const OHMS_LAW_STEPS: readonly OhmsLawStep[] = [
         titleEn: 'Measure conductor X at 2, 4, 6, 8, 10 V',
         titleVi: 'Đo vật dẫn X ở 2, 4, 6, 8, 10 V',
         instructionEn:
-            'Set the source to the next planned value, read U and I, then select Record. Repeat until all five settings are recorded.',
+            'Set the source to the next planned value, read U and I, select Record reading, then Confirm the provisional row. Repeat until all five settings are recorded.',
         instructionVi:
-            'Chỉnh nguồn đến mức kế tiếp trong kế hoạch, đọc U và I rồi bấm "Ghi số liệu". Lặp lại đến khi đủ 5 mức.',
-        hintEn: 'Only the next planned setting can be recorded. "Retry last point" removes your last row.',
-        hintVi: 'Chỉ ghi được ở mức kế tiếp. "Đo lại điểm vừa ghi" xóa dòng vừa ghi để đo lại.',
+            'Chỉnh nguồn đến mức kế tiếp trong kế hoạch, đọc U và I, bấm "Ghi số đo" rồi "Xác nhận" hàng tạm. Lặp lại đến khi đủ 5 mức.',
+        hintEn: 'Only the next planned setting can be recorded. "Measure again" discards a provisional row; confirmed rows are kept.',
+        hintVi: 'Chỉ ghi được ở mức kế tiếp. "Đo lại" bỏ hàng tạm; các hàng đã xác nhận được giữ nguyên.',
         targetConductor: 'X',
     },
     {

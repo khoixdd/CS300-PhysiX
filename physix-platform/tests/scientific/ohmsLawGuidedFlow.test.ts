@@ -30,6 +30,13 @@ import {
 } from '@/store/useOhmsLawStore';
 import { useWorksheetStore } from '@/store/useWorksheetStore';
 
+/** Record a reading and confirm it (Record → provisional row → Confirm). */
+function recordAndConfirm(sim: { recordCurrentPoint(): unknown; confirmPendingPoint(): unknown }) {
+    const p = sim.recordCurrentPoint();
+    if (p) sim.confirmPendingPoint();
+    return p;
+}
+
 const correctAnswers = (): Record<string, string> => {
     const answers: Record<string, string> = { [OHMS_FORMULA_ANSWER_ID]: 'ohm' };
     for (const group of OHMS_CONCLUSION_GROUPS)
@@ -50,7 +57,7 @@ function toStep(sim: OhmsLawSimulation, step: number) {
     if (step >= 4) {
         for (const v of TARGET_VOLTAGE_POINTS) {
             sim.setVoltageSupply(v);
-            expect(sim.recordCurrentPoint()).not.toBeNull();
+            expect(recordAndConfirm(sim)).not.toBeNull();
         }
         expect(sim.advanceStep().ok).toBe(true);
     }
@@ -64,7 +71,7 @@ function toStep(sim: OhmsLawSimulation, step: number) {
         sim.setSwitch(true);
         for (const v of TARGET_VOLTAGE_POINTS) {
             sim.setVoltageSupply(v);
-            expect(sim.recordCurrentPoint()).not.toBeNull();
+            expect(recordAndConfirm(sim)).not.toBeNull();
         }
         expect(sim.advanceStep().ok).toBe(true);
         sim.setSwitch(false);
@@ -170,23 +177,23 @@ describe("Ohm's Law Guided gating (UC03.2.2)", () => {
         const sim = new OhmsLawSimulation();
         toStep(sim, 3);
         sim.setVoltageSupply(3.4);
-        expect(sim.recordCurrentPoint()).toBeNull();
+        expect(recordAndConfirm(sim)).toBeNull();
         expect(sim.getSnapshot().notice).toMatchObject({
             code: 'WRONG_VOLTAGE',
             targetVoltageV: 2,
         });
         sim.setVoltageSupply(4);
-        expect(sim.recordCurrentPoint()).toBeNull(); // 2 V comes first
+        expect(recordAndConfirm(sim)).toBeNull(); // 2 V comes first
         sim.setVoltageSupply(2);
-        expect(sim.recordCurrentPoint()).not.toBeNull();
-        expect(sim.recordCurrentPoint()).toBeNull(); // duplicate 2 V does not count
+        expect(recordAndConfirm(sim)).not.toBeNull();
+        expect(recordAndConfirm(sim)).toBeNull(); // duplicate 2 V does not count
         expect(sim.getSnapshot().nextTargetVoltageV).toBe(4);
         for (const v of TARGET_VOLTAGE_POINTS.slice(1)) {
             sim.setVoltageSupply(v);
-            expect(sim.recordCurrentPoint()).not.toBeNull();
+            expect(recordAndConfirm(sim)).not.toBeNull();
         }
         sim.setVoltageSupply(10);
-        expect(sim.recordCurrentPoint()).toBeNull();
+        expect(recordAndConfirm(sim)).toBeNull();
         expect(sim.getSnapshot().recordBlock?.code).toBe('SERIES_COMPLETE');
         expect(sim.getSnapshot().guidedPoints).toHaveLength(5);
     });
@@ -196,7 +203,7 @@ describe("Ohm's Law Guided gating (UC03.2.2)", () => {
         toStep(sim, 3);
         sim.setVoltageSupply(2);
         const live = sim.getSnapshot().analysis;
-        const p = sim.recordCurrentPoint()!;
+        const p = recordAndConfirm(sim)!;
         expect(p.measuredVoltageV).toBe(live.voltageV);
         expect(p.measuredCurrentA).toBe(live.currentA);
         expect(p.measuredCurrentMA).toBe(live.currentMA);
@@ -210,7 +217,7 @@ describe("Ohm's Law Guided gating (UC03.2.2)", () => {
         toStep(sim, 2);
         sim.setSwitch(true);
         sim.setVoltageSupply(2);
-        expect(sim.recordCurrentPoint()).toBeNull();
+        expect(recordAndConfirm(sim)).toBeNull();
         expect(sim.getSnapshot().notice?.code).toBe('RECORD_NOT_IN_THIS_STEP');
     });
 
@@ -243,20 +250,57 @@ describe("Ohm's Law Guided gating (UC03.2.2)", () => {
         expect(sim.removeWire('w1').ok).toBe(false);
     });
 
-    it('Retry removes only the last row of the current series', () => {
+    it('Record makes a provisional row that joins the series only after Confirm', () => {
+        const sim = new OhmsLawSimulation();
+        toStep(sim, 3);
+        sim.setVoltageSupply(2);
+        const p = sim.recordCurrentPoint();
+        expect(p).not.toBeNull();
+        let snap = sim.getSnapshot();
+        expect(snap.pendingPoint).toBe(p);
+        expect(snap.guidedPoints).toHaveLength(0);
+        expect(snap.recordBlock?.code).toBe('PENDING_READING');
+        // The bench is held until the reading is confirmed or discarded.
+        expect(sim.setVoltageSupply(4).ok).toBe(false);
+        expect(sim.setSwitch(false).ok).toBe(false);
+        expect(sim.getSnapshot().voltageSupplyV).toBe(2);
+        expect(sim.confirmPendingPoint().ok).toBe(true);
+        snap = sim.getSnapshot();
+        expect(snap.pendingPoint).toBeNull();
+        expect(snap.guidedPoints).toEqual([p]);
+        expect(snap.nextTargetVoltageV).toBe(4);
+        expect(sim.confirmPendingPoint().ok).toBe(false);
+    });
+
+    it('Measure again discards only the provisional row, never a confirmed one', () => {
         const sim = new OhmsLawSimulation();
         toStep(sim, 5);
         sim.setSwitch(true);
-        expect(sim.retryLastPoint().ok).toBe(false); // nothing recorded for Y yet
+        expect(sim.discardPendingPoint().ok).toBe(false); // nothing provisional yet
         sim.setVoltageSupply(2);
-        sim.recordCurrentPoint();
+        recordAndConfirm(sim);
         sim.setVoltageSupply(4);
-        sim.recordCurrentPoint();
-        expect(sim.retryLastPoint().ok).toBe(true);
+        expect(sim.recordCurrentPoint()).not.toBeNull();
+        expect(sim.discardPendingPoint().ok).toBe(true);
         const snap = sim.getSnapshot();
+        expect(snap.pendingPoint).toBeNull();
         expect(snap.guidedPoints.filter((p) => p.conductor === 'X')).toHaveLength(5);
         expect(snap.guidedPoints.filter((p) => p.conductor === 'Y')).toHaveLength(1);
         expect(snap.nextTargetVoltageV).toBe(4);
+        expect('retryLastPoint' in sim).toBe(false);
+    });
+
+    it('keeps a confirmed row at its recorded settings after the source changes', () => {
+        const sim = new OhmsLawSimulation();
+        toStep(sim, 3);
+        sim.setVoltageSupply(2);
+        const at2V = recordAndConfirm(sim) as OhmsLawTrialPoint;
+        sim.setVoltageSupply(4);
+        const row = sim.getSnapshot().guidedPoints[0];
+        expect(row).toBe(at2V);
+        expect(row.targetVoltageV).toBe(2);
+        expect(row.measuredVoltageV).toBeCloseTo(2, 1);
+        expect(sim.getSnapshot().analysis.voltageV).toBeCloseTo(4, 1);
     });
 
     it('step 6 completes only after K is opened', () => {
@@ -354,7 +398,7 @@ describe("Ohm's Law session store", () => {
         expect(useWorksheetStore.getState().isExperimentUnlocked('ohms-law')).toBe(true);
         expect(useWorksheetStore.getState().isExperimentUnlocked('simple-pendulum')).toBe(false);
         expect(sim.getSnapshot().guidedLocked).toBe(true);
-        expect(sim.retryLastPoint().ok).toBe(false);
+        expect(sim.recordCurrentPoint()).toBeNull();
 
         // A passed attempt is final: answers cannot change it.
         useOhmsLawStore.getState().answer('limits.lamp', 'true');

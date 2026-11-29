@@ -565,28 +565,56 @@ export const OhmsLawWorkspace: React.FC = () => {
                             onClick={() => sim.recordCurrentPoint()}
                         >
                             <PlusCircle size={16} />
-                            {tr('Record Measurement', 'Ghi số liệu vào bảng')}
+                            {tr('Record reading', 'Ghi số đo')}
                         </button>
-                        {snapshot.recordBlock && (
+                        {snapshot.recordBlock && !snapshot.pendingPoint && (
                             <p className="ohms-record-reason">
                                 {noticeText(snapshot.recordBlock, isVi)}
                             </p>
                         )}
-                        {(!isGuided || snapshot.guidedStep === 3 || snapshot.guidedStep === 5) &&
-                            !snapshot.guidedLocked && (
-                                <button
-                                    className="button secondary small-button full-width ohms-retry"
-                                    disabled={
-                                        isGuided
-                                            ? countOf(step.targetConductor) === 0
-                                            : snapshot.recordedPoints.length === 0
-                                    }
-                                    onClick={() => sim.retryLastPoint()}
-                                >
-                                    <Undo2 size={14} />
-                                    {tr('Retry last point', 'Đo lại điểm vừa ghi')}
-                                </button>
-                            )}
+                        {snapshot.pendingPoint && (
+                            <div
+                                className="ohms-pending-card"
+                                role="status"
+                                data-testid="ohms-pending-reading"
+                            >
+                                <p>
+                                    {tr(
+                                        'Provisional reading: confirm it to add it to the table, or measure again.',
+                                        'Số liệu tạm: xác nhận để ghi vào bảng, hoặc đo lại.',
+                                    )}
+                                </p>
+                                <div className="ohms-pending-values">
+                                    <span>{conductorLabel(snapshot.pendingPoint.conductor)}</span>
+                                    <span>
+                                        {tr('Source', 'Nguồn')}{' '}
+                                        {snapshot.pendingPoint.targetVoltageV.toFixed(1)} V
+                                    </span>
+                                    <span>
+                                        U = {snapshot.pendingPoint.measuredVoltageV.toFixed(2)} V
+                                    </span>
+                                    <span>
+                                        I = {snapshot.pendingPoint.measuredCurrentMA.toFixed(1)} mA
+                                    </span>
+                                </div>
+                                <div className="ohms-pending-actions">
+                                    <button
+                                        className="button secondary small-button"
+                                        onClick={() => sim.discardPendingPoint()}
+                                    >
+                                        <Undo2 size={14} />
+                                        {tr('Measure again', 'Đo lại')}
+                                    </button>
+                                    <button
+                                        className="button primary small-button"
+                                        onClick={() => sim.confirmPendingPoint()}
+                                    >
+                                        <Check size={14} />
+                                        {tr('Confirm', 'Xác nhận')}
+                                    </button>
+                                </div>
+                            </div>
+                        )}
                     </section>
 
                     <section className="ohms-card">
@@ -623,6 +651,7 @@ export const OhmsLawWorkspace: React.FC = () => {
                             guided={isGuided}
                             isVi={isVi}
                             highlightNext={isGuided && activeTab === step.targetConductor}
+                            pending={snapshot.pendingPoint}
                             compact
                         />
                     </section>

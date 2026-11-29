@@ -18,6 +18,13 @@ import {
 import { createPendulumReport } from '../../src/services/pdfReportService';
 import { useWorksheetStore } from '../../src/store/useWorksheetStore';
 
+/** Record a reading and confirm it (Record → provisional row → Confirm). */
+function recordAndConfirm(sim: { recordCurrentPoint(): unknown; confirmPendingPoint(): unknown }) {
+    const p = sim.recordCurrentPoint();
+    if (p) sim.confirmPendingPoint();
+    return p;
+}
+
 describe('Guided Mode Cross-Experiment Integration Suite', () => {
     beforeEach(() => {
         useWorksheetStore.setState({
@@ -156,7 +163,7 @@ describe('Guided Mode Cross-Experiment Integration Suite', () => {
                 sim.setVoltageSupply(v);
                 expect(latest.analysis.faultCode).toBe('NONE');
                 expect(latest.analysis.currentMA).toBeCloseTo((v / 20.11) * 1000, 0);
-                expect(sim.recordCurrentPoint()).not.toBeNull();
+                expect(recordAndConfirm(sim)).not.toBeNull();
             }
             expect(latest.recordedPoints).toHaveLength(5);
             expect(sim.advanceStep().ok).toBe(true);
@@ -174,7 +181,7 @@ describe('Guided Mode Cross-Experiment Integration Suite', () => {
             for (const v of TARGET_VOLTAGE_POINTS) {
                 sim.setVoltageSupply(v);
                 expect(latest.analysis.currentMA).toBeCloseTo((v / 100.11) * 1000, 0);
-                expect(sim.recordCurrentPoint()).not.toBeNull();
+                expect(recordAndConfirm(sim)).not.toBeNull();
             }
             expect(latest.recordedPoints).toHaveLength(10);
             expect(sim.advanceStep().ok).toBe(true);
