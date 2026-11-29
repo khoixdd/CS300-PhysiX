@@ -24,6 +24,7 @@ import { useWorksheetStore } from '@/store/useWorksheetStore';
 
 const PendulumWorkspace = lazy(() => import('@/features/pendulum-workspace/PendulumWorkspace'));
 const OhmsLawWorkspace = lazy(() => import('@/features/ohms-law-workspace/OhmsLawWorkspace'));
+const OhmsLawResults = lazy(() => import('@/features/worksheet/OhmsLawResults'));
 
 function LaboratoryApp() {
     const { localize } = useLocale();
@@ -99,6 +100,10 @@ function LaboratoryApp() {
                     <Route
                         path="/lab/ohms-law"
                         element={<Navigate to="/lab/ohms-law/guided" replace />}
+                    />
+                    <Route
+                        path="/results/ohms-law/:mode"
+                        element={<OhmsLawResults key={location.pathname} />}
                     />
                     <Route
                         path="/results/:mode"

@@ -3,62 +3,70 @@ import './ohms-law-workspace.css';
 import {
     AlertCircle,
     ArrowLeft,
+    BarChart3,
+    Check,
     CheckCircle2,
-    ChevronLeft,
     ChevronRight,
+    Circle,
     FlaskConical,
     Info,
     Lightbulb,
     PlusCircle,
     RotateCcw,
-    Sparkles,
+    Undo2,
+    X as XIcon,
     Zap,
 } from 'lucide-react';
-import React, { useEffect, useMemo, useState } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 
 import LanguageSwitcher from '@/components/lab/LanguageSwitcher';
+import Modal from '@/components/lab/Modal';
 import { useLocale } from '@/content/localize';
 import {
+    type ConductorId,
     FAULT_DESCRIPTIONS,
-    isStepCompleted,
+    GUIDED_STEP_COUNT,
     OHMS_LAW_STEPS,
     type OhmsLawSnapshot,
+    POINTS_PER_SERIES,
+    seriesPoints,
     TARGET_VOLTAGE_POINTS,
 } from '@/experiments/ohms-law';
-import { OhmsLawSimulation } from '@/experiments/ohms-law/OhmsLawExperiment';
 import { OhmsLawLabScene } from '@/rendering/scenes/OhmsLawLabScene';
+import { getOhmsLawSimulation, useOhmsLawStore } from '@/store/useOhmsLawStore';
 import { useWorksheetStore } from '@/store/useWorksheetStore';
 
-/** I–U characteristic plot frame (SVG user units; the SVG scales to its card). */
-const PLOT = { width: 320, height: 168, left: 34, right: 10, top: 12, bottom: 26 };
-const PLOT_MAX_U = 12;
-const PLOT_MAX_I = 1200;
-
-const toPlot = (u: number, iMA: number) => ({
-    x: PLOT.left + (u / PLOT_MAX_U) * (PLOT.width - PLOT.left - PLOT.right),
-    y: PLOT.height - PLOT.bottom - (iMA / PLOT_MAX_I) * (PLOT.height - PLOT.top - PLOT.bottom),
-});
+import OhmsIUPlot from './OhmsIUPlot';
+import { issueText, noticeText, requirementText } from './ohmsLawCopy';
+import OhmsSeriesTable from './OhmsSeriesTable';
 
 export const OhmsLawWorkspace: React.FC = () => {
     const { mode } = useParams<{ mode?: string }>();
     const isGuided = mode !== 'open';
+    const navigate = useNavigate();
     const isUnlocked = useWorksheetStore((state) => state.isExperimentUnlocked('ohms-law'));
-    const unlockExperiment = useWorksheetStore((state) => state.unlockExperiment);
+    const restartGuided = useOhmsLawStore((state) => state.restartGuided);
 
     const { locale } = useLocale();
     const isVi = locale === 'vi';
     const tr = (en: string, vi: string) => (isVi ? vi : en);
 
-    // Simulation domain instance
-    const sim = useMemo(() => new OhmsLawSimulation('X', isGuided ? 'guided' : 'open'), [isGuided]);
+    // One session simulation keeps the readings while moving to Results and back.
+    const sim = getOhmsLawSimulation();
     const [snapshot, setSnapshot] = useState<OhmsLawSnapshot>(() => sim.getSnapshot());
-    const [currentStep, setCurrentStep] = useState<number>(1);
-    const [activeTab, setActiveTab] = useState<'X' | 'Y'>('X');
+    const [tabChoice, setTabChoice] = useState<{ when: ConductorId; tab: ConductorId } | null>(
+        null,
+    );
+    const [confirmReset, setConfirmReset] = useState(false);
 
     useEffect(() => {
-        sim.setMode(isGuided ? 'guided' : 'open');
-    }, [sim, isGuided]);
+        if (isGuided || isUnlocked) sim.setMode(isGuided ? 'guided' : 'open');
+    }, [sim, isGuided, isUnlocked]);
+
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, []);
 
     useEffect(() => {
         const unsubscribe = sim.subscribe((next) => setSnapshot(next));
@@ -70,57 +78,65 @@ export const OhmsLawWorkspace: React.FC = () => {
         return <Navigate to="/experiments/ohms-law" replace />;
     }
 
-    const activeFault = FAULT_DESCRIPTIONS[snapshot.analysis.faultCode];
-    const activeStepDef =
-        OHMS_LAW_STEPS.find((s) => s.stepIndex === currentStep) || OHMS_LAW_STEPS[0];
-    const canAdvance = isStepCompleted(
-        currentStep,
-        snapshot.analysis,
-        snapshot.recordedPoints,
-        snapshot.conductor,
-        snapshot.switchClosed,
-    );
-    const isGuidedAllCompleted = isStepCompleted(
-        6,
-        snapshot.analysis,
-        snapshot.recordedPoints,
-        snapshot.conductor,
-        snapshot.switchClosed,
-    );
-
-    const pointsX = snapshot.recordedPoints.filter((p) => p.conductor === 'X');
-    const pointsY = snapshot.recordedPoints.filter((p) => p.conductor === 'Y');
-    const activePoints = activeTab === 'X' ? pointsX : pointsY;
-    const canRecord =
-        snapshot.switchClosed && snapshot.analysis.isValid && snapshot.analysis.currentA > 0;
+    const analysis = snapshot.analysis;
+    const activeFault = FAULT_DESCRIPTIONS[analysis.faultCode];
+    const step = OHMS_LAW_STEPS[snapshot.guidedStep - 1] ?? OHMS_LAW_STEPS[0];
+    const lastStep = snapshot.guidedStep >= GUIDED_STEP_COUNT;
+    const activeTab =
+        tabChoice && tabChoice.when === snapshot.conductor ? tabChoice.tab : snapshot.conductor;
+    const countOf = (id: ConductorId) => seriesPoints(snapshot.recordedPoints, id).length;
+    const canRecord = snapshot.recordBlock === null;
     const calculatedR =
-        snapshot.analysis.currentA > 0
-            ? (snapshot.analysis.voltageV / snapshot.analysis.currentA).toFixed(1)
-            : '—';
+        analysis.currentA > 0 ? (analysis.voltageV / analysis.currentA).toFixed(1) : '—';
     const FaultIcon =
         activeFault.severity === 'danger'
             ? AlertCircle
             : activeFault.severity === 'success'
               ? CheckCircle2
               : Info;
-    const conductorLabel = (id: 'X' | 'Y') =>
+    const conductorLabel = (id: ConductorId) =>
         id === 'X'
             ? tr('Conductor X (20 Ω)', 'Vật dẫn X (20 Ω)')
             : tr('Conductor Y (100 Ω)', 'Vật dẫn Y (100 Ω)');
-    const origin = toPlot(0, 0);
-    const refX = toPlot(10, 500);
-    const refY = toPlot(10, 100);
+    const hasRecords = snapshot.recordedPoints.length > 0 || (isGuided && snapshot.guidedStep > 1);
+    const resultsPath = `/results/ohms-law/${isGuided ? 'guided' : 'open'}`;
+    const checks = snapshot.readiness.checks;
+    const checkItems: [boolean, string][] = [
+        [
+            checks.noShortCircuit,
+            tr('No short circuit or bypass wire', 'Không đoản mạch, không dây nối tắt'),
+        ],
+        [
+            checks.loopComplete,
+            tr(
+                'Main loop closed through K and the conductor',
+                'Mạch chính khép kín qua khóa K và vật dẫn',
+            ),
+        ],
+        [checks.ammeterInSeries, tr('Ammeter in series', 'Ampe kế mắc nối tiếp')],
+        [
+            checks.voltmeterInParallel,
+            tr('Voltmeter across the conductor', 'Vôn kế mắc song song với vật dẫn'),
+        ],
+        [checks.polarityCorrect, tr('Voltmeter polarity correct', 'Vôn kế đúng cực')],
+    ];
+
+    const doReset = () => {
+        if (isGuided) restartGuided();
+        else sim.resetExperiment();
+        setConfirmReset(false);
+    };
 
     return (
         <main className="ohms-workspace">
             <header className="ohms-header">
                 <Link
-                    to="/"
+                    to="/experiments/ohms-law"
                     className="back-link"
-                    title={tr('Back to Library', 'Quay lại Thư viện')}
+                    title={tr('Back to introduction', 'Quay lại phần giới thiệu')}
                 >
                     <ArrowLeft size={16} />
-                    <span className="ohms-back-label">{tr('Library', 'Thư viện')}</span>
+                    <span className="ohms-back-label">{tr('Introduction', 'Giới thiệu')}</span>
                 </Link>
                 <span className="ohms-divider" aria-hidden="true" />
                 <div className="ohms-title">
@@ -134,8 +150,8 @@ export const OhmsLawWorkspace: React.FC = () => {
                         </strong>
                         <span>
                             {tr(
-                                'Grade 11 Physics · Electric Circuits',
-                                'Vật lý 11 · Kết nối tri thức với cuộc sống',
+                                'Grade 11 Physics · Lesson 23',
+                                'Vật lí 11 · Bài 23 · Kết nối tri thức với cuộc sống',
                             )}
                         </span>
                     </div>
@@ -149,10 +165,12 @@ export const OhmsLawWorkspace: React.FC = () => {
                     <LanguageSwitcher />
                     <button
                         className="button secondary small-button"
-                        onClick={() => sim.resetExperiment()}
+                        onClick={() => (hasRecords ? setConfirmReset(true) : doReset())}
                     >
                         <RotateCcw size={14} />
-                        {tr('Reset Bench', 'Đặt lại bàn thí nghiệm')}
+                        {isGuided
+                            ? tr('Restart attempt', 'Làm lại từ đầu')
+                            : tr('Reset Bench', 'Đặt lại bàn thí nghiệm')}
                     </button>
                 </div>
             </header>
@@ -175,6 +193,19 @@ export const OhmsLawWorkspace: React.FC = () => {
                     </div>
 
                     <div className="ohms-hud">
+                        {snapshot.notice && (
+                            <div className="ohms-notice" role="alert">
+                                <AlertCircle size={17} aria-hidden="true" />
+                                <p>{noticeText(snapshot.notice, isVi)}</p>
+                                <button
+                                    className="icon-button"
+                                    aria-label={tr('Dismiss message', 'Đóng thông báo')}
+                                    onClick={() => sim.dismissNotice()}
+                                >
+                                    <XIcon size={15} />
+                                </button>
+                            </div>
+                        )}
                         <div
                             className={`ohms-status status-${activeFault.severity}`}
                             role="status"
@@ -195,31 +226,50 @@ export const OhmsLawWorkspace: React.FC = () => {
 
                         <div className="ohms-card ohms-wiring">
                             <span className="eyebrow">
-                                {tr('Wiring instructions', 'Cách nối dây mạch điện')}
+                                {tr('Wiring & circuit check', 'Nối dây & kiểm tra mạch')}
                             </span>
                             <ul>
                                 <li>
                                     {tr(
-                                        'Click 2 terminals on the bench to connect a wire.',
-                                        'Nhấp lần lượt vào 2 chốt cắm (terminal) trên bàn để nối dây.',
+                                        'Click 2 terminals on the bench to connect a wire; click a wire to remove it.',
+                                        'Nhấp lần lượt 2 chốt cắm trên bàn để nối dây; nhấp vào dây để gỡ.',
                                     )}
                                 </li>
                                 <li>
                                     {tr(
-                                        'Click on any existing wire to disconnect it.',
-                                        'Nhấp vào dây đã nối để gỡ bỏ dây đó.',
+                                        'Wires and the conductor can only change while switch K is open.',
+                                        'Chỉ nối/tháo dây và đổi vật dẫn khi khóa K đang mở.',
                                     )}
                                 </li>
                             </ul>
+                            <ul
+                                className="ohms-checklist"
+                                aria-label={tr('Circuit check', 'Kiểm tra mạch')}
+                            >
+                                {checkItems.map(([ok, text]) => (
+                                    <li key={text} className={ok ? 'is-ok' : 'is-bad'}>
+                                        {ok ? <Check size={13} /> : <XIcon size={13} />}
+                                        {text}
+                                    </li>
+                                ))}
+                            </ul>
+                            {!snapshot.readiness.ready && snapshot.wires.length > 0 && (
+                                <p className="ohms-check-issue">
+                                    {tr('To fix: ', 'Cần sửa: ')}
+                                    {issueText(snapshot.readiness.issue, isVi)}.
+                                </p>
+                            )}
                             <div className="ohms-button-row">
                                 <button
                                     className="button secondary small-button"
+                                    disabled={snapshot.switchClosed}
                                     onClick={() => sim.autoWire()}
                                 >
-                                    {tr('Auto-Wire Circuit', 'Nối dây tự động (Chuẩn)')}
+                                    {tr('Auto-wire', 'Nối dây mẫu')}
                                 </button>
                                 <button
                                     className="button secondary small-button"
+                                    disabled={snapshot.switchClosed}
                                     onClick={() => sim.clearWires()}
                                 >
                                     {tr('Clear Wires', 'Tháo hết dây')}
@@ -239,76 +289,110 @@ export const OhmsLawWorkspace: React.FC = () => {
                                 <span className="eyebrow">
                                     {tr('Guided procedure', 'Các bước thực hành')}
                                 </span>
-                                <span className="ohms-step-count">{currentStep}/6</span>
+                                <span className="ohms-step-count">
+                                    {snapshot.guidedStep}/{GUIDED_STEP_COUNT}
+                                </span>
                             </div>
-                            <div className="ohms-step-track" aria-hidden="true">
-                                {OHMS_LAW_STEPS.map((step) => (
-                                    <span
-                                        key={step.stepIndex}
-                                        className={
-                                            step.stepIndex < currentStep
-                                                ? 'is-done'
-                                                : step.stepIndex === currentStep
-                                                  ? 'is-current'
-                                                  : ''
-                                        }
-                                    />
-                                ))}
-                            </div>
-                            <h2>{isVi ? activeStepDef.titleVi : activeStepDef.titleEn}</h2>
-                            <p>
-                                {isVi ? activeStepDef.instructionVi : activeStepDef.instructionEn}
+                            <ol className="ohms-step-list">
+                                {OHMS_LAW_STEPS.map((s) => {
+                                    const state =
+                                        s.stepIndex < snapshot.guidedStep
+                                            ? 'is-done'
+                                            : s.stepIndex === snapshot.guidedStep
+                                              ? 'is-current'
+                                              : 'is-locked';
+                                    return (
+                                        <li
+                                            key={s.stepIndex}
+                                            className={state}
+                                            aria-current={
+                                                state === 'is-current' ? 'step' : undefined
+                                            }
+                                        >
+                                            <span className="ohms-step-dot" aria-hidden="true">
+                                                {state === 'is-done' ? (
+                                                    <Check size={12} />
+                                                ) : state === 'is-current' ? (
+                                                    s.stepIndex
+                                                ) : (
+                                                    <Circle size={8} />
+                                                )}
+                                            </span>
+                                            {isVi ? s.titleVi : s.titleEn}
+                                        </li>
+                                    );
+                                })}
+                            </ol>
+                            <h2>
+                                {tr('Step', 'Bước')} {step.stepIndex}:{' '}
+                                {isVi ? step.titleVi : step.titleEn}
+                            </h2>
+                            <p>{isVi ? step.instructionVi : step.instructionEn}</p>
+                            <p className="ohms-step-hint">
+                                <Lightbulb size={13} aria-hidden="true" />
+                                {isVi ? step.hintVi : step.hintEn}
                             </p>
-                            <div className="ohms-step-nav">
-                                <button
-                                    className="button secondary small-button"
-                                    disabled={currentStep <= 1}
-                                    onClick={() => setCurrentStep((s) => Math.max(1, s - 1))}
-                                >
-                                    <ChevronLeft size={15} /> {tr('Previous', 'Bước trước')}
-                                </button>
-                                <button
-                                    className={`button small-button ${canAdvance ? 'primary' : 'secondary'}`}
-                                    disabled={currentStep >= 6 || !canAdvance}
-                                    onClick={() => setCurrentStep((s) => Math.min(6, s + 1))}
-                                >
-                                    {tr('Next Step', 'Tiếp theo')} <ChevronRight size={15} />
-                                </button>
-                            </div>
-
-                            {isGuidedAllCompleted && (
+                            {snapshot.guidedLocked ? (
                                 <div className="ohms-complete">
                                     <strong>
                                         <CheckCircle2 size={16} />
-                                        {tr(
-                                            'Guided Protocol Complete!',
-                                            'Đã hoàn thành bài thực hành!',
-                                        )}
+                                        {tr('Guided attempt passed', 'Đã hoàn thành bài thực hành')}
                                     </strong>
-                                    <p>
-                                        {tr(
-                                            'All measurement points confirmed. Unlock Open Lab to freely explore circuit configurations.',
-                                            'Bạn đã đo đủ 5 điểm cho cả 2 vật dẫn. Hãy mở khóa Phòng thí nghiệm mở để tự do nghiên cứu.',
-                                        )}
-                                    </p>
-                                    {!isUnlocked ? (
-                                        <button
-                                            className="button primary full-width"
-                                            onClick={() => unlockExperiment('ohms-law')}
-                                        >
-                                            <Sparkles size={15} />
-                                            {tr('Unlock Open Lab', 'Mở khóa Open Lab')}
-                                        </button>
-                                    ) : (
-                                        <Link
-                                            to="/lab/ohms-law/open"
-                                            className="button primary full-width"
-                                        >
-                                            {tr('Enter Open Lab', 'Vào phòng thí nghiệm mở')}
-                                            <ChevronRight size={15} />
-                                        </Link>
-                                    )}
+                                    <Link to={resultsPath} className="button secondary full-width">
+                                        <BarChart3 size={15} />
+                                        {tr('View results', 'Xem kết quả')}
+                                    </Link>
+                                    <Link
+                                        to="/lab/ohms-law/open"
+                                        className="button primary full-width"
+                                    >
+                                        {tr('Enter Open Lab', 'Vào phòng thí nghiệm mở')}
+                                        <ChevronRight size={15} />
+                                    </Link>
                                 </div>
+                            ) : (
+                                <>
+                                    <p
+                                        className={`ohms-step-status ${snapshot.stepCompleted ? 'is-ok' : ''}`}
+                                        role="status"
+                                    >
+                                        {snapshot.stepCompleted
+                                            ? lastStep
+                                                ? tr(
+                                                      'Measurements complete. Continue to results and conclusions.',
+                                                      'Đã đo xong. Chuyển sang phần kết quả và kết luận.',
+                                                  )
+                                                : tr(
+                                                      'Step complete. Select Next step.',
+                                                      'Đã xong bước này. Bấm "Tiếp theo".',
+                                                  )
+                                            : requirementText(snapshot.stepRequirement, isVi)}
+                                    </p>
+                                    <div className="ohms-step-nav">
+                                        {lastStep ? (
+                                            <button
+                                                className="button primary small-button full-width"
+                                                disabled={!snapshot.stepCompleted}
+                                                onClick={() => navigate(resultsPath)}
+                                            >
+                                                <BarChart3 size={15} />
+                                                {tr(
+                                                    'Results & conclusions',
+                                                    'Xem kết quả & kết luận',
+                                                )}
+                                            </button>
+                                        ) : (
+                                            <button
+                                                className={`button small-button full-width ${snapshot.stepCompleted ? 'primary' : 'secondary'}`}
+                                                disabled={!snapshot.stepCompleted}
+                                                onClick={() => sim.advanceStep()}
+                                            >
+                                                {tr('Next step', 'Tiếp theo')}
+                                                <ChevronRight size={15} />
+                                            </button>
+                                        )}
+                                    </div>
+                                </>
                             )}
                         </section>
                     ) : (
@@ -323,8 +407,8 @@ export const OhmsLawWorkspace: React.FC = () => {
                             </div>
                             <p>
                                 {tr(
-                                    'Explore freely: adjust power supply (0-12V), wire terminals, swap conductors X and Y. Open Lab records are kept separate from Guided progress.',
-                                    'Khám phá tự do: Tùy chỉnh nguồn điện 0-12V, tự do nối/tháo dây, đổi vật dẫn X và Y. Dữ liệu thí nghiệm mở lưu độc lập với bài thực hành có hướng dẫn.',
+                                    'Explore freely: any source setting from 0 to 12 V, your own wiring, conductor X or Y. Open K before rewiring. Open Lab records are kept separate from Guided progress.',
+                                    'Khám phá tự do: chỉnh nguồn 0–12 V, tự nối dây, đổi vật dẫn X hoặc Y. Ngắt khóa K trước khi sửa mạch. Số liệu thí nghiệm mở được lưu riêng với bài thực hành có hướng dẫn.',
                                 )}
                             </p>
                             <div className="ohms-step-nav">
@@ -332,15 +416,12 @@ export const OhmsLawWorkspace: React.FC = () => {
                                     to="/lab/ohms-law/guided"
                                     className="button secondary small-button"
                                 >
-                                    <ChevronLeft size={15} />
                                     {tr('Guided Mode', 'Về Hướng dẫn')}
                                 </Link>
-                                <button
-                                    className="button secondary small-button"
-                                    onClick={() => sim.clearRecordedPoints()}
-                                >
-                                    {tr('Clear Data', 'Xóa số liệu mở')}
-                                </button>
+                                <Link to={resultsPath} className="button primary small-button">
+                                    <BarChart3 size={15} />
+                                    {tr('Results', 'Kết quả')}
+                                </Link>
                             </div>
                         </section>
                     )}
@@ -357,6 +438,12 @@ export const OhmsLawWorkspace: React.FC = () => {
                                 {snapshot.voltageSupplyV.toFixed(1)} V
                             </output>
                         </div>
+                        {snapshot.nextTargetVoltageV !== null && (
+                            <p className="ohms-next-target">
+                                {tr('Next planned setting:', 'Mức điện áp cần đo tiếp:')}{' '}
+                                <strong>{snapshot.nextTargetVoltageV.toFixed(0)} V</strong>
+                            </p>
+                        )}
                         <div
                             className="ohms-segmented"
                             role="group"
@@ -365,12 +452,13 @@ export const OhmsLawWorkspace: React.FC = () => {
                             {[0, ...TARGET_VOLTAGE_POINTS].map((v) => (
                                 <button
                                     key={v}
-                                    className={
-                                        Math.abs(snapshot.voltageSupplyV - v) < 0.1
+                                    className={[
+                                        Math.abs(snapshot.voltageSupplyV - v) < 0.05
                                             ? 'is-active'
-                                            : ''
-                                    }
-                                    aria-pressed={Math.abs(snapshot.voltageSupplyV - v) < 0.1}
+                                            : '',
+                                        snapshot.nextTargetVoltageV === v ? 'is-target' : '',
+                                    ].join(' ')}
+                                    aria-pressed={Math.abs(snapshot.voltageSupplyV - v) < 0.05}
                                     onClick={() => sim.setVoltageSupply(v)}
                                 >
                                     {v}V
@@ -403,6 +491,10 @@ export const OhmsLawWorkspace: React.FC = () => {
                                 onClick={() =>
                                     sim.setConductor(snapshot.conductor === 'X' ? 'Y' : 'X')
                                 }
+                                title={tr(
+                                    'Change conductor (K open, source at 0 V)',
+                                    'Đổi vật dẫn (khóa K mở, nguồn 0 V)',
+                                )}
                             >
                                 <span className="ohms-swatch" aria-hidden="true" />
                                 {conductorLabel(snapshot.conductor)}
@@ -416,7 +508,7 @@ export const OhmsLawWorkspace: React.FC = () => {
                             />
                             {tr(
                                 'Realistic meter internal resistance',
-                                'Mô phỏng điện trở nội thực tế (R_A = 0.05 Ω, R_V = 10 MΩ)',
+                                'Mô phỏng điện trở trong thực tế của đồng hồ (R_A = 0.05 Ω, R_V = 10 MΩ)',
                             )}
                         </label>
                     </section>
@@ -436,24 +528,24 @@ export const OhmsLawWorkspace: React.FC = () => {
                         </div>
                         <dl className="ohms-readings">
                             <div>
-                                <dt>{tr('Voltage (V)', 'Hiệu điện thế (Vôn kế)')}</dt>
+                                <dt>{tr('Voltage U (voltmeter)', 'Hiệu điện thế U (vôn kế)')}</dt>
                                 <dd className="value-volt">
-                                    {snapshot.analysis.voltageV.toFixed(2)}
+                                    {analysis.voltageV.toFixed(2)}
                                     <small>V</small>
                                 </dd>
                             </div>
                             <div>
-                                <dt>{tr('Current (mA)', 'Dòng điện (Ampe kế)')}</dt>
+                                <dt>{tr('Current I (ammeter)', 'Cường độ I (ampe kế)')}</dt>
                                 <dd className="value-amp">
-                                    {snapshot.analysis.currentMA.toFixed(1)}
+                                    {analysis.currentMA.toFixed(1)}
                                     <small>mA</small>
                                 </dd>
                                 <span className="ohms-reading-note">
-                                    {snapshot.analysis.currentA.toFixed(4)} A
+                                    {analysis.currentA.toFixed(4)} A
                                 </span>
                             </div>
                             <div>
-                                <dt>{tr('Calculated R = U/I', 'Điện trở tính toán')}</dt>
+                                <dt>{tr('Ratio U/I', 'Tỉ số U/I')}</dt>
                                 <dd className="value-ohm">
                                     {calculatedR}
                                     <small>Ω</small>
@@ -462,7 +554,7 @@ export const OhmsLawWorkspace: React.FC = () => {
                             <div>
                                 <dt>{tr('Power P = U·I', 'Công suất tiêu thụ')}</dt>
                                 <dd className="value-watt">
-                                    {(snapshot.analysis.powerW * 1000).toFixed(0)}
+                                    {(analysis.powerW * 1000).toFixed(0)}
                                     <small>mW</small>
                                 </dd>
                             </div>
@@ -475,12 +567,32 @@ export const OhmsLawWorkspace: React.FC = () => {
                             <PlusCircle size={16} />
                             {tr('Record Measurement', 'Ghi số liệu vào bảng')}
                         </button>
+                        {snapshot.recordBlock && (
+                            <p className="ohms-record-reason">
+                                {noticeText(snapshot.recordBlock, isVi)}
+                            </p>
+                        )}
+                        {(!isGuided || snapshot.guidedStep === 3 || snapshot.guidedStep === 5) &&
+                            !snapshot.guidedLocked && (
+                                <button
+                                    className="button secondary small-button full-width ohms-retry"
+                                    disabled={
+                                        isGuided
+                                            ? countOf(step.targetConductor) === 0
+                                            : snapshot.recordedPoints.length === 0
+                                    }
+                                    onClick={() => sim.retryLastPoint()}
+                                >
+                                    <Undo2 size={14} />
+                                    {tr('Retry last point', 'Đo lại điểm vừa ghi')}
+                                </button>
+                            )}
                     </section>
 
                     <section className="ohms-card">
                         <div className="ohms-card-heading">
                             <h2 className="ohms-card-title">
-                                {tr('Data Table & Plot', 'Bảng số liệu & Đồ thị')}
+                                {tr('Data Table & I–U Graph', 'Bảng số liệu & Đồ thị I–U')}
                             </h2>
                             <div
                                 className="ohms-tabs"
@@ -492,178 +604,61 @@ export const OhmsLawWorkspace: React.FC = () => {
                                         key={id}
                                         className={activeTab === id ? 'is-active' : ''}
                                         aria-pressed={activeTab === id}
-                                        onClick={() => setActiveTab(id)}
+                                        onClick={() =>
+                                            setTabChoice({ when: snapshot.conductor, tab: id })
+                                        }
                                     >
-                                        {tr('Conductor', 'Vật dẫn')} {id} (
-                                        {id === 'X' ? pointsX.length : pointsY.length})
+                                        {id} ({countOf(id)}
+                                        {isGuided ? `/${POINTS_PER_SERIES}` : ''})
                                     </button>
                                 ))}
                             </div>
                         </div>
 
-                        <figure className="ohms-plot">
-                            <figcaption>
-                                {tr(
-                                    'Current I (mA) versus voltage U (V)',
-                                    'Đồ thị I (mA) theo U (V)',
-                                )}
-                            </figcaption>
-                            <svg
-                                viewBox={`0 0 ${PLOT.width} ${PLOT.height}`}
-                                role="img"
-                                aria-label={tr('I–U characteristic', 'Đặc tuyến I–U')}
-                            >
-                                {[2, 4, 6, 8, 10, 12].map((v) => {
-                                    const { x } = toPlot(v, 0);
-                                    return (
-                                        <g key={v}>
-                                            <line
-                                                className="plot-grid"
-                                                x1={x}
-                                                y1={PLOT.top}
-                                                x2={x}
-                                                y2={origin.y}
-                                            />
-                                            <text
-                                                className="plot-label"
-                                                x={x}
-                                                y={origin.y + 14}
-                                                textAnchor="middle"
-                                            >
-                                                {v}
-                                            </text>
-                                        </g>
-                                    );
-                                })}
-                                {[300, 600, 900, 1200].map((i) => {
-                                    const { y } = toPlot(0, i);
-                                    return (
-                                        <g key={i}>
-                                            <line
-                                                className="plot-grid"
-                                                x1={PLOT.left}
-                                                y1={y}
-                                                x2={PLOT.width - PLOT.right}
-                                                y2={y}
-                                            />
-                                            <text
-                                                className="plot-label"
-                                                x={PLOT.left - 5}
-                                                y={y + 3}
-                                                textAnchor="end"
-                                            >
-                                                {i}
-                                            </text>
-                                        </g>
-                                    );
-                                })}
-                                <line
-                                    className="plot-axis"
-                                    x1={PLOT.left}
-                                    y1={origin.y}
-                                    x2={PLOT.width - PLOT.right}
-                                    y2={origin.y}
-                                />
-                                <line
-                                    className="plot-axis"
-                                    x1={PLOT.left}
-                                    y1={PLOT.top}
-                                    x2={PLOT.left}
-                                    y2={origin.y}
-                                />
-                                <line
-                                    className="plot-ref is-x"
-                                    x1={origin.x}
-                                    y1={origin.y}
-                                    x2={refX.x}
-                                    y2={refX.y}
-                                />
-                                <line
-                                    className="plot-ref is-y"
-                                    x1={origin.x}
-                                    y1={origin.y}
-                                    x2={refY.x}
-                                    y2={refY.y}
-                                />
-                                {pointsX.map((pt, idx) => {
-                                    const { x, y } = toPlot(
-                                        pt.measuredVoltageV,
-                                        pt.measuredCurrentMA,
-                                    );
-                                    return (
-                                        <circle
-                                            key={`x_${idx}`}
-                                            className="plot-point is-x"
-                                            cx={x}
-                                            cy={y}
-                                            r="4"
-                                        />
-                                    );
-                                })}
-                                {pointsY.map((pt, idx) => {
-                                    const { x, y } = toPlot(
-                                        pt.measuredVoltageV,
-                                        pt.measuredCurrentMA,
-                                    );
-                                    return (
-                                        <circle
-                                            key={`y_${idx}`}
-                                            className="plot-point is-y"
-                                            cx={x}
-                                            cy={y}
-                                            r="4"
-                                        />
-                                    );
-                                })}
-                            </svg>
-                            <div className="ohms-legend">
-                                <span className="is-x">{conductorLabel('X')}</span>
-                                <span className="is-y">{conductorLabel('Y')}</span>
-                            </div>
-                        </figure>
-
-                        <div className="ohms-table-wrap">
-                            <table className="ohms-table">
-                                <thead>
-                                    <tr>
-                                        <th>#</th>
-                                        <th>U (V)</th>
-                                        <th>I (mA)</th>
-                                        <th>R = U/I (Ω)</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {activePoints.length === 0 ? (
-                                        <tr>
-                                            <td colSpan={4} className="ohms-table-empty">
-                                                {tr(
-                                                    'No data recorded yet.',
-                                                    'Chưa có số liệu. Bấm "Ghi số liệu" để lưu điểm đo.',
-                                                )}
-                                            </td>
-                                        </tr>
-                                    ) : (
-                                        activePoints.map((p, idx) => (
-                                            <tr key={idx}>
-                                                <td>{idx + 1}</td>
-                                                <td className="value-volt">
-                                                    {p.measuredVoltageV.toFixed(2)}
-                                                </td>
-                                                <td className="value-amp">
-                                                    {p.measuredCurrentMA.toFixed(1)}
-                                                </td>
-                                                <td className="value-ohm">
-                                                    {p.calculatedResistanceOhm.toFixed(1)}
-                                                </td>
-                                            </tr>
-                                        ))
-                                    )}
-                                </tbody>
-                            </table>
-                        </div>
+                        <OhmsIUPlot points={snapshot.recordedPoints} isVi={isVi} />
+                        <p className="ohms-table-title">{conductorLabel(activeTab)}</p>
+                        <OhmsSeriesTable
+                            points={snapshot.recordedPoints}
+                            conductor={activeTab}
+                            guided={isGuided}
+                            isVi={isVi}
+                            highlightNext={isGuided && activeTab === step.targetConductor}
+                            compact
+                        />
                     </section>
                 </aside>
             </div>
+
+            {confirmReset && (
+                <Modal
+                    title={
+                        isGuided
+                            ? tr('Restart this Guided attempt?', 'Làm lại bài thực hành?')
+                            : tr('Reset the bench?', 'Đặt lại bàn thí nghiệm?')
+                    }
+                    onClose={() => setConfirmReset(false)}
+                >
+                    <p>
+                        {isGuided
+                            ? tr(
+                                  'This clears every recorded reading and conclusion of this Guided attempt and returns to step 1. An Open Lab unlock earned in this session is kept.',
+                                  'Thao tác này xóa toàn bộ số liệu và câu trả lời của lần thực hành này và quay về bước 1. Quyền vào phòng thí nghiệm mở đã mở trong phiên này vẫn được giữ.',
+                              )
+                            : tr(
+                                  'This restores the standard circuit and clears the Open Lab readings. Guided readings are not affected.',
+                                  'Thao tác này lắp lại mạch chuẩn và xóa số liệu thí nghiệm mở. Số liệu bài có hướng dẫn không bị ảnh hưởng.',
+                              )}
+                    </p>
+                    <div className="modal-actions">
+                        <button className="button secondary" onClick={() => setConfirmReset(false)}>
+                            {tr('Cancel', 'Hủy')}
+                        </button>
+                        <button className="button primary" onClick={doReset}>
+                            {isGuided ? tr('Restart', 'Làm lại') : tr('Reset', 'Đặt lại')}
+                        </button>
+                    </div>
+                </Modal>
+            )}
         </main>
     );
 };
