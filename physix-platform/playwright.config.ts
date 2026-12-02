@@ -3,7 +3,7 @@ import path from 'node:path';
 
 import { defineConfig } from '@playwright/test';
 
-// Set PHYSIX_E2E_BASE_URL (for example https://physix.onrender.com) to run the
+// Set PHYSIX_E2E_BASE_URL (for example https://physix.<subdomain>.workers.dev) to run the
 // same suites against a deployment instead of a local production preview.
 const deployedBaseUrl = process.env.PHYSIX_E2E_BASE_URL?.replace(/\/+$/, '');
 

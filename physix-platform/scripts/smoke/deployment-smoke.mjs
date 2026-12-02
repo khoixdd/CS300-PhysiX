@@ -2,21 +2,21 @@
 /**
  * Deployment smoke test for the PhysiX MVP (SCRUM-34).
  *
- * Checks a deployed frontend + API pair against the release acceptance
- * criteria: public HTTPS, both labs launch from the library, Guided gating and
- * the Open Lab guard, the AI proxy configured server-side without exposing the
- * key, and a usable lab when the AI service is unreachable.
+ * Checks a deployment against the release acceptance criteria: public HTTPS,
+ * both labs launch from the library, Guided gating and the Open Lab guard, the
+ * AI proxy configured server-side without exposing the key, and a usable lab
+ * when the AI service is unreachable.
  *
  * Usage (from physix-platform/):
- *   node scripts/smoke/deployment-smoke.mjs \
- *        --app https://physix.onrender.com --api https://physix-api.onrender.com \
+ *   node scripts/smoke/deployment-smoke.mjs --app https://physix.<account>.workers.dev
+ *        [--api <API base URL, default: same as --app>]
  *        [--expect-ai provider|built-in] [--out smoke.json] [--browser chromium|msedge]
- *        [--wake-timeout 180000] [--allow-http] [--headed]
+ *        [--wake-timeout 60000] [--allow-http] [--headed]
  *
- * --allow-http skips the HTTPS checks for a local production-like stack
- * (docker compose -f docker-compose.prod.yml, or vite preview + physix-server).
- * The free Render API sleeps when idle; the health check waits up to
- * --wake-timeout for it to wake.
+ * Production (Cloudflare Worker) serves the page and /api/* from one origin, so
+ * --api is only needed for split setups such as docker-compose.prod.yml.
+ * --allow-http skips the HTTPS checks for a local stack (wrangler dev,
+ * docker compose, or vite preview + physix-server).
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -33,16 +33,17 @@ const args = Object.fromEntries(
         return pairs;
     }, []),
 );
-if (!args.app || !args.api) {
-    console.error('Usage: deployment-smoke.mjs --app <frontend URL> --api <API URL> [options]');
+if (!args.app) {
+    console.error('Usage: deployment-smoke.mjs --app <site URL> [--api <API URL>] [options]');
     process.exit(2);
 }
 const APP = args.app.replace(/\/+$/, '');
-const API = args.api.replace(/\/+$/, '');
+const API = (args.api ?? args.app).replace(/\/+$/, '');
 const APP_ORIGIN = new URL(APP).origin;
+const SAME_ORIGIN = new URL(API).origin === APP_ORIGIN;
 const ALLOW_HTTP = args['allow-http'] === 'true';
 const EXPECT_AI = args['expect-ai'];
-const WAKE_TIMEOUT = Number(args['wake-timeout'] ?? 180_000);
+const WAKE_TIMEOUT = Number(args['wake-timeout'] ?? 60_000);
 const BROWSER = args.browser ?? 'chromium';
 
 const SECRET_PATTERNS = [
@@ -86,6 +87,8 @@ await check('api-health', async () => {
             });
             if (response.ok) {
                 health = await response.json();
+                // Cloudflare reports where a placed Worker ran (e.g. remote-IAD).
+                health.placement = response.headers.get('cf-placement');
                 break;
             }
             lastError = `HTTP ${response.status}`;
@@ -98,7 +101,7 @@ await check('api-health', async () => {
         return { pass: false, detail: `no healthy response in ${WAKE_TIMEOUT} ms (${lastError})` };
     return {
         pass: health.status === 'ok' && health.service === 'physix-api',
-        detail: `${Date.now() - started} ms · ai=${health.ai} · model=${health.aiModel ?? '—'} · release=${health.release ?? '—'}`,
+        detail: `${Date.now() - started} ms · ai=${health.ai} · model=${health.aiModel ?? '—'} · release=${health.release ?? '—'} · storage=${health.storage} · cf-placement=${health.placement ?? '—'}`,
     };
 });
 await check('api-ai-mode', async () => {
@@ -110,6 +113,8 @@ await check('api-ai-mode', async () => {
     };
 });
 await check('api-cors-app-origin', async () => {
+    if (SAME_ORIGIN)
+        return { skipped: true, detail: 'page and API share one origin; CORS is not used' };
     const response = await fetch(`${API}/api/health`, { headers: { origin: APP_ORIGIN } });
     const allowed = response.headers.get('access-control-allow-origin');
     return {
@@ -229,7 +234,9 @@ async function newPage({ unlock = false, blockApi = false } = {}) {
                 JSON.stringify({ 'simple-pendulum': true, 'ohms-law': true }),
             );
     }, unlock);
-    if (blockApi) await context.route(`${API}/**`, (route) => route.abort('connectionrefused'));
+    // Block only the API routes: on a same-origin deployment the page itself
+    // comes from the same host and must still load.
+    if (blockApi) await context.route(`${API}/api/**`, (route) => route.abort('connectionrefused'));
     const page = await context.newPage();
     page.on('pageerror', (error) => pageErrors.push(error.message));
     page.on('request', (request) => {
@@ -361,10 +368,9 @@ await check('bundle-no-secrets', async () => {
     for (const [url, body] of scripts)
         for (const p of SECRET_PATTERNS)
             if (p.re.test(body)) leaks.push(`${p.name} in ${url.split('/').pop()}`);
-    const apiWired = [...scripts.values()].some((body) => body.includes(API));
     return {
         pass: leaks.length === 0,
-        detail: `${scripts.size} bundles scanned · ${leaks.length ? leaks.join('; ') : 'no credentials'} · backend URL ${apiWired ? 'compiled in' : 'not compiled in (offline build)'}`,
+        detail: `${scripts.size} bundles scanned · ${leaks.length ? leaks.join('; ') : 'no credentials, key variable or direct provider endpoint'}`,
     };
 });
 await check('no-page-errors', async () => ({

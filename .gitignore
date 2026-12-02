@@ -28,6 +28,11 @@ Thumbs.db
 .env.*
 !.env.example
 !.env.*.example
+# Public, secret-free Vite mode file for the Cloudflare build
+!physix-platform/.env.cloudflare
+# Wrangler local secrets and state
+.dev.vars*
+.wrangler/
 
 # Runtime data written by physix-server (content error reports)
 physix-server/data/

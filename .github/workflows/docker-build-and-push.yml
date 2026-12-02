@@ -59,7 +59,7 @@ jobs:
           docker rm physix-headers
           exit "$status"
 
-      # The production API image (also built by Render from render.yaml).
+      # The Node API image for the self-hosted stack (same handler as the Worker).
       - name: Build and verify the API image
         run: |
           docker build -t physix-api:test physix-server
