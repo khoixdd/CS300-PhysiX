@@ -1,5 +1,7 @@
 # PhysiX
 
+**Current release — MVP 1.0 / Build 3 (PA5, Sprint 5):** a browser-based 3D laboratory with the **Simple Pendulum** and **Ohm's Law** Guided labs, an Open Lab for each one (unlocked by passing the Guided assessment), live measurements, tables, graphs and trial comparison, and VI/EN copy. A custom backend (`physix-server/`) proxies the Level 2 assistant to OpenAI `gpt-4o-mini` and keeps the key server-side; the lab falls back to built-in guidance whenever the AI service is unavailable. Connecting the in-lab assistant panels to that proxy is [SCRUM-94](https://physix.atlassian.net/browse/SCRUM-94); until it merges, the panel shows built-in guidance. Production runs on Render from [`render.yaml`](render.yaml). See the [deployment guide](docs/release/PhysiX_Deployment_Guide.md) and the [mvp-1.0 release notes](docs/release/mvp-1.0-release-notes.md), which also list the known limitations.
+
 **Current PA4 documents:** see the [PA4 document register](<Project Assignments/PA4/README.md>) and the [documentation index](docs/README.md). The supplied set includes Vision v2.6, Use-Case Specification v3.0, SAD v2.6, final UI Design, test planning, tracking, and Week 7–8 reports. Earlier coursework and implementation reports remain historical records.
 
 **Historical implementation snapshot — 23 November 2026 (before release v0.2.0):** the current app opens an experiment library plus working **Simple Pendulum** and **Ohm's Law** Guided workspaces in 3D laboratory rooms. The pendulum uses six manually timed trials, a results panel and three conclusion groups (length, mass, release angle); the Ohm's Law lab supports circuit wiring, realistic/ideal meters, a voltage sweep and a live $I\text{-}U$ graph. Vietnamese is the default and the VI/EN selector remembers the preference. `npm test` runs 59 automated tests; `npm run lint` and `npm run build` pass. Level 2 AI, accounts and persistence are not implemented. Run `npm.cmd run dev` inside `physix-platform` on Windows PowerShell. The audit snapshot and roadmap below remain historical context. See also the [Build 1 UI design and limitations](docs/analysis-and-design/PhysiX_UI_Design_Build1.md).
@@ -10,7 +12,7 @@ PhysiX is an interactive 3D physics laboratory being developed by **Phy6 (Group 
 
 ## Run the application
 
-Use Node.js and npm. This audit used **Node 22.15.0 / npm 11.6.4**; the installed Vite and Vitest engine declarations support Node 22.12+ within the Node 22 line. A repository runtime pin has not yet been added.
+Use Node.js **22.15.0** (pinned in [`.nvmrc`](.nvmrc); the Vite and Vitest engine declarations accept Node 22.12+ within the Node 22 line) and npm 10 or later.
 
 From the repository root:
 
@@ -30,6 +32,31 @@ npm run lint
 
 These commands run inside `physix-platform/`. `build` runs TypeScript and generates `dist/`; `preview` serves that build locally. There is no root npm package or configured npm workspace.
 
+| Command (in `physix-platform/`) | Purpose |
+| --- | --- |
+| `npm test` | Vitest scientific and integration suites |
+| `npm run test:e2e` | Playwright suites against a production preview. Requires Chrome, or run `npx playwright install chromium` and clear `channel` locally. Set `PHYSIX_E2E_BASE_URL` to test a deployment instead |
+| `npm run perf` | Vision performance targets, after `npm run build` (see the [SCRUM-33 report](docs/test/SCRUM-33_Performance_Accessibility_Report.md)) |
+| `npm run smoke:deploy -- --app <site URL> --api <API URL>` | Deployment smoke test (see the [deployment guide](docs/release/PhysiX_Deployment_Guide.md)) |
+
+### Run the backend (optional)
+
+```powershell
+cd physix-server
+npm test        # node:test suite
+npm start       # http://localhost:8787 — built-in guidance unless an AI key is set
+```
+
+The backend has no dependencies. To use the live assistant locally, set `PHYSIX_AI_PROVIDER_URL=https://api.openai.com/v1/chat/completions` and `PHYSIX_AI_API_KEY` in your shell (never in a committed file; `.env*` files are git-ignored). Then build or run the frontend with `VITE_PHYSIX_API_URL=http://localhost:8787`. See [physix-server/README.md](physix-server/README.md).
+
+### Deploy
+
+Production uses a Render Blueprint ([`render.yaml`](render.yaml)) with two services:
+- `physix`, a static site on Render's CDN;
+- `physix-api`, the Docker backend in Singapore. The OpenAI key is entered only in the Render dashboard.
+
+Both deploy from `main` after CI passes. For a production-like local stack, run `docker compose -f docker-compose.prod.yml up --build` (frontend on http://localhost, API on :8787). Follow the [deployment guide](docs/release/PhysiX_Deployment_Guide.md) for setup, verification, rollback and key rotation.
+
 The `.env.dev.example` and `.env.prod.example` files document the single public browser variable `VITE_PHYSIX_API_URL` (the custom backend URL). Keep private credentials server-side in `physix-server/.env.example`; `VITE_*` values are public browser configuration.
 
 ## Repository layout
@@ -40,7 +67,9 @@ CS300-PhysiX/
 ├── README.md                    Project overview and setup audit
 ├── .github/workflows/           Five executable CI workflows
 ├── Project Assignments/         PA0–PA4 rubrics and project artifacts
-├── docs/                        Course management, requirements, analysis, tests
+├── docs/                        Course management, requirements, analysis, tests, release
+├── render.yaml                  Production deployment (Render Blueprint)
+├── .nvmrc                       Node 22.15.0
 ├── Dockerfile / docker-compose.*.yml   NGINX + Vite build and local orchestration
 ├── physix-server/               Custom Node.js backend (AI proxy + JSON file store)
 │   ├── src/                     HTTP routes, validation, PII scrub, rate limit, store
