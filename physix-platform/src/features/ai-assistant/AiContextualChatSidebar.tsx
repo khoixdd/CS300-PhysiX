@@ -1,5 +1,5 @@
 import { ArrowUpRight, BookOpen, Check, Send, Sparkles, WifiOff, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { useLocale } from '@/content/localize';
 import { GUIDED_TRIAL_PLAN, type LabMode } from '@/experiments/simple-pendulum';
@@ -17,6 +17,18 @@ export default function AiContextualChatSidebar({
     onApply: (lengthM: number, massKg: number) => boolean;
 }) {
     const { localize } = useLocale();
+    const panel = useRef<HTMLElement>(null);
+    // Vision NFR-U8: focus moves into the panel when it opens and returns to
+    // the control that opened it when it closes (if that control can still
+    // take focus, e.g. it is not disabled by a running measurement).
+    useEffect(() => {
+        const opener =
+            document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        panel.current?.focus();
+        return () => {
+            if (opener?.isConnected && !opener.matches(':disabled')) opener.focus();
+        };
+    }, []);
 
     const count = useWorksheetStore((state) => state.guidedRecords.length);
     const target = GUIDED_TRIAL_PLAN[Math.min(count, 5)];
@@ -35,10 +47,18 @@ export default function AiContextualChatSidebar({
               : 'Use the experiment instructions and recorded observations. In Open Lab you choose supported conditions freely; physical validity and immutable records still apply.';
     return localize(
         <aside
+            ref={panel}
             className="assistant-drawer"
             role="dialog"
-            aria-modal="true"
+            aria-modal="false"
             aria-label="Lab assistant"
+            tabIndex={-1}
+            onKeyDown={(event) => {
+                if (event.key === 'Escape') {
+                    event.stopPropagation();
+                    onClose();
+                }
+            }}
         >
             <div className="assistant-header">
                 <span className="assistant-symbol">

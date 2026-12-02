@@ -899,3 +899,44 @@
         padding-top: 12px;
     }
 }
+
+/* Provisional reading (UC03.2.2 point 5, AF8): awaiting Confirm or Measure again. */
+.ohms-provisional {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: var(--warning-soft);
+    border: 1px solid #f0dcb4;
+    border-radius: 10px;
+}
+.ohms-provisional p {
+    display: grid;
+    gap: 2px;
+    font-size: var(--text-sm);
+}
+.ohms-provisional strong {
+    color: var(--warning);
+}
+.ohms-provisional span {
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+}
+.ohms-provisional small {
+    color: var(--muted);
+    font-size: var(--text-xs);
+}
+.ohms-table tr.is-provisional td {
+    background: var(--warning-soft);
+}
+.ohms-provisional-tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #f6e3bd;
+    color: var(--warning);
+    font-size: var(--text-2xs);
+    font-weight: 600;
+    vertical-align: middle;
+}

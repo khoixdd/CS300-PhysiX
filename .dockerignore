@@ -1,0 +1,16 @@
+# Build context for the root Dockerfile (frontend image). Only physix-platform
+# sources are needed; never send local secrets, dependencies or documents.
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+!**/.env.*.example
+.git
+.github
+Project Assignments
+UI Design*
+docs
+prototypes
+physix-server/data
+physix-platform/test-results
+physix-platform/playwright-report

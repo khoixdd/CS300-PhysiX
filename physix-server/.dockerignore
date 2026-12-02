@@ -1,0 +1,7 @@
+# Keep secrets and runtime data out of the API image.
+.env
+.env.*
+!.env.example
+data
+node_modules
+tests

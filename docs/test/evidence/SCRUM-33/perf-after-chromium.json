@@ -1,0 +1,457 @@
+{
+  "environment": {
+    "date": "2026-12-02T12:15:44.195Z",
+    "browser": "chromium 156.0.8078.4",
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "cpu": "Intel(R) Core(TM) i7-10610U CPU @ 1.80GHz",
+    "logicalCores": 8,
+    "memoryGB": 16,
+    "os": "Windows_NT 10.0.26200",
+    "cpuThrottle": 2,
+    "networkMbps": 20,
+    "runs": 10
+  },
+  "results": [
+    {
+      "metric": "library-search",
+      "unit": "ms",
+      "target": {
+        "kind": "max",
+        "value": 1000
+      },
+      "median": 31.449999999254942,
+      "p90": 41.5,
+      "samples": [
+        442.29999999701977,
+        31.200000002980232,
+        31.399999998509884,
+        31.899999998509884,
+        41.5,
+        20.700000002980232,
+        31.600000001490116,
+        31.399999998509884,
+        31.299999997019768,
+        31.5
+      ],
+      "pass": true,
+      "note": "input → results painted"
+    },
+    {
+      "metric": "library-filter",
+      "unit": "ms",
+      "target": {
+        "kind": "max",
+        "value": 1000
+      },
+      "median": 16,
+      "p90": 24,
+      "samples": [
+        16,
+        16,
+        24,
+        16,
+        24,
+        24,
+        16,
+        24,
+        16,
+        16
+      ],
+      "pass": true,
+      "note": "click → results painted"
+    },
+    {
+      "metric": "lab-load-first:pendulum",
+      "unit": "ms",
+      "target": {
+        "kind": "max",
+        "value": 20000
+      },
+      "median": 4140.400000002235,
+      "p90": 4675.70000000298,
+      "samples": [
+        5539.29999999702,
+        3556,
+        3600.39999999851,
+        3552.1999999955297,
+        4046.60000000149,
+        4234.20000000298,
+        4520.20000000298,
+        4675.70000000298,
+        4237.5,
+        3649.10000000149
+      ],
+      "pass": true,
+      "note": "navigation → first 3D frame, empty cache"
+    },
+    {
+      "metric": "lab-load-repeat:pendulum",
+      "unit": "ms",
+      "target": {
+        "kind": "max",
+        "value": 5000
+      },
+      "median": 2209.900000002235,
+      "p90": 2510.89999999851,
+      "samples": [
+        1888.2999999970198,
+        2016.2999999970198,
+        1913.3000000044703,
+        2078.5,
+        2510.89999999851,
+        2341.3000000044703,
+        2653.39999999851,
+        2431.10000000149,
+        2380,
+        1950.3999999985099
+      ],
+      "pass": true,
+      "note": "reopen in the same session"
+    },
+    {
+      "metric": "lab-load-first:ohms-law",
+      "unit": "ms",
+      "target": {
+        "kind": "max",
+        "value": 20000
+      },
+      "median": 4407.79999999702,
+      "p90": 4687.89999999851,
+      "samples": [
+        4227.30000000447,
+        4460.69999999553,
+        4354.89999999851,
+        4547.39999999851,
+        4139.69999999553,
+        4306.39999999851,
+        4559.89999999851,
+        4316.39999999851,
+        5282.39999999851,
+        4687.89999999851
+      ],
+      "pass": true,
+      "note": "navigation → first 3D frame, empty cache"
+    },
+    {
+      "metric": "lab-load-repeat:ohms-law",
+      "unit": "ms",
+      "target": {
+        "kind": "max",
+        "value": 5000
+      },
+      "median": 2321.89999999851,
+      "p90": 2392.2999999970198,
+      "samples": [
+        1986.8000000044703,
+        2370.5,
+        2377.7000000029802,
+        2365.39999999851,
+        2160,
+        2268.10000000149,
+        2566.5,
+        2205.10000000149,
+        2392.2999999970198,
+        2278.39999999851
+      ],
+      "pass": true,
+      "note": "reopen in the same session"
+    },
+    {
+      "metric": "idle:pendulum",
+      "drawCallsPerSecond": 0,
+      "browserFramesPerSecond": 60,
+      "mainThreadBusyPercent": 3.0568610115887784
+    },
+    {
+      "metric": "control-feedback:pendulum-typed-value",
+      "unit": "ms",
+      "target": {
+        "kind": "max",
+        "value": 200
+      },
+      "median": 44,
+      "p90": 56,
+      "samples": [
+        40,
+        72,
+        56,
+        56,
+        48,
+        48,
+        40,
+        40,
+        40,
+        40
+      ],
+      "pass": true,
+      "note": ""
+    },
+    {
+      "metric": "control-feedback:pendulum-toggle",
+      "unit": "ms",
+      "target": {
+        "kind": "max",
+        "value": 200
+      },
+      "median": 52,
+      "p90": 56,
+      "samples": [
+        48,
+        56,
+        24,
+        64,
+        32,
+        56,
+        24,
+        56,
+        32,
+        56
+      ],
+      "pass": true,
+      "note": ""
+    },
+    {
+      "metric": "control-feedback:pendulum-run",
+      "unit": "ms",
+      "target": {
+        "kind": "max",
+        "value": 200
+      },
+      "median": 120,
+      "p90": 120,
+      "samples": [
+        120
+      ],
+      "pass": true,
+      "note": "(single sample)"
+    },
+    {
+      "metric": "control-feedback:pendulum-drag-keys",
+      "unit": "ms",
+      "target": {
+        "kind": "max",
+        "value": 200
+      },
+      "median": 44,
+      "p90": 48,
+      "samples": [
+        48,
+        48,
+        48,
+        40,
+        48,
+        40,
+        40,
+        40,
+        48,
+        40
+      ],
+      "pass": true,
+      "note": ""
+    },
+    {
+      "metric": "live-update-rate:pendulum-stopwatch",
+      "unit": "/s",
+      "target": {
+        "kind": "min",
+        "value": 10
+      },
+      "median": 14.333333333333334,
+      "p90": 14.333333333333334,
+      "samples": [
+        14.333333333333334
+      ],
+      "pass": true,
+      "note": "DOM updates during a running trial"
+    },
+    {
+      "metric": "live-update-rate:pendulum-3d-frames",
+      "unit": "/s",
+      "target": {
+        "kind": "min",
+        "value": 10
+      },
+      "median": 34,
+      "p90": 34,
+      "samples": [
+        34
+      ],
+      "pass": true,
+      "note": "animation frames during a running trial"
+    },
+    {
+      "metric": "trial-comparison:pendulum",
+      "unit": "ms",
+      "target": {
+        "kind": "max",
+        "value": 1000
+      },
+      "median": 59.04999999701977,
+      "p90": 77.10000000149012,
+      "samples": [
+        114.30000000447035,
+        45.5,
+        59.399999998509884,
+        62.5,
+        45.79999999701977,
+        63.79999999701977,
+        54.19999999552965,
+        77.10000000149012,
+        58.69999999552965,
+        55.20000000298023
+      ],
+      "pass": true,
+      "note": "View all recorded data → table and plot painted"
+    },
+    {
+      "metric": "open-lab-feedback:pendulum-out-of-range",
+      "unit": "ms",
+      "target": {
+        "kind": "max",
+        "value": 500
+      },
+      "median": 37.75,
+      "p90": 48.19999999552965,
+      "samples": [
+        64,
+        47,
+        38.899999998509884,
+        48.19999999552965,
+        28.299999997019768,
+        36.600000001490116,
+        40.70000000298023,
+        36.30000000447035,
+        29.200000002980232,
+        27.799999997019768
+      ],
+      "pass": true,
+      "note": "invalid length → message painted"
+    },
+    {
+      "metric": "idle:ohms-law",
+      "drawCallsPerSecond": 0,
+      "browserFramesPerSecond": 60.333333333333336,
+      "mainThreadBusyPercent": 2.735182140827094
+    },
+    {
+      "metric": "control-feedback:ohm-voltage-preset",
+      "unit": "ms",
+      "target": {
+        "kind": "max",
+        "value": 200
+      },
+      "median": 72,
+      "p90": 80,
+      "samples": [
+        96,
+        72,
+        80,
+        72,
+        80,
+        64,
+        64,
+        64,
+        72,
+        64
+      ],
+      "pass": true,
+      "note": ""
+    },
+    {
+      "metric": "control-feedback:ohm-switch",
+      "unit": "ms",
+      "target": {
+        "kind": "max",
+        "value": 200
+      },
+      "median": 108,
+      "p90": 128,
+      "samples": [
+        104,
+        96,
+        120,
+        104,
+        120,
+        128,
+        104,
+        96,
+        112,
+        144
+      ],
+      "pass": true,
+      "note": ""
+    },
+    {
+      "metric": "open-lab-feedback:ohm-incomplete-circuit",
+      "unit": "ms",
+      "target": {
+        "kind": "max",
+        "value": 500
+      },
+      "median": 37.649999998509884,
+      "p90": 40.20000000298023,
+      "samples": [
+        71.29999999701977,
+        34.5,
+        31.5,
+        31.399999998509884,
+        29.399999998509884,
+        38.19999999552965,
+        40.20000000298023,
+        37.100000001490116,
+        39.20000000298023,
+        40.20000000298023
+      ],
+      "pass": true,
+      "note": "close K on an unwired bench → message painted"
+    },
+    {
+      "metric": "trial-comparison:ohm-series-tab",
+      "unit": "ms",
+      "target": {
+        "kind": "max",
+        "value": 1000
+      },
+      "median": 40,
+      "p90": 80,
+      "samples": [
+        88,
+        80,
+        64,
+        40,
+        40,
+        40,
+        32,
+        32,
+        32,
+        40
+      ],
+      "pass": true,
+      "note": ""
+    },
+    {
+      "metric": "trial-comparison:ohm-results-page",
+      "unit": "ms",
+      "target": {
+        "kind": "max",
+        "value": 1000
+      },
+      "median": 37.349999997764826,
+      "p90": 52.100000001490116,
+      "samples": [
+        231.19999999552965,
+        37.5,
+        40.5,
+        27.899999998509884,
+        32.80000000447035,
+        40.79999999701977,
+        37.19999999552965,
+        29,
+        27.600000001490116,
+        52.100000001490116
+      ],
+      "pass": true,
+      "note": "Results → I–U graph and tables painted"
+    }
+  ]
+}

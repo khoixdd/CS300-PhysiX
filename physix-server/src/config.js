@@ -10,6 +10,21 @@ function splitList(value, fallback) {
     return list.length ? list : fallback.split(',');
 }
 
+/**
+ * Browser origins are scheme + host (+ port) without a path. Hosting
+ * dashboards often provide a bare hostname (for example a Render
+ * RENDER_EXTERNAL_HOSTNAME reference), so a value without a scheme is treated
+ * as an HTTPS origin.
+ */
+export function normalizeOrigin(entry) {
+    const value = entry.trim().replace(/\/+$/, '');
+    return /^https?:\/\//i.test(value) ? value : `https://${value}`;
+}
+
+function isEnabled(value) {
+    return /^(1|true|yes)$/i.test(String(value ?? '').trim());
+}
+
 export function loadConfig(env = process.env) {
     const port = Number(env.PORT ?? 8787);
     return {
@@ -17,7 +32,13 @@ export function loadConfig(env = process.env) {
         allowedOrigins: splitList(
             env.PHYSIX_ALLOWED_ORIGINS,
             'http://localhost:5173,http://127.0.0.1:5173',
-        ),
+        ).map(normalizeOrigin),
+        // Behind a hosting proxy (Render, NGINX) every request arrives from the
+        // proxy's address. Only then is the first X-Forwarded-For entry the
+        // client, so it is trusted only when explicitly enabled.
+        trustProxy: isEnabled(env.PHYSIX_TRUST_PROXY),
+        // Identifies the deployed build on /api/health (never a secret).
+        release: (env.PHYSIX_RELEASE || env.RENDER_GIT_COMMIT || '').slice(0, 40),
         dataDir: env.PHYSIX_DATA_DIR ?? path.resolve(process.cwd(), 'data'),
         ai: {
             providerUrl: env.PHYSIX_AI_PROVIDER_URL ?? '',

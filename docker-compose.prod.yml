@@ -1,8 +1,14 @@
+# Production-like local stack (no TLS): frontend on http://localhost,
+# API on http://localhost:8787. The public HTTPS deployment uses render.yaml.
+# Provide the optional OpenAI key from your shell, never from this file:
+#   PHYSIX_AI_API_KEY=... docker compose -f docker-compose.prod.yml up --build
 services:
   physix-app:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        VITE_PHYSIX_API_URL: http://localhost:8787
     container_name: physix-app
     ports:
       - "80:80"
@@ -21,6 +27,9 @@ services:
     environment:
       - PHYSIX_ALLOWED_ORIGINS=http://localhost
       - PHYSIX_DATA_DIR=/app/data
+      - PHYSIX_AI_PROVIDER_URL=${PHYSIX_AI_PROVIDER_URL:-https://api.openai.com/v1/chat/completions}
+      - PHYSIX_AI_MODEL=${PHYSIX_AI_MODEL:-gpt-4o-mini}
+      - PHYSIX_AI_API_KEY=${PHYSIX_AI_API_KEY:-}
     volumes:
       - physix-api-data:/app/data
 

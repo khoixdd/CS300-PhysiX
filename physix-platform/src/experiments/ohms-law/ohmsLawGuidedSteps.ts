@@ -85,11 +85,11 @@ export const OHMS_LAW_STEPS: readonly OhmsLawStep[] = [
         titleEn: 'Measure conductor X at 2, 4, 6, 8, 10 V',
         titleVi: 'Đo vật dẫn X ở 2, 4, 6, 8, 10 V',
         instructionEn:
-            'Set the source to the next planned value, read U and I, then select Record. Repeat until all five settings are recorded.',
+            'Set the source to the next planned value, read U and I, then select Record and Confirm the provisional row. Repeat until all five settings are confirmed.',
         instructionVi:
-            'Chỉnh nguồn đến mức kế tiếp trong kế hoạch, đọc U và I rồi bấm "Ghi số liệu". Lặp lại đến khi đủ 5 mức.',
-        hintEn: 'Only the next planned setting can be recorded. "Retry last point" removes your last row.',
-        hintVi: 'Chỉ ghi được ở mức kế tiếp. "Đo lại điểm vừa ghi" xóa dòng vừa ghi để đo lại.',
+            'Chỉnh nguồn đến mức kế tiếp trong kế hoạch, đọc U và I, bấm "Ghi số liệu" rồi "Xác nhận" dòng tạm. Lặp lại đến khi đủ 5 mức.',
+        hintEn: 'Only the next planned setting can be recorded. "Measure again" discards the provisional row; confirmed rows stay.',
+        hintVi: 'Chỉ ghi được ở mức kế tiếp. "Đo lại" bỏ dòng tạm; các dòng đã xác nhận được giữ nguyên.',
         targetConductor: 'X',
     },
     {
@@ -109,9 +109,9 @@ export const OHMS_LAW_STEPS: readonly OhmsLawStep[] = [
         titleEn: 'Measure conductor Y at 2, 4, 6, 8, 10 V',
         titleVi: 'Đo vật dẫn Y ở 2, 4, 6, 8, 10 V',
         instructionEn:
-            'Close switch K again, then record the five planned settings for conductor Y.',
+            'Close switch K again, then record and confirm the five planned settings for conductor Y.',
         instructionVi:
-            'Đóng lại khóa K, rồi ghi số liệu ở 5 mức điện áp trong kế hoạch cho vật dẫn Y.',
+            'Đóng lại khóa K, rồi ghi và xác nhận số liệu ở 5 mức điện áp trong kế hoạch cho vật dẫn Y.',
         hintEn: 'Compare the current with conductor X at the same voltage.',
         hintVi: 'So sánh cường độ dòng điện với vật dẫn X ở cùng một hiệu điện thế.',
         targetConductor: 'Y',

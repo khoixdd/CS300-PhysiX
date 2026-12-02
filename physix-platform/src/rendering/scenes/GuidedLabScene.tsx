@@ -1,5 +1,5 @@
 import { OrbitControls } from '@react-three/drei';
-import { Canvas, type ThreeEvent, useFrame, useThree } from '@react-three/fiber';
+import { type ThreeEvent, useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 
@@ -10,7 +10,9 @@ import {
     type PendulumSnapshot,
     radToDeg,
 } from '@/experiments/simple-pendulum';
+import GuardedCanvas from '@/rendering/controls/GuardedCanvas';
 import RoomCameraConstraint from '@/rendering/controls/RoomCameraConstraint';
+import SceneReadyMark from '@/rendering/controls/SceneReadyMark';
 import LabelSprite from '@/rendering/instruments/LabelSprite';
 import { MetreRule, Protractor, RetortStand } from '@/rendering/instruments/PendulumApparatus';
 
@@ -64,7 +66,12 @@ function PendulumRig({
     const equilibriumLabelRef = useRef<THREE.Group>(null);
     const angleLabelRef = useRef<THREE.Group>(null);
     const { camera } = useThree();
+    const invalidate = useThree((state) => state.invalidate);
     const pointer = useRef<number | null>(null);
+    // Demand rendering: draw a frame whenever the authoritative snapshot or the labels change.
+    useEffect(() => {
+        invalidate();
+    }, [snapshot, labels, invalidate]);
     useEffect(
         () => () => {
             document.body.style.cursor = '';
@@ -376,7 +383,10 @@ export default function GuidedLabScene(
     const lightRender = renderMode === 'light';
     const limits = orbitLimitsFor(debugModes, LAB_CAMERA);
     return (
-        <Canvas
+        <GuardedCanvas
+            // Render on demand: continuously only while the bob swings; otherwise a
+            // frame is drawn when state, labels or the camera change.
+            frameloop={props.snapshot.status === 'swinging' ? 'always' : 'demand'}
             shadows={lightRender ? false : 'percentage'}
             dpr={lightRender ? 1 : [1, props.quality === 'high' ? 1.75 : 1.25]}
             camera={{
@@ -405,6 +415,7 @@ export default function GuidedLabScene(
             <CameraReset token={props.resetView} />
             <RoomCameraConstraint />
             <SceneDebugBridge modes={debugModes} />
-        </Canvas>
+            <SceneReadyMark name="pendulum" />
+        </GuardedCanvas>
     );
 }

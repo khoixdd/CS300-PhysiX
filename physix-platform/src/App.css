@@ -1493,21 +1493,17 @@ kbd {
     color: #5e7394;
     margin-bottom: 5px;
 }
-.drawer-scrim {
-    position: fixed;
-    inset: 0;
-    background: #1d304b33;
-    border: 0;
-    z-index: 20;
-    backdrop-filter: blur(2px);
-}
+/* Vision NFR-U8: the assistant opens beside the bench as a non-modal side
+   panel. The workspace reserves its width (see .assistant-open), so it never
+   covers the apparatus, measurements or controls on desktop. */
 .assistant-drawer {
     position: fixed;
     right: 0;
     top: 0;
     bottom: 0;
-    width: 420px;
+    width: var(--assistant-width);
     max-width: 100vw;
+    border-left: 1px solid var(--line);
     background: #fff;
     z-index: 21;
     box-shadow: -10px 0 50px #1c304b15;
@@ -2372,4 +2368,35 @@ kbd {
     .brand {
         font-size: 18px;
     }
+}
+/* Shown instead of the 3D view when WebGL 2.0 is unavailable or lost. */
+.webgl-unavailable {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    text-align: center;
+    background: var(--surface-2);
+    color: var(--ink-2);
+}
+.webgl-unavailable > svg {
+    color: var(--warning);
+}
+.webgl-unavailable strong {
+    max-width: 460px;
+    color: var(--ink);
+    font-size: var(--text-lg);
+}
+.webgl-unavailable p {
+    max-width: 520px;
+    font-size: var(--text-sm);
+    line-height: 1.55;
+}
+.webgl-unavailable .webgl-unavailable-note {
+    color: var(--muted);
+    font-size: var(--text-xs);
 }

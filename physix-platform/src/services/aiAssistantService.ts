@@ -20,7 +20,20 @@ export interface AssistantReply {
     degraded: boolean;
 }
 
-const API_URL = String(import.meta.env.VITE_PHYSIX_API_URL ?? '').replace(/\/$/, '');
+/**
+ * Backend base URL from the public build variable. A bare hostname (as some
+ * hosting dashboards provide) is treated as HTTPS; an empty value keeps the
+ * lab in offline built-in mode.
+ */
+export function normalizeApiUrl(raw: unknown): string {
+    const value = String(raw ?? '')
+        .trim()
+        .replace(/\/+$/, '');
+    if (!value) return '';
+    return /^https?:\/\//i.test(value) ? value : `https://${value}`;
+}
+
+const API_URL = normalizeApiUrl(import.meta.env.VITE_PHYSIX_API_URL);
 
 function fallback(context: AssistantContext): AssistantReply {
     const answer =

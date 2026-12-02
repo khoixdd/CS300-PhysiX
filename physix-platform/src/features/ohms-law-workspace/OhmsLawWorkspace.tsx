@@ -86,6 +86,15 @@ export const OhmsLawWorkspace: React.FC = () => {
         tabChoice && tabChoice.when === snapshot.conductor ? tabChoice.tab : snapshot.conductor;
     const countOf = (id: ConductorId) => seriesPoints(snapshot.recordedPoints, id).length;
     const canRecord = snapshot.recordBlock === null;
+    // AF8: while a row is provisional the bench is locked until Confirm or Measure again.
+    const provisional = snapshot.provisionalPoint;
+    const pendingLock = provisional !== null;
+    const lockTitle = pendingLock
+        ? tr(
+              'Confirm or measure again before changing the apparatus.',
+              'Xác nhận hoặc đo lại trước khi thay đổi dụng cụ.',
+          )
+        : undefined;
     const calculatedR =
         analysis.currentA > 0 ? (analysis.voltageV / analysis.currentA).toFixed(1) : '—';
     const FaultIcon =
@@ -262,14 +271,16 @@ export const OhmsLawWorkspace: React.FC = () => {
                             <div className="ohms-button-row">
                                 <button
                                     className="button secondary small-button"
-                                    disabled={snapshot.switchClosed}
+                                    disabled={snapshot.switchClosed || pendingLock}
+                                    title={lockTitle}
                                     onClick={() => sim.autoWire()}
                                 >
                                     {tr('Auto-wire', 'Nối dây mẫu')}
                                 </button>
                                 <button
                                     className="button secondary small-button"
-                                    disabled={snapshot.switchClosed}
+                                    disabled={snapshot.switchClosed || pendingLock}
+                                    title={lockTitle}
                                     onClick={() => sim.clearWires()}
                                 >
                                     {tr('Clear Wires', 'Tháo hết dây')}
@@ -372,7 +383,8 @@ export const OhmsLawWorkspace: React.FC = () => {
                                         {lastStep ? (
                                             <button
                                                 className="button primary small-button full-width"
-                                                disabled={!snapshot.stepCompleted}
+                                                disabled={!snapshot.stepCompleted || pendingLock}
+                                                title={lockTitle}
                                                 onClick={() => navigate(resultsPath)}
                                             >
                                                 <BarChart3 size={15} />
@@ -384,7 +396,8 @@ export const OhmsLawWorkspace: React.FC = () => {
                                         ) : (
                                             <button
                                                 className={`button small-button full-width ${snapshot.stepCompleted ? 'primary' : 'secondary'}`}
-                                                disabled={!snapshot.stepCompleted}
+                                                disabled={!snapshot.stepCompleted || pendingLock}
+                                                title={lockTitle}
                                                 onClick={() => sim.advanceStep()}
                                             >
                                                 {tr('Next step', 'Tiếp theo')}
@@ -459,6 +472,8 @@ export const OhmsLawWorkspace: React.FC = () => {
                                         snapshot.nextTargetVoltageV === v ? 'is-target' : '',
                                     ].join(' ')}
                                     aria-pressed={Math.abs(snapshot.voltageSupplyV - v) < 0.05}
+                                    disabled={pendingLock}
+                                    title={lockTitle}
                                     onClick={() => sim.setVoltageSupply(v)}
                                 >
                                     {v}V
@@ -473,12 +488,16 @@ export const OhmsLawWorkspace: React.FC = () => {
                             max={12}
                             step={0.2}
                             value={snapshot.voltageSupplyV}
+                            disabled={pendingLock}
+                            title={lockTitle}
                             onChange={(e) => sim.setVoltageSupply(parseFloat(e.target.value))}
                         />
                         <div className="ohms-toggle-grid">
                             <button
                                 className={`button ${snapshot.switchClosed ? 'secondary ohms-switch-closed' : 'primary'}`}
                                 aria-pressed={snapshot.switchClosed}
+                                disabled={pendingLock}
+                                title={lockTitle}
                                 onClick={() => sim.toggleSwitch()}
                             >
                                 <Zap size={15} />
@@ -491,10 +510,14 @@ export const OhmsLawWorkspace: React.FC = () => {
                                 onClick={() =>
                                     sim.setConductor(snapshot.conductor === 'X' ? 'Y' : 'X')
                                 }
-                                title={tr(
-                                    'Change conductor (K open, source at 0 V)',
-                                    'Đổi vật dẫn (khóa K mở, nguồn 0 V)',
-                                )}
+                                disabled={pendingLock}
+                                title={
+                                    lockTitle ??
+                                    tr(
+                                        'Change conductor (K open, source at 0 V)',
+                                        'Đổi vật dẫn (khóa K mở, nguồn 0 V)',
+                                    )
+                                }
                             >
                                 <span className="ohms-swatch" aria-hidden="true" />
                                 {conductorLabel(snapshot.conductor)}
@@ -504,6 +527,7 @@ export const OhmsLawWorkspace: React.FC = () => {
                             <input
                                 type="checkbox"
                                 checked={snapshot.realisticMeters}
+                                disabled={pendingLock}
                                 onChange={() => sim.toggleRealisticMeters()}
                             />
                             {tr(
@@ -565,28 +589,51 @@ export const OhmsLawWorkspace: React.FC = () => {
                             onClick={() => sim.recordCurrentPoint()}
                         >
                             <PlusCircle size={16} />
-                            {tr('Record Measurement', 'Ghi số liệu vào bảng')}
+                            {tr('Record trial', 'Ghi số liệu')}
                         </button>
-                        {snapshot.recordBlock && (
+                        {snapshot.recordBlock && !pendingLock && (
                             <p className="ohms-record-reason">
                                 {noticeText(snapshot.recordBlock, isVi)}
                             </p>
                         )}
-                        {(!isGuided || snapshot.guidedStep === 3 || snapshot.guidedStep === 5) &&
-                            !snapshot.guidedLocked && (
-                                <button
-                                    className="button secondary small-button full-width ohms-retry"
-                                    disabled={
-                                        isGuided
-                                            ? countOf(step.targetConductor) === 0
-                                            : snapshot.recordedPoints.length === 0
-                                    }
-                                    onClick={() => sim.retryLastPoint()}
-                                >
-                                    <Undo2 size={14} />
-                                    {tr('Retry last point', 'Đo lại điểm vừa ghi')}
-                                </button>
-                            )}
+                        {provisional && (
+                            <div className="ohms-provisional" role="status" aria-live="polite">
+                                <p>
+                                    <strong>
+                                        {tr('Provisional reading', 'Số liệu tạm')} ·{' '}
+                                        {conductorLabel(provisional.conductor)}
+                                    </strong>
+                                    <span>
+                                        {tr('Source', 'Nguồn')}{' '}
+                                        {provisional.targetVoltageV.toFixed(1)} V · U ={' '}
+                                        {provisional.measuredVoltageV.toFixed(2)} V · I ={' '}
+                                        {provisional.measuredCurrentMA.toFixed(1)} mA
+                                    </span>
+                                    <small>
+                                        {tr(
+                                            'Not in the table yet. Confirm to keep it, or measure again to discard only this reading.',
+                                            'Chưa được đưa vào bảng. Bấm "Xác nhận" để giữ, hoặc "Đo lại" để bỏ riêng số liệu này.',
+                                        )}
+                                    </small>
+                                </p>
+                                <div className="ohms-button-row">
+                                    <button
+                                        className="button primary small-button"
+                                        onClick={() => sim.confirmProvisional()}
+                                    >
+                                        <Check size={14} />
+                                        {tr('Confirm', 'Xác nhận')}
+                                    </button>
+                                    <button
+                                        className="button secondary small-button"
+                                        onClick={() => sim.measureAgain()}
+                                    >
+                                        <Undo2 size={14} />
+                                        {tr('Measure again', 'Đo lại')}
+                                    </button>
+                                </div>
+                            </div>
+                        )}
                     </section>
 
                     <section className="ohms-card">
@@ -623,6 +670,7 @@ export const OhmsLawWorkspace: React.FC = () => {
                             guided={isGuided}
                             isVi={isVi}
                             highlightNext={isGuided && activeTab === step.targetConductor}
+                            provisional={provisional}
                             compact
                         />
                     </section>
