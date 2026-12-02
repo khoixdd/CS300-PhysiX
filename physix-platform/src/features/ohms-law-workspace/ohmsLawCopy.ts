@@ -111,8 +111,12 @@ export function noticeText(notice: OhmsNotice, isVi: boolean): string {
             return isVi
                 ? `Đã đủ 5 mức cho vật dẫn ${notice.conductor}. Bấm "Tiếp theo".`
                 : `All five settings for conductor ${notice.conductor} are recorded. Select Next step.`;
-        case 'NOTHING_TO_RETRY':
-            return isVi ? 'Chưa có điểm đo nào để đo lại.' : 'There is no recorded point to retry.';
+        case 'PROVISIONAL_PENDING':
+            return isVi
+                ? 'Đang có một dòng số liệu tạm. Bấm "Xác nhận" hoặc "Đo lại" trước khi thay đổi dụng cụ hoặc ghi tiếp.'
+                : 'A provisional reading is waiting. Select Confirm or Measure again before changing the apparatus or recording another reading.';
+        case 'NO_PROVISIONAL':
+            return isVi ? 'Không có dòng số liệu tạm nào.' : 'There is no provisional reading.';
         case 'STEP_INCOMPLETE':
             return isVi
                 ? `Bước này chưa xong. ${requirementText(notice.requirement, true)}`

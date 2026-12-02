@@ -1,8 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import {
-    OhmsLawSimulation,
-} from '../../src/experiments/ohms-law';
+import { OhmsLawSimulation } from '../../src/experiments/ohms-law';
 import {
     PendulumSimulation,
     type PendulumTrialRecord,
@@ -74,7 +72,9 @@ describe('Experiment-Specific Open Lab Mode Integration Suite (SCRUM-92)', () =>
             expect(useWorksheetStore.getState().isExperimentUnlocked('ohms-law')).toBe(true);
 
             // Crucial: Pendulum Open Lab must remain locked!
-            expect(useWorksheetStore.getState().isExperimentUnlocked('simple-pendulum')).toBe(false);
+            expect(useWorksheetStore.getState().isExperimentUnlocked('simple-pendulum')).toBe(
+                false,
+            );
             expect(useWorksheetStore.getState().openLabUnlocked).toBe(false);
         });
     });
@@ -137,8 +137,10 @@ describe('Experiment-Specific Open Lab Mode Integration Suite (SCRUM-92)', () =>
             // Record 2 points in Guided mode (planned settings 2 V and 4 V)
             sim.setVoltageSupply(2.0);
             sim.recordCurrentPoint();
+            sim.confirmProvisional();
             sim.setVoltageSupply(4.0);
             sim.recordCurrentPoint();
+            sim.confirmProvisional();
 
             let snap = sim.getSnapshot();
             expect(snap.guidedPoints).toHaveLength(2);
@@ -151,6 +153,7 @@ describe('Experiment-Specific Open Lab Mode Integration Suite (SCRUM-92)', () =>
             sim.setSwitch(true);
             sim.setVoltageSupply(6.0);
             sim.recordCurrentPoint();
+            sim.confirmProvisional();
 
             snap = sim.getSnapshot();
             expect(snap.mode).toBe('open');

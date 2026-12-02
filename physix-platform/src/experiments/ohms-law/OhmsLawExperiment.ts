@@ -6,6 +6,13 @@
  * step gating (UC03.2.2) and preservation of recorded snapshots. The 3D scene
  * and the UI only call these methods; a refused action leaves the state
  * unchanged and publishes a `notice` explaining why.
+ *
+ * Recording (UC03.2.2 point 5, alternative flow 8, Use-Case Specification
+ * v3.0): Record trial creates a provisional row that is not part of the series,
+ * the graph or the assessment until Confirm. Measure again discards only that
+ * provisional row. While a row is provisional, every change to the bench and
+ * moving to the next step are refused. A confirmed row is removed only by
+ * Restart attempt / Reset.
  */
 
 import {
@@ -49,7 +56,8 @@ export type OhmsNoticeCode =
     | 'RECORD_INVALID_READING'
     | 'WRONG_VOLTAGE'
     | 'SERIES_COMPLETE'
-    | 'NOTHING_TO_RETRY'
+    | 'PROVISIONAL_PENDING'
+    | 'NO_PROVISIONAL'
     | 'STEP_INCOMPLETE'
     | 'ALREADY_ASSESSED';
 
@@ -74,9 +82,12 @@ export interface OhmsLawSnapshot {
     readonly realisticMeters: boolean;
     readonly analysis: CircuitAnalysisResult;
     readonly readiness: CircuitReadiness;
+    /** Confirmed rows of the active mode. */
     readonly recordedPoints: readonly OhmsLawTrialPoint[];
     readonly guidedPoints: readonly OhmsLawTrialPoint[];
     readonly openPoints: readonly OhmsLawTrialPoint[];
+    /** Reading awaiting Confirm or Measure again; never part of a series. */
+    readonly provisionalPoint: OhmsLawTrialPoint | null;
     /** Current Guided step (1–6). Ignored in Open Lab. */
     readonly guidedStep: number;
     readonly stepCompleted: boolean;
@@ -92,6 +103,24 @@ export interface OhmsLawSnapshot {
 
 const OK: OhmsActionResult = { ok: true };
 
+/**
+ * Confirmed state kept in the browser session (section 5, point 6): confirmed
+ * rows, Guided progress and the bench wiring. A provisional reading is never
+ * part of it. Source voltage and switch K are not kept: a restored bench always
+ * starts safe, with K open and the source at 0 V.
+ */
+export interface OhmsLawSessionData {
+    readonly version: 1;
+    readonly mode: OhmsLawMode;
+    readonly guidedStep: number;
+    readonly guidedLocked: boolean;
+    readonly guidedPoints: readonly OhmsLawTrialPoint[];
+    readonly openPoints: readonly OhmsLawTrialPoint[];
+    readonly wires: readonly CircuitWire[];
+    readonly conductor: ConductorId;
+    readonly realisticMeters: boolean;
+}
+
 export class OhmsLawSimulation {
     private mode: OhmsLawMode = 'guided';
     private voltageSupplyV = 0.0;
@@ -103,6 +132,7 @@ export class OhmsLawSimulation {
     private openPoints: OhmsLawTrialPoint[] = [];
     private guidedStep = 1;
     private guidedLocked = false;
+    private provisional: OhmsLawTrialPoint | null = null;
     private notice: OhmsNotice | null = null;
     private listeners = new Set<(snapshot: OhmsLawSnapshot) => void>();
 
@@ -143,6 +173,11 @@ export class OhmsLawSimulation {
         return this.mode === 'guided';
     }
 
+    /** AF8: refuse a change while a provisional row awaits Confirm or Measure again. */
+    private provisionalLock(): OhmsActionResult | null {
+        return this.provisional ? this.refuse({ code: 'PROVISIONAL_PENDING' }) : null;
+    }
+
     private readiness(): CircuitReadiness {
         return evaluateCircuitReadiness(inspectCircuitTopology(this.wires));
     }
@@ -155,6 +190,8 @@ export class OhmsLawSimulation {
         if (this.mode === mode) return;
         this.mode = mode;
         this.notice = null;
+        // A provisional row belongs to the mode it was taken in and is never kept.
+        this.provisional = null;
         // Open Lab loads a ready circuit; never carry a live circuit across modes.
         this.switchClosed = false;
         if (mode === 'open' && this.wires.length === 0) this.wires = getStandardValidWires();
@@ -192,6 +229,7 @@ export class OhmsLawSimulation {
             recordedPoints: [...activePoints],
             guidedPoints: [...this.guidedPoints],
             openPoints: [...this.openPoints],
+            provisionalPoint: this.provisional,
             guidedStep: this.guidedStep,
             stepCompleted: isStepCompleted(this.guidedStep, stepState),
             stepRequirement: pendingRequirement(this.guidedStep, stepState),
@@ -210,6 +248,7 @@ export class OhmsLawSimulation {
         analysis: CircuitAnalysisResult,
         readiness: CircuitReadiness,
     ): OhmsNotice | null {
+        if (this.provisional) return { code: 'PROVISIONAL_PENDING' };
         if (this.isGuided) {
             if (this.guidedLocked) return { code: 'ALREADY_ASSESSED' };
             if (this.guidedStep !== 3 && this.guidedStep !== 5)
@@ -235,6 +274,8 @@ export class OhmsLawSimulation {
 
     public setVoltageSupply(v: number): OhmsActionResult {
         if (!Number.isFinite(v)) return this.refuse({ code: 'RECORD_INVALID_READING' });
+        const locked = this.provisionalLock();
+        if (locked) return locked;
         const clamped = Math.max(0, Math.min(12, v));
         this.voltageSupplyV = Number(clamped.toFixed(2));
         return this.accept();
@@ -243,6 +284,8 @@ export class OhmsLawSimulation {
     /** UC03.2.2 alternative flow 2: change the conductor only with K open and the source safe. */
     public setConductor(conductor: ConductorId): OhmsActionResult {
         if (this.conductor === conductor) return OK;
+        const locked = this.provisionalLock();
+        if (locked) return locked;
         if (this.switchClosed) return this.refuse({ code: 'SWITCH_MUST_BE_OPEN' });
         if (this.isGuided) {
             if (!matchesVoltage(this.voltageSupplyV, 0))
@@ -262,6 +305,8 @@ export class OhmsLawSimulation {
     /** Closing is allowed only for a validated circuit (and, in Guided, a measuring step). */
     public setSwitch(closed: boolean): OhmsActionResult {
         if (this.switchClosed === closed) return OK;
+        const locked = this.provisionalLock();
+        if (locked) return locked;
         if (closed) {
             const readiness = this.readiness();
             if (!readiness.ready)
@@ -284,12 +329,16 @@ export class OhmsLawSimulation {
         return this.accept();
     }
 
-    public toggleRealisticMeters(): void {
+    public toggleRealisticMeters(): OhmsActionResult {
+        const locked = this.provisionalLock();
+        if (locked) return locked;
         this.realisticMeters = !this.realisticMeters;
-        this.notify();
+        return this.accept();
     }
 
     private canRewire(): OhmsActionResult | null {
+        const locked = this.provisionalLock();
+        if (locked) return locked;
         return this.switchClosed ? this.refuse({ code: 'SWITCH_MUST_BE_OPEN' }) : null;
     }
 
@@ -331,6 +380,8 @@ export class OhmsLawSimulation {
     /** Move to the next Guided step only when the current one is complete. */
     public advanceStep(): OhmsActionResult {
         if (!this.isGuided || this.guidedStep >= GUIDED_STEP_COUNT) return OK;
+        const locked = this.provisionalLock();
+        if (locked) return locked;
         const snap = this.getSnapshot();
         if (!snap.stepCompleted)
             return this.refuse({ code: 'STEP_INCOMPLETE', requirement: snap.stepRequirement });
@@ -338,7 +389,10 @@ export class OhmsLawSimulation {
         return this.accept();
     }
 
-    /** Record the live meter readings as a snapshot row. Returns null when refused. */
+    /**
+     * Record trial: take the live meter readings as a provisional row. It joins
+     * the series only after confirmProvisional(). Returns null when refused.
+     */
     public recordCurrentPoint(): OhmsLawTrialPoint | null {
         const snap = this.getSnapshot();
         if (snap.recordBlock) {
@@ -347,7 +401,7 @@ export class OhmsLawSimulation {
         }
         const a = snap.analysis;
         const activeList = this.isGuided ? this.guidedPoints : this.openPoints;
-        const point: OhmsLawTrialPoint = Object.freeze({
+        this.provisional = Object.freeze({
             trialIndex: activeList.length + 1,
             mode: this.mode,
             conductor: this.conductor,
@@ -359,29 +413,37 @@ export class OhmsLawSimulation {
             realisticMeters: this.realisticMeters,
             timestamp: Date.now(),
         });
-        activeList.push(point);
         this.accept();
-        return point;
+        return this.provisional;
     }
 
     /**
-     * Retry: discard the last recorded row of the series being measured, so
-     * that setting can be measured again. Earlier rows are never touched.
+     * Confirm: store the provisional row as a snapshot with the settings and
+     * readings taken at Record. Guided progress advances only here.
      */
-    public retryLastPoint(): OhmsActionResult {
-        const activeList = this.isGuided ? this.guidedPoints : this.openPoints;
-        if (this.isGuided) {
-            if (this.guidedLocked) return this.refuse({ code: 'ALREADY_ASSESSED' });
-            if (this.guidedStep !== 3 && this.guidedStep !== 5)
-                return this.refuse({ code: 'NOTHING_TO_RETRY' });
-            const series = seriesPoints(this.guidedPoints, this.stepConductor());
-            if (series.length === 0) return this.refuse({ code: 'NOTHING_TO_RETRY' });
-            const last = series[series.length - 1];
-            this.guidedPoints = this.guidedPoints.filter((p) => p !== last);
-            return this.accept();
+    public confirmProvisional(): OhmsLawTrialPoint | null {
+        const pending = this.provisional;
+        if (!pending) {
+            this.refuse({ code: 'NO_PROVISIONAL' });
+            return null;
         }
-        if (activeList.length === 0) return this.refuse({ code: 'NOTHING_TO_RETRY' });
-        this.openPoints = this.openPoints.slice(0, -1);
+        if (this.isGuided && this.guidedLocked) {
+            this.provisional = null;
+            this.refuse({ code: 'ALREADY_ASSESSED' });
+            return null;
+        }
+        const activeList = this.isGuided ? this.guidedPoints : this.openPoints;
+        const confirmed = Object.freeze({ ...pending, trialIndex: activeList.length + 1 });
+        activeList.push(confirmed);
+        this.provisional = null;
+        this.accept();
+        return confirmed;
+    }
+
+    /** Measure again: discard only the provisional row; confirmed rows are never touched. */
+    public measureAgain(): OhmsActionResult {
+        if (!this.provisional) return this.refuse({ code: 'NO_PROVISIONAL' });
+        this.provisional = null;
         return this.accept();
     }
 
@@ -398,6 +460,7 @@ export class OhmsLawSimulation {
     }
 
     public clearRecordedPoints(): void {
+        this.provisional = null;
         if (this.isGuided) {
             this.guidedPoints = [];
         } else {
@@ -416,6 +479,7 @@ export class OhmsLawSimulation {
         this.switchClosed = false;
         this.conductor = 'X';
         this.notice = null;
+        this.provisional = null;
         if (this.isGuided) {
             this.wires = [];
             this.guidedPoints = [];
@@ -425,6 +489,41 @@ export class OhmsLawSimulation {
             this.wires = getStandardValidWires();
             this.openPoints = [];
         }
+        this.notify();
+    }
+
+    /** Confirmed session state for browser-session storage (no provisional row). */
+    public exportSession(): OhmsLawSessionData {
+        return {
+            version: 1,
+            mode: this.mode,
+            guidedStep: this.guidedStep,
+            guidedLocked: this.guidedLocked,
+            guidedPoints: [...this.guidedPoints],
+            openPoints: [...this.openPoints],
+            wires: this.wires.map((w) => ({ ...w })),
+            conductor: this.conductor,
+            realisticMeters: this.realisticMeters,
+        };
+    }
+
+    /**
+     * Restore a validated session (see parseOhmsLawSession). The bench restarts
+     * safe: K open, source at 0 V, no provisional row, no notice.
+     */
+    public restoreSession(data: OhmsLawSessionData): void {
+        this.mode = data.mode;
+        this.guidedStep = data.guidedStep;
+        this.guidedLocked = data.guidedLocked;
+        this.guidedPoints = data.guidedPoints.map((p) => Object.freeze({ ...p }));
+        this.openPoints = data.openPoints.map((p) => Object.freeze({ ...p }));
+        this.wires = data.wires.map((w) => ({ ...w }));
+        this.conductor = data.conductor;
+        this.realisticMeters = data.realisticMeters;
+        this.voltageSupplyV = 0;
+        this.switchClosed = false;
+        this.provisional = null;
+        this.notice = null;
         this.notify();
     }
 
