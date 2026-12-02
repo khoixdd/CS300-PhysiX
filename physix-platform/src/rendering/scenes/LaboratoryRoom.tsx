@@ -1,5 +1,5 @@
 import { RoundedBox } from '@react-three/drei';
-import { useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import * as THREE from 'three';
 
 import { useLocale } from '@/content/localize';
@@ -1018,7 +1018,7 @@ function Bench({ materials }: { materials: RoomMaterials }) {
     );
 }
 
-export default function LaboratoryRoom() {
+function LaboratoryRoom() {
     const materials = useRoomMaterials();
     return (
         <group name="laboratory-room">
@@ -1040,3 +1040,7 @@ export default function LaboratoryRoom() {
         </group>
     );
 }
+
+// Static apparatus: skip re-rendering when the scene re-renders for a new
+// simulation snapshot (SCRUM-33).
+export default memo(LaboratoryRoom);

@@ -2,6 +2,11 @@
  * Seeded procedural canvas textures for the laboratory set and apparatus.
  * Everything is generated locally: no remote images or font downloads, and
  * every texture is reproducible for a given seed. Callers own disposal.
+ *
+ * Static textures are drawn once per page: later calls return a clone that
+ * shares the drawn canvas, so revisiting a lab skips the 2D drawing work
+ * (SCRUM-33, repeat load). Disposing a clone only releases its GPU copy; the
+ * cached canvas stays for the next mount. The live LCD is never cached.
  */
 import * as THREE from 'three';
 
@@ -37,8 +42,25 @@ function toTexture(
     return texture;
 }
 
+const drawn = new Map<string, THREE.Texture>();
+
+function cached<A extends unknown[]>(
+    name: string,
+    draw: (...args: A) => THREE.CanvasTexture,
+): (...args: A) => THREE.CanvasTexture {
+    return (...args: A) => {
+        const key = `${name}:${JSON.stringify(args)}`;
+        let original = drawn.get(key);
+        if (!original) {
+            original = draw(...args);
+            drawn.set(key, original);
+        }
+        return original.clone() as THREE.CanvasTexture;
+    };
+}
+
 /** Laminated oak bench top covering the whole slab (UV 0..1 across width/depth). */
-export function createWoodTexture(seed: number, planks = 5) {
+function drawWoodTexture(seed: number, planks = 5) {
     const width = 2048;
     const height = 1024;
     const { canvas, context } = canvas2d(width, height);
@@ -83,7 +105,7 @@ export function createWoodTexture(seed: number, planks = 5) {
 }
 
 /** Speckled vinyl floor tiles; one texture covers 2 × 2 tiles of 0.6 m. */
-export function createFloorTexture(seed: number) {
+function drawFloorTexture(seed: number) {
     const size = 1024;
     const { canvas, context } = canvas2d(size, size);
     const random = seededRandom(seed + 7);
@@ -110,7 +132,7 @@ export function createFloorTexture(seed: number) {
     return texture;
 }
 
-export function createWhiteboardTexture(locale: string) {
+function drawWhiteboardTexture(locale: string) {
     const width = 1536;
     const height = 768;
     const { canvas, context } = canvas2d(width, height);
@@ -216,7 +238,7 @@ export function createWhiteboardTexture(locale: string) {
     return toTexture(canvas);
 }
 
-export function createSafetyPosterTexture(locale: string) {
+function drawSafetyPosterTexture(locale: string) {
     const width = 600;
     const height = 840;
     const { canvas, context } = canvas2d(width, height);
@@ -274,7 +296,7 @@ export function createSafetyPosterTexture(locale: string) {
     return toTexture(canvas);
 }
 
-export function createClockTexture() {
+function drawClockTexture() {
     const size = 512;
     const { canvas, context } = canvas2d(size, size);
     const c = size / 2;
@@ -318,7 +340,7 @@ export function createClockTexture() {
 }
 
 /** Painted exterior seen through the windows: sky, tree line and lawn. */
-export function createOutdoorTexture(seed: number) {
+function drawOutdoorTexture(seed: number) {
     const width = 2048;
     const height = 1024;
     const { canvas, context } = canvas2d(width, height);
@@ -384,7 +406,7 @@ export function createOutdoorTexture(seed: number) {
 }
 
 /** One-metre rule, 2048 px per metre; drawn as seen from above. */
-export function createMetreRuleTexture() {
+function drawMetreRuleTexture() {
     const width = 2048;
     const height = 64;
     const { canvas, context } = canvas2d(width, height);
@@ -411,7 +433,7 @@ export function createMetreRuleTexture() {
  * Semicircular protractor, mapped in shape metres: x ∈ [-R, R],
  * y ∈ [-R, top]. Zero is the vertical through the suspension point.
  */
-export function createProtractorTexture(radius: number, top: number) {
+function drawProtractorTexture(radius: number, top: number) {
     const width = 768;
     const spanY = radius + top;
     const height = Math.round((width * spanY) / (2 * radius));
@@ -474,7 +496,7 @@ export const METER_SCALES: Record<
 };
 
 /** Dial face in the dial's own frame; pivot and arc match METER_SPEC. */
-export function createMeterDialTexture(kind: MeterKind, positiveSide: 1 | -1 = 1) {
+function drawMeterDialTexture(kind: MeterKind, positiveSide: 1 | -1 = 1) {
     const { width: dialW, height: dialH, pivotFromCenter, scaleRadius } = METER_SPEC.dial;
     const width = 768;
     const height = Math.round((width * dialH) / dialW);
@@ -542,7 +564,7 @@ export function createMeterDialTexture(kind: MeterKind, positiveSide: 1 | -1 = 1
 }
 
 /** Front panel of the DC supply, drawn in panel metres (no display window). */
-export function createPsuPanelTexture() {
+function drawPsuPanelTexture() {
     const panelW = PSU_SPEC.width - 0.008;
     const panelBottom = PSU_SPEC.footHeight + 0.004;
     const panelTop = PSU_SPEC.height - 0.004;
@@ -631,7 +653,7 @@ export function drawLcd(texture: THREE.CanvasTexture, voltage: number, lit: bool
 }
 
 /** Printed top of the resistor board (seen from above, front edge at the bottom). */
-export function createResistorBoardTexture(letter: string, resistance: string, material: string) {
+function drawResistorBoardTexture(letter: string, resistance: string, material: string) {
     const { width: boardW, depth: boardD } = RESISTOR_SPEC;
     const width = 768;
     const height = Math.round((width * boardD) / boardW);
@@ -661,3 +683,15 @@ export function createResistorBoardTexture(letter: string, resistance: string, m
     context.stroke();
     return toTexture(canvas, { anisotropy: 8 });
 }
+
+export const createWoodTexture = cached('Wood', drawWoodTexture);
+export const createFloorTexture = cached('Floor', drawFloorTexture);
+export const createWhiteboardTexture = cached('Whiteboard', drawWhiteboardTexture);
+export const createSafetyPosterTexture = cached('SafetyPoster', drawSafetyPosterTexture);
+export const createClockTexture = cached('Clock', drawClockTexture);
+export const createOutdoorTexture = cached('Outdoor', drawOutdoorTexture);
+export const createMetreRuleTexture = cached('MetreRule', drawMetreRuleTexture);
+export const createProtractorTexture = cached('Protractor', drawProtractorTexture);
+export const createMeterDialTexture = cached('MeterDial', drawMeterDialTexture);
+export const createPsuPanelTexture = cached('PsuPanel', drawPsuPanelTexture);
+export const createResistorBoardTexture = cached('ResistorBoard', drawResistorBoardTexture);

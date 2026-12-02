@@ -1,5 +1,5 @@
 import { RoundedBox } from '@react-three/drei';
-import { useEffect, useMemo } from 'react';
+import { memo, useEffect, useMemo } from 'react';
 import * as THREE from 'three';
 
 import {
@@ -76,7 +76,7 @@ function ThumbScrew({
     );
 }
 
-export function RetortStand() {
+function RetortStandModel() {
     const materials = useStandMaterials();
     const slab = useDisposable(() =>
         createRoundedSlab(base.width, base.depth, base.thickness, 0.02, 0.004),
@@ -192,7 +192,7 @@ export function RetortStand() {
 }
 
 /** Acrylic protractor screwed to the back face of the suspension clamp. */
-export function Protractor() {
+function ProtractorModel() {
     const geometry = useDisposable(() =>
         createProtractorGeometry(
             PENDULUM_RIG.protractorRadius,
@@ -235,7 +235,7 @@ export function Protractor() {
 }
 
 /** One-metre rule lying flat on the bench in front of the stand. */
-export function MetreRule({
+function MetreRuleModel({
     position = [0.42, 0.28],
     rotationY = -0.1,
 }: {
@@ -261,3 +261,9 @@ export function MetreRule({
         </mesh>
     );
 }
+
+// Static apparatus: skip re-rendering when the scene re-renders for a new
+// simulation snapshot (SCRUM-33).
+export const RetortStand = memo(RetortStandModel);
+export const Protractor = memo(ProtractorModel);
+export const MetreRule = memo(MetreRuleModel);

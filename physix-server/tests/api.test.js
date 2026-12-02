@@ -5,7 +5,7 @@ import path from 'node:path';
 import { after, before, test } from 'node:test';
 
 import { builtInAnswer } from '../src/ai.js';
-import { loadConfig } from '../src/config.js';
+import { loadConfig, normalizeOrigin } from '../src/config.js';
 import { JsonStore } from '../src/jsonStore.js';
 import { RateLimiter } from '../src/rateLimit.js';
 import { scrubPii } from '../src/pii.js';
@@ -40,10 +40,82 @@ async function post(route, body) {
 test('health endpoint reports the custom backend and JSON storage', async () => {
     const response = await fetch(`${baseUrl}/api/health`);
     assert.equal(response.status, 200);
+    assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
     assert.deepEqual(await response.json(), {
         status: 'ok',
         service: 'physix-api',
         storage: 'json-files',
+        ai: 'built-in',
+    });
+});
+
+async function withServer(env, run) {
+    const local = createServer({ config: loadConfig({ PHYSIX_DATA_DIR: directory, ...env }) });
+    await new Promise((resolve) => local.listen(0, '127.0.0.1', resolve));
+    try {
+        await run(`http://127.0.0.1:${local.address().port}`);
+    } finally {
+        await new Promise((resolve) => local.close(resolve));
+    }
+}
+
+test('health reports provider mode, model and release without exposing the key', async () => {
+    const secret = 'sk-test-0123456789abcdef';
+    await withServer(
+        {
+            PHYSIX_AI_PROVIDER_URL: 'https://api.openai.com/v1/chat/completions',
+            PHYSIX_AI_API_KEY: secret,
+            PHYSIX_AI_MODEL: 'gpt-4o-mini',
+            RENDER_GIT_COMMIT: '0123456789abcdef0123456789abcdef01234567',
+        },
+        async (url) => {
+            const response = await fetch(`${url}/api/health`);
+            const text = await response.text();
+            assert.equal(text.includes(secret), false);
+            assert.deepEqual(JSON.parse(text), {
+                status: 'ok',
+                service: 'physix-api',
+                storage: 'json-files',
+                ai: 'provider',
+                aiModel: 'gpt-4o-mini',
+                release: '0123456789abcdef0123456789abcdef01234567',
+            });
+        },
+    );
+});
+
+test('allowed origins accept bare hostnames as HTTPS origins', async () => {
+    assert.equal(normalizeOrigin('physix.onrender.com'), 'https://physix.onrender.com');
+    assert.equal(normalizeOrigin(' https://physix.onrender.com/ '), 'https://physix.onrender.com');
+    assert.equal(normalizeOrigin('http://localhost:5173'), 'http://localhost:5173');
+    await withServer({ PHYSIX_ALLOWED_ORIGINS: 'physix.onrender.com' }, async (url) => {
+        const allowed = await fetch(`${url}/api/health`, {
+            headers: { origin: 'https://physix.onrender.com' },
+        });
+        assert.equal(allowed.headers.get('access-control-allow-origin'), 'https://physix.onrender.com');
+        const other = await fetch(`${url}/api/health`, { headers: { origin: 'https://evil.example' } });
+        assert.equal(other.headers.get('access-control-allow-origin'), null);
+    });
+});
+
+test('behind a trusted proxy the rate limit is per forwarded client, not per proxy', async () => {
+    const body = JSON.stringify({ experimentId: 'simple-pendulum', stepIndex: 0, question: 'Why?' });
+    const ask = (url, client) =>
+        fetch(`${url}/api/ai/assist`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', 'x-forwarded-for': `${client}, 10.0.0.1` },
+            body,
+        });
+    await withServer({ PHYSIX_TRUST_PROXY: 'true', PHYSIX_AI_RATE_MAX: '1' }, async (url) => {
+        assert.equal((await ask(url, '203.0.113.1')).status, 200);
+        assert.equal((await ask(url, '203.0.113.1')).status, 429);
+        // Another student behind the same proxy keeps their own allowance.
+        assert.equal((await ask(url, '203.0.113.2')).status, 200);
+    });
+    // Without trust, a forged header cannot bypass the limit.
+    await withServer({ PHYSIX_AI_RATE_MAX: '1' }, async (url) => {
+        assert.equal((await ask(url, '203.0.113.1')).status, 200);
+        assert.equal((await ask(url, '203.0.113.9')).status, 429);
     });
 });
 
