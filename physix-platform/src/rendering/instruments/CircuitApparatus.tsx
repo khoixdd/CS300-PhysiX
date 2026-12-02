@@ -1,5 +1,5 @@
 import { RoundedBox } from '@react-three/drei';
-import { type ThreeEvent, useFrame } from '@react-three/fiber';
+import { type ThreeEvent, useFrame, useThree } from '@react-three/fiber';
 import { type ReactNode, useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 
@@ -190,7 +190,11 @@ export function DcPowerSupply({
     const materials = useApparatusMaterials();
     const panelMap = useDisposable(() => createPsuPanelTexture());
     const lcd = useDisposable(() => createLcdTexture());
-    useEffect(() => drawLcd(lcd, voltage, active), [lcd, voltage, active]);
+    const invalidate = useThree((state) => state.invalidate);
+    useEffect(() => {
+        drawLcd(lcd, voltage, active);
+        invalidate(); // the canvas texture changed without a prop change
+    }, [lcd, voltage, active, invalidate]);
     const knob = useDisposable(() => {
         const { radius: r, depth: d } = PSU_SPEC.knob;
         const points: Array<[number, number]> = [
@@ -313,11 +317,12 @@ export function DcPowerSupply({
                 rotation={[Math.PI / 2, 0, 0]}
             >
                 <cylinderGeometry args={[0.0028, 0.0028, 0.0024, 16]} />
+                {/* Lit only by emissive intensity: toggling toneMapped would compile a
+                    new shader program the first time the output turns on (SCRUM-33). */}
                 <meshStandardMaterial
                     color={active ? '#5dff9a' : '#24452f'}
                     emissive={active ? '#3dff7a' : '#000000'}
-                    emissiveIntensity={active ? 2.2 : 0}
-                    toneMapped={!active}
+                    emissiveIntensity={active ? 4 : 0}
                 />
             </mesh>
         </DevicePlacement>
@@ -336,7 +341,13 @@ export function KnifeSwitch({ closed, onToggle }: { closed: boolean; onToggle?: 
     const bladeGroup = useRef<THREE.Group>(null);
     const placed = useRef(false);
     const target = closed ? 0 : S.openAngle;
+    const invalidate = useThree((state) => state.invalidate);
+    useEffect(() => {
+        invalidate();
+    }, [target, invalidate]);
     // The blade swings to its new state; the first frame places it directly.
+    // Demand rendering: keep requesting frames until it settles, and cap the
+    // step so the first frame after idle does not jump.
     useFrame((_, delta) => {
         const group = bladeGroup.current;
         if (!group) return;
@@ -345,7 +356,10 @@ export function KnifeSwitch({ closed, onToggle }: { closed: boolean; onToggle?: 
             placed.current = true;
             return;
         }
-        group.rotation.z += (target - group.rotation.z) * (1 - Math.exp(-delta * 14));
+        const step = Math.min(delta, 1 / 30);
+        group.rotation.z += (target - group.rotation.z) * (1 - Math.exp(-step * 14));
+        if (Math.abs(target - group.rotation.z) > 1e-4) invalidate();
+        else group.rotation.z = target;
     });
     const uprightH = S.pinY + 0.005 - S.baseHeight;
     return (
@@ -552,12 +566,22 @@ export function AnalogMeter({
     const sweep = METER_SPEC.halfSweep;
     const targetAngle =
         value < 0 ? -sweep - 0.05 : value > max ? sweep + 0.04 : -sweep + (2 * sweep * value) / max;
+    const invalidate = useThree((state) => state.invalidate);
+    useEffect(() => {
+        invalidate();
+    }, [targetAngle, invalidate]);
     // Moving-coil movements are damped: ease toward the reading instead of snapping.
+    // Demand rendering: request frames until the needle settles; cap the step so
+    // the first frame after idle still animates.
     useFrame((_, delta) => {
         const group = needle.current;
         if (!group) return;
         const current = -group.rotation.z;
-        group.rotation.z = -(current + (targetAngle - current) * (1 - Math.exp(-delta * 6)));
+        const step = Math.min(delta, 1 / 30);
+        const next = current + (targetAngle - current) * (1 - Math.exp(-step * 6));
+        const settled = Math.abs(targetAngle - next) < 1e-4;
+        group.rotation.z = -(settled ? targetAngle : next);
+        if (!settled) invalidate();
     });
     const { width: dw, height: dh, pivotFromCenter } = METER_SPEC.dial;
     const bar = 0.006;

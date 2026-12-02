@@ -1,0 +1,112 @@
+{
+  "environment": {
+    "date": "2026-12-02T11:51:50.350Z",
+    "browser": "chromium 156.0.8078.4",
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "cpu": "Intel(R) Core(TM) i7-10610U CPU @ 1.80GHz",
+    "logicalCores": 8,
+    "memoryGB": 16,
+    "os": "Windows_NT 10.0.26200",
+    "cpuThrottle": 2,
+    "networkMbps": 20,
+    "runs": 10
+  },
+  "results": [
+    {
+      "metric": "lab-load-first:pendulum",
+      "unit": "ms",
+      "target": {
+        "kind": "max",
+        "value": 20000
+      },
+      "median": 3568.35000000149,
+      "p90": 4329.5,
+      "samples": [
+        7364.79999999702,
+        4189.29999999702,
+        4329.5,
+        4203.70000000298,
+        3399.10000000149,
+        3427.5,
+        3532.5,
+        3604.2000000029802,
+        3531.4000000059605,
+        3408
+      ],
+      "pass": true,
+      "note": "navigation → first 3D frame, empty cache"
+    },
+    {
+      "metric": "lab-load-repeat:pendulum",
+      "unit": "ms",
+      "target": {
+        "kind": "max",
+        "value": 5000
+      },
+      "median": 1988.4000000022352,
+      "p90": 2530.7000000029802,
+      "samples": [
+        2906,
+        2509.39999999851,
+        2530.7000000029802,
+        2136,
+        1972.1999999955297,
+        1972.8000000044703,
+        2004,
+        1918.3000000044703,
+        1952.6000000014901,
+        1959.7000000029802
+      ],
+      "pass": true,
+      "note": "reopen in the same session"
+    },
+    {
+      "metric": "lab-load-first:ohms-law",
+      "unit": "ms",
+      "target": {
+        "kind": "max",
+        "value": 20000
+      },
+      "median": 3605.550000000745,
+      "p90": 3897.3000000044703,
+      "samples": [
+        3897.3000000044703,
+        3470.39999999851,
+        3616.60000000149,
+        3457.10000000149,
+        3472.60000000149,
+        3686.7000000029802,
+        3594.5,
+        3562.60000000149,
+        3668.3000000044703,
+        4038.2999999970198
+      ],
+      "pass": true,
+      "note": "navigation → first 3D frame, empty cache"
+    },
+    {
+      "metric": "lab-load-repeat:ohms-law",
+      "unit": "ms",
+      "target": {
+        "kind": "max",
+        "value": 5000
+      },
+      "median": 1939.1999999955297,
+      "p90": 2025.7999999970198,
+      "samples": [
+        1904.2999999970198,
+        1984.3000000044703,
+        1845.1000000014901,
+        1984.6999999955297,
+        1876,
+        2025.7999999970198,
+        1895.5,
+        1867.2000000029802,
+        1974.0999999940395,
+        2372.1999999955297
+      ],
+      "pass": true,
+      "note": "reopen in the same session"
+    }
+  ]
+}

@@ -906,6 +906,47 @@
 .pendulum-workspace {
     background: #e8e9e2;
 }
+/* The open assistant panel takes its own column instead of overlaying the lab. */
+.pendulum-workspace.assistant-open {
+    padding-right: var(--assistant-width);
+}
+/* Viewport media queries do not see the reserved column, so the header
+   compacts itself while the panel is open: the title truncates, secondary
+   buttons show icons only, and the actions (with the assistant trigger that
+   focus returns to) never slide under the panel. */
+.pendulum-workspace.assistant-open .lab-header {
+    gap: 12px;
+}
+.pendulum-workspace.assistant-open .lab-header-title {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.pendulum-workspace.assistant-open .lab-header-title strong {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.pendulum-workspace.assistant-open .lab-header-actions {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+.pendulum-workspace.assistant-open .lab-header-actions > .subtle-button {
+    font-size: 0;
+    gap: 0;
+}
+@media (max-width: 1279px) {
+    .pendulum-workspace.assistant-open .mode-badge,
+    .pendulum-workspace.assistant-open .lab-header-actions .language-switcher > svg {
+        display: none;
+    }
+}
+@media (max-width: 760px) {
+    /* Phones: there is no room for two columns, so the panel covers the lab
+       until it is closed (desktop/laptop is the initial target). */
+    .pendulum-workspace.assistant-open {
+        padding-right: 0;
+    }
+}
 .lab-header {
     height: 56px;
     padding-inline: var(--gutter);

@@ -47,6 +47,8 @@ import GuidedLabScene from '@/rendering/scenes/GuidedLabScene';
 import type { SceneQuality } from '@/rendering/scenes/labSceneConfig';
 import { useWorksheetStore } from '@/store/useWorksheetStore';
 
+/** Interval between live-reading refreshes during a swing (s). */
+const UI_REFRESH_S = 1 / 15;
 const INITIAL_PARAMETERS: PendulumParameters = { lengthM: 0.8, massKg: 0.1 };
 const STAGES = [
     'Set conditions',
@@ -104,8 +106,10 @@ export default function PendulumWorkspace() {
             if (sim.getSnapshot().status === 'swinging') {
                 sim.advance(deltaS);
                 uiElapsed += deltaS;
-                if (uiElapsed >= 1 / 12) {
-                    uiElapsed = 0;
+                // Live readings refresh ~15 times/s (Vision: ≥ 10/s). Carry the
+                // remainder so slow frames do not stretch the interval.
+                if (uiElapsed >= UI_REFRESH_S) {
+                    uiElapsed = Math.min(uiElapsed - UI_REFRESH_S, UI_REFRESH_S);
                     sync();
                 }
             }
@@ -285,7 +289,7 @@ export default function PendulumWorkspace() {
     if (mode === 'guided' && (records.length === 6 || assessment))
         return localize(<Navigate to="/results/guided" replace />);
     return localize(
-        <main className="pendulum-workspace">
+        <main className={`pendulum-workspace${assistant ? ' assistant-open' : ''}`}>
             <header className="lab-header">
                 <button
                     className="back-link"
@@ -361,7 +365,8 @@ export default function PendulumWorkspace() {
                         className="button dark small-button"
                         disabled={locked}
                         title={locked ? UI.measurementLock : ''}
-                        onClick={() => setAssistant(true)}
+                        aria-expanded={assistant}
+                        onClick={() => setAssistant((open) => !open)}
                     >
                         <Sparkles size={16} />
                         Lab assistant
@@ -955,19 +960,12 @@ export default function PendulumWorkspace() {
                 <span>{UI.localSession}</span>
             </footer>
             {assistant && (
-                <>
-                    <button
-                        className="drawer-scrim"
-                        aria-label="Close assistant overlay"
-                        onClick={() => setAssistant(false)}
-                    />
-                    <AiContextualChatSidebar
-                        mode={mode}
-                        phase={phase}
-                        onClose={() => setAssistant(false)}
-                        onApply={applyParameters}
-                    />
-                </>
+                <AiContextualChatSidebar
+                    mode={mode}
+                    phase={phase}
+                    onClose={() => setAssistant(false)}
+                    onApply={applyParameters}
+                />
             )}
             {dataOpen && (
                 <Modal
