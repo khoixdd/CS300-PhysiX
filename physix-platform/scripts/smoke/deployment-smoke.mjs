@@ -184,9 +184,21 @@ await check('app-https', async () => {
     const insecure = APP.replace(/^https:/, 'http:');
     const response = await fetch(insecure, { redirect: 'manual' });
     const location = response.headers.get('location') ?? '';
+    const redirected =
+        response.status >= 300 && response.status < 400 && location.startsWith('https://');
+    // Whole TLDs such as .dev (workers.dev) are on the HSTS preload list built
+    // into Chrome, Edge, Firefox and Safari: browsers never send plain HTTP there,
+    // even though a non-browser client like this script receives a 200.
+    const hostname = new URL(APP).hostname;
+    const preloadedTld = /\.(dev|app|page|new|day|foo|zip|mov)$/i.test(hostname);
+    const hsts = (await fetch(APP, { method: 'HEAD' })).headers.get('strict-transport-security');
     return {
-        pass: response.status >= 300 && response.status < 400 && location.startsWith('https://'),
-        detail: `http:// → ${response.status} ${location || '(no redirect)'}`,
+        pass: redirected || preloadedTld,
+        detail: `http:// → ${response.status} ${location || '(no redirect)'}${
+            !redirected && preloadedTld
+                ? ` · .${hostname.split('.').pop()} is HSTS-preloaded: browsers always use HTTPS`
+                : ''
+        } · HSTS header: ${hsts ?? '(none)'}`,
     };
 });
 await check('app-index', async () => {

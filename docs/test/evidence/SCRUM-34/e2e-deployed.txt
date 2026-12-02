@@ -1,0 +1,18 @@
+# Playwright E2E against https://physix.physix.workers.dev
+# Deployed commit 53337f7b9aafe04031f3e5b1259b97de3cb1c996 · 2026-12-03 · bundled Chromium (Playwright 1248), Windows 11
+
+  ok  1 tests\e2e\accessibility-rendering.spec.ts:19:1 › Lab assistant is keyboard-operable and opens beside the bench (NFR-U8) (12.5s)
+  ok  2 tests\e2e\accessibility-rendering.spec.ts:121:5 › Simple Pendulum: Tab reaches the essential controls and each has a name (12.3s)
+  ok  3 tests\e2e\accessibility-rendering.spec.ts:121:5 › Ohm’s Law: Tab reaches the essential controls and each has a name (10.3s)
+  ok  4 tests\e2e\accessibility-rendering.spec.ts:162:5 › Simple Pendulum explains a missing WebGL 2.0 instead of a blank view (1.8s)
+  ok  5 tests\e2e\accessibility-rendering.spec.ts:162:5 › Ohm’s Law explains a missing WebGL 2.0 instead of a blank view (2.2s)
+  ok  6 tests\e2e\catalog.spec.ts:21:1 › library covers every experiment in the current UC registry with honest availability (6.4s)
+  ok  7 tests\e2e\locale.spec.ts:9:1 › Vietnamese default, accent-insensitive search and persisted English preference (3.5s)
+  ok  8 tests\e2e\locale.spec.ts:34:1 › language switching preserves prepared parameters and confirmed trial snapshots (47.4s)
+  -   9 tests\e2e\mvpDemoWalkthrough.spec.ts:4:10 › MVP Demo Walkthrough › full guided lab walkthrough
+  ok 10 tests\e2e\ohms-law-guided.spec.ts:30:1 › Guided Ohm’s Law: gated steps, both series, results and conclusions (6.1m)
+  ok 11 tests\e2e\pendulum-guided.spec.ts:13:1 › Library, manual six-trial flow, four conclusion rows, PDF and Open Lab (10.1s)
+  ok 12 tests\e2e\pendulum-guided.spec.ts:158:1 › direct Open Lab access is guarded and catalog availability is honest (1.5s)
+  ok 13 tests\e2e\pendulum-guided.spec.ts:175:1 › direct 3D bob drag releases motion and Retry discards only the provisional reading (1.1m)
+  1 skipped
+  12 passed (9.0m)

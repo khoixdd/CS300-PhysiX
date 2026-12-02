@@ -19,7 +19,7 @@ npm start      # Node entry on http://localhost:8787
 
 To run the production Worker locally (with the built SPA), run `wrangler dev` from the repository root.
 
-Copy the variables from `.env.example` into your shell environment (or a local `.env` loaded by your process manager) before starting. `.env*` files are git-ignored and excluded from the Docker image. Never commit real keys. In production the same handler runs as a Cloudflare Worker: public settings are `vars` in [`wrangler.jsonc`](../wrangler.jsonc), and the OpenAI key is the Worker secret `PHYSIX_AI_API_KEY` (`wrangler secret put`). See the [deployment guide](../docs/release/PhysiX_Deployment_Guide.md).
+To configure the Node entry, copy `.env.example` to `physix-server/.env` and fill in the values. `npm start` and `npm run dev` load it automatically (`node --env-file-if-exists=.env`). Shell variables work as well. `.env*` files are git-ignored and excluded from the Docker image. Never commit real keys. In production the same handler runs as a Cloudflare Worker: public settings are `vars` in [`wrangler.jsonc`](../wrangler.jsonc), and the OpenAI key is the Worker secret `PHYSIX_AI_API_KEY` (`wrangler secret put`). See the [deployment guide](../docs/release/PhysiX_Deployment_Guide.md).
 
 ```powershell
 docker build -t physix-api physix-server   # from the repository root; runs as the unprivileged node user

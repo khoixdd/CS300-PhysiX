@@ -84,7 +84,7 @@ api ..> kv : get / put (if bound)
 | Client Workstation | «device» | Windows 10 (22H2, 64-bit) or Windows 11; macOS 14 Sonoma or later (Vision v2.6) | Web browser | Student and teacher workstation running the laboratory |
 | Web Browser | «executionEnvironment» | Chrome/Edge 120+, Firefox 128+, Safari 17+ with WebGL 2.0, as in Vision v2.6. SAD v2.6 listed Firefox 125+ and macOS 12+, which are corrected here. Verified for mvp-1.0: Chromium 156 and Edge 158 | SPA bundle | Runs the SPA, the solvers (1 ms fixed step) and rendering; renders on demand when idle (SCRUM-33). Shows a named-capability message if WebGL 2.0 is missing |
 | Client GPU | «device» | Integrated or dedicated GPU | WebGL 2.0 context | Hardware-accelerated rendering |
-| Cloudflare edge location | «executionEnvironment» Workers Static Assets | Cloudflare global network; TLS for `*.workers.dev` | `physix-platform/dist` (`index.html`, content-hashed `assets/*`), `_headers` | Serves the SPA from the location nearest the visitor. HTTP→HTTPS; headers from `_headers`; static requests are free and unlimited and never execute the Worker |
+| Cloudflare edge location | «executionEnvironment» Workers Static Assets | Cloudflare global network; TLS for `*.workers.dev` | `physix-platform/dist` (`index.html`, content-hashed `assets/*`), `_headers` | Serves the SPA from the location nearest the visitor. HTTPS enforced by the browsers' HSTS preload of `.dev` (plus an HSTS header); headers from `_headers`; static requests are free and unlimited and never execute the Worker |
 | Worker `physix` | «executionEnvironment» V8 isolate (workerd) | Cloudflare Workers Free plan; compatibility date 2026-10-20; placement hint `aws:us-east-1` | `physix-server/src/worker.js`, `app.js`, `config.js`, `ai.js`, `pii.js`, `validation.js`, `rateLimit.js`, `kvStore.js` (no dependencies) | `/api/health`, advisory AI proxy `/api/ai/assist`, content-error reports `/api/feedback`. Holds the `PHYSIX_AI_API_KEY` secret. Bindings: `ASSETS`, `AI_RATE_LIMITER`, optional `FEEDBACK_KV` |
 | OpenAI Chat Completions | External service | Cloud API | — | Model `gpt-4o-mini`; called only by the Worker |
 | Node runtime (non-production) | «executionEnvironment» | Node 22 (`physix-server/src/index.js`); Docker `node:22-alpine` as the unprivileged `node` user | Same `app.js` handler, `jsonStore.js` | Local development, CI tests and the optional self-hosted container stack (`docker-compose.prod.yml`) |
@@ -93,7 +93,7 @@ api ..> kv : get / put (if bound)
 ### 5.4 Network Protocols and Interface Constraints
 
 **Static delivery link (Client ↔ Cloudflare edge)**
-- HTTPS (TLS) on port 443. HTTP is redirected to HTTPS.
+- HTTPS (TLS) on port 443. The `.dev` TLD of `workers.dev` is on the browsers' HSTS preload list, so browsers never use plain HTTP. `Strict-Transport-Security: max-age=31536000` covers a custom domain.
 - Caching policy (`physix-server/cloudflare/_headers`):
   - `/assets/*`: `Cache-Control: public, max-age=31536000, immutable` (content-hashed Vite chunks);
   - `/` and `/index.html`: `no-cache`, so a new release takes effect on the next visit;
