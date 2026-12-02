@@ -20,6 +20,15 @@ export function builtInAnswer({ experimentId, stepIndex, question }) {
     return `Follow the current guided step (${stepIndex + 1}) and your recorded observations. The built-in guidance stays available even when the AI provider is offline.`;
 }
 
+// AbortSignal.timeout is standard in Node 22 and Workers; keep a fallback for
+// runtimes that lack the static helper.
+function timeoutSignal(ms) {
+    if (typeof AbortSignal.timeout === 'function') return AbortSignal.timeout(ms);
+    const controller = new AbortController();
+    setTimeout(() => controller.abort(new Error('timeout')), ms);
+    return controller.signal;
+}
+
 function safeText(value) {
     return typeof value === 'string' ? value.slice(0, 2000) : '';
 }
@@ -50,7 +59,7 @@ export async function requestAi(context, config) {
                     },
                 ],
             }),
-            signal: AbortSignal.timeout(timeoutMs),
+            signal: timeoutSignal(timeoutMs),
         });
         if (!response.ok) throw new Error(`provider status ${response.status}`);
         const payload = await response.json();

@@ -1,0 +1,48 @@
+name: Cloudflare Worker Config Check
+
+# Builds the production Worker exactly as `wrangler deploy` would (SPA in the
+# `cloudflare` mode, _headers, credential check, Worker bundle, bindings) and
+# validates wrangler.jsonc, without credentials and without uploading.
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  wrangler-dry-run:
+    name: wrangler deploy --dry-run
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: physix-platform/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: physix-platform
+        run: npm ci
+
+      - name: Build and validate the Worker (no upload)
+        working-directory: .
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: npx --yes wrangler@4.153.0 deploy --dry-run --outdir "$RUNNER_TEMP/wrangler-dry-run"

@@ -1,6 +1,7 @@
-// Server-side configuration. AI provider secrets are read from the process
-// environment only and are never exposed to the browser bundle.
-import path from 'node:path';
+// Server-side configuration, shared by the Node entry (process.env) and the
+// Cloudflare Worker (its env bindings). AI provider secrets are read from the
+// server environment only and are never exposed to the browser bundle. No
+// Node-only modules here: the Worker imports this file too.
 
 function splitList(value, fallback) {
     const list = (value || fallback)
@@ -12,9 +13,8 @@ function splitList(value, fallback) {
 
 /**
  * Browser origins are scheme + host (+ port) without a path. Hosting
- * dashboards often provide a bare hostname (for example a Render
- * RENDER_EXTERNAL_HOSTNAME reference), so a value without a scheme is treated
- * as an HTTPS origin.
+ * dashboards often provide a bare hostname, so a value without a scheme is
+ * treated as an HTTPS origin.
  */
 export function normalizeOrigin(entry) {
     const value = entry.trim().replace(/\/+$/, '');
@@ -33,13 +33,16 @@ export function loadConfig(env = process.env) {
             env.PHYSIX_ALLOWED_ORIGINS,
             'http://localhost:5173,http://127.0.0.1:5173',
         ).map(normalizeOrigin),
-        // Behind a hosting proxy (Render, NGINX) every request arrives from the
-        // proxy's address. Only then is the first X-Forwarded-For entry the
-        // client, so it is trusted only when explicitly enabled.
+        // Node entry only: behind a reverse proxy (NGINX, a load balancer) every
+        // request arrives from the proxy's address. Only then is the first
+        // X-Forwarded-For entry the client, so it is trusted only when explicitly
+        // enabled. The Worker uses Cloudflare's CF-Connecting-IP instead.
         trustProxy: isEnabled(env.PHYSIX_TRUST_PROXY),
-        // Identifies the deployed build on /api/health (never a secret).
-        release: (env.PHYSIX_RELEASE || env.RENDER_GIT_COMMIT || '').slice(0, 40),
-        dataDir: env.PHYSIX_DATA_DIR ?? path.resolve(process.cwd(), 'data'),
+        // Identifies the deployed build on /api/health (never a secret). The
+        // Cloudflare deploy passes the git commit with --var PHYSIX_RELEASE:<sha>.
+        release: String(env.PHYSIX_RELEASE ?? '').slice(0, 48),
+        // Node only: resolved against the working directory by src/index.js.
+        dataDir: env.PHYSIX_DATA_DIR ?? 'data',
         ai: {
             providerUrl: env.PHYSIX_AI_PROVIDER_URL ?? '',
             apiKey: env.PHYSIX_AI_API_KEY ?? '',

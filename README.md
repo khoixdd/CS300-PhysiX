@@ -1,6 +1,6 @@
 # PhysiX
 
-**Current release — MVP 1.0 / Build 3 (PA5, Sprint 5):** a browser-based 3D laboratory with the **Simple Pendulum** and **Ohm's Law** Guided labs, an Open Lab for each one (unlocked by passing the Guided assessment), live measurements, tables, graphs and trial comparison, and VI/EN copy. A custom backend (`physix-server/`) proxies the Level 2 assistant to OpenAI `gpt-4o-mini` and keeps the key server-side; the lab falls back to built-in guidance whenever the AI service is unavailable. Connecting the in-lab assistant panels to that proxy is [SCRUM-94](https://physix.atlassian.net/browse/SCRUM-94); until it merges, the panel shows built-in guidance. Production runs on Render from [`render.yaml`](render.yaml). See the [deployment guide](docs/release/PhysiX_Deployment_Guide.md) and the [mvp-1.0 release notes](docs/release/mvp-1.0-release-notes.md), which also list the known limitations.
+**Current release — MVP 1.0 / Build 3 (PA5, Sprint 5):** a browser-based 3D laboratory with the **Simple Pendulum** and **Ohm's Law** Guided labs, an Open Lab for each one (unlocked by passing the Guided assessment), live measurements, tables, graphs and trial comparison, and VI/EN copy. A custom backend (`physix-server/`) proxies the Level 2 assistant to OpenAI `gpt-4o-mini` and keeps the key server-side; the lab falls back to built-in guidance whenever the AI service is unavailable. Connecting the in-lab assistant panels to that proxy is [SCRUM-94](https://physix.atlassian.net/browse/SCRUM-94); until it merges, the panel shows built-in guidance. Production is one Cloudflare Worker ([`wrangler.jsonc`](wrangler.jsonc)) deployed with the Wrangler CLI. See the [deployment guide](docs/release/PhysiX_Deployment_Guide.md) and the [mvp-1.0 release notes](docs/release/mvp-1.0-release-notes.md), which also list the known limitations.
 
 **Current PA4 documents:** see the [PA4 document register](<Project Assignments/PA4/README.md>) and the [documentation index](docs/README.md). The supplied set includes Vision v2.6, Use-Case Specification v3.0, SAD v2.6, final UI Design, test planning, tracking, and Week 7–8 reports. Earlier coursework and implementation reports remain historical records.
 
@@ -47,17 +47,27 @@ npm test        # node:test suite
 npm start       # http://localhost:8787 — built-in guidance unless an AI key is set
 ```
 
-The backend has no dependencies. To use the live assistant locally, set `PHYSIX_AI_PROVIDER_URL=https://api.openai.com/v1/chat/completions` and `PHYSIX_AI_API_KEY` in your shell (never in a committed file; `.env*` files are git-ignored). Then build or run the frontend with `VITE_PHYSIX_API_URL=http://localhost:8787`. See [physix-server/README.md](physix-server/README.md).
+The backend has no dependencies. To use the live assistant locally, copy `physix-server/.env.example` to `physix-server/.env` and set `PHYSIX_AI_PROVIDER_URL=https://api.openai.com/v1/chat/completions` and `PHYSIX_AI_API_KEY`. `npm start` loads that file, and `.env*` files are git-ignored. For `wrangler dev`, put the key in `.dev.vars` (see `.dev.vars.example`). The [deployment guide](docs/release/PhysiX_Deployment_Guide.md#which-values-you-must-provide-and-where-they-come-from) lists every value and where to get it. Then build or run the frontend with `VITE_PHYSIX_API_URL=http://localhost:8787`. See [physix-server/README.md](physix-server/README.md).
 
 ### Deploy
 
-Production uses a Render Blueprint ([`render.yaml`](render.yaml)) with two services:
-- `physix`, a static site on Render's CDN;
-- `physix-api`, the Docker backend in Singapore. The OpenAI key is entered only in the Render dashboard.
+Production is one Cloudflare Worker, `physix`, defined in [`wrangler.jsonc`](wrangler.jsonc):
+- **Page:** Workers Static Assets serve the SPA from the edge location nearest the visitor.
+- **API:** `/api/*` runs the same API handler as `physix-server` on the same origin. Isolates have no cold start, so the API is never asleep.
 
-Both deploy from `main` after CI passes. For a production-like local stack, run `docker compose -f docker-compose.prod.yml up --build` (frontend on http://localhost, API on :8787). Follow the [deployment guide](docs/release/PhysiX_Deployment_Guide.md) for setup, verification, rollback and key rotation.
+Deploy from your own machine; no Git integration or repository-owner access is needed:
 
-The `.env.dev.example` and `.env.prod.example` files document the single public browser variable `VITE_PHYSIX_API_URL` (the custom backend URL). Keep private credentials server-side in `physix-server/.env.example`; `VITE_*` values are public browser configuration.
+```powershell
+wrangler login
+wrangler deploy --var "PHYSIX_RELEASE:$(git rev-parse HEAD)"   # builds physix-platform, uploads, prints the URL
+wrangler secret put PHYSIX_AI_API_KEY                          # OpenAI key, stored only as a Worker secret
+```
+
+Run `wrangler dev` to try the production Worker locally. The self-hosted alternative is `docker compose -f docker-compose.prod.yml up --build` (frontend on http://localhost, API on :8787).
+
+Follow the [deployment guide](docs/release/PhysiX_Deployment_Guide.md) for setup, verification, rollback and key rotation.
+
+The `.env.dev.example` and `.env.prod.example` files document the single public browser variable `VITE_PHYSIX_API_URL`. Its value is the backend URL, `same-origin` (used by the committed `.env.cloudflare` for the Worker build, `npm run build:cloudflare`), or empty for offline built-in guidance. Keep private credentials server-side in `physix-server/.env.example`; `VITE_*` values are public browser configuration.
 
 ## Repository layout
 
@@ -68,7 +78,7 @@ CS300-PhysiX/
 ├── .github/workflows/           Five executable CI workflows
 ├── Project Assignments/         PA0–PA4 rubrics and project artifacts
 ├── docs/                        Course management, requirements, analysis, tests, release
-├── render.yaml                  Production deployment (Render Blueprint)
+├── wrangler.jsonc               Production deployment (Cloudflare Worker: static assets + /api)
 ├── .nvmrc                       Node 22.15.0
 ├── Dockerfile / docker-compose.*.yml   NGINX + Vite build and local orchestration
 ├── physix-server/               Custom Node.js backend (AI proxy + JSON file store)

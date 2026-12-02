@@ -1,0 +1,70 @@
+// PhysiX MVP production deployment (SCRUM-34): one Cloudflare Worker.
+// Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+//
+//   static SPA   physix-platform/dist via Workers Static Assets: served from the
+//                edge location nearest the student, without running the Worker.
+//   /api/*       physix-server/src/worker.js → the shared handler in app.js
+//                (health, Level 2 AI proxy, content-error reports).
+//
+// Workers run in isolates: there is no cold start for the page or the API.
+// Deploy from your own machine (no Git integration or repository owner needed):
+//   wrangler login
+//   wrangler secret put PHYSIX_AI_API_KEY      # the OpenAI key; never in this file
+//   wrangler deploy --var PHYSIX_RELEASE:<git commit>
+// See docs/release/PhysiX_Deployment_Guide.md.
+{
+    "name": "physix",
+    "main": "./physix-server/src/worker.js",
+    "compatibility_date": "2026-10-20",
+    "workers_dev": true,
+    "preview_urls": false,
+
+    // Builds the SPA in the `cloudflare` Vite mode (same-origin API), adds the
+    // static-asset header rules and checks the bundle for credentials.
+    "build": {
+        "command": "node physix-server/scripts/build-cloudflare-assets.mjs"
+    },
+
+    "assets": {
+        "directory": "./physix-platform/dist",
+        "binding": "ASSETS",
+        // Only API paths execute the Worker; every other request is a static file.
+        "run_worker_first": ["/api/*"],
+        "not_found_handling": "single-page-application"
+    },
+
+    // Run the API Worker near the OpenAI API (US East) instead of the visitor's
+    // location: OpenAI rejects traffic from unsupported regions (for example
+    // Hong Kong). Static assets are unaffected and stay at the nearest edge.
+    "placement": { "region": "aws:us-east-1" },
+
+    // Public, non-secret configuration. PHYSIX_AI_API_KEY is a secret.
+    "vars": {
+        "PHYSIX_AI_PROVIDER_URL": "https://api.openai.com/v1/chat/completions",
+        "PHYSIX_AI_MODEL": "gpt-4o-mini",
+        "PHYSIX_AI_TIMEOUT_MS": "15000",
+        "PHYSIX_AI_RATE_MAX": "20",
+        "PHYSIX_AI_RATE_WINDOW_MS": "60000",
+        // Production is same-origin. These allow a local Vite dev server
+        // (npm run dev with VITE_PHYSIX_API_URL=http://localhost:8787) to call
+        // `wrangler dev`.
+        "PHYSIX_ALLOWED_ORIGINS": "http://localhost:5173,http://127.0.0.1:5173"
+    },
+
+    // SAD 5.4: 20 assistant requests per minute per client IP. Counted per
+    // Cloudflare location (approximate). Requires Wrangler 4.36+.
+    "ratelimits": [
+        {
+            "name": "AI_RATE_LIMITER",
+            "namespace_id": "3401",
+            "simple": { "limit": 20, "period": 60 }
+        }
+    ],
+
+    // Optional durable content-error reports. Create a namespace with
+    //   wrangler kv namespace create FEEDBACK_KV
+    // then uncomment and paste its id. Without it /api/feedback returns 503.
+    // "kv_namespaces": [{ "binding": "FEEDBACK_KV", "id": "<namespace id>" }],
+
+    "observability": { "enabled": true }
+}
