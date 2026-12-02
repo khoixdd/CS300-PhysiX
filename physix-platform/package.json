@@ -13,7 +13,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:scientific": "vitest run tests/scientific",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "perf": "node scripts/perf/measure-performance.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

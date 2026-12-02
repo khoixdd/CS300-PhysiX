@@ -1,4 +1,5 @@
 import { ContactShadows } from '@react-three/drei';
+import { memo } from 'react';
 
 import { LAB_BENCH } from './labSceneConfig';
 
@@ -10,7 +11,7 @@ import { LAB_BENCH } from './labSceneConfig';
  * Change `captureKey` to re-capture after apparatus on the bench changes.
  * The capture plane sits 1 mm above the top so the bench itself is excluded.
  */
-export default function BenchContactShadows({
+function BenchContactShadows({
     reach,
     captureKey = 'static',
 }: {
@@ -31,3 +32,7 @@ export default function BenchContactShadows({
         />
     );
 }
+
+// Static apparatus: skip re-rendering when the scene re-renders for a new
+// simulation snapshot (SCRUM-33).
+export default memo(BenchContactShadows);

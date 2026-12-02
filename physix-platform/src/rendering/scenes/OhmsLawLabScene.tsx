@@ -1,5 +1,4 @@
 import { OrbitControls } from '@react-three/drei';
-import { Canvas } from '@react-three/fiber';
 import React, { useMemo, useState } from 'react';
 import * as THREE from 'three';
 
@@ -12,8 +11,10 @@ import {
     type PortId,
 } from '@/experiments/ohms-law';
 import AspectCameraFit from '@/rendering/controls/AspectCameraFit';
+import GuardedCanvas from '@/rendering/controls/GuardedCanvas';
 import { PortWireConnector } from '@/rendering/controls/PortWireConnector';
 import RoomCameraConstraint from '@/rendering/controls/RoomCameraConstraint';
+import SceneReadyMark from '@/rendering/controls/SceneReadyMark';
 import {
     AnalogMeter,
     DcPowerSupply,
@@ -152,7 +153,9 @@ export const OhmsLawLabScene: React.FC<OhmsLawLabSceneProps> = ({
     const selectConductor = onSelectConductor || ((id: ConductorId) => simulation.setConductor(id));
 
     return (
-        <Canvas
+        <GuardedCanvas
+            // The bench is static between actions: draw frames only on change.
+            frameloop="demand"
             shadows="percentage"
             dpr={[1, quality === 'high' ? 1.75 : 1.25]}
             camera={{
@@ -207,16 +210,20 @@ export const OhmsLawLabScene: React.FC<OhmsLawLabSceneProps> = ({
                     clearanceAt={benchClearanceAt}
                 />
             </group>
-            {/* Re-captured whenever what rests on the bench changes. */}
+            {/* Re-captured whenever what rests on the bench changes. The knife-switch
+                blade is left out: it animates after the change, so a capture on the
+                change frame would be wrong anyway, and re-capturing made every
+                switch toggle re-render the whole shadow pass (SCRUM-33). */}
             <BenchContactShadows
                 reach={0.13}
-                captureKey={`${snapshot.wires.map((wire) => wire.id).join(',')}|${snapshot.conductor}|${snapshot.switchClosed}`}
+                captureKey={`${snapshot.wires.map((wire) => wire.id).join(',')}|${snapshot.conductor}`}
             />
             {labels && <ApparatusLabels snapshot={snapshot} />}
             {/* The Ohm's Law bench is wide: keep it framed on portrait canvases. */}
             <AspectCameraFit preset={OHMS_CAMERA} designAspect={1.25} />
             <RoomCameraConstraint />
             <SceneDebugBridge modes={debugModes} />
-        </Canvas>
+            <SceneReadyMark name="ohms-law" />
+        </GuardedCanvas>
     );
 };
