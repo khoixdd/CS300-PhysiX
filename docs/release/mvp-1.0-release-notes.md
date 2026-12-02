@@ -1,14 +1,14 @@
 # PhysiX MVP 1.0 (Build 3) — release notes
 
-> **Draft for the GitHub release `mvp-1.0`.** The fields marked ⟨…⟩ are filled in after the release commit is merged to `main`, deployed and smoke-tested. Do not publish the release while any ⟨…⟩ remains. The steps are in section 7.
+> Published as the GitHub release [`mvp-1.0`](https://github.com/khoixdd/CS300-PhysiX/releases/tag/mvp-1.0) on 2026-12-03. The tag names the commit that was deployed and tested.
 
 | | |
 | --- | --- |
 | Tag | `mvp-1.0` (SDP v2.5 configuration management: `build-1`, `build-2`, `mvp-1.0`) |
-| Tested commit | ⟨full SHA of the `main` commit that was deployed and smoke-tested⟩ |
-| Release date | ⟨YYYY-MM-DD⟩ |
-| Public application | ⟨https://physix.…workers.dev⟩ (one Cloudflare Worker: page and API on the same origin) |
-| Public API health | ⟨https://physix.…workers.dev/api/health⟩ (reports the same commit as `release`) |
+| Tested commit | `53337f7b9aafe04031f3e5b1259b97de3cb1c996` (branch `phuc/sprint-5`; it reaches `main` with the next merged pull request) |
+| Release date | 2026-12-03 |
+| Public application | <https://physix.physix.workers.dev> (one Cloudflare Worker: page and API on the same origin) |
+| Public API health | <https://physix.physix.workers.dev/api/health> (reports the deployed commit as `release`) |
 | Previous release | `v0.2.0` (`30527c2`, 2026-11-29) |
 | Team | Phy6 / Group 04, CS300 — Elements of Software Engineering |
 
@@ -41,7 +41,8 @@ PhysiX is a browser-based 3D physics laboratory for **Grade 11 Physics (Kết n�
   - It applies PII scrubbing and a limit of 20 requests per minute per student.
   - Answers are advisory and never change the simulation.
 - **Fallback:** when the provider is unavailable, slow (15 s timeout) or rate-limited, the laboratory continues with built-in guidance.
-- **Panel integration:** ⟨state whether [SCRUM-94](https://physix.atlassian.net/browse/SCRUM-94), which connects the in-lab panel to the proxy for both experiments, is included at the tested commit⟩.
+- **Panel integration:** not included at the tested commit. [SCRUM-94](https://physix.atlassian.net/browse/SCRUM-94) connects the in-lab panel to the proxy for both experiments.
+- **Live AI at release time:** the OpenAI key (`PHYSIX_AI_API_KEY`) is not configured yet, so `/api/health` reports `ai: built-in` and the proxy answers with built-in guidance. The provider path is enabled by `wrangler secret put PHYSIX_AI_API_KEY`, which needs no redeploy.
 
 ### Quality work in Sprint 5
 - **[SCRUM-96](https://physix.atlassian.net/browse/SCRUM-96):** Ohm's Law provisional rows, the AF8 lock, and session data integrity. See the [report](../test/SCRUM-96_Ohms_Law_Validation_Report.md).
@@ -55,20 +56,20 @@ PhysiX is a browser-based 3D physics laboratory for **Grade 11 Physics (Kết n�
 
 | Evidence | Result |
 | --- | --- |
-| `npm run lint`, `npx tsc -b` (physix-platform) | ⟨pass/fail⟩ |
-| `npm test` (Vitest: scientific + integration) | ⟨n passed⟩ |
-| `npm test` (physix-server, node:test) | ⟨n passed⟩ |
-| Playwright E2E (local production preview) | ⟨n passed, n skipped⟩ |
-| Deployment smoke test against the public URLs | ⟨n passed / n failed⟩ — `docs/test/evidence/SCRUM-34/` |
-| Playwright E2E against the public URL (`PHYSIX_E2E_BASE_URL`) | ⟨n passed⟩ |
+| `npm run lint`, `npx tsc -b` (physix-platform) | Pass |
+| `npm test` (Vitest: scientific + integration) | 121 passed (9 files) |
+| `npm test` (physix-server, node:test: Node and Worker entries) | 14 passed |
+| Playwright E2E (local production preview) | Not re-run at this commit; the full suite was run against the public URL instead (next rows) |
+| Deployment smoke test against the public URL | 21 passed, 0 failed, 1 skipped (CORS not used: same origin). Run with `--expect-ai built-in`; `cf-placement: remote-IAD`. Evidence: `docs/test/evidence/SCRUM-34/smoke-mvp-1.0.json` and `health-mvp-1.0.json` |
+| Playwright E2E against the public URL (`PHYSIX_E2E_BASE_URL`) | 12 passed, 1 skipped (intentional placeholder), in 9.0 min. Includes the Guided pendulum six-trial flow, PDF and Open Lab; the Guided Ohm's Law flow with reloads; locale; catalog; NFR-U8; and the WebGL 2.0 fallback. Evidence: `docs/test/evidence/SCRUM-34/e2e-deployed.txt` |
 | Performance targets (Chromium 156, Edge 158; 2× CPU throttling) | All pass. See the SCRUM-33 report |
-| Final system and regression test report | ⟨link to the [SCRUM-32](https://physix.atlassian.net/browse/SCRUM-32) report⟩ |
+| Final system and regression test report | Pending: [SCRUM-32](https://physix.atlassian.net/browse/SCRUM-32) |
 
 ## Known limitations
 
 - **Performance on the reference computer (Core i3 8th gen, 8 GB, integrated GPU) has not been measured yet.** Current figures come from a Core i7 laptop with 2× CPU throttling (SCRUM-33).
 - **Firefox and Safari have not been verified.** Chrome/Chromium 156 and Edge 158 have been verified.
-- ⟨If SCRUM-94 is not included: the in-lab assistant shows built-in guidance only. Ohm's Law has no assistant panel yet.⟩
+- **Live AI is not active yet.** The OpenAI key is not configured, and the in-lab panel is not yet connected to the proxy (SCRUM-94), so the assistant shows built-in guidance only. Ohm's Law has no assistant panel yet.
 - **Ohm's Law Open Lab terminal wiring is pointer-only.** Guided wiring has the keyboard alternative **Auto-wire**.
 - **The AI rate limit (20 requests/minute) is counted per public IP and per Cloudflare location.** A school computer room behind one IP shares the limit; extra questions fall back to built-in guidance.
 - **OpenAI region checks:** the API Worker is placed near US East so OpenAI sees a supported region. Verify `source=provider` after each deployment.
@@ -91,9 +92,9 @@ The optional backend is in `physix-server/` (`npm start`); see its README. Produ
 ## 7. Publishing checklist (maintainers)
 
 1. Merge the release branch to `main` through a reviewed pull request, and wait for the CI checks to pass.
-2. Check out that `main` commit with a clean working tree, then deploy it from the repository root: `wrangler deploy --var "PHYSIX_RELEASE:$(git rev-parse HEAD)"`. The first time only, also run `wrangler secret put PHYSIX_AI_API_KEY`. Confirm that `/api/health` reports `"release": "<SHA>"` and `"ai": "provider"`.
+2. The **Deploy to Cloudflare** workflow deploys that `main` commit automatically; wait for its verify, deploy and smoke jobs to pass. The first time only, run `wrangler secret put PHYSIX_AI_API_KEY`. Confirm that `/api/health` reports `"release": "<SHA>"` and `"ai": "provider"`.
 3. In `physix-platform/`, run `npm run smoke:deploy -- --app https://physix.…workers.dev --expect-ai provider --out ../docs/test/evidence/SCRUM-34/smoke-mvp-1.0.json`. Optionally run the E2E suite against the URL as well.
-4. Fill every ⟨…⟩ above and commit the evidence (docs only). Do not redeploy: the tag must name the deployed and tested commit.
+4. Fill every ⟨…⟩ above and commit the evidence (docs only). Merging it redeploys identical code under a new commit; the tag must still name the commit that was smoke-tested in step 3.
 5. Tag and publish:
    ```powershell
    git tag -a mvp-1.0 <tested SHA> -m "PhysiX MVP 1.0 (Build 3)"

@@ -32,6 +32,7 @@ Thumbs.db
 !physix-platform/.env.cloudflare
 # Wrangler local secrets and state
 .dev.vars*
+!.dev.vars.example
 .wrangler/
 
 # Runtime data written by physix-server (content error reports)

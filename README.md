@@ -47,7 +47,7 @@ npm test        # node:test suite
 npm start       # http://localhost:8787 — built-in guidance unless an AI key is set
 ```
 
-The backend has no dependencies. To use the live assistant locally, set `PHYSIX_AI_PROVIDER_URL=https://api.openai.com/v1/chat/completions` and `PHYSIX_AI_API_KEY` in your shell (never in a committed file; `.env*` files are git-ignored). Then build or run the frontend with `VITE_PHYSIX_API_URL=http://localhost:8787`. See [physix-server/README.md](physix-server/README.md).
+The backend has no dependencies. To use the live assistant locally, copy `physix-server/.env.example` to `physix-server/.env` and set `PHYSIX_AI_PROVIDER_URL=https://api.openai.com/v1/chat/completions` and `PHYSIX_AI_API_KEY`. `npm start` loads that file, and `.env*` files are git-ignored. For `wrangler dev`, put the key in `.dev.vars` (see `.dev.vars.example`). The [deployment guide](docs/release/PhysiX_Deployment_Guide.md#which-values-you-must-provide-and-where-they-come-from) lists every value and where to get it. Then build or run the frontend with `VITE_PHYSIX_API_URL=http://localhost:8787`. See [physix-server/README.md](physix-server/README.md).
 
 ### Deploy
 

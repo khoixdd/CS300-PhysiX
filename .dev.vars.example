@@ -1,0 +1,7 @@
+# Local secrets for `wrangler dev` (the production Worker running on your
+# machine). Copy to `.dev.vars` next to wrangler.jsonc; `.dev.vars` is
+# git-ignored. Public settings already live in wrangler.jsonc `vars`.
+#
+# Optional: without it the local Worker answers with built-in guidance.
+# Get it at https://platform.openai.com/api-keys (see the deployment guide §3).
+PHYSIX_AI_API_KEY=
