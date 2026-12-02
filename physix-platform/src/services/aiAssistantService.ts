@@ -21,15 +21,18 @@ export interface AssistantReply {
 }
 
 /**
- * Backend base URL from the public build variable. A bare hostname (as some
- * hosting dashboards provide) is treated as HTTPS; an empty value keeps the
- * lab in offline built-in mode.
+ * Backend base URL from the public build variable `VITE_PHYSIX_API_URL`:
+ * unset or empty → `null` (offline built-in guidance); `same-origin` → `''`
+ * (the page's own host serves `/api/...`, as in the Cloudflare Worker
+ * deployment built by `npm run build:cloudflare`); otherwise the backend base
+ * URL, with a bare hostname treated as HTTPS.
  */
-export function normalizeApiUrl(raw: unknown): string {
+export function normalizeApiUrl(raw: unknown): string | null {
     const value = String(raw ?? '')
         .trim()
         .replace(/\/+$/, '');
-    if (!value) return '';
+    if (!value) return null;
+    if (value.toLowerCase() === 'same-origin') return '';
     return /^https?:\/\//i.test(value) ? value : `https://${value}`;
 }
 
@@ -44,7 +47,7 @@ function fallback(context: AssistantContext): AssistantReply {
 }
 
 export async function askAssistant(context: AssistantContext): Promise<AssistantReply> {
-    if (!API_URL) return fallback(context);
+    if (API_URL === null) return fallback(context);
     try {
         const response = await fetch(`${API_URL}/api/ai/assist`, {
             method: 'POST',
@@ -68,7 +71,7 @@ export async function submitContentError(input: {
     message: string;
     page?: string;
 }): Promise<{ id: string } | null> {
-    if (!API_URL) return null;
+    if (API_URL === null) return null;
     try {
         const response = await fetch(`${API_URL}/api/feedback`, {
             method: 'POST',

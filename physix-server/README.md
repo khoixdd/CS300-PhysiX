@@ -1,16 +1,25 @@
 # PhysiX API (custom backend)
 
-Small Node.js 22 service that keeps private AI credentials and writable data off the browser. It replaces the rejected Supabase/BaaS direction (SAD Decision K4) and has **no third-party dependencies** — it uses only Node built-in modules.
+Small service that keeps private AI credentials and writable data off the browser. It replaces the rejected Supabase/BaaS direction (SAD Decision K4) and has **no third-party dependencies**.
+
+The API is one Fetch-API handler (`src/app.js`, web-standard `Request`/`Response`) with two entries:
+
+| Entry | Runtime | Used for | Storage | Rate-limit key |
+| --- | --- | --- | --- | --- |
+| `src/worker.js` | Cloudflare Workers ([`wrangler.jsonc`](../wrangler.jsonc)) | **Production**, on the same origin as the SPA | optional Workers KV (`FEEDBACK_KV`) | `CF-Connecting-IP` via the `AI_RATE_LIMITER` binding |
+| `src/index.js` | Node 22 built-in `http` | local development, Docker, CI | JSON files in `PHYSIX_DATA_DIR` | socket address, or the first `X-Forwarded-For` hop when `PHYSIX_TRUST_PROXY=true` |
 
 ## Run
 
 ```powershell
 cd physix-server
-npm test       # node:test suite
-npm start      # http://localhost:8787
+npm test       # node:test suite (Node entry and Worker entry with fake bindings)
+npm start      # Node entry on http://localhost:8787
 ```
 
-Copy the variables from `.env.example` into your shell environment (or a local `.env` loaded by your process manager) before starting. `.env*` files are git-ignored and excluded from the Docker image. Never commit real keys. In production the variables come from [`render.yaml`](../render.yaml), and the OpenAI key is entered only in the Render dashboard (see the [deployment guide](../docs/release/PhysiX_Deployment_Guide.md)).
+To run the production Worker locally (with the built SPA), run `wrangler dev` from the repository root.
+
+To configure the Node entry, copy `.env.example` to `physix-server/.env` and fill in the values. `npm start` and `npm run dev` load it automatically (`node --env-file-if-exists=.env`). Shell variables work as well. `.env*` files are git-ignored and excluded from the Docker image. Never commit real keys. In production the same handler runs as a Cloudflare Worker: public settings are `vars` in [`wrangler.jsonc`](../wrangler.jsonc), and the OpenAI key is the Worker secret `PHYSIX_AI_API_KEY` (`wrangler secret put`). See the [deployment guide](../docs/release/PhysiX_Deployment_Guide.md).
 
 ```powershell
 docker build -t physix-api physix-server   # from the repository root; runs as the unprivileged node user
@@ -20,7 +29,7 @@ docker build -t physix-api physix-server   # from the repository root; runs as t
 
 | Method | Route | Purpose |
 | :-- | :-- | :-- |
-| `GET` | `/api/health` | Liveness, storage mode, `ai: provider | built-in`, the model when a provider is configured, and the deployed commit (`release`). It never returns the key |
+| `GET` | `/api/health` | Liveness, `storage` (`json-files`, `workers-kv` or `none`), `ai` (`provider` or `built-in`), the model when a provider is configured, and the deployed commit (`release`). It never returns the key |
 | `POST` | `/api/ai/assist` | Contextual Level 2 assistant proxy (advisory only, no state mutations) |
 | `POST` | `/api/feedback` | Record a content error report as `R-YYYY-NNNN` |
 | `GET` | `/api/feedback/:id` | Read one stored report |
@@ -29,7 +38,7 @@ docker build -t physix-api physix-server   # from the repository root; runs as t
 
 ## Data
 
-`POST /api/feedback` appends to `<PHYSIX_DATA_DIR>/content-error-reports.json` using a temporary file plus atomic rename. On the free Render plan this directory is ephemeral, so reports are lost when the instance restarts. Accounts, password reset tokens and cloud history remain **Release 2 design only** — they are not implemented and are not current core scope.
+`POST /api/feedback` appends to `<PHYSIX_DATA_DIR>/content-error-reports.json` using a temporary file plus atomic rename. In the Cloudflare Worker the same collection is stored in an optional Workers KV namespace (`FEEDBACK_KV`, `src/kvStore.js`); without it `/api/feedback` returns 503. Accounts, password reset tokens and cloud history remain **Release 2 design only** — they are not implemented and are not current core scope.
 
 ## Boundaries
 

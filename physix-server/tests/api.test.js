@@ -66,7 +66,7 @@ test('health reports provider mode, model and release without exposing the key',
             PHYSIX_AI_PROVIDER_URL: 'https://api.openai.com/v1/chat/completions',
             PHYSIX_AI_API_KEY: secret,
             PHYSIX_AI_MODEL: 'gpt-4o-mini',
-            RENDER_GIT_COMMIT: '0123456789abcdef0123456789abcdef01234567',
+            PHYSIX_RELEASE: '0123456789abcdef0123456789abcdef01234567',
         },
         async (url) => {
             const response = await fetch(`${url}/api/health`);
