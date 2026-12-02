@@ -10,7 +10,7 @@ COPY src/ ./src/
 RUN mkdir -p /app/data && chown node:node /app/data
 USER node
 
-# Defaults for local Docker; hosting platforms override PORT (Render: 10000).
+# Defaults for local Docker; a container host may override PORT.
 ENV PORT=8787
 ENV PHYSIX_DATA_DIR=/app/data
 EXPOSE 8787

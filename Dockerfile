@@ -1,6 +1,7 @@
 # Multi-stage Dockerfile for the PhysiX frontend (local / self-hosted
-# production). The public deployment uses render.yaml; this image reproduces
-# the same build and caching policy for `docker compose -f docker-compose.prod.yml`.
+# production). The public deployment is the Cloudflare Worker in wrangler.jsonc;
+# this image reproduces the same build and caching policy for
+# `docker compose -f docker-compose.prod.yml`.
 
 # Stage 1: build the client application
 FROM node:22-alpine AS builder

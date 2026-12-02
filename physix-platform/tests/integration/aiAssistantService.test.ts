@@ -9,8 +9,11 @@ import { askAssistant, normalizeApiUrl, submitContentError } from '@/services/ai
  */
 describe('aiAssistantService deployment contract', () => {
     it('normalizes the public backend URL', () => {
-        expect(normalizeApiUrl(undefined)).toBe('');
-        expect(normalizeApiUrl('   ')).toBe('');
+        expect(normalizeApiUrl(undefined)).toBeNull();
+        expect(normalizeApiUrl('   ')).toBeNull();
+        // Cloudflare Worker deployment: page and API share one origin.
+        expect(normalizeApiUrl('same-origin')).toBe('');
+        expect(normalizeApiUrl('SAME-ORIGIN')).toBe('');
         expect(normalizeApiUrl('https://physix-api.onrender.com/')).toBe(
             'https://physix-api.onrender.com',
         );

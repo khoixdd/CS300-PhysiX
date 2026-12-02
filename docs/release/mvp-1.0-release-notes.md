@@ -7,8 +7,8 @@
 | Tag | `mvp-1.0` (SDP v2.5 configuration management: `build-1`, `build-2`, `mvp-1.0`) |
 | Tested commit | ⟨full SHA of the `main` commit that was deployed and smoke-tested⟩ |
 | Release date | ⟨YYYY-MM-DD⟩ |
-| Public application | ⟨https://…onrender.com⟩ |
-| Public API health | ⟨https://…onrender.com/api/health⟩ (reports the same commit as `release`) |
+| Public application | ⟨https://physix.…workers.dev⟩ (one Cloudflare Worker: page and API on the same origin) |
+| Public API health | ⟨https://physix.…workers.dev/api/health⟩ (reports the same commit as `release`) |
 | Previous release | `v0.2.0` (`30527c2`, 2026-11-29) |
 | Team | Phy6 / Group 04, CS300 — Elements of Software Engineering |
 
@@ -49,7 +49,7 @@ PhysiX is a browser-based 3D physics laboratory for **Grade 11 Physics (Kết n�
   - Idle labs no longer redraw, and every control responds in ≤ 200 ms.
   - The assistant panel opens beside the bench and can be used from the keyboard (NFR-U8).
   - A missing WebGL 2.0 is explained instead of leaving a blank view.
-- **[SCRUM-34](https://physix.atlassian.net/browse/SCRUM-34):** production deployment (Render Blueprint), proxy-aware rate limiting, secret-safe ignore rules, and a deployment smoke test. See the [deployment guide](PhysiX_Deployment_Guide.md).
+- **[SCRUM-34](https://physix.atlassian.net/browse/SCRUM-34):** production deployment as one Cloudflare Worker (`wrangler.jsonc`: static assets + `/api/*`, no cold start, deployed from the CLI); a runtime-agnostic API handler shared by the Worker and the Node/Docker backend; secret-safe ignore rules; and a deployment smoke test. See the [deployment guide](PhysiX_Deployment_Guide.md).
 
 ## Verification at the tested commit
 
@@ -70,7 +70,9 @@ PhysiX is a browser-based 3D physics laboratory for **Grade 11 Physics (Kết n�
 - **Firefox and Safari have not been verified.** Chrome/Chromium 156 and Edge 158 have been verified.
 - ⟨If SCRUM-94 is not included: the in-lab assistant shows built-in guidance only. Ohm's Law has no assistant panel yet.⟩
 - **Ohm's Law Open Lab terminal wiring is pointer-only.** Guided wiring has the keyboard alternative **Auto-wire**.
-- **The free Render API sleeps after 15 minutes idle.** The first assistant request afterwards can take 30–60 s and falls back to built-in guidance; the lab itself is unaffected. Content-error reports are not stored durably on the free plan.
+- **The AI rate limit (20 requests/minute) is counted per public IP and per Cloudflare location.** A school computer room behind one IP shares the limit; extra questions fall back to built-in guidance.
+- **OpenAI region checks:** the API Worker is placed near US East so OpenAI sees a supported region. Verify `source=provider` after each deployment.
+- **Content-error reports** are stored only when the optional Workers KV namespace is bound (`/api/feedback` returns 503 otherwise).
 - **Below 760 px width** the assistant panel covers the lab until closed. Desktop and laptop are the supported targets.
 - **Not in this release:** accounts, cloud history, password reset and the mail gateway (designed for Release 2), CSV export, and teacher class management. The curriculum JSON catalog files and several store/provider modules are empty scaffolds (listed in SAD §6.2).
 
@@ -89,9 +91,9 @@ The optional backend is in `physix-server/` (`npm start`); see its README. Produ
 ## 7. Publishing checklist (maintainers)
 
 1. Merge the release branch to `main` through a reviewed pull request, and wait for the CI checks to pass.
-2. Render deploys `main` automatically (`checksPass`). Confirm that `/api/health` reports `"release": "<SHA>"` and `"ai": "provider"`.
-3. Run `npm run smoke:deploy -- --app … --api … --expect-ai provider --out ../docs/test/evidence/SCRUM-34/smoke-mvp-1.0.json`. Optionally run the E2E suite against the URL as well.
-4. Fill every ⟨…⟩ above and commit the evidence. If that commit is docs-only, Render does not redeploy, so the tag stays on the tested code (otherwise, re-run step 3).
+2. Check out that `main` commit with a clean working tree, then deploy it from the repository root: `wrangler deploy --var "PHYSIX_RELEASE:$(git rev-parse HEAD)"`. The first time only, also run `wrangler secret put PHYSIX_AI_API_KEY`. Confirm that `/api/health` reports `"release": "<SHA>"` and `"ai": "provider"`.
+3. In `physix-platform/`, run `npm run smoke:deploy -- --app https://physix.…workers.dev --expect-ai provider --out ../docs/test/evidence/SCRUM-34/smoke-mvp-1.0.json`. Optionally run the E2E suite against the URL as well.
+4. Fill every ⟨…⟩ above and commit the evidence (docs only). Do not redeploy: the tag must name the deployed and tested commit.
 5. Tag and publish:
    ```powershell
    git tag -a mvp-1.0 <tested SHA> -m "PhysiX MVP 1.0 (Build 3)"

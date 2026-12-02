@@ -1,5 +1,6 @@
 # Production-like local stack (no TLS): frontend on http://localhost,
-# API on http://localhost:8787. The public HTTPS deployment uses render.yaml.
+# API on http://localhost:8787. The public HTTPS deployment is the Cloudflare
+# Worker in wrangler.jsonc (docs/release/PhysiX_Deployment_Guide.md).
 # Provide the optional OpenAI key from your shell, never from this file:
 #   PHYSIX_AI_API_KEY=... docker compose -f docker-compose.prod.yml up --build
 services:
