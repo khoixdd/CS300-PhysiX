@@ -14,15 +14,37 @@ import { validateAssistantBody, validateFeedbackBody } from './validation.js';
 
 const MAX_BODY_BYTES = 64 * 1024;
 
+const SECURITY_HEADERS = {
+    'x-content-type-options': 'nosniff',
+    'referrer-policy': 'no-referrer',
+    vary: 'Origin',
+};
+
 function send(response, status, payload, originHeaders = {}) {
     const body = JSON.stringify(payload);
     response.writeHead(status, {
         'content-type': 'application/json; charset=utf-8',
         'content-length': Buffer.byteLength(body),
         'cache-control': 'no-store',
+        ...SECURITY_HEADERS,
         ...originHeaders,
     });
     response.end(body);
+}
+
+/** Rate-limit key: the socket address, or the first forwarded hop behind a trusted proxy. */
+export function clientAddress(request, trustProxy) {
+    if (trustProxy) {
+        const forwarded = request.headers['x-forwarded-for'];
+        const first = (Array.isArray(forwarded) ? forwarded[0] : forwarded)?.split(',')[0]?.trim();
+        if (first) return first;
+    }
+    return request.socket.remoteAddress ?? 'unknown';
+}
+
+/** Whether the AI proxy will call the provider (no secret is revealed). */
+function aiMode(config) {
+    return config.ai.providerUrl && config.ai.apiKey ? 'provider' : 'built-in';
 }
 
 function readBody(request) {
@@ -66,6 +88,7 @@ export function createServer({
             : {};
         if (request.method === 'OPTIONS') {
             response.writeHead(204, {
+                ...SECURITY_HEADERS,
                 ...cors,
                 'access-control-allow-methods': 'GET, POST, OPTIONS',
                 'access-control-allow-headers': 'content-type',
@@ -75,12 +98,25 @@ export function createServer({
         }
         try {
             if (request.method === 'GET' && url.pathname === '/api/health') {
-                send(response, 200, { status: 'ok', service: 'physix-api', storage: 'json-files' }, cors);
+                const mode = aiMode(config);
+                send(
+                    response,
+                    200,
+                    {
+                        status: 'ok',
+                        service: 'physix-api',
+                        storage: 'json-files',
+                        ai: mode,
+                        ...(mode === 'provider' ? { aiModel: config.ai.model } : {}),
+                        ...(config.release ? { release: config.release } : {}),
+                    },
+                    cors,
+                );
                 return;
             }
 
             if (request.method === 'POST' && url.pathname === '/api/ai/assist') {
-                const ip = request.socket.remoteAddress ?? 'unknown';
+                const ip = clientAddress(request, config.trustProxy);
                 if (!limiter.allows(ip)) {
                     send(response, 429, { error: 'Too many assistant requests. Try again shortly.' }, cors);
                     return;
@@ -143,6 +179,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const config = loadConfig();
     const server = createServer({ config });
     server.listen(config.port, () => {
-        console.log(`PhysiX API listening on http://localhost:${config.port}`);
+        console.log(
+            `PhysiX API listening on port ${config.port} (AI: ${aiMode(config)}, origins: ${config.allowedOrigins.join(' ')})`,
+        );
     });
+    // Hosts stop containers with SIGTERM on redeploy: finish open requests first.
+    for (const signal of ['SIGTERM', 'SIGINT'])
+        process.once(signal, () => {
+            server.close(() => process.exit(0));
+            setTimeout(() => process.exit(0), 5000).unref();
+        });
 }
