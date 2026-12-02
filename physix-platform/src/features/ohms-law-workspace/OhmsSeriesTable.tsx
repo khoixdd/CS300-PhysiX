@@ -10,7 +10,9 @@ import {
 /**
  * Measurement table for one conductor. In Guided mode the five planned source
  * settings are always listed so missing rows are visible; recorded values are
- * the snapshots exactly as stored (display rounding only).
+ * the snapshots exactly as stored (display rounding only). A provisional
+ * reading (Record without Confirm) is shown in its own row, marked
+ * "provisional"; it is not part of the series.
  */
 export default function OhmsSeriesTable({
     points,
@@ -19,6 +21,7 @@ export default function OhmsSeriesTable({
     isVi,
     highlightNext = false,
     compact = false,
+    provisional = null,
 }: {
     points: readonly OhmsLawTrialPoint[];
     conductor: ConductorId;
@@ -27,16 +30,43 @@ export default function OhmsSeriesTable({
     highlightNext?: boolean;
     /** Narrow sidebar: omit the SI current column (shown on the results page). */
     compact?: boolean;
+    /** Reading awaiting Confirm or Measure again, if any. */
+    provisional?: OhmsLawTrialPoint | null;
 }) {
     const rows = seriesPoints(points, conductor);
-    const planned = guided
-        ? TARGET_VOLTAGE_POINTS.map((target, idx) => ({
-              target,
-              point: rows.find((p) => matchesVoltage(p.targetVoltageV, target)) ?? null,
-              idx,
-          }))
-        : rows.map((point, idx) => ({ target: point.targetVoltageV, point, idx }));
-    const nextIdx = guided ? planned.findIndex((r) => r.point === null) : -1;
+    const pending = provisional && provisional.conductor === conductor ? provisional : null;
+    const planned: {
+        target: number;
+        point: OhmsLawTrialPoint | null;
+        idx: number;
+        provisional: boolean;
+    }[] = guided
+        ? TARGET_VOLTAGE_POINTS.map((target, idx) => {
+              const point = rows.find((p) => matchesVoltage(p.targetVoltageV, target)) ?? null;
+              const isPending =
+                  !point && pending !== null && matchesVoltage(pending.targetVoltageV, target);
+              return { target, point: isPending ? pending : point, idx, provisional: isPending };
+          })
+        : [
+              ...rows.map((point, idx) => ({
+                  target: point.targetVoltageV,
+                  point,
+                  idx,
+                  provisional: false,
+              })),
+              ...(pending
+                  ? [
+                        {
+                            target: pending.targetVoltageV,
+                            point: pending,
+                            idx: rows.length,
+                            provisional: true,
+                        },
+                    ]
+                  : []),
+          ];
+    const nextIdx = guided ? planned.findIndex((r) => r.point === null || r.provisional) : -1;
+    const provisionalTag = isVi ? 'tạm' : 'provisional';
     const ratio = (p: OhmsLawTrialPoint) => {
         const r = resistanceRatio(p);
         return r === null ? '—' : r.toFixed(2);
@@ -70,18 +100,27 @@ export default function OhmsSeriesTable({
                             </td>
                         </tr>
                     ) : (
-                        planned.map(({ target, point, idx }) => (
+                        planned.map(({ target, point, idx, provisional: isProvisional }) => (
                             <tr
                                 key={`${conductor}-${idx}`}
                                 className={
-                                    highlightNext && idx === nextIdx
-                                        ? 'is-next'
-                                        : point === null
-                                          ? 'is-pending'
-                                          : ''
+                                    isProvisional
+                                        ? 'is-provisional'
+                                        : highlightNext && idx === nextIdx
+                                          ? 'is-next'
+                                          : point === null
+                                            ? 'is-pending'
+                                            : ''
                                 }
                             >
-                                <td>{idx + 1}</td>
+                                <td>
+                                    {idx + 1}
+                                    {isProvisional && (
+                                        <span className="ohms-provisional-tag">
+                                            {provisionalTag}
+                                        </span>
+                                    )}
+                                </td>
                                 <td>{target.toFixed(1)}</td>
                                 <td className="value-volt">
                                     {point ? point.measuredVoltageV.toFixed(2) : '—'}

@@ -115,7 +115,11 @@ describe('Guided Mode Cross-Experiment Integration Suite', () => {
             expect(state.guidedRecords).toHaveLength(6);
 
             // Verify PDF report generation succeeds without errors
-            const reportBlob = createPendulumReport(state.guidedRecords, 'guided', state.assessment);
+            const reportBlob = createPendulumReport(
+                state.guidedRecords,
+                'guided',
+                state.assessment,
+            );
             expect(reportBlob).toBeDefined();
             expect(reportBlob.size).toBeGreaterThan(100);
         });
@@ -156,7 +160,10 @@ describe('Guided Mode Cross-Experiment Integration Suite', () => {
                 sim.setVoltageSupply(v);
                 expect(latest.analysis.faultCode).toBe('NONE');
                 expect(latest.analysis.currentMA).toBeCloseTo((v / 20.11) * 1000, 0);
+                // Record trial creates a provisional row; Confirm stores it (UC03.2.2 point 5).
                 expect(sim.recordCurrentPoint()).not.toBeNull();
+                expect(latest.provisionalPoint).not.toBeNull();
+                expect(sim.confirmProvisional()).not.toBeNull();
             }
             expect(latest.recordedPoints).toHaveLength(5);
             expect(sim.advanceStep().ok).toBe(true);
@@ -174,7 +181,10 @@ describe('Guided Mode Cross-Experiment Integration Suite', () => {
             for (const v of TARGET_VOLTAGE_POINTS) {
                 sim.setVoltageSupply(v);
                 expect(latest.analysis.currentMA).toBeCloseTo((v / 100.11) * 1000, 0);
+                // Record trial creates a provisional row; Confirm stores it (UC03.2.2 point 5).
                 expect(sim.recordCurrentPoint()).not.toBeNull();
+                expect(latest.provisionalPoint).not.toBeNull();
+                expect(sim.confirmProvisional()).not.toBeNull();
             }
             expect(latest.recordedPoints).toHaveLength(10);
             expect(sim.advanceStep().ok).toBe(true);

@@ -7,6 +7,7 @@ Start with the [current PA4 document register](<../Project Assignments/PA4/READM
 - [Assignment documents and earlier coursework](<../Project Assignments/>) retain the PA0–PA4 briefs and previous milestones. Use the PA4 register for the current supplied document set.
 - [Requirements notes](requirements/) contain the Grade 11 curriculum inventory and supporting research.
 - [Analysis and design notes](analysis-and-design/) contain the earlier Build 1 UI documentation and screenshots.
+- [Test records](test/) contain task-level validation reports, such as [SCRUM-96 Ohm's Law workflow and session data integrity](test/SCRUM-96_Ohms_Law_Validation_Report.md).
 - [Management records](management/) contain the Build 1 source audit and Build 2 integration report. Read each report with its recorded date and code baseline.
 - [Application engineering documentation](../physix-platform/docs/) contains physics model notes and the textbook verification log.
 - [Custom backend documentation](../physix-server/README.md) explains backend setup and boundaries.
