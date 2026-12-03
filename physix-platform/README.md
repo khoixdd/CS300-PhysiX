@@ -10,11 +10,14 @@ Run every command from this directory:
 npm ci
 npm run dev          # Vite dev server
 npm run build        # tsc -b && vite build
+npm run build:cloudflare   # same build with VITE_PHYSIX_API_URL=same-origin (production Worker)
 npm run preview      # serve the production build
 npm run lint         # ESLint
-npm test             # Vitest: scientific + integration suites (76 tests)
+npm test             # Vitest: scientific + integration suites (121 tests on 03/Dec/2026)
 npm run test:scientific
-npm run test:e2e     # Playwright browser walkthroughs (not part of the default run)
+npm run test:e2e     # Playwright browser walkthroughs (not part of the default run; PHYSIX_E2E_BASE_URL targets a deployment)
+npm run perf         # Vision performance targets, after npm run build (SCRUM-33)
+npm run smoke:deploy -- --app <site URL>   # deployment smoke test (SCRUM-34)
 ```
 
 ## Layout
@@ -31,4 +34,4 @@ npm run test:e2e     # Playwright browser walkthroughs (not part of the default 
 
 ## Stack
 
-React 19, TypeScript 6, Vite 8, Three.js 0.186 through React Three Fiber 9, Zustand 5, Tailwind CSS 4, Vitest 5 and Playwright. The committed physics step is a fixed 1 ms (1000 Hz) accumulator; see `docs/physics/simple-pendulum-model.md`. The optional backend is the separate `../physix-server/` Node.js package.
+React 19, TypeScript 6, Vite 8, Three.js 0.186 through React Three Fiber 9, Zustand 5, Tailwind CSS 4, Vitest 5 and Playwright. The committed physics step is a fixed 1 ms (1000 Hz) accumulator; see `docs/physics/simple-pendulum-model.md`. The backend is the separate `../physix-server/` package. In production the built `dist/` and the backend are served together by one Cloudflare Worker (`../wrangler.jsonc`; see the [deployment guide](../docs/release/PhysiX_Deployment_Guide.md)).

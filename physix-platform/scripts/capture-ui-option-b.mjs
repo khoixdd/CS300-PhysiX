@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const output = path.join(root, 'UI Design - Option B');
+const output = path.join(root, 'Project Assignments', 'PA3', '05_UI_Design', 'Option B');
 await mkdir(path.join(output, 'source', 'assets'), { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome' });
 try {

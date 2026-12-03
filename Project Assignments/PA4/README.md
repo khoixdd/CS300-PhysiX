@@ -28,7 +28,7 @@ The supplied set contains 10 files. A separate System Test Report is not include
 
 [04_Rup_Sad/PhysiX_rup_sad.md](04_Rup_Sad/PhysiX_rup_sad.md) is the earlier Markdown SAD v2.5.2. It remains available for its history; the Word SAD v2.6 above is the current supplied PA4 architecture document. The Markdown file is not an automatically synchronized copy of the Word document.
 
-Earlier PA3 UI alternatives and their source prototypes remain at [UI Design.md](<../../UI Design.md>). The current final selection is recorded in the PA4 UI Design document above.
+Earlier PA3 UI alternatives and their source prototypes are in [PA3/05_UI_Design](<../PA3/05_UI_Design/PhysiX_UI_Design_PA3.md>). The current final selection is recorded in the PA4 UI Design document above.
 
 ## Verify the copied files
 

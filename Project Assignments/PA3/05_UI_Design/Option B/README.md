@@ -20,12 +20,12 @@ Tìm kiếm có dấu/không dấu, bộ lọc chủ đề, lọc thí nghiệm 
 
 ## Nguồn và kiểm tra
 
-- Danh mục lấy từ 17 thẻ hiện có, đối chiếu [UC v2.3](../Project%20Assignments/PA3/03_UseCase_Specs/PhysiX_UseCase_Specs.md).
+- Danh mục lấy từ 17 thẻ hiện có, đối chiếu [UC v2.3](../../03_UseCase_Specs/PhysiX_UseCase_Specs.md).
 - Bộ sáu lượt theo UC: l = 0,50/1,00 m; m = 50/200 g; góc = 10°/5°; giữ các yếu tố còn lại theo từng cặp.
 - Kiểm tra browser Chrome: 17 thẻ, bộ lọc nhiệt học 5 thẻ, tìm kiếm không dấu, cuộn trong khung, chuyển màn, chọn dụng cụ, năm tab kết quả, tiến độ nhóm câu trả lời và không tràn trang ở 1600×1000 / 1366×900. Ảnh chính chụp ở 1600×1000.
 - Script tái tạo: chạy ứng dụng ở `http://127.0.0.1:5173`, rồi chạy `node scripts/capture-ui-option-b.mjs` từ `physix-platform`. Script tạo lại danh mục/ảnh phòng/ba ảnh màn hình; source HTML/CSS/JS giữ nguyên.
 
-Nội dung mô tả và ảnh của cả hai phương án được gom tại [UI Design](<../UI Design.md>).
+Nội dung mô tả và ảnh của cả hai phương án được gom tại [PhysiX UI Design (PA3)](../PhysiX_UI_Design_PA3.md).
 
 ## Lịch sử sửa đổi
 

@@ -1,6 +1,6 @@
 # PhysiX UI Design — Build 1, direction A
 
-> **Historical snapshot (15 Nov 2026).** Statements below describe Build 1 only. The current Build 2 baseline adds a working Ohm's Law workspace, 11 Ohm solver tests and 59 passing Vitest tests; see the [Build 2 integration report](../management/PhysiX_Build2_Integration_Report.md).
+> **Historical snapshot (15 Nov 2026).** Statements below describe Build 1 only. Build 2 added a working Ohm's Law workspace (see the [Build 2 integration report](../management/PhysiX_Build2_Integration_Report.md)). The current release is Build 3 / mvp-1.0 (see the [PA5 register](<../../Project Assignments/PA5/README.md>)). The PA3 direction B prototype is in [PA3/05_UI_Design](<../../Project Assignments/PA3/05_UI_Design/PhysiX_UI_Design_PA3.md>).
 
 ## Status and revision evidence
 
@@ -79,7 +79,7 @@ Chất lượng **Tiêu chuẩn / Cao** điều chỉnh DPR tối đa 1,25 / 1,7
 
 **Giới hạn còn lại:** PDF tải xuống hiện vẫn dùng tiếng Anh và đã có nhãn báo rõ ở màn xuất; phần xem trước báo cáo đổi theo ngôn ngữ UI. Thí nghiệm Ohm, AI trực tuyến và lưu kết quả theo tài khoản vẫn là các phần chưa triển khai. Nội dung A.1 và ảnh bên dưới được giữ làm lịch sử thiết kế; các quyết định A.2 phía trên được ưu tiên khi có khác biệt.
 
-This file describes **direction A**. The owner subsequently requested direction B for Library, Guided Pendulum and Results. Its [standalone source prototype](<../../UI Design - Option B/source/index.html>) and [three-screen evidence](<../../UI Design - Option B/README.md>) are now available. [UI Design](<../../UI Design.md>) collects both alternatives and their purpose, contents and usage descriptions. B uses an image of the existing room and fixed demonstration measurements; it does not introduce another solver or claim team/teacher approval.
+This file describes **direction A**. The owner subsequently requested direction B for Library, Guided Pendulum and Results. Its [standalone source prototype](<../../Project Assignments/PA3/05_UI_Design/Option B/source/index.html>) and [three-screen evidence](<../../Project Assignments/PA3/05_UI_Design/Option B/README.md>) are now available. [PhysiX UI Design (PA3)](<../../Project Assignments/PA3/05_UI_Design/PhysiX_UI_Design_PA3.md>) collects both alternatives and their purpose, contents and usage descriptions. B uses an image of the existing room and fixed demonstration measurements; it does not introduce another solver or claim team/teacher approval.
 
 Sources: [PA3 assignment](../../Project%20Assignments/PA3/reff/PA3.pdf), [current use cases v2.3](../../Project%20Assignments/PA3/03_UseCase_Specs/PhysiX_UseCase_Specs.md), [SAD](../../Project%20Assignments/PA3/04_Rup_Sad/PhysiX_rup_sad.md), [project plan](../../Project%20Assignments/PA3/01_Project_Plan/PhysiX_Project_Plan.md), and [previous visual prototype](UI_test_02.pdf). The old visual prototype supplies layout direction only; its obsolete parameters and timing flow are superseded by the current UC and owner decisions.
 

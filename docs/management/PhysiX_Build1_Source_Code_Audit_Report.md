@@ -6,7 +6,7 @@
 **Audit Date:** 2026-11-22  
 **Auditor / Assignee:** Trần Thiên Phúc (`ttphuc2438`)  
 **Project Manager / Reporter:** Đặng Trần Tuấn Khôi  
-**Status:** Historical Build 1 audit — superseded by `INTEG-B2-S4-20261122` for current implementation and test counts (59/59).
+**Status:** Historical Build 1 audit, superseded by `INTEG-B2-S4-20261122` (Build 2, 59/59 tests). For the current Build 3 / mvp-1.0 state, see the [PA5 register](<../../Project Assignments/PA5/README.md>).
 
 ---
 
