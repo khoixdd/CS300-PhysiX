@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import {
     anonymousClientId,
     askAssistant,
+    contextBytes,
+    MAX_ASSISTANT_CONTEXT_BYTES,
     MAX_ASSISTANT_QUESTION_LENGTH,
     normalizeApiUrl,
     submitContentError,
@@ -56,6 +58,19 @@ describe('aiAssistantService rate-limit identity and limits', () => {
             question: 'x'.repeat(MAX_ASSISTANT_QUESTION_LENGTH + 1),
         });
         expect(MAX_ASSISTANT_QUESTION_LENGTH).toBe(500);
+        expect(reply.source).toBe('unavailable');
+    });
+
+    it('measures the context as UTF-8 JSON and keeps oversized contexts local', async () => {
+        expect(MAX_ASSISTANT_CONTEXT_BYTES).toBe(16384);
+        expect(contextBytes(undefined)).toBe(0);
+        expect(contextBytes({ U: 'Ω' })).toBe(10); // {"U":"Ω"}: Ω is 2 bytes
+        const reply = await askAssistant({
+            experimentId: 'ohms-law',
+            stepIndex: 2,
+            question: 'Why?',
+            verifiedStateSummary: { note: 'x'.repeat(MAX_ASSISTANT_CONTEXT_BYTES) },
+        });
         expect(reply.source).toBe('unavailable');
     });
 });

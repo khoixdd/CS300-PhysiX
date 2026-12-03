@@ -68,8 +68,20 @@ export function anonymousClientId(): string {
     }
 }
 
+/** SAD 5.4: the live experiment context is at most 16 KB as UTF-8 JSON (also enforced by the server). */
+export const MAX_ASSISTANT_CONTEXT_BYTES = 16 * 1024;
+
+/** Size of the context as the server measures it. */
+export function contextBytes(summary: AssistantContext['verifiedStateSummary']): number {
+    return summary === undefined ? 0 : new TextEncoder().encode(JSON.stringify(summary)).length;
+}
+
 export async function askAssistant(context: AssistantContext): Promise<AssistantReply> {
-    if (API_URL === null || context.question.length > MAX_ASSISTANT_QUESTION_LENGTH)
+    if (
+        API_URL === null ||
+        context.question.length > MAX_ASSISTANT_QUESTION_LENGTH ||
+        contextBytes(context.verifiedStateSummary) > MAX_ASSISTANT_CONTEXT_BYTES
+    )
         return fallback(context);
     try {
         const response = await fetch(`${API_URL}/api/ai/assist`, {

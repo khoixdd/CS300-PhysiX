@@ -28,10 +28,10 @@ These close the points raised in the Sprint 5 document review. SAD v2.7 records 
 | # | Decision | Where |
 | --- | --- | --- |
 | 1 | Restore-after-refresh (Use-Case Specification v3.0 §5 point 6) applies to **every** experiment. The Simple Pendulum now keeps confirmed Guided and Open Lab trials and the conclusion answers in `sessionStorage` (`physix_pendulum_session`), validated as a whole, never storing a provisional reading. Ohm's Law already did | SAD §4.5.2, §1.4.1; `pendulumSession.ts`, `useWorksheetStore.ts` |
-| 2 | Assistant questions hold at most **500 characters**: browser input, adapter and server | SAD §5.4; `validation.js`, `aiAssistantService.ts` |
+| 2 | Assistant questions hold at most **500 characters**, and the live experiment context at most **16 KB** (UTF-8 JSON), as SAD v2.6 specified: browser input, adapter and server | SAD §5.4; `validation.js`, `aiAssistantService.ts` |
 | 3 | The minimum hardware profile **is** the Vision v2.6 reference environment (Core i3 8th gen, 8 GB, WebGL 2.0 integrated graphics, 20 Mbps). The unmeasured 6th-gen/4 GB/2 Mbps minimum is withdrawn | SAD §5.5 |
 | 4 | Rate limits: **20 requests/min per browser tab** (anonymous `X-PhysiX-Client` id, no personal data) and **120/min per IP**, so a class behind one school IP is not throttled as one user while the total stays bounded | SAD §5.4; `app.js`, `worker.js`, `wrangler.jsonc` |
-| 5 | Build tags: keep `v0.2.0` and `mvp-1.0`, and add the SDP aliases `build-1` → `f29ac91` (tip of `Huy/ui-guided-pendulum` at the PA3 deadline, 15 Nov 2026; Build 1 reached `main` only on 22 Nov in `7ea5064`) and `build-2` → `30527c2` (= `v0.2.0`). **Proposed**; the tags are pushed only after team approval | This file |
+| 5 | Build tags: keep `v0.2.0` and `mvp-1.0`, and add the SDP aliases `build-1` → `f29ac91` (tip of `Huy/ui-guided-pendulum` at the PA3 deadline, 15 Nov 2026; Build 1 reached `main` only on 22 Nov in `7ea5064`) and `build-2` → `30527c2` (= `v0.2.0`). Both tags were pushed on 03/Dec/2026 (annotated) | [Tags](https://github.com/khoixdd/CS300-PhysiX/tags) |
 | 6 | Ohm's Law gets its own assistant panel, beside the bench and keyboard-operable (NFR-U8), advisory only: it never wires, switches, records or unlocks | SAD §1.4.1, §6.2; `OhmsLawAssistant.tsx` |
 | 7 | Repository course documents are **Markdown only**. The formatted Word submissions are prepared on the team’s Google Drive and submitted separately | This file |
 
