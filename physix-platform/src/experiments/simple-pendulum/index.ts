@@ -8,4 +8,5 @@ export * from './pendulumControls';
 export * from './PendulumExperiment';
 export * from './pendulumGuidedSteps';
 export * from './pendulumModel';
+export * from './pendulumSession';
 export * from './pendulumSolver';

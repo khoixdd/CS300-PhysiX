@@ -100,6 +100,59 @@ test('Lab assistant is keyboard-operable and opens beside the bench (NFR-U8)', a
     await expect(trigger).toBeFocused();
 });
 
+test('Ohm’s Law assistant follows the circuit state, beside the bench and by keyboard', async ({
+    page,
+}, testInfo) => {
+    await page.goto('/#/lab/ohms-law/guided');
+    const trigger = page.getByRole('button', { name: 'Lab assistant', exact: true });
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    const panel = page.getByRole('dialog', { name: 'Lab assistant' });
+    await expect(panel).toBeVisible();
+    await expect(panel).toContainText('Ohm’s Law · Guided · Step 1/6');
+    await expect(panel.locator('.assistant-answer')).toContainText('Step 1/6');
+    await expect
+        .poll(() => page.evaluate(() => !!document.activeElement?.closest('.assistant-drawer')))
+        .toBe(true);
+
+    for (const viewport of [
+        { width: 1600, height: 1000 },
+        { width: 1024, height: 768 },
+    ]) {
+        await page.setViewportSize(viewport);
+        const drawer = await panel.boundingBox();
+        for (const selector of ['.ohms-header-actions', '.ohms-stage', '.ohms-sidebar']) {
+            const box = await page.locator(selector).first().boundingBox();
+            expect(box, `${selector} is visible at ${viewport.width}px`).not.toBeNull();
+            expect(
+                box!.x + box!.width,
+                `${selector} ends before the assistant at ${viewport.width}px`,
+            ).toBeLessThanOrEqual(drawer!.x + 1);
+        }
+        await page.screenshot({ path: testInfo.outputPath(`ohm-assistant-${viewport.width}.png`) });
+    }
+    await page.setViewportSize({ width: 1600, height: 1000 });
+
+    // The guidance follows the authoritative state: after Auto-wire the bench
+    // is wired, and the answer moves on to the next step once it is reached.
+    await page.getByRole('button', { name: 'Auto-wire' }).click();
+    await page.getByRole('button', { name: /Next step/ }).click();
+    await expect(panel).toContainText('Step 2/6');
+
+    // Use it from the keyboard: Tab to a suggested question and activate it.
+    const meters = panel.getByRole('button', { name: 'How do I connect the meters?' });
+    await meters.focus();
+    await page.keyboard.press('Enter');
+    await expect(panel.locator('.assistant-answer')).toContainText('ammeter in series');
+    // It never acts on the circuit: no apply or record control exists in the panel.
+    await expect(panel.getByRole('button', { name: /Confirm|Record|Apply/i })).toHaveCount(0);
+
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeHidden();
+    await expect(trigger).toBeFocused();
+});
+
 for (const lab of [
     {
         name: 'Simple Pendulum',

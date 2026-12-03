@@ -75,7 +75,7 @@ PhysiX is a browser-based 3D physics laboratory for **Grade 11 Physics (Kết n�
 - **OpenAI region checks:** the API Worker is placed near US East so OpenAI sees a supported region. Verify `source=provider` after each deployment.
 - **Content-error reports** are stored only when the optional Workers KV namespace is bound (`/api/feedback` returns 503 otherwise).
 - **Below 760 px width** the assistant panel covers the lab until closed. Desktop and laptop are the supported targets.
-- **Not in this release:** accounts, cloud history, password reset and the mail gateway (designed for Release 2), CSV export, and teacher class management. The curriculum JSON catalog files and several store/provider modules are empty scaffolds (listed in SAD §6.2).
+- **Not in this release:** accounts, cloud history, password reset and the mail gateway (designed for Release 2), CSV export, and teacher class management. The curriculum JSON catalog files and several store/provider modules are empty scaffolds (listed in [SAD v2.7 §6.2](<../../Project Assignments/PA5/04_Rup_Sad/PhysiX_SAD_v2.7.md#62-source-code-directory-tree-mvp-10>)).
 
 ## Run it yourself
 

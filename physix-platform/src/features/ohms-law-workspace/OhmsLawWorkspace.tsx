@@ -13,6 +13,7 @@ import {
     Lightbulb,
     PlusCircle,
     RotateCcw,
+    Sparkles,
     Undo2,
     X as XIcon,
     Zap,
@@ -33,6 +34,7 @@ import {
     seriesPoints,
     TARGET_VOLTAGE_POINTS,
 } from '@/experiments/ohms-law';
+import OhmsLawAssistant from '@/features/ai-assistant/OhmsLawAssistant';
 import { OhmsLawLabScene } from '@/rendering/scenes/OhmsLawLabScene';
 import { getOhmsLawSimulation, useOhmsLawStore } from '@/store/useOhmsLawStore';
 import { useWorksheetStore } from '@/store/useWorksheetStore';
@@ -59,6 +61,8 @@ export const OhmsLawWorkspace: React.FC = () => {
         null,
     );
     const [confirmReset, setConfirmReset] = useState(false);
+    // Level 2 assistant beside the bench (NFR-U8); advisory only.
+    const [assistant, setAssistant] = useState(false);
 
     useEffect(() => {
         if (isGuided || isUnlocked) sim.setMode(isGuided ? 'guided' : 'open');
@@ -137,7 +141,7 @@ export const OhmsLawWorkspace: React.FC = () => {
     };
 
     return (
-        <main className="ohms-workspace">
+        <main className={`ohms-workspace${assistant ? ' assistant-open' : ''}`}>
             <header className="ohms-header">
                 <Link
                     to="/experiments/ohms-law"
@@ -172,6 +176,14 @@ export const OhmsLawWorkspace: React.FC = () => {
                 </div>
                 <div className="ohms-header-actions">
                     <LanguageSwitcher />
+                    <button
+                        className="button dark small-button ohms-assistant-trigger"
+                        aria-expanded={assistant}
+                        onClick={() => setAssistant((open) => !open)}
+                    >
+                        <Sparkles size={15} aria-hidden="true" />
+                        <span>{tr('Lab assistant', 'Trợ lý thí nghiệm')}</span>
+                    </button>
                     <button
                         className="button secondary small-button"
                         onClick={() => (hasRecords ? setConfirmReset(true) : doReset())}
@@ -706,6 +718,13 @@ export const OhmsLawWorkspace: React.FC = () => {
                         </button>
                     </div>
                 </Modal>
+            )}
+            {assistant && (
+                <OhmsLawAssistant
+                    snapshot={snapshot}
+                    guided={isGuided}
+                    onClose={() => setAssistant(false)}
+                />
             )}
         </main>
     );

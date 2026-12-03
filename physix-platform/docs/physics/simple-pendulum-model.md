@@ -128,4 +128,4 @@ Run status: `setup → armed → swinging → frozen`, plus `error` if the solve
 
 ## 8. Verification
 
-`npm run test:scientific` runs every file in `tests/scientific/` (`pendulumOde.test.ts`, `pendulumGuidedFlow.test.ts`, `ohmsLawSolver.test.ts`): exact-period and small-angle checks on a 5 × 3 grid of lengths and angles, energy conservation, frame-rate determinism, catch-up limit, input validation, run lifecycle and the Guided assessment arithmetic. The full reference suite with hand-calculated tables is SCRUM-20.
+`npm run test:scientific` runs every file in `tests/scientific/` (`pendulumOde.test.ts`, `pendulumGuidedFlow.test.ts`, `ohmsLawSolver.test.ts`, `ohmsLawGuidedFlow.test.ts`): exact-period and small-angle checks on a 5 × 3 grid of lengths and angles, energy conservation, frame-rate determinism, catch-up limit, input validation, run lifecycle and the Guided assessment arithmetic. The full reference suite with hand-calculated tables is SCRUM-20.

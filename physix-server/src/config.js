@@ -50,7 +50,11 @@ export function loadConfig(env = process.env) {
             timeoutMs: Number(env.PHYSIX_AI_TIMEOUT_MS ?? 15000),
         },
         rateLimit: {
+            // Per browser tab (anonymous X-PhysiX-Client id) within one IP address.
             maxRequests: Number(env.PHYSIX_AI_RATE_MAX ?? 20),
+            // Ceiling for one IP address: a school room shares one public IP,
+            // and the client id can be forged, so this bounds the total.
+            ipMaxRequests: Number(env.PHYSIX_AI_IP_RATE_MAX ?? 120),
             windowMs: Number(env.PHYSIX_AI_RATE_WINDOW_MS ?? 60000),
         },
     };

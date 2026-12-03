@@ -940,3 +940,37 @@
     font-weight: 600;
     vertical-align: middle;
 }
+
+/* ------------------------------------------------- Level 2 assistant (NFR-U8) */
+/* The open assistant panel (.assistant-drawer, App.css) takes its own column
+   beside the bench instead of covering the circuit, readings or controls. */
+.ohms-workspace.assistant-open {
+    padding-right: var(--assistant-width);
+}
+.ohms-workspace.assistant-open .ohms-header {
+    gap: 10px;
+}
+.ohms-workspace.assistant-open .ohms-title-text span,
+.ohms-workspace.assistant-open .ohms-back-label {
+    display: none;
+}
+@media (max-width: 1279px) {
+    .ohms-workspace.assistant-open .ohms-mode,
+    .ohms-workspace.assistant-open .ohms-header-actions .language-switcher > svg {
+        display: none;
+    }
+}
+@media (max-width: 760px) {
+    /* Phones: no room for two columns; the panel covers the lab until closed. */
+    .ohms-workspace.assistant-open {
+        padding-right: 0;
+    }
+    .ohms-assistant-trigger > span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+}
