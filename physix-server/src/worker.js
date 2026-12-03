@@ -6,9 +6,10 @@
 // Same origin for page and API: no CORS is needed in production.
 //
 // Bindings (all optional except ASSETS):
-//   ASSETS            static assets of physix-platform/dist
-//   AI_RATE_LIMITER   Workers Rate Limiting binding (20 requests / 60 s per key)
-//   FEEDBACK_KV       Workers KV namespace for content-error reports
+//   ASSETS              static assets of physix-platform/dist
+//   AI_RATE_LIMITER     Workers Rate Limiting binding: 20 requests / 60 s per browser tab and IP
+//   AI_IP_RATE_LIMITER  Workers Rate Limiting binding: 120 requests / 60 s per IP (ceiling)
+//   FEEDBACK_KV         Workers KV namespace for content-error reports
 // Secrets: PHYSIX_AI_API_KEY (wrangler secret put), never in wrangler.jsonc.
 import { createApiHandler } from './app.js';
 import { loadConfig } from './config.js';
@@ -22,11 +23,14 @@ function handlerFor(env) {
     const config = loadConfig(env);
     // The binding counts per Cloudflare location (approximate); without it the
     // limit falls back to this isolate's memory, which is best-effort only.
-    const limiter = env.AI_RATE_LIMITER
-        ? { allows: async (key) => (await env.AI_RATE_LIMITER.limit({ key })).success }
-        : new RateLimiter(config.rateLimit.maxRequests, config.rateLimit.windowMs);
+    const binding = (name, max) =>
+        env[name]
+            ? { allows: async (key) => (await env[name].limit({ key })).success }
+            : new RateLimiter(max, config.rateLimit.windowMs);
+    const limiter = binding('AI_RATE_LIMITER', config.rateLimit.maxRequests);
+    const ipLimiter = binding('AI_IP_RATE_LIMITER', config.rateLimit.ipMaxRequests);
     const store = env.FEEDBACK_KV ? new KvStore(env.FEEDBACK_KV) : null;
-    const handle = createApiHandler({ config, store, limiter });
+    const handle = createApiHandler({ config, store, limiter, ipLimiter });
     cached = { env, handle };
     return handle;
 }

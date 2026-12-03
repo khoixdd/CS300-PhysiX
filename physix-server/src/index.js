@@ -55,8 +55,9 @@ export function createServer({
     config = loadConfig(),
     store = new JsonStore(path.resolve(config.dataDir)),
     limiter = new RateLimiter(config.rateLimit.maxRequests, config.rateLimit.windowMs),
+    ipLimiter = new RateLimiter(config.rateLimit.ipMaxRequests, config.rateLimit.windowMs),
 } = {}) {
-    const handle = createApiHandler({ config, store, limiter });
+    const handle = createApiHandler({ config, store, limiter, ipLimiter });
     return http.createServer(async (request, response) => {
         try {
             const body = await readBody(request);

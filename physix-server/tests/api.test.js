@@ -138,6 +138,26 @@ test('AI assist validates its contract and rate-limits per client', async () => 
     const invalid = await post('/api/ai/assist', { experimentId: 'unknown', stepIndex: -1, question: '' });
     assert.equal(invalid.status, 400);
 
+    // SAD 5.4: questions are limited to 500 characters.
+    const ask = (question) => post('/api/ai/assist', { experimentId: 'ohms-law', stepIndex: 0, question });
+    assert.equal((await ask('x'.repeat(500))).status, 200);
+    // SAD 5.4: the live experiment context is limited to 16 KB (UTF-8 JSON).
+    const withContext = (size) =>
+        post('/api/ai/assist', {
+            experimentId: 'simple-pendulum',
+            stepIndex: 0,
+            question: 'Why?',
+            verifiedStateSummary: { note: 'x'.repeat(size) },
+        });
+    assert.equal((await withContext(16 * 1024 - 20)).status, 200);
+    const bigContext = await withContext(16 * 1024);
+    assert.equal(bigContext.status, 400);
+    assert.match((await bigContext.json()).error, /16 KB/);
+
+    const tooLong = await ask('x'.repeat(501));
+    assert.equal(tooLong.status, 400);
+    assert.match((await tooLong.json()).error, /500/);
+
     const limiter = new RateLimiter(1, 60_000);
     assert.equal(limiter.allows('ip', 0), true);
     assert.equal(limiter.allows('ip', 1), false);
@@ -170,4 +190,39 @@ test('content error reports persist atomically with an R-2026 id', async () => {
 test('JsonStore returns an empty list for a missing collection', async () => {
     const store = new JsonStore(path.join(directory, 'another-dir'));
     assert.deepEqual(await store.read('missing'), []);
+});
+
+test('students behind one IP get separate allowances, bounded by a per-IP ceiling', async () => {
+    const body = JSON.stringify({ experimentId: 'ohms-law', stepIndex: 1, question: 'Why?' });
+    const ask = (url, client) =>
+        fetch(`${url}/api/ai/assist`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', ...(client ? { 'x-physix-client': client } : {}) },
+            body,
+        });
+    await withServer({ PHYSIX_AI_RATE_MAX: '1', PHYSIX_AI_IP_RATE_MAX: '3' }, async (url) => {
+        const tabA = '6f1c2b8e-0d4a-4c1e-9a77-1b2c3d4e5f60';
+        const tabB = '0a9b8c7d-6e5f-4a3b-8c2d-1e0f9a8b7c6d';
+        assert.equal((await ask(url, tabA)).status, 200);
+        assert.equal((await ask(url, tabA)).status, 429); // same tab: per-tab limit
+        assert.equal((await ask(url, tabB)).status, 200); // another student on the same IP
+        // Fourth request from this IP: the ceiling applies even with a fresh id.
+        assert.equal((await ask(url, 'ffffffff-ffff-4fff-8fff-ffffffffffff')).status, 429);
+    });
+    await withServer({ PHYSIX_AI_RATE_MAX: '1' }, async (url) => {
+        // Without a (valid) id, requests share one allowance per IP as before.
+        assert.equal((await ask(url, null)).status, 200);
+        assert.equal((await ask(url, 'bad id!')).status, 429);
+    });
+});
+
+test('CORS preflight allows the anonymous client header', async () => {
+    await withServer({ PHYSIX_ALLOWED_ORIGINS: 'http://localhost:5173' }, async (url) => {
+        const response = await fetch(`${url}/api/ai/assist`, {
+            method: 'OPTIONS',
+            headers: { origin: 'http://localhost:5173' },
+        });
+        assert.equal(response.status, 204);
+        assert.match(response.headers.get('access-control-allow-headers'), /x-physix-client/);
+    });
 });

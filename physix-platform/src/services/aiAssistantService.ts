@@ -46,12 +46,47 @@ function fallback(context: AssistantContext): AssistantReply {
     return { answer, source: 'unavailable', degraded: true };
 }
 
+/** SAD 5.4: an assistant question holds at most 500 characters (also enforced by the server). */
+export const MAX_ASSISTANT_QUESTION_LENGTH = 500;
+
+const CLIENT_ID_KEY = 'physix_ai_client';
+
+/**
+ * Anonymous id of this browser tab, sent as X-PhysiX-Client. It is a random
+ * UUID with no personal data, kept in sessionStorage, and only lets the server
+ * give each student behind a shared school IP an own rate-limit allowance.
+ */
+export function anonymousClientId(): string {
+    try {
+        const existing = window.sessionStorage.getItem(CLIENT_ID_KEY);
+        if (existing && /^[A-Za-z0-9-]{8,64}$/.test(existing)) return existing;
+        const id = crypto.randomUUID();
+        window.sessionStorage.setItem(CLIENT_ID_KEY, id);
+        return id;
+    } catch {
+        return 'unavailable'; // storage or crypto blocked: the server falls back to per-IP limits
+    }
+}
+
+/** SAD 5.4: the live experiment context is at most 16 KB as UTF-8 JSON (also enforced by the server). */
+export const MAX_ASSISTANT_CONTEXT_BYTES = 16 * 1024;
+
+/** Size of the context as the server measures it. */
+export function contextBytes(summary: AssistantContext['verifiedStateSummary']): number {
+    return summary === undefined ? 0 : new TextEncoder().encode(JSON.stringify(summary)).length;
+}
+
 export async function askAssistant(context: AssistantContext): Promise<AssistantReply> {
-    if (API_URL === null) return fallback(context);
+    if (
+        API_URL === null ||
+        context.question.length > MAX_ASSISTANT_QUESTION_LENGTH ||
+        contextBytes(context.verifiedStateSummary) > MAX_ASSISTANT_CONTEXT_BYTES
+    )
+        return fallback(context);
     try {
         const response = await fetch(`${API_URL}/api/ai/assist`, {
             method: 'POST',
-            headers: { 'content-type': 'application/json' },
+            headers: { 'content-type': 'application/json', 'x-physix-client': anonymousClientId() },
             body: JSON.stringify(context),
             signal: AbortSignal.timeout(15_000),
         });

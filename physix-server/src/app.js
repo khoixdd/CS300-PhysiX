@@ -15,6 +15,20 @@ const SECURITY_HEADERS = {
     vary: 'Origin',
 };
 
+/**
+ * Anonymous per-tab id sent by the browser adapter (a random UUID kept in
+ * sessionStorage). It carries no personal data. It only splits the rate limit
+ * between students who share one public IP; the per-IP ceiling still applies.
+ */
+export const CLIENT_HEADER = 'x-physix-client';
+const CLIENT_ID = /^[A-Za-z0-9-]{8,64}$/;
+
+/** Rate-limit key: the IP plus the anonymous tab id when one is supplied. */
+export function rateLimitKey(clientIp, request) {
+    const id = request.headers.get(CLIENT_HEADER);
+    return CLIENT_ID.test(id ?? '') ? `${clientIp}|${id}` : `${clientIp}|anonymous`;
+}
+
 function httpError(status, message) {
     return Object.assign(new Error(message), { status });
 }
@@ -59,10 +73,11 @@ async function readJson(request) {
  * @param {object} deps
  * @param {ReturnType<import('./config.js').loadConfig>} deps.config
  * @param {{ read, append, find } | null} deps.store  content-error storage, or null when the deployment has none
- * @param {{ allows(key: string): boolean | Promise<boolean> }} deps.limiter
+ * @param {{ allows(key: string): boolean | Promise<boolean> }} deps.limiter  per browser tab within one IP
+ * @param {{ allows(key: string): boolean | Promise<boolean> }} [deps.ipLimiter]  ceiling per IP address
  * @returns {(request: Request, context?: { clientIp?: string }) => Promise<Response>}
  */
-export function createApiHandler({ config, store, limiter }) {
+export function createApiHandler({ config, store, limiter, ipLimiter }) {
     return async function handle(request, { clientIp = 'unknown' } = {}) {
         const url = new URL(request.url);
         const cors = corsHeaders(config, request.headers.get('origin'));
@@ -73,7 +88,7 @@ export function createApiHandler({ config, store, limiter }) {
                     ...SECURITY_HEADERS,
                     ...cors,
                     'access-control-allow-methods': 'GET, POST, OPTIONS',
-                    'access-control-allow-headers': 'content-type',
+                    'access-control-allow-headers': `content-type, ${CLIENT_HEADER}`,
                 },
             });
         }
@@ -95,7 +110,10 @@ export function createApiHandler({ config, store, limiter }) {
             }
 
             if (request.method === 'POST' && url.pathname === '/api/ai/assist') {
-                if (!(await limiter.allows(clientIp)))
+                if (
+                    (ipLimiter && !(await ipLimiter.allows(clientIp))) ||
+                    !(await limiter.allows(rateLimitKey(clientIp, request)))
+                )
                     return json(429, { error: 'Too many assistant requests. Try again shortly.' }, cors);
                 const parsed = validateAssistantBody(await readJson(request));
                 if (!parsed.ok) return json(400, { error: parsed.error }, cors);

@@ -66,8 +66,14 @@ Leads are computed by [`wirePath.ts`](../../src/rendering/controls/wirePath.ts).
 - **Environment map:** built from emitters matching the visible fixtures: four ceiling panels, three windows, wall bounce and a room-tone background. Polished steel therefore reflects a plausible room.
 - **Contact shadows:** soft bench-top shadows, captured once.
   - Pendulum capture reach: `PENDULUM_CONTACT_REACH`, kept below the lowest reachable bob, so the moving bob never bakes in.
-  - Ohm's Law: re-captured when the leads, the conductor or the switch state change.
+  - Ohm's Law: re-captured when the leads or the conductor change. Switch toggles do not re-capture: the blade animates after the change, so a capture at that moment would be wrong anyway, and skipping it keeps the toggle responsive (SCRUM-33).
 - **Tone mapping:** `NeutralToneMapping`, for faithful apparatus colours. Render mode `light` (used by CI) disables shadows, contact shadows and tone mapping.
+
+## Rendering on demand
+
+Both Canvases use R3F `frameloop="demand"` (SCRUM-33). The pendulum switches to `"always"` only while the bob swings. A frame is drawn when the authoritative snapshot, the labels or the camera change. Animations that ease after a change (the meter needles, the knife-switch blade, the PSU display) keep calling `invalidate()` until they settle. Any new `useFrame` animation must do the same, or it will freeze in an idle scene.
+
+Static apparatus (`LaboratoryRoom`, `RetortStand`, `Protractor`, `MetreRule`, `BenchContactShadows`) is wrapped in `React.memo`. Procedural canvas textures are drawn once per page and cloned (`materials/labTextures.ts`); the live PSU display is the exception. `GuardedCanvas` replaces `<Canvas>` and shows a named message when WebGL 2.0 is unavailable or the context is lost.
 
 ## Camera
 
