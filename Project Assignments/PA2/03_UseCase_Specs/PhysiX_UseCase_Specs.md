@@ -82,13 +82,13 @@
 
 2.23 Use-case: UC09 Report a content error
 
-# **1. Use-case Model** {#use-case-model}
+# <a id="use-case-model"></a>**1. Use-case Model**
 
 The PhysiX **Use-Case Model** defines the behavioral boundaries, actor interactions, and functional capabilities of the interactive 3D virtual physics laboratory. Rather than packing the entire system into a single monolithic, illegible diagram containing over 75 interconnected use cases, the model is architecturally decomposed into **5 distinct functional modules** and an overarching **System-Level Overview Diagram**. Each diagram adheres strictly to the UML standards specified in FIT HCMUS CS300 (*LN07: UML and C4 Introduction*), featuring clear actor stick figures, rectangular system boundaries, standardized use-case ovals, unambiguous dependency stereotypes (`«include»`, `«extend»`, `«precedes»`), and explicit protocol annotations.
 
 ---
 
-## **1.1 System-Level Architecture: Functional Modules Overview** {#11-system-level-architecture-functional-modules-overview}
+## <a id="11-system-level-architecture-functional-modules-overview"></a>**1.1 System-Level Architecture: Functional Modules Overview**
 
 The system-level overview diagram illustrates how primary human actors (`Student` and `Physics Teacher`, generalizing an abstract `User`) and external system actors (`External AI Service` and `Email Notification Service`) interface with the 5 high-level functional subsystems comprising PhysiX:
 1. **Module 1 (User Accounts & History Management):** Manages account lifecycle, local-to-cloud session synchronization, authentication, and past experiment trial exploration.
@@ -149,7 +149,7 @@ UC_Mod5 -- Email
 
 ---
 
-## **1.2 Module 1: User Accounts, Authentication & History Management** {#12-module-1-user-accounts-authentication--history-management}
+## <a id="12-module-1-user-accounts-authentication--history-management"></a>**1.2 Module 1: User Accounts, Authentication & History Management**
 
 Module 1 encompasses user account registration, authentication, password recovery, session state synchronization, and long-term experiment history exploration (`UC01.1`, `UC01.2`, and `UC07`).
 - **Zero-Friction Guest Mode:** PhysiX is fully accessible without an account. Local trial runs and worksheet progress are cached in the browser's local storage.
@@ -200,7 +200,7 @@ PwdReset -- Email
 
 ---
 
-## **1.3 Module 2: Experiment Library & Contextual AI Guidance** {#13-module-2-experiment-library--contextual-ai-guidance}
+## <a id="13-module-2-experiment-library--contextual-ai-guidance"></a>**1.3 Module 2: Experiment Library & Contextual AI Guidance**
 
 Module 2 governs curriculum catalog discovery (`UC02`), pre-laboratory theoretical preparation (`UC03.x.1`), and real-time intelligent pedagogical scaffolding (`UC05`).
 - **Catalog Navigation (`UC02`):** Experiments are indexed against the Vietnamese GDPT 2018 Grade 11 physics curriculum. Users search by apparatus keyword or filter by thematic unit (Oscillations, Waves, Electricity, Magnetism, Thermodynamics).
@@ -256,7 +256,7 @@ UC05 -- AI
 
 ---
 
-## **1.4 Module 3: Virtual Laboratory & Core Demonstration Workflows** {#14-module-3-virtual-laboratory--core-demonstration-workflows}
+## <a id="14-module-3-virtual-laboratory--core-demonstration-workflows"></a>**1.4 Module 3: Virtual Laboratory & Core Demonstration Workflows**
 
 Module 3 represents the core simulation and measurement engine, detailing the committed flagship demonstration experiments: **Simple Pendulum (`UC03.1`)** and **Ohm’s Law (`UC03.2`)**.
 - **Guided Experiment Execution (`UC03.1.2`, `UC03.2.2`):** Step-by-step verified procedures where the user configures parameters within authorized physical domains, executes runs, records telemetry, and populates data tables.
@@ -329,7 +329,7 @@ Teacher -- DemoMode
 
 ---
 
-## **1.5 Module 4: Results Export & Quality Feedback Subsystem** {#15-module-4-results-export--quality-feedback-subsystem}
+## <a id="15-module-4-results-export--quality-feedback-subsystem"></a>**1.5 Module 4: Results Export & Quality Feedback Subsystem**
 
 Module 4 provides academic reporting mechanisms (`UC08`) and continuous content quality assurance (`UC09`).
 - **Multi-Format Export (`UC08`):** Students can generate structured PDF laboratory worksheets formatted according to MOET secondary school reporting standards, export raw trial data to CSV for external spreadsheet analysis, export high-resolution PNG graph plots, or download `.physix` JSON workspace archives for 100% reproducible session restoration.
@@ -378,7 +378,7 @@ SendEmailConfirm -- Email
 
 ---
 
-## **1.6 Module 5: Unified GDPT 2018 Experiment Framework** {#16-module-5-unified-gdpt-2018-experiment-framework}
+## <a id="16-module-5-unified-gdpt-2018-experiment-framework"></a>**1.6 Module 5: Unified GDPT 2018 Experiment Framework**
 
 Module 5 reconciles the comprehensive inventory of 17 Grade 11 GDPT 2018 physics experiments with the core application architecture (the "15+5" design model). Every experiment across Mechanics, Oscillations, Electricity, and Thermodynamics inherits and implements a standardized **4-Facet Lifecycle Interface**:
 1. `UC03.x.1 View Introduction & Theory`: Pedagogical briefing, apparatus specifications, safety rules, and governing mathematical equations.
@@ -431,7 +431,7 @@ User -- ResultsTmpl
 
 ---
 
-## **1.7 Actors, Relationships, and Feature Traceability** {#17-actors-relationships-and-feature-traceability}
+## <a id="17-actors-relationships-and-feature-traceability"></a>**1.7 Actors, Relationships, and Feature Traceability**
 
 ### 1.7.1 Actor Definitions and Hierarchy
 
@@ -484,11 +484,11 @@ User -- ResultsTmpl
 
 ---
 
-# **2. Use-case Specifications** {#use-case-specifications}
+# <a id="use-case-specifications"></a>**2. Use-case Specifications**
 
-## **2.1 Use-case: UC01 User Accounts** {#use-case:-uc01-user-accounts}
+## <a id="use-case:-uc01-user-accounts"></a>**2.1 Use-case: UC01 User Accounts**
 
-### **2.1.1 Use-case: UC01.1 Sign up for an account** {#use-case:-uc011-sign-up-for-an-account}
+### <a id="use-case:-uc011-sign-up-for-an-account"></a>**2.1.1 Use-case: UC01.1 Sign up for an account**
 
 | Use case Name | UC01.1 – Sign up for an account |
 | :---- | :---- |
@@ -499,7 +499,7 @@ User -- ResultsTmpl
 | Pre-conditions | PhysiX is open in a supported browser, the user is not currently signed in, and the user has access to a valid email address. |
 | Post-conditions | A new user account is registered in the system storing the user’s name, email, and grade. The user is signed in, their name is displayed in the navigation header, and active experiment trials are linked to the account. If registration fails or is cancelled, the user remains an unauthenticated Guest with local session functionality intact. |
 
-### **2.1.2 Use-case: UC01.2 Sign in to account** {#use-case:-uc012-sign-in-to-account}
+### <a id="use-case:-uc012-sign-in-to-account"></a>**2.1.2 Use-case: UC01.2 Sign in to account**
 
 | Use case Name | UC01.2 – Sign in to account |
 | :---- | :---- |
@@ -510,7 +510,7 @@ User -- ResultsTmpl
 | Pre-conditions | PhysiX is open in a supported browser, the user possesses a registered account, and is not currently signed in. |
 | Post-conditions | The user is authenticated, their profile name is shown in the top header, and subsequent trial records are attached to their account. If sign-in fails or is aborted, the user continues uninterrupted as a Guest. |
 
-## **2.2 Use-case: UC02 Browse and search experiments** {#use-case:-uc02-browse-and-search-experiments}
+## <a id="use-case:-uc02-browse-and-search-experiments"></a>**2.2 Use-case: UC02 Browse and search experiments**
 
 | Use case Name | UC02 \- Browse and search experiments  |
 | :---- | :---- |

@@ -95,7 +95,8 @@ The Worker name is the other half of the URL. Changing `"name"` in `wrangler.jso
 | `assets.run_worker_first` | `["/api/*"]` | Only API paths execute the Worker; page and asset requests never count toward Worker limits |
 | `assets.not_found_handling` | `single-page-application` | Unknown paths return the SPA (the app uses hash routing) |
 | `placement.region` | `aws:us-east-1` | Runs the API near the OpenAI API, so OpenAI sees a supported region (see §8) |
-| `ratelimits[AI_RATE_LIMITER]` | 20 requests / 60 s per key | SAD 5.4 limit, keyed on Cloudflare's `CF-Connecting-IP` |
+| `ratelimits[AI_RATE_LIMITER]` | 20 requests / 60 s per browser tab | Keyed on Cloudflare's `CF-Connecting-IP` plus the anonymous `X-PhysiX-Client` tab id (a random UUID in `sessionStorage`). Requests without an id share one allowance per IP |
+| `ratelimits[AI_IP_RATE_LIMITER]` | 120 requests / 60 s per IP | Ceiling per address, because the tab id can be forged (SAD 5.4, decided 03/Dec/2026) |
 | `vars.PHYSIX_AI_PROVIDER_URL` | `https://api.openai.com/v1/chat/completions` | OpenAI Chat Completions endpoint |
 | `vars.PHYSIX_AI_MODEL` | `gpt-4o-mini` | Model approved in SAD 5.4 |
 | `vars.PHYSIX_AI_TIMEOUT_MS` | `15000` | Provider timeout; built-in guidance is used after it expires |
@@ -213,7 +214,7 @@ The OpenAI key is not a GitHub secret. It stays a Worker secret and survives eve
 ## 8. Known limitations and risks
 
 - **OpenAI region checks.** OpenAI rejects API traffic from unsupported territories such as Hong Kong, and a Worker normally runs where the request arrives. The placement hint runs the API near `aws:us-east-1`. Cloudflare documents where the Worker *runs*, not the egress IP OpenAI sees, so verify `source=provider` with the smoke test after every deployment. A rejection only degrades the assistant to built-in guidance; the lab is unaffected.
-- **Rate limiting is approximate and per IP.** The binding counts per Cloudflare location and is eventually consistent. A school computer room usually shares one public IP, so a whole class shares the 20 requests/minute limit, and further questions fall back to built-in guidance. **[NEEDS-VERIFICATION]** Agree whether to key the limit on a per-browser identifier (SCRUM-94) or raise it.
+- **Rate limiting is approximate.** The bindings count per Cloudflare location and are eventually consistent. Each browser tab gets 20 assistant requests per minute, and one public IP (for example a school computer room) gets at most 120 per minute. When a limit is reached, the assistant answers from built-in guidance.
 - **Workers Free plan.**
   - 100,000 Worker requests per day; static asset requests are free and unlimited and do not count.
   - 10 ms CPU per request. The handler does little work, and waiting for OpenAI does not count as CPU time.

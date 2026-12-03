@@ -1,6 +1,8 @@
 // Input contracts for the custom backend. All values are bounded; the server
 // never accepts arbitrary physics state from a client.
 export const EXPERIMENT_IDS = new Set(['simple-pendulum', 'ohms-law']);
+/** SAD 5.4: an assistant question holds at most 500 characters. */
+export const MAX_QUESTION_LENGTH = 500;
 
 export function validateAssistantBody(body) {
     if (!body || typeof body !== 'object' || Array.isArray(body))
@@ -10,8 +12,12 @@ export function validateAssistantBody(body) {
         return { ok: false, error: 'Unsupported experimentId.' };
     if (!Number.isInteger(stepIndex) || stepIndex < 0 || stepIndex > 50)
         return { ok: false, error: 'stepIndex must be an integer from 0 to 50.' };
-    if (typeof question !== 'string' || question.trim().length === 0 || question.length > 2000)
-        return { ok: false, error: 'question must contain 1 to 2000 characters.' };
+    if (
+        typeof question !== 'string' ||
+        question.trim().length === 0 ||
+        question.length > MAX_QUESTION_LENGTH
+    )
+        return { ok: false, error: `question must contain 1 to ${MAX_QUESTION_LENGTH} characters.` };
     if (
         verifiedStateSummary !== undefined &&
         (typeof verifiedStateSummary !== 'object' ||

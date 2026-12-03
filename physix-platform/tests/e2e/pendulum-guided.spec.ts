@@ -234,6 +234,11 @@ test('direct 3D bob drag releases motion and Retry discards only the provisional
     await expect(page.locator('.workspace-records-heading')).toContainText('1 confirmed');
     await page.getByRole('button', { name: 'Stopwatch', exact: true }).click();
     await expect(page.getByLabel('Stopwatch reading')).toHaveText('0.00s');
+    // Use-Case Specification v3.0 §5 point 6 (all experiments): reloading the
+    // tab keeps the confirmed trial; the discarded provisional reading is gone.
+    await page.reload();
+    await expect(page.locator('.workspace-records-heading')).toContainText('1 confirmed');
+    await expect(page.getByRole('button', { name: 'Run', exact: true })).toBeVisible();
     await page.setViewportSize({ width: 1366, height: 900 });
     await page.screenshot({ path: testInfo.outputPath('laptop-1366.png'), fullPage: false });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
