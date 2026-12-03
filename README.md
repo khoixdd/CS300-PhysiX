@@ -1,8 +1,13 @@
 # PhysiX
 
-**Current release — MVP 1.0 / Build 3 (PA5, Sprint 5):** a browser-based 3D laboratory with the **Simple Pendulum** and **Ohm's Law** Guided labs, an Open Lab for each one (unlocked by passing the Guided assessment), live measurements, tables, graphs and trial comparison, and VI/EN copy. A custom backend (`physix-server/`) proxies the Level 2 assistant to OpenAI `gpt-4o-mini` and keeps the key server-side; the lab falls back to built-in guidance whenever the AI service is unavailable. Connecting the in-lab assistant panels to that proxy is [SCRUM-94](https://physix.atlassian.net/browse/SCRUM-94); until it merges, the panel shows built-in guidance. Production is one Cloudflare Worker ([`wrangler.jsonc`](wrangler.jsonc)) deployed with the Wrangler CLI. See the [deployment guide](docs/release/PhysiX_Deployment_Guide.md) and the [mvp-1.0 release notes](docs/release/mvp-1.0-release-notes.md), which also list the known limitations.
+**Current release — MVP 1.0 / Build 3 (PA5, Sprint 5):** a browser-based 3D laboratory with the **Simple Pendulum** and **Ohm's Law** Guided labs, an Open Lab for each one (unlocked by passing the Guided assessment), live measurements, tables, graphs and trial comparison, and VI/EN copy. A custom backend (`physix-server/`) proxies the Level 2 assistant to OpenAI `gpt-4o-mini` and keeps the key server-side; the lab falls back to built-in guidance whenever the AI service is unavailable. Connecting the in-lab assistant panels to that proxy is [SCRUM-94](https://physix.atlassian.net/browse/SCRUM-94); until it merges, the panel shows built-in guidance. Production is one Cloudflare Worker ([`wrangler.jsonc`](wrangler.jsonc)) at <https://physix.physix.workers.dev>, deployed automatically from `main`. See the [deployment guide](docs/release/PhysiX_Deployment_Guide.md) and the [mvp-1.0 release notes](docs/release/mvp-1.0-release-notes.md), which also list the known limitations.
 
-**Current PA4 documents:** see the [PA4 document register](<Project Assignments/PA4/README.md>) and the [documentation index](docs/README.md). The supplied set includes Vision v2.6, Use-Case Specification v3.0, SAD v2.6, final UI Design, test planning, tracking, and Week 7–8 reports. Earlier coursework and implementation reports remain historical records.
+**Current course documents:**
+- The [PA5 document register](<Project Assignments/PA5/README.md>) covers SAD v2.7, the mvp-1.0 release, the Sprint 5 reports and the deliverables still pending.
+- The [PA4 document register](<Project Assignments/PA4/README.md>) covers Vision v2.6, Use-Case Specification v3.0, final UI Design, test planning, tracking and Week 7–8 reports. These have no PA5 revision yet.
+- See also the [documentation index](docs/README.md).
+
+Earlier coursework and implementation reports remain historical records.
 
 **Historical implementation snapshot — 23 November 2026 (before release v0.2.0):** the current app opens an experiment library plus working **Simple Pendulum** and **Ohm's Law** Guided workspaces in 3D laboratory rooms. The pendulum uses six manually timed trials, a results panel and three conclusion groups (length, mass, release angle); the Ohm's Law lab supports circuit wiring, realistic/ideal meters, a voltage sweep and a live $I\text{-}U$ graph. Vietnamese is the default and the VI/EN selector remembers the preference. `npm test` runs 59 automated tests; `npm run lint` and `npm run build` pass. Level 2 AI, accounts and persistence are not implemented. Run `npm.cmd run dev` inside `physix-platform` on Windows PowerShell. The audit snapshot and roadmap below remain historical context. See also the [Build 1 UI design and limitations](docs/analysis-and-design/PhysiX_UI_Design_Build1.md).
 
@@ -75,15 +80,16 @@ The `.env.dev.example` and `.env.prod.example` files document the single public 
 CS300-PhysiX/
 ├── AGENTS.md                    Contributor and agent instructions
 ├── README.md                    Project overview and setup audit
-├── .github/workflows/           Five executable CI workflows
-├── Project Assignments/         PA0–PA4 rubrics and project artifacts
+├── .github/workflows/           Seven workflows: lint, tests, E2E, bundle size, Docker, Worker dry run, Cloudflare deploy
+├── Project Assignments/         PA0–PA5 briefs and coursework (PA5 = Build 3 / MVP 1.0 set)
 ├── docs/                        Course management, requirements, analysis, tests, release
 ├── wrangler.jsonc               Production deployment (Cloudflare Worker: static assets + /api)
 ├── .nvmrc                       Node 22.15.0
 ├── Dockerfile / docker-compose.*.yml   NGINX + Vite build and local orchestration
-├── physix-server/               Custom Node.js backend (AI proxy + JSON file store)
-│   ├── src/                     HTTP routes, validation, PII scrub, rate limit, store
-│   ├── tests/                   node:test API and persistence tests
+├── physix-server/               Custom backend (AI proxy + content-error store), no dependencies
+│   ├── src/                     app.js shared handler; worker.js (Cloudflare) and index.js (Node) entries
+│   ├── cloudflare/, scripts/    Static-asset headers and the Worker build step
+│   ├── tests/                   node:test suites for the Node and Worker entries
 │   ├── .env.example             Server-only configuration names
 │   └── README.md                Backend run guide and boundaries
 └── physix-platform/             Frontend application package
@@ -105,7 +111,7 @@ CS300-PhysiX/
 
 Some directories exist only locally: Git does not preserve empty directories. The tree is an orientation map, not a claim that every directory contains tracked implementation.
 
-Keep `.github/` at the repository root, as it is now. The CI workflows set `physix-platform` as their working directory and use its lockfile as the cache dependency path. Two packages exist without an npm workspace: the browser application (`physix-platform/`) and the custom backend (`physix-server/`). This separation keeps the pure TypeScript physics core independent of any server concern.
+Keep `.github/` at the repository root, as it is now. Every workflow step sets its working directory explicitly (`physix-platform`, `physix-server` or the repository root for Wrangler), and Node caching uses the `physix-platform` lockfile. Two packages exist without an npm workspace: the browser application (`physix-platform/`) and the custom backend (`physix-server/`). This separation keeps the pure TypeScript physics core independent of any server concern.
 
 The PA0 instructions prescribe root `/src`, `/docs`, and `/pa`. This repository instead uses `physix-platform/src` and `Project Assignments/`, and names the design category `analysis-and-design`. These serve similar purposes but are not a literal match. Align the structure with course expectations or obtain acceptance of this documented mapping. Keep submitted snapshots separate from living documents and link root course docs to application engineering docs.
 

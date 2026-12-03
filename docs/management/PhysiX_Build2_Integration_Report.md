@@ -5,7 +5,8 @@
 **Jira Ticket:** [SCRUM-30: [S4] Integrate Build 2 and Resolve Blocking Defects](https://physix.atlassian.net/browse/SCRUM-30)  
 **Integration Date:** 2026-11-22  
 **Integration Lead / Assignee:** Trần Thiên Phúc (`ttphuc2438`)  
-**Project Manager / Reporter:** Đặng Trần Tuấn Khôi
+**Project Manager / Reporter:** Đặng Trần Tuấn Khôi  
+**Status:** Build 2 record (22–23 Nov 2026, release v0.2.0). Figures below are at that baseline. For Build 3 / mvp-1.0, see the [PA5 register](<../../Project Assignments/PA5/README.md>).
 
 ---
 

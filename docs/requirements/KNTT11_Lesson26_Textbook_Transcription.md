@@ -1,3 +1,5 @@
+> **Source transcription.** Text of *Vật lí 11 — Kết nối tri thức với cuộc sống*, Bài 26, used as the source for the [Chapters 3–4 experiment inventory](Grade11_KNTT_Experiments_Inventory_Ch3_Ch4.md). It is not a PhysiX requirement or design. The printed page and edition are not recorded. **[NEEDS-VERIFICATION]** Check the text against the printed book and record it in the [textbook reference log](../../physix-platform/docs/verification/textbook-reference-log.md). Moved here from `docs/Experiment_Chapter_3_4.md` on 03/Dec/2026.
+
 # BÀI 26. THỰC HÀNH: ĐO SUẤT ĐIỆN ĐỘNG VÀ ĐIỆN TRỞ TRONG CỦA PIN ĐIỆN HOÁ
 
 ## Mở đầu

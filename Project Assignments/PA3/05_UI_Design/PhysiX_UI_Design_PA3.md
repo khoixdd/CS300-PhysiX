@@ -1,6 +1,6 @@
 # UI Design
 
-> Historical PA3 design alternatives. The current PA4 final selection and usability evaluation are in [PhysiX_UI_Design.docx](<Project Assignments/PA4/PA4-Group04/PhysiX_UI_Design.docx>), indexed in the [PA4 document register](<Project Assignments/PA4/README.md>).
+> Historical PA3 design alternatives. The current PA4 final selection and usability evaluation are in [PhysiX_UI_Design.docx](<../../PA4/PA4-Group04/PhysiX_UI_Design.docx>), indexed in the [PA4 document register](<../../PA4/README.md>).
 
 **PhysiX - Group 04 - PA3, phần e: Design User Interface**
 
@@ -16,7 +16,7 @@
 
 ### Phương án A - Lưới thẻ trên trang cuộn
 
-![Thư viện phương án A](<UI Design - Option A/01 - Thu vien.png>)
+![Thư viện phương án A](<Option A/01 - Thu vien.png>)
 
 **Mục đích:** giúp người học khám phá và chọn thí nghiệm.
 
@@ -28,7 +28,7 @@
 
 ### Phương án B - Chủ đề bên trái, bộ sưu tập trong khung
 
-![Thư viện phương án B](<UI Design - Option B/01 - Thu vien.png>)
+![Thư viện phương án B](<Option B/01 - Thu vien.png>)
 
 **Mục đích:** giúp lọc và duyệt bộ sưu tập mà không mất vị trí của bộ lọc.
 
@@ -42,7 +42,7 @@
 
 ### Phương án A - Hai bảng nổi bên cảnh 3D
 
-![Guided Con lắc phương án A](<UI Design - Option A/02 - Guided Con lac.png>)
+![Guided Con lắc phương án A](<Option A/02 - Guided Con lac.png>)
 
 **Mục đích:** hướng dẫn thao tác từng bước trong không gian thực hành 3D.
 
@@ -54,7 +54,7 @@
 
 ### Phương án B - Cảnh phía trên, bàn thao tác phía dưới
 
-![Guided Con lắc phương án B](<UI Design - Option B/02 - Guided Con lac.png>)
+![Guided Con lắc phương án B](<Option B/02 - Guided Con lac.png>)
 
 **Mục đích:** gom hướng dẫn, điều kiện và đồng hồ thành một vùng thao tác dễ quan sát.
 
@@ -70,7 +70,7 @@
 
 ### Phương án A - Một trang cuộn, bốn nhóm chung bảng
 
-![Kết quả phương án A](<UI Design - Option A/03 - Ket qua.png>)
+![Kết quả phương án A](<Option A/03 - Ket qua.png>)
 
 **Mục đích:** giúp người học xem toàn bộ bằng chứng và tổng hợp kết luận trên một trang.
 
@@ -82,7 +82,7 @@
 
 ### Phương án B - Tab theo câu hỏi khảo sát
 
-![Kết quả phương án B](<UI Design - Option B/03 - Ket qua.png>)
+![Kết quả phương án B](<Option B/03 - Ket qua.png>)
 
 **Mục đích:** giúp người học tập trung giải quyết từng nội dung thay vì xử lý toàn bộ trang dài.
 
@@ -94,9 +94,9 @@
 
 ## Nguồn, giới hạn và bằng chứng
 
-- Danh mục và quy trình: [Use-Case Specifications PA3 v2.3](<Project Assignments/PA3/03_UseCase_Specs/PhysiX_UseCase_Specs.md>), đặc biệt UC02 và UC03.1.1–UC03.1.4. UC hiện dùng góc 10°/5° ở cặp cuối, thay quyết định 15° trước đó.
-- Phương án A: [source và ghi chú thiết kế](docs/analysis-and-design/PhysiX_UI_Design_Build1.md). Đánh giá số liệu dùng module của Bao; phần chấm kết luận là bổ sung prototype, chưa được Bao duyệt.
-- Phương án B: [mở prototype HTML](<UI Design - Option B/source/index.html>), [hướng dẫn và giới hạn](<UI Design - Option B/README.md>). Tìm kiếm, lọc, cuộn trong khung, đổi dụng cụ, tab và tiến độ trả lời có thể thử trực tiếp. Không có backend, solver hoặc live AI mới.
+- Danh mục và quy trình: [Use-Case Specifications PA3 v2.3](<../03_UseCase_Specs/PhysiX_UseCase_Specs.md>), đặc biệt UC02 và UC03.1.1–UC03.1.4. UC hiện dùng góc 10°/5° ở cặp cuối, thay quyết định 15° trước đó.
+- Phương án A: [source và ghi chú thiết kế](../../../docs/analysis-and-design/PhysiX_UI_Design_Build1.md). Đánh giá số liệu dùng module của Bao; phần chấm kết luận là bổ sung prototype, chưa được Bao duyệt.
+- Phương án B: [mở prototype HTML](<Option B/source/index.html>), [hướng dẫn và giới hạn](<Option B/README.md>). Tìm kiếm, lọc, cuộn trong khung, đổi dụng cụ, tab và tiến độ trả lời có thể thử trực tiếp. Không có backend, solver hoặc live AI mới.
 - Sáu lượt kết quả là dữ liệu demo của prototype, không phải bằng chứng thực hành/đánh giá học sinh. Ảnh option A có đủ dữ liệu do thao tác kiểm tra đồng hồ; B dùng lại các snapshot làm nội dung thiết kế.
 - Ba ảnh B chụp ở 1600×1000; đã xem trực quan. Kiểm tra không tràn trang ở 1600×1000 và 1366×900. Khung danh sách và nội dung kết quả có vùng cuộn riêng.
 - Các ảnh dài của A được giữ nguyên để thể hiện đầy đủ nội dung; khi đưa lên Word/Drive có thể chia ảnh thành các phần liên tiếp cùng một thiết kế để giữ chữ dễ đọc.
