@@ -23,7 +23,7 @@
 
 ---
 
-# **1. Use-case Model** {#1-use-case-model}
+# <a id="1-use-case-model"></a>**1. Use-case Model**
 
 *\[Put an image of the use-case diagram modeling all use-cases in this section\]*  
 
@@ -31,9 +31,9 @@
 
 ---
 
-# **2. Use-case Specifications** {#2-use-case-specifications}
+# <a id="2-use-case-specifications"></a>**2. Use-case Specifications**
 
-## **2.1 Use-case: Add a product to cart** {#21-use-case-add-a-product-to-cart}
+## <a id="21-use-case-add-a-product-to-cart"></a>**2.1 Use-case: Add a product to cart**
 
 | Attribute | Specification |
 | :--- | :--- |
@@ -45,6 +45,6 @@
 | **Pre-conditions** | User goes to homepage at [www.hailua.com.vn](http://www.hailua.com.vn) |
 | **Post-conditions** | The user successfully adds new item to the cart or increases quantity of the existing item in the cart. |
 
-## **2.2 Use-case: Create a new account** {#22-use-case-create-a-new-account}
+## <a id="22-use-case-create-a-new-account"></a>**2.2 Use-case: Create a new account**
 
 ....

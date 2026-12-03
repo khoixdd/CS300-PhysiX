@@ -8,7 +8,7 @@
 | Team | Phy6 (Group 04), CS300 — Elements of Software Engineering |
 | Released software | [mvp-1.0](https://github.com/khoixdd/CS300-PhysiX/releases/tag/mvp-1.0), deployed at <https://physix.physix.workers.dev> |
 
-> **About this file.** v2.7 was produced by converting the Word SAD v2.6 with pandoc 3.10.2 (text, tables, formulas and figures preserved; figures are in [media/](media/)) and then revising it. Every revised passage is marked “*[Revised in v2.7]*”, and Sections 5 and 6 are revised as a whole. GitHub Markdown cannot show coloured text, so the Word copy submitted for PA5 must show these passages in blue, as the course formatting rules require.
+> **About this file.** v2.7 was produced by converting the Word SAD v2.6 with pandoc 3.10.2 (text, tables, formulas and figures preserved; figures are in [media/](media/)) and then revising it. Every revised passage is marked “*[Revised in v2.7]*”, and Sections 5 and 6 are revised as a whole. The team keeps this Markdown file as the repository copy of the SAD; the formatted Word submission (with revisions in blue) is maintained separately on the team’s Google Drive.
 
 ## Revision History
 
@@ -110,7 +110,7 @@
 <tr>
 <td style="text-align: center;">03/Dec/2026</td>
 <td style="text-align: left;">2.7</td>
-<td style="text-align: left;">PA5 / Build 3 (SCRUM-34, with the Sprint 5 results of SCRUM-33 and SCRUM-96): (1) rewrote Section 5 for the released deployment: one Cloudflare Worker (static assets at the edge, /api/* on the same origin, placement near the AI provider, rate-limit binding, Worker secret for the OpenAI key, caching and security headers, automatic deployment from main, smoke tests, rollback, free-plan constraints) and replaced Figure 25 with a Mermaid deployment diagram, and redrew Figure 9 (container diagram) with the released containers and status tags; (2) re-baselined Section 6 against the mvp-1.0 source tree (runtime-agnostic API handler shared by the Worker and the Node backend, rendering controls/materials/geometry/hooks, Ohm's Law session persistence, WebGL 2.0 fallback, perf/smoke/deployment scripts, empty scaffolds marked) and the build, CI and release pipeline; (3) updated the implementation status baseline (§1.4, §1.4.1) to 03/Dec/2026, the static host, client storage and AI proxy rows of the container tables (§4.2, §4.3), Decision K5 implications, the Tier 2 browser storage keys (§4.5.2) and the references (§1.5) to the PA4 document set; (4) aligned client platforms and browser versions with Vision v2.6. Revised passages are marked “[Revised in v2.7]”.</td>
+<td style="text-align: left;">PA5 / Build 3 (SCRUM-34, with the Sprint 5 results of SCRUM-33 and SCRUM-96): (1) rewrote Section 5 for the released deployment: one Cloudflare Worker (static assets at the edge, /api/* on the same origin, placement near the AI provider, rate-limit binding, Worker secret for the OpenAI key, caching and security headers, automatic deployment from main, smoke tests, rollback, free-plan constraints) and replaced Figure 25 with a Mermaid deployment diagram, and redrew Figure 9 (container diagram) with the released containers and status tags; (2) re-baselined Section 6 against the mvp-1.0 source tree (runtime-agnostic API handler shared by the Worker and the Node backend, rendering controls/materials/geometry/hooks, Ohm's Law session persistence, WebGL 2.0 fallback, perf/smoke/deployment scripts, empty scaffolds marked) and the build, CI and release pipeline; (3) updated the implementation status baseline (§1.4, §1.4.1) to 03/Dec/2026, the static host, client storage and AI proxy rows of the container tables (§4.2, §4.3), Decision K5 implications, the Tier 2 browser storage keys (§4.5.2) and the references (§1.5) to the PA4 document set; (4) aligned client platforms and browser versions with Vision v2.6; (5) recorded the decisions of 03/Dec/2026: browser-session persistence for every experiment (Simple Pendulum added), assistant questions limited to 500 characters, the minimum hardware profile aligned with the Vision reference computer, per-tab rate limiting with a per-IP ceiling, and the Ohm’s Law assistant panel. Revised passages are marked “[Revised in v2.7]”.</td>
 <td style="text-align: left;">Trần Thiên Phúc</td>
 </tr>
 </tbody>
@@ -179,7 +179,7 @@
 | **R3F / Drei** | React Three Fiber (React reconciler for Three.js) and Drei (helper library). |
 | **Fixed Timestep (**$`dt`$**)** | Numerical physics integration step fixed at $`1\ ms`$ ($`1000\ Hz`$) independent of display refresh rate. |
 | **SI Units** | International System of Units (meters, kilograms, seconds, amperes, volts, ohms, radians). |
-| **\[Implemented\]** | Code exists on the main branch and is covered by automated tests (*[Revised in v2.7]* re-verified on 03/Dec/2026 at the mvp-1.0 commit: 121 Vitest tests, 14 node:test backend tests, and 12 Playwright end-to-end specs passing against the deployed site, with 1 placeholder skipped). Design names may differ from code identifiers; see §1.4.1. |
+| **\[Implemented\]** | Code exists on the main branch and is covered by automated tests (*[Revised in v2.7]* re-verified on 03/Dec/2026: 140 Vitest tests and 16 node:test backend tests passing; the mvp-1.0 commit had 121 and 14, and its 12 Playwright end-to-end specs passed against the deployed site, with 1 placeholder skipped). Design names may differ from code identifiers; see §1.4.1. |
 | **\[Prototype\]** | Code exists on the main branch and runs in the browser, but has no automated test yet. |
 | **\[Designed for Build 1\]** | Architecturally specified and scheduled for integration during Build 1 / Sprint 3. |
 | **\[Future / Deferred\]** | Formally planned for future releases (Sprint 4+ / PA4). |
@@ -202,13 +202,13 @@
 | Ohm’s Law workspace, 3D bench, live meters, graph and trial table | src/features/ohms-law-workspace/OhmsLawWorkspace.tsx; src/rendering/scenes/OhmsLawLabScene.tsx | *[Revised in v2.7]* tests/e2e/ohms-law-guided.spec.ts (gated steps, both series, provisional rows, reloads, results and conclusions) | \[Implemented\] |
 | Custom backend (ServerSideAIProxy + JSON file store) | *[Revised in v2.7]* physix-server/src/ (app.js shared handler; worker.js Cloudflare entry; index.js Node entry; ai.js, jsonStore.js, kvStore.js, rateLimit.js, pii.js, validation.js); browser adapter src/services/aiAssistantService.ts | physix-server/tests/api.test.js and worker.test.js (14 tests: health and AI mode, advisory fallback, validation, PII, CORS, rate limits, storage); deployment smoke test against the live Worker | \[Implemented\] |
 | Client-side PDF report writer | src/services/pdfReportService.ts | manual browser download exercised by the Playwright walkthrough | \[Prototype\] |
-| Contextual AI panel bound to the live experiment state (AIAssistantClient, context builder, suggestion card, lock gate) | src/features/ai-assistant/AiContextualChatSidebar.tsx is opened from the Simple Pendulum workspace only and shows built-in answers; src/services/aiAssistantService.ts (askAssistant) exists but is not yet called by the panel; src/store/useAiAssistantStore.ts is an empty scaffold; the Ohm’s Law workspace has no assistant panel yet | tests/e2e/pendulum-guided.spec.ts (panel opens/closes, disabled while measuring); physix-server/tests/api.test.js (built-in answer). Integration tests T-AI-04 to T-AI-15 in §4.4.5 are designed, not yet written | \[Prototype\] |
-| *[Revised in v2.7]* Ohm's Law session persistence | useOhmsLawStore in src/store/useOhmsLawStore.ts; parseOhmsLawSession in src/experiments/ohms-law/ohmsLawSession.ts (sessionStorage key physix_ohms_law_session) | tests/scientific/ohmsLawGuidedFlow.test.ts (restore, tamper rejection); tests/e2e/ohms-law-guided.spec.ts (reload mid-series) | \[Implemented\] |
+| Contextual AI panel bound to the live experiment state (AIAssistantClient, context builder, suggestion card, lock gate) | *[Revised in v2.7]* Shared panel src/features/ai-assistant/AssistantPanel.tsx, opened from both workspaces: AiContextualChatSidebar.tsx (Simple Pendulum, with a confirm-before-apply setting suggestion) and OhmsLawAssistant.tsx (Ohm’s Law, advisory only; it reads the Guided step, wiring check, provisional and confirmed rows). Both show built-in answers; src/services/aiAssistantService.ts (askAssistant) exists but is not yet called by the panels (SCRUM-94); src/store/useAiAssistantStore.ts is an empty scaffold | tests/e2e/pendulum-guided.spec.ts and tests/e2e/accessibility-rendering.spec.ts (both panels: keyboard use, placement beside the bench); physix-server/tests (built-in answer). Integration tests T-AI-04 to T-AI-15 in §4.4.5 are designed, not yet written | \[Prototype\] |
+| *[Revised in v2.7]* Browser-session persistence of confirmed data (every experiment) | Ohm’s Law: useOhmsLawStore and parseOhmsLawSession (key physix_ohms_law_session). Simple Pendulum: useWorksheetStore and parsePendulumSession in src/experiments/simple-pendulum/pendulumSession.ts (key physix_pendulum_session) | tests/scientific/ohmsLawGuidedFlow.test.ts and pendulumSession.test.ts (restore, tamper rejection, recomputed assessment); tests/e2e/ohms-law-guided.spec.ts and pendulum-guided.spec.ts (reload) | \[Implemented\] |
 | *[Revised in v2.7]* WebGL 2.0 capability check and fallback message | GuardedCanvas and webglSupport in src/rendering/controls/ | tests/e2e/accessibility-rendering.spec.ts (both labs, Chromium and Edge) | \[Implemented\] |
 | *[Revised in v2.7]* Production deployment (static host + AI proxy) | One Cloudflare Worker: wrangler.jsonc, physix-server/src/worker.js, .github/workflows/deploy-cloudflare.yml | physix-platform/scripts/smoke/deployment-smoke.mjs against https://physix.physix.workers.dev (21 passed on 03/Dec/2026); docs/test/evidence/SCRUM-34 | \[Implemented\] |
 | All other components and classes in Sections 4.3-4.4 (session store, command dispatcher, guided-step machine, AI confirmation modal, accounts, cloud history) | not on main (empty scaffold files or absent) | \- | \[Designed for Build 1\] or \[Future / Deferred\] |
 
-> Both final-demo solvers are covered by automated tests: tests/scientific/pendulumOde.test.ts, tests/scientific/pendulumGuidedFlow.test.ts, tests/scientific/ohmsLawSolver.test.ts, tests/integration/guidedModeFlow.test.tsx and tests/integration/openLabAssembly.test.tsx (59 tests passing on 22/Nov/2026; *[Revised in v2.7]* 121 Vitest tests and 14 backend tests passing on 03/Dec/2026).
+> Both final-demo solvers are covered by automated tests: tests/scientific/pendulumOde.test.ts, tests/scientific/pendulumGuidedFlow.test.ts, tests/scientific/ohmsLawSolver.test.ts, tests/integration/guidedModeFlow.test.tsx and tests/integration/openLabAssembly.test.tsx (59 tests passing on 22/Nov/2026; *[Revised in v2.7]* 140 Vitest tests and 16 backend tests passing on 03/Dec/2026).
 
 ## 1.5 References and Traceability
 - Faculty of Information Technology - HCMUS, *LN06: Software Architecture*, CS300 Software Engineering, 2026.
@@ -687,7 +687,7 @@ flowchart TB
   api -.->|"Release 2: password reset and report emails"| mail
 ```
 
-A PNG rendering for the Word copy is [media/figure09_containers_v2.7.png](media/figure09_containers_v2.7.png).
+A PNG rendering for use outside GitHub (for example in the Drive document) is [media/figure09_containers_v2.7.png](media/figure09_containers_v2.7.png).
 
 ### Container Specification Table
 <table style="width:100%;">
@@ -718,7 +718,7 @@ A PNG rendering for the Word copy is [media/figure09_containers_v2.7.png](media/
 <tr>
 <td style="text-align: left;"><strong>Client Storage &amp; File System</strong></td>
 <td style="text-align: left;">Browser Client Storage <em>(sessionStorage, File System Access API)</em></td>
-<td style="text-align: left;">Holds active session state and confirmed trial snapshots; generates the client-side PDF lab report (Release 2). <em>[Revised in v2.7]</em> Released: the Ohm's Law session and the Open Lab unlocks are kept in sessionStorage, and the language in localStorage (§4.5.2).</td>
+<td style="text-align: left;">Holds active session state and confirmed trial snapshots; generates the client-side PDF lab report (Release 2). <em>[Revised in v2.7]</em> Released: the confirmed data of both experiments (Ohm's Law and Simple Pendulum sessions) and the Open Lab unlocks are kept in sessionStorage, and the language in localStorage (§4.5.2).</td>
 <td style="text-align: left;">Web Storage API, HTML5 Blob API, direct memory serialization.</td>
 <td style="text-align: left;">[Implemented] (<em>[Revised in v2.7]</em>)</td>
 </tr>
@@ -1859,10 +1859,11 @@ $`k_{1} = f(t,y),\quad k_{2} = f(t + \frac{dt}{2},y + \frac{dt}{2}k_{1}),\quad k
 > *[Revised in v2.7]* **Keys used by the released MVP.** The tree above is the design. The release stores the following:
 >
 > - `physix_ohms_law_session` (sessionStorage): the Ohm's Law confirmed rows, Guided step and lock, wiring, conductor, meter model and conclusion answers;
+> - `physix_pendulum_session` (sessionStorage): the Simple Pendulum confirmed Guided and Open Lab trials and the conclusion answers; the assessment is recomputed on restore;
 > - `physix_unlocked_experiments` (sessionStorage): the per-experiment Open Lab unlocks;
 > - `physix.locale` (localStorage): the interface language.
 >
-> **[NEEDS-VERIFICATION]** Simple Pendulum confirmed trials are held in memory only (useWorksheetStore), so a page reload loses them, unlike Ohm's Law. Confirm whether the restore-after-refresh requirement applies to the pendulum and schedule the fix. The implemented server store writes `content-error-reports.json` (Node entry) or the Workers KV key `content-error-reports` (Cloudflare entry), in place of `data/error_reports.json`.
+> Decision of 03/Dec/2026: the restore-after-refresh requirement (Use-Case Specification v3.0, section 5 point 6) applies to every experiment. A provisional reading is never stored, and stored data is validated as a whole: a malformed or inconsistent session is discarded rather than partially restored. The implemented server store writes `content-error-reports.json` (Node entry) or the Workers KV key `content-error-reports` (Cloudflare entry), in place of `data/error_reports.json`.
 >
 > Tier 2 is stored in the browser's sessionStorage. Data survives a page reload and is cleared when the tab or browser is closed, protecting user privacy on shared school computers. No guest history is kept, because History (UC07) requires a signed-in account. Tier 4 is used only in Release 2 and only for signed-in users.
 
@@ -2298,7 +2299,7 @@ This topology replaces the separately hosted static site and backend container c
 
 ## 5.2 UML Deployment Diagram
 
-*Figure 25 (v2.7). PhysiX deployment for mvp-1.0.* The diagram is a Mermaid rendering of the UML deployment view: nodes are «device» or «executionEnvironment», boxes inside them are deployed artifacts, and arrows are communication paths with their protocol. A PNG rendering for the Word copy is [media/figure25_deployment_v2.7.png](media/figure25_deployment_v2.7.png).
+*Figure 25 (v2.7). PhysiX deployment for mvp-1.0.* The diagram is a Mermaid rendering of the UML deployment view: nodes are «device» or «executionEnvironment», boxes inside them are deployed artifacts, and arrows are communication paths with their protocol. A PNG rendering for use outside GitHub (for example in the Drive document) is [media/figure25_deployment_v2.7.png](media/figure25_deployment_v2.7.png).
 
 ```mermaid
 flowchart TB
@@ -2315,7 +2316,7 @@ flowchart TB
     end
     subgraph worker["«executionEnvironment» Worker physix (near aws:us-east-1)"]
       api["«artifact» worker.js → app.js<br/>health · AI proxy · feedback"]
-      rl["«binding» AI_RATE_LIMITER<br/>20 req / 60 s per IP"]
+      rl["«binding» AI_RATE_LIMITER / AI_IP_RATE_LIMITER<br/>20 req / 60 s per tab · 120 per IP"]
       kv["«binding» FEEDBACK_KV<br/>optional Workers KV"]
     end
   end
@@ -2327,7 +2328,7 @@ flowchart TB
   api -->|"HTTPS + Bearer key (Worker secret)"| llm
   spa -.->|"WebGL 2.0 draw calls"| gpu
   spa -.->|"Web Storage API"| store
-  api -.->|"limit(CF-Connecting-IP)"| rl
+  api -.->|"limit(IP + tab id), limit(IP)"| rl
   api -.->|"get / put (if bound)"| kv
 ```
 
@@ -2339,7 +2340,7 @@ flowchart TB
 | Web Browser | «executionEnvironment» | Chrome/Edge 120+, Firefox 128+, Safari 17+ with WebGL 2.0, as in Vision v2.6. v2.6 of this document listed Firefox 125+ and macOS 12+. Verified for mvp-1.0: Chromium 156 and Edge 158 | SPA bundle | Runs the SPA, the solvers (1 ms fixed step) and rendering; renders on demand when idle (SCRUM-33). Shows a named-capability message if WebGL 2.0 is missing |
 | Client GPU | «device» | Integrated or dedicated GPU | WebGL 2.0 context | Hardware-accelerated rendering |
 | Cloudflare edge location | «executionEnvironment» Workers Static Assets | Cloudflare global network; TLS for `*.workers.dev` | `physix-platform/dist` (`index.html`, content-hashed `assets/*`), `_headers` | Serves the SPA from the location nearest the visitor. Headers come from `_headers`. Static requests are free and unlimited and never execute the Worker |
-| Worker `physix` | «executionEnvironment» V8 isolate (workerd) | Cloudflare Workers Free plan; compatibility date 2026-10-20; placement hint `aws:us-east-1` (verified `cf-placement: remote-IAD`) | `physix-server/src/worker.js`, `app.js`, `config.js`, `ai.js`, `pii.js`, `validation.js`, `rateLimit.js`, `kvStore.js` (no dependencies) | `/api/health`, advisory AI proxy `/api/ai/assist`, content-error reports `/api/feedback`. Holds the `PHYSIX_AI_API_KEY` secret. Bindings: `ASSETS`, `AI_RATE_LIMITER`, optional `FEEDBACK_KV` |
+| Worker `physix` | «executionEnvironment» V8 isolate (workerd) | Cloudflare Workers Free plan; compatibility date 2026-10-20; placement hint `aws:us-east-1` (verified `cf-placement: remote-IAD`) | `physix-server/src/worker.js`, `app.js`, `config.js`, `ai.js`, `pii.js`, `validation.js`, `rateLimit.js`, `kvStore.js` (no dependencies) | `/api/health`, advisory AI proxy `/api/ai/assist`, content-error reports `/api/feedback`. Holds the `PHYSIX_AI_API_KEY` secret. Bindings: `ASSETS`, `AI_RATE_LIMITER`, `AI_IP_RATE_LIMITER`, optional `FEEDBACK_KV` |
 | OpenAI Chat Completions | External service | Cloud API | — | Model `gpt-4o-mini`; called only by the Worker |
 | Node runtime (non-production) | «executionEnvironment» | Node 22 (`physix-server/src/index.js`); Docker `node:22-alpine` as the unprivileged `node` user | Same `app.js` handler, `jsonStore.js` | Local development, CI tests and the optional self-hosted container stack (`docker-compose.prod.yml`) |
 | Email notification service | External service | — | — | **Not deployed in mvp-1.0.** Planned for Release 2 together with accounts and password reset |
@@ -2371,16 +2372,17 @@ flowchart TB
   - `Referrer-Policy: no-referrer`
   - `Vary: Origin`
 - Timeout and failure handling: strict 15 s timeout. On an error, HTTP 429 or a provider failure, the client shows deterministic built-in guidance without blocking the laboratory.
-- Rate limiting: 20 assistant requests per 60 s per client IP, using the Workers Rate Limiting binding keyed on `CF-Connecting-IP`, which Cloudflare sets and clients cannot forge.
-  - The count is approximate and kept per Cloudflare location.
-  - **[NEEDS-VERIFICATION]** A school computer room usually shares one public IP, so a class shares the limit. Decide on a per-browser key or a higher limit (SCRUM-94).
+- Rate limiting (decided 03/Dec/2026; v2.6 specified 20 requests/min per IP). A school computer room usually shares one public IP, so a per-IP limit alone would throttle a whole class as one user. Two Workers Rate Limiting bindings apply:
+  - `AI_RATE_LIMITER`: 20 requests per 60 s per browser tab, keyed on `CF-Connecting-IP` plus the anonymous `X-PhysiX-Client` header. That header is a random UUID kept in `sessionStorage`, with no personal data. Requests without a valid id share one 20/min allowance per IP.
+  - `AI_IP_RATE_LIMITER`: 120 requests per 60 s per IP, as a ceiling. The client id can be forged, so this bounds the total load and cost per address.
+  - `CF-Connecting-IP` is set by Cloudflare and cannot be forged by clients. The counts are approximate and kept per Cloudflare location. The Node entry applies the same two limits in memory (`PHYSIX_AI_RATE_MAX`, `PHYSIX_AI_IP_RATE_MAX`).
 - Payload limits enforced by the released handler:
   - request body ≤ 64 KB (HTTP 413);
-  - question 1–2,000 characters;
+  - question 1–500 characters (decided 03/Dec/2026, as specified in v2.6; the browser input and adapter apply the same limit);
   - `stepIndex` 0–50;
   - answer truncated to 2,000 characters.
 
-  **[NEEDS-VERIFICATION]** v2.6 of this document specified question ≤ 500 characters and context ≤ 16 KB. Align the handler or this section as part of SCRUM-94.
+  **[NEEDS-VERIFICATION]** v2.6 also specified a 16 KB limit for the live experiment context. It is currently covered only by the 64 KB body limit; add the separate check with the context builder (SCRUM-94).
 - `/api/health` reports:
   - `ai: provider | built-in`, and the model when a provider is configured;
   - `storage: none | workers-kv | json-files`;
@@ -2403,16 +2405,19 @@ flowchart TB
 
 ## 5.5 Minimum and Recommended Hardware Profiles
 
-| Resource Specification | Minimum Educational Requirement | Recommended Production Target |
+*[Revised in v2.7]* Decision of 03/Dec/2026: the minimum profile **is** the Vision v2.6 performance reference environment, because the performance targets are defined and accepted only there. The earlier minimum (Core i3 6th gen, 4 GB, HD Graphics 520, 2 Mbps) was never measured and is withdrawn.
+
+| Resource Specification | Minimum (Vision v2.6 reference environment) | Recommended |
 | --- | --- | --- |
 | Display Resolution | 1366×768 (standard school laptop) | 1920×1080 (Full HD desktop monitor) |
-| Processor (CPU) | Intel Core i3 (6th Gen) / AMD Ryzen 3 (4 cores, 2.0 GHz) | Intel Core i5 (10th Gen+) / Apple M1+ |
-| Graphics (GPU) | Integrated Intel HD Graphics 520 (WebGL 2.0 capable) | Dedicated GPU (NVIDIA GTX 1050+ / Apple M-series) |
-| System Memory (RAM) | 4 GB | 8 GB or higher |
-| Network Bandwidth | 2 Mbps (initial page load ≈1.5 MB compressed) | 10 Mbps or higher |
-| Input Devices | Mouse or Trackpad + Standard Keyboard | 2-button scroll wheel mouse + Keyboard |
+| Processor (CPU) | Intel Core i3 8th Gen or equivalent | Intel Core i5 10th Gen or newer / Apple M1 or newer |
+| Graphics (GPU) | Integrated graphics with hardware-accelerated WebGL 2.0 (for example Intel UHD Graphics 620) | Recent integrated or dedicated GPU |
+| System Memory (RAM) | 8 GB | 16 GB |
+| Network Bandwidth | 20 Mbps (a lab downloads about 0.42–0.43 MB gzip-compressed, measured on the build of 03/Dec/2026) | 20 Mbps or higher |
+| Browser | Chrome/Edge 120+, Firefox 128+, Safari 17+ | Latest stable release |
+| Input Devices | Mouse or trackpad and a standard keyboard | Scroll-wheel mouse and keyboard |
 
-**[NEEDS-VERIFICATION]** The Vision v2.6 performance reference environment is a Core i3 8th gen with 8 GB RAM, integrated graphics and 20 Mbps, which is stronger than the minimum above. Reconcile the two. Measured performance for mvp-1.0 is in the [SCRUM-33 report](../../../docs/test/SCRUM-33_Performance_Accessibility_Report.md); it was measured on a Core i7-10610U with 2× CPU throttling, not yet on the reference computer.
+Measured performance is in the [SCRUM-33 report](../../../docs/test/SCRUM-33_Performance_Accessibility_Report.md). It was measured on a Core i7-10610U with 2× CPU throttling to approximate this profile; **[NEEDS-VERIFICATION]** a measurement on a real reference computer is still open.
 
 ## 5.6 Deployment Configuration, Release and Operations
 
@@ -2479,7 +2484,7 @@ The layered architecture (Decision K3) and its unidirectional dependencies are u
     - `ohms-law/ohmsLawAnalysis.ts` evaluates the assessment;
     - `simple-pendulum/pendulumControls.ts` holds the control-locking rules.
 - **State Coordination (`src/store/`):**
-  - `useWorksheetStore.ts`: confirmed pendulum records and the Open Lab unlocks;
+  - `useWorksheetStore.ts`: confirmed pendulum records and answers (persisted per browser session, validated by `simple-pendulum/pendulumSession.ts`) and the Open Lab unlocks;
   - `useOhmsLawStore.ts`: confirmed rows, Guided progress and answers per browser session (SCRUM-96);
   - `useLocaleStore.ts`: the remembered language.
 - **3D Presentation Engine (`src/rendering/`)** is split by responsibility:
@@ -2545,7 +2550,7 @@ CS300-PhysiX/
 │   │   ├── experiments/
 │   │   │   ├── registry.ts
 │   │   │   ├── simple-pendulum/ index, pendulumModel, pendulumSolver, PendulumExperiment,
-│   │   │   │                    pendulumAnalysis, pendulumGuidedSteps, pendulumControls
+│   │   │   │                    pendulumAnalysis, pendulumGuidedSteps, pendulumControls, pendulumSession
 │   │   │   ├── ohms-law/ index, OhmsLawExperiment, ohmsLawAnalysis, ohmsLawFaults,
 │   │   │   │             ohmsLawGuidedSteps, ohmsLawSession
 │   │   │   ├── free-fall/FreeFallExperiment.ts                         # (scaffold)
@@ -2568,7 +2573,8 @@ CS300-PhysiX/
 │   │   │   │                       ohmsLawCopy.ts, ohms-law-workspace.css
 │   │   │   ├── worksheet/ PendulumResults, OhmsLawResults, TrialDataTable, SessionSummaryExport;
 │   │   │   │              SgkWorksheetDrawer.tsx (scaffold)
-│   │   │   ├── ai-assistant/AiContextualChatSidebar.tsx; AiFloatingTrigger.tsx,
+│   │   │   ├── ai-assistant/AssistantPanel.tsx (shared), AiContextualChatSidebar.tsx (pendulum),
+│   │   │   │                OhmsLawAssistant.tsx; AiFloatingTrigger.tsx,
 │   │   │   │                AiEquipmentPrepModal.tsx (scaffold)
 │   │   │   ├── feedback/ReportFormulaIssueModal.tsx                    # (scaffold)
 │   │   │   └── telemetry-charts/LiveMeasurementSidebar.tsx             # (scaffold)
@@ -2590,7 +2596,7 @@ CS300-PhysiX/
 │   ├── docs/ physics/simple-pendulum-model.md, rendering/lab-scene-layout.md,
 │   │         ui/design-system.md, verification/textbook-reference-log.md
 │   └── tests/
-│       ├── scientific/ pendulumOde, pendulumGuidedFlow, ohmsLawSolver, ohmsLawGuidedFlow
+│       ├── scientific/ pendulumOde, pendulumGuidedFlow, pendulumSession, ohmsLawSolver, ohmsLawGuidedFlow
 │       ├── integration/ guidedModeFlow, openLabAssembly, labSceneLayout, pendulumControls,
 │       │                aiAssistantService
 │       ├── e2e/ catalog, locale, pendulum-guided, ohms-law-guided, accessibility-rendering,

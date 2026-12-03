@@ -26,27 +26,27 @@
 - [**Revision History**](#revision-history)
 - [**Table of Contents**](#table-of-contents)
 - [**Software Architecture Document**](#software-architecture-document-1)
-  - [1. **Introduction** {#introduction}](#1-introduction-introduction)
+  - [1. **Introduction**](#introduction)
     - [1.1 Purpose](#11-purpose)
     - [1.2 Scope](#12-scope)
     - [1.3 Architectural Approach (C4 Model \& UML Standards)](#13-architectural-approach-c4-model--uml-standards)
     - [1.4 Definitions, Abbreviations and Status Conventions](#14-definitions-abbreviations-and-status-conventions)
       - [1.4.1 Implementation Status Baseline (verified 15/Nov/2026)](#141-implementation-status-baseline-verified-15nov2026)
     - [1.5 References and Traceability](#15-references-and-traceability)
-  - [2. **Architectural Goals, Styles, and Decisions** {#architectural-goals-and-constraints}](#2-architectural-goals-styles-and-decisions-architectural-goals-and-constraints)
+  - [2. **Architectural Goals, Styles, and Decisions**](#architectural-goals-and-constraints)
     - [2.1 Architectural Goals](#21-architectural-goals)
-    - [2.2 Architectural Style Classification (LN06 Alignment) {#22-architectural-style-classification}](#22-architectural-style-classification-ln06-alignment-22-architectural-style-classification)
-    - [2.3 Formal Architectural Design Decisions (K1–K6) {#23-formal-architectural-design-decisions}](#23-formal-architectural-design-decisions-k1k6-23-formal-architectural-design-decisions)
+    - [2.2 Architectural Style Classification (LN06 Alignment)](#22-architectural-style-classification)
+    - [2.3 Formal Architectural Design Decisions (K1–K6)](#23-formal-architectural-design-decisions)
       - [Decision K1: Pure TypeScript In-Browser Authoritative Physics Solvers](#decision-k1-pure-typescript-in-browser-authoritative-physics-solvers)
       - [Decision K2: In-Memory Repository \& Fixed-Timestep Accumulator Loop](#decision-k2-in-memory-repository--fixed-timestep-accumulator-loop)
       - [Decision K3: Layered (n-tier) Primary Style with Local Patterns](#decision-k3-layered-n-tier-primary-style-with-local-patterns)
       - [Decision K4: Two-Tier Lightweight Data Architecture (Local Browser Storage \& Server JSON Store)](#decision-k4-two-tier-lightweight-data-architecture-local-browser-storage--server-json-store)
       - [Decision K5: Non-Agentic Contextual AI with Human Confirmation Guard](#decision-k5-non-agentic-contextual-ai-with-human-confirmation-guard)
       - [Decision K6: Unified Modular Experiment Pipeline for "15+5" Reconciliation](#decision-k6-unified-modular-experiment-pipeline-for-155-reconciliation)
-    - [2.4 Non-Functional Requirements (NFR) Trade-Off Matrix {#24-non-functional-requirements-trade-off-matrix}](#24-non-functional-requirements-nfr-trade-off-matrix-24-non-functional-requirements-trade-off-matrix)
-    - [2.5 Technical Constraints and Implementation Baselines {#25-technical-constraints-and-decisions}](#25-technical-constraints-and-implementation-baselines-25-technical-constraints-and-decisions)
-  - [3. **Use-Case Model and Curriculum Framework** {#use-case-model-and-curriculum-framework}](#3-use-case-model-and-curriculum-framework-use-case-model-and-curriculum-framework)
-    - [3.1 Use-Case Model Overview \& Actor Hierarchy {#31-use-case-model-overview}](#31-use-case-model-overview--actor-hierarchy-31-use-case-model-overview)
+    - [2.4 Non-Functional Requirements (NFR) Trade-Off Matrix](#24-non-functional-requirements-trade-off-matrix)
+    - [2.5 Technical Constraints and Implementation Baselines](#25-technical-constraints-and-decisions)
+  - [3. **Use-Case Model and Curriculum Framework**](#use-case-model-and-curriculum-framework)
+    - [3.1 Use-Case Model Overview \& Actor Hierarchy](#31-use-case-model-overview)
       - [3.1.1 Actor Hierarchy and Differentiated Capabilities](#311-actor-hierarchy-and-differentiated-capabilities)
       - [3.1.2 Modular Use-Case Model Architecture](#312-modular-use-case-model-architecture)
         - [3.1.2.1 Diagram 3.1: System-Level Functional Modules Overview](#3121-diagram-31-system-level-functional-modules-overview)
@@ -56,11 +56,11 @@
         - [3.1.2.5 Diagram 3.5: Module 4 - Results Export \& Quality Feedback Subsystem](#3125-diagram-35-module-4---results-export--quality-feedback-subsystem)
         - [3.1.2.6 Diagram 3.6: Module 5 - Unified GDPT 2018 Experiment Framework](#3126-diagram-36-module-5---unified-gdpt-2018-experiment-framework)
       - [3.1.3 UML Relationship and Governance Rules](#313-uml-relationship-and-governance-rules)
-    - [3.2 Unified Experiment Architecture ("15+5" Reconciliation) {#32-unified-experiment-architecture-155-reconciliation}](#32-unified-experiment-architecture-155-reconciliation-32-unified-experiment-architecture-155-reconciliation)
-    - [3.3 Core Demonstration Workflows \& Scientific Protocols {#33-core-demonstration-workflows-simple-pendulum-and-ohms-law}](#33-core-demonstration-workflows--scientific-protocols-33-core-demonstration-workflows-simple-pendulum-and-ohms-law)
+    - [3.2 Unified Experiment Architecture ("15+5" Reconciliation)](#32-unified-experiment-architecture-155-reconciliation)
+    - [3.3 Core Demonstration Workflows \& Scientific Protocols](#33-core-demonstration-workflows-simple-pendulum-and-ohms-law)
       - [3.3.1 Simple Pendulum Investigation (`UC03.1`) — 6-Trial Scientific Protocol](#331-simple-pendulum-investigation-uc031--6-trial-scientific-protocol)
       - [3.3.2 Ohm's Law DC Circuit Investigation (`UC03.2`)](#332-ohms-law-dc-circuit-investigation-uc032)
-  - [4. **Logical View (C4 Architecture \& Data Design)** {#logical-view}](#4-logical-view-c4-architecture--data-design-logical-view)
+  - [4. **Logical View (C4 Architecture \& Data Design)**](#logical-view)
     - [4.1 C4 Level 1: System Context Diagram](#41-c4-level-1-system-context-diagram)
       - [System Boundaries and Interfaces Table](#system-boundaries-and-interfaces-table)
     - [4.2 C4 Level 2: Container Diagram](#42-c4-level-2-container-diagram)
@@ -71,19 +71,19 @@
       - [4.3.2 Authoritative Simulation Core \& Solvers](#432-authoritative-simulation-core--solvers)
       - [4.3.3 3D Presentation \& Visual Interaction Engine](#433-3d-presentation--visual-interaction-engine)
       - [4.3.4 Server-Side AI Adapter Container](#434-server-side-ai-adapter-container)
-      - [4.3.5 Dynamic Component Collaboration \& Operational Flows {#435-dynamic-component-collaboration--operational-flows}](#435-dynamic-component-collaboration--operational-flows-435-dynamic-component-collaboration--operational-flows)
+      - [4.3.5 Dynamic Component Collaboration \& Operational Flows](#435-dynamic-component-collaboration--operational-flows)
         - [4.3.5.1 Typed Command Interfaces \& Data Payloads](#4351-typed-command-interfaces--data-payloads)
         - [4.3.5.2 Validation Pipeline \& Step Gating Responsibilities](#4352-validation-pipeline--step-gating-responsibilities)
         - [4.3.5.3 Error Recovery \& Diagnostic Feedback Format](#4353-error-recovery--diagnostic-feedback-format)
         - [4.3.5.4 Solver Data Ingestion \& State Vector Initialization](#4354-solver-data-ingestion--state-vector-initialization)
         - [4.3.5.5 End-to-End Pipeline: From Solver to 3D Scene, Digital Instruments, and Graphs](#4355-end-to-end-pipeline-from-solver-to-3d-scene-digital-instruments-and-graphs)
         - [4.3.5.6 Reset Semantics \& Data Preservation Invariant](#4356-reset-semantics--data-preservation-invariant)
-        - [4.3.5.7 Guided Lab Lifecycle State Machine Diagram {#4357-guided-lab-lifecycle-state-machine-diagram}](#4357-guided-lab-lifecycle-state-machine-diagram-4357-guided-lab-lifecycle-state-machine-diagram)
+        - [4.3.5.7 Guided Lab Lifecycle State Machine Diagram](#4357-guided-lab-lifecycle-state-machine-diagram)
         - [4.3.5.8 Sequence Diagram 1: Parameter Modification \& Validation Flow](#4358-sequence-diagram-1-parameter-modification--validation-flow)
         - [4.3.5.9 Sequence Diagram 2: High-Frequency Stepping \& Presentation Interpolation Flow](#4359-sequence-diagram-2-high-frequency-stepping--presentation-interpolation-flow)
         - [4.3.5.10 Sequence Diagram 3: Measurement Recording \& Trial Reset Lifecycle](#43510-sequence-diagram-3-measurement-recording--trial-reset-lifecycle)
-    - [4.4 C4 Level 4: Code \& Detailed Class Diagrams (8-Question Compliance) {#44-c4-level-4-code--detailed-class-diagrams}](#44-c4-level-4-code--detailed-class-diagrams-8-question-compliance-44-c4-level-4-code--detailed-class-diagrams)
-      - [4.4.1 Component: Authoritative Simulation Core \& Solvers {#441-component-authoritative-simulation-core--solvers}](#441-component-authoritative-simulation-core--solvers-441-component-authoritative-simulation-core--solvers)
+    - [4.4 C4 Level 4: Code \& Detailed Class Diagrams (8-Question Compliance)](#44-c4-level-4-code--detailed-class-diagrams)
+      - [4.4.1 Component: Authoritative Simulation Core \& Solvers](#441-component-authoritative-simulation-core--solvers)
         - [Architectural Role \& Responsibilities](#architectural-role--responsibilities)
           - [8-Question Architectural Alignment Summary](#8-question-architectural-alignment-summary)
         - [Detailed Class Specifications](#detailed-class-specifications)
@@ -93,7 +93,7 @@
           - [4. `PendulumExperimentModel` (Class realizing `IExperimentDefinition`)](#4-pendulumexperimentmodel-class-realizing-iexperimentdefinition)
           - [5. `OhmsLawExperimentModel` (Class realizing `IExperimentDefinition`)](#5-ohmslawexperimentmodel-class-realizing-iexperimentdefinition)
           - [6. `NodalCircuitSolver` (Class)](#6-nodalcircuitsolver-class)
-      - [4.4.2 Component: Experiment Coordination \& State Engine {#442-component-experiment-coordination--state-engine}](#442-component-experiment-coordination--state-engine-442-component-experiment-coordination--state-engine)
+      - [4.4.2 Component: Experiment Coordination \& State Engine](#442-component-experiment-coordination--state-engine)
         - [Architectural Role \& Responsibilities](#architectural-role--responsibilities-1)
           - [8-Question Architectural Alignment Summary](#8-question-architectural-alignment-summary-1)
         - [Detailed Class Specifications](#detailed-class-specifications-1)
@@ -103,7 +103,7 @@
           - [4. `CommandDispatcher` (Class)](#4-commanddispatcher-class)
           - [5. `GuidedStepDefinition` (Data Model)](#5-guidedstepdefinition-data-model)
           - [6. `TrialSnapshot` (Value Object)](#6-trialsnapshot-value-object)
-      - [4.4.3 Component: 3D Presentation \& Visual Interaction {#443-component-3d-presentation--visual-interaction}](#443-component-3d-presentation--visual-interaction-443-component-3d-presentation--visual-interaction)
+      - [4.4.3 Component: 3D Presentation \& Visual Interaction](#443-component-3d-presentation--visual-interaction)
         - [Architectural Role \& Responsibilities](#architectural-role--responsibilities-2)
           - [8-Question Architectural Alignment Summary](#8-question-architectural-alignment-summary-2)
         - [Detailed Class Specifications](#detailed-class-specifications-2)
@@ -112,12 +112,12 @@
           - [3. `PortWireConnector` (Class)](#3-portwireconnector-class)
           - [4. `DragManipulator` (Class)](#4-dragmanipulator-class)
           - [5. `DigitalInstrument3D` (Class extending `AbstractApparatusMesh`)](#5-digitalinstrument3d-class-extending-abstractapparatusmesh)
-      - [4.4.4 Component: Curriculum Content \& Catalog Engine {#444-component-curriculum-content--catalog-engine}](#444-component-curriculum-content--catalog-engine-444-component-curriculum-content--catalog-engine)
+      - [4.4.4 Component: Curriculum Content \& Catalog Engine](#444-component-curriculum-content--catalog-engine)
         - [Architectural Role \& Responsibilities](#architectural-role--responsibilities-3)
           - [8-Question Architectural Alignment Summary](#8-question-architectural-alignment-summary-3)
         - [Detailed Class Specifications](#detailed-class-specifications-3)
           - [1. `CatalogEngine` (Singleton Service)](#1-catalogengine-singleton-service)
-      - [4.4.5 Component: Contextual AI Adapter \& Proxy {#445-component-contextual-ai-adapter--proxy}](#445-component-contextual-ai-adapter--proxy-445-component-contextual-ai-adapter--proxy)
+      - [4.4.5 Component: Contextual AI Adapter \& Proxy](#445-component-contextual-ai-adapter--proxy)
         - [Architectural Role \& Responsibilities](#architectural-role--responsibilities-4)
           - [8-Question Architectural Alignment Summary](#8-question-architectural-alignment-summary-4)
         - [Detailed Class Specifications](#detailed-class-specifications-4)
@@ -126,10 +126,10 @@
           - [3. `ServerSideAIProxy` (Node.js Service)](#3-serversideaiproxy-nodejs-service)
           - [4. `SuggestedAction` (Value Object)](#4-suggestedaction-value-object)
         - [AI Request/Response Contract and Test Scenarios](#ai-requestresponse-contract-and-test-scenarios)
-      - [4.4.6 Component: User Accounts, History, Content Error Reporting \& Export Services {#446-component-user-accounts-history-error-reporting--export-services}](#446-component-user-accounts-history-content-error-reporting--export-services-446-component-user-accounts-history-error-reporting--export-services)
+      - [4.4.6 Component: User Accounts, History, Content Error Reporting \& Export Services](#446-component-user-accounts-history-error-reporting--export-services)
         - [Architectural Role \& Responsibilities](#architectural-role--responsibilities-5)
         - [Key Class Specifications](#key-class-specifications)
-    - [4.5 Component: Data Persistence — Database Design (ER Model, File System \& JSON Store) {#45-data-architecture--database-design-file-system--json-persistence}](#45-component-data-persistence--database-design-er-model-file-system--json-store-45-data-architecture--database-design-file-system--json-persistence)
+    - [4.5 Component: Data Persistence — Database Design (ER Model, File System \& JSON Store)](#45-data-architecture--database-design-file-system--json-persistence)
       - [4.5.1 Storage Rationale: Why a Lightweight File/JSON Architecture?](#451-storage-rationale-why-a-lightweight-filejson-architecture)
       - [4.5.2 Data Categories and File-System Hierarchy](#452-data-categories-and-file-system-hierarchy)
       - [4.5.3 Entity-Relationship \& Data Object Diagram](#453-entity-relationship--data-object-diagram)
@@ -141,14 +141,14 @@
         - [3. Server User Accounts Store (`data/users.json`)](#3-server-user-accounts-store-datausersjson)
         - [4. Content Error Report Store (`data/error_reports.json`)](#4-content-error-report-store-dataerror_reportsjson)
         - [5. Ephemeral Password Reset Token Store (`data/password_tokens.json`)](#5-ephemeral-password-reset-token-store-datapassword_tokensjson)
-  - [5. **Deployment View** {#deployment}](#5-deployment-view-deployment)
-  - [6. **Implementation View** {#implementation-view}](#6-implementation-view-implementation-view)
+  - [5. **Deployment View**](#deployment)
+  - [6. **Implementation View**](#implementation-view)
 
 ---
 
 # **Software Architecture Document**
 
-## 1. **Introduction** {#introduction}
+## <a id="introduction"></a>1. **Introduction**
 
 ### 1.1 Purpose
 
@@ -226,7 +226,7 @@ The Ohm's Law test file contains only a `describe.todo` placeholder (planned for
 
 ---
 
-## 2. **Architectural Goals, Styles, and Decisions** {#architectural-goals-and-constraints}
+## <a id="architectural-goals-and-constraints"></a>2. **Architectural Goals, Styles, and Decisions**
 
 ### 2.1 Architectural Goals
 
@@ -238,7 +238,7 @@ The Ohm's Law test file contains only a `describe.todo` placeholder (planned for
 6. **Graceful Degradation & Network Independence:** If network connectivity drops or the external AI service encounters outages, the laboratory remains fully functional using built-in deterministic step guides and local validation.
 7. **Lightweight Data Architecture without an RDBMS:** Avoids the operational overhead and maintenance cost of a relational database. In Release 1, trial records and session state stay in the browser; in Release 2, a minimal server-side JSON file store holds accounts, experiment history and content error reports (Decision K4). Curriculum content is shipped as versioned JSON files.
 
-### 2.2 Architectural Style Classification (LN06 Alignment) {#22-architectural-style-classification}
+### <a id="22-architectural-style-classification"></a>2.2 Architectural Style Classification (LN06 Alignment)
 
 In accordance with FIT HCMUS software architecture foundations (*LN06 - Software Architecture*, slides 28–56), an architectural style defines a family of systems in terms of a pattern of structural organization—specifically a vocabulary of computational components, communication connectors, and topological constraints. PhysiX follows **one primary style: a Layered (n-tier) architecture**, deployed as a client–server system. The browser application is organized in four strict layers (Presentation, Application Coordination, Domain/Physics Core, and Data/Content), and each layer depends only on the layer below it. A thin server tier hosts the AI proxy and, in Release 2, the account and history JSON store. Inside individual layers, well-known patterns are used as local tactics rather than as additional architecture styles: an in-memory repository with publish–subscribe notifications in the Coordination layer, a pipes-and-filters validation chain at the entry of the Domain layer, and a non-agentic request–response connector to the AI proxy. The diagram below shows the layers and where each pattern is used:
 
@@ -310,7 +310,7 @@ flowchart TD
    - Unlike an autonomous multi-agent system that executes tool loops or directly mutates application state, the PhysiX AI assistant operates strictly via a prompt-response advisory model.
    - Any physical parameter adjustment proposed by the AI is wrapped in a `SuggestedAction` that requires mandatory human student confirmation before being fed into the standard validation pipeline. The AI cannot bypass validation or override deterministic physics calculations.
 
-### 2.3 Formal Architectural Design Decisions (K1–K6) {#23-formal-architectural-design-decisions}
+### <a id="23-formal-architectural-design-decisions"></a>2.3 Formal Architectural Design Decisions (K1–K6)
 
 In alignment with the IEEE/RUP architectural design decision template taught in LN06 (slides 19–21), the 6 foundational decisions governing PhysiX (internal baseline decisions K1–K6) are formalized below:
 
@@ -376,7 +376,7 @@ In alignment with the IEEE/RUP architectural design decision template taught in 
   1. *Independent Sub-Applications per Experiment:* Rejected due to massive code duplication and maintenance nightmares.
 - **Implications / Trade-offs:** Solvers must adhere strictly to the `IExperimentDefinition` interface methods (`validateParameters`, `getInitialState`, `step`, `measure`).
 
-### 2.4 Non-Functional Requirements (NFR) Trade-Off Matrix {#24-non-functional-requirements-trade-off-matrix}
+### <a id="24-non-functional-requirements-trade-off-matrix"></a>2.4 Non-Functional Requirements (NFR) Trade-Off Matrix
 
 In system architecture design, satisfying one quality attribute often requires accepting trade-offs in competing attributes (LN06 slides 15–18). The table below documents the deliberate architectural trade-offs resolved in PhysiX:
 
@@ -388,7 +388,7 @@ In system architecture design, satisfying one quality attribute often requires a
 | **Student Privacy & Offline Capability** | **Cloud Synchronization** | Cloud databases enable seamless cross-device syncing but expose student data to privacy regulations and network failure in schools. | Release 1 keeps laboratory data in the browser session with no server storage; Release 2 stores only account-related data in a minimal server JSON store (Decision K4). |
 | **AI Pedagogical Interactivity** | **Scientific & Educational Integrity** | Generative AI models can hallucinate physical constants or take over student problem-solving steps. | Non-agentic architecture with strict server sanitization and mandatory human confirmation guard prevents unverified state mutation. |
 
-### 2.5 Technical Constraints and Implementation Baselines {#25-technical-constraints-and-decisions}
+### <a id="25-technical-constraints-and-decisions"></a>2.5 Technical Constraints and Implementation Baselines
 
 - **Client Technology Stack:** Modern Single-Page Application (SPA) built with React 19, TypeScript 5.x, Vite, React Three Fiber (R3F), Three.js, and Zustand for state orchestration.
 - **Rendering & Hardware:** Hardware-accelerated WebGL 2.0 targeting modern desktop/laptop browsers (Google Chrome 120+, Mozilla Firefox 120+, Microsoft Edge 120+, Apple Safari 17+). Mobile viewports are out of scope for the desktop lab MVP.
@@ -403,9 +403,9 @@ In system architecture design, satisfying one quality attribute often requires a
 
 ---
 
-## 3. **Use-Case Model and Curriculum Framework** {#use-case-model-and-curriculum-framework}
+## <a id="use-case-model-and-curriculum-framework"></a>3. **Use-Case Model and Curriculum Framework**
 
-### 3.1 Use-Case Model Overview & Actor Hierarchy {#31-use-case-model-overview}
+### <a id="31-use-case-model-overview"></a>3.1 Use-Case Model Overview & Actor Hierarchy
 
 In accordance with RUP architecture standards and FIT HCMUS CS300 coursework guidelines, the **Use-Case Model** establishes the behavioral boundaries of PhysiX by mapping user capabilities directly to the system features defined in the Vision document and specified in `PhysiX_UseCase_Specs.md` v2.3.
 
@@ -767,7 +767,7 @@ User -- ResultsTmpl
 5. **Open Lab Access Constraint:** `UC03.n.3 Open Lab` is initially locked. In strict alignment with `PhysiX_UseCase_Specs.md` v2.4, unlocking Open Lab requires the student to complete all required Guided trials (6 trials for Simple Pendulum; 2 five-point series for Ohm's Law) and achieve a passing evaluation on individual deviation, pair ratio, and scientific conclusions in `UC03.n.4`. The unlock applies only to that experiment and its supported apparatus, lasts for the current browser session, and is available to guest users.
 6. **Notation:** The precedence between Guided execution and Results is a flow rule. It is shown with notes in the diagrams and is not drawn as a UML relationship.
 
-### 3.2 Unified Experiment Architecture ("15+5" Reconciliation) {#32-unified-experiment-architecture-155-reconciliation}
+### <a id="32-unified-experiment-architecture-155-reconciliation"></a>3.2 Unified Experiment Architecture ("15+5" Reconciliation)
 
 A central requirement from the instructor is to clarify the relationship between the **17 Grade 11 textbook experiments** listed in the GDPT 2018 inventory and the **core platform features** (the "15+5" question). This is reconciled through a clean architectural separation:
 
@@ -788,7 +788,7 @@ The system architecture cleanly separates **5 Platform Infrastructure Capabiliti
      4. `UC03.x.4 - Results & Analysis:` Multi-trial data table, automated graph plotting, error calculation, and comparison.
    - Any new curriculum experiment is simply a content definition and solver plugin that implements the standardized `IExperimentDefinition` interface without altering core platform logic.
 
-### 3.3 Core Demonstration Workflows & Scientific Protocols {#33-core-demonstration-workflows-simple-pendulum-and-ohms-law}
+### <a id="33-core-demonstration-workflows-simple-pendulum-and-ohms-law"></a>3.3 Core Demonstration Workflows & Scientific Protocols
 
 The two committed flagship experiments exemplify this unified architecture:
 
@@ -858,7 +858,7 @@ The two committed flagship experiments exemplify this unified architecture:
 
 ---
 
-## 4. **Logical View (C4 Architecture & Data Design)** {#logical-view}
+## <a id="logical-view"></a>4. **Logical View (C4 Architecture & Data Design)**
 
 ### 4.1 C4 Level 1: System Context Diagram
 
@@ -1281,7 +1281,7 @@ flowchart TD
 
 ---
 
-#### 4.3.5 Dynamic Component Collaboration & Operational Flows {#435-dynamic-component-collaboration--operational-flows}
+#### <a id="435-dynamic-component-collaboration--operational-flows"></a>4.3.5 Dynamic Component Collaboration & Operational Flows
 
 To bridge the gap between static component diagrams and real-time runtime execution, this section details the exact operational mechanics of PhysiX. It provides concrete answers and contracts for command payloads, validation rules, error handling, solver data ingestion, rendering pipelines, lifecycle state machines, and reset invariants.
 
@@ -1408,7 +1408,7 @@ To satisfy academic honesty and prevent accidental data loss, PhysiX enforces an
 
 ---
 
-##### 4.3.5.7 Guided Lab Lifecycle State Machine Diagram {#4357-guided-lab-lifecycle-state-machine-diagram}
+##### <a id="4357-guided-lab-lifecycle-state-machine-diagram"></a>4.3.5.7 Guided Lab Lifecycle State Machine Diagram
 
 In accordance with UML state machine modeling standards (LN07 slide 11), the execution lifecycle of a guided experiment trial is formally modeled below:
 
@@ -1550,11 +1550,11 @@ sequenceDiagram
 
 ---
 
-### 4.4 C4 Level 4: Code & Detailed Class Diagrams (8-Question Compliance) {#44-c4-level-4-code--detailed-class-diagrams}
+### <a id="44-c4-level-4-code--detailed-class-diagrams"></a>4.4 C4 Level 4: Code & Detailed Class Diagrams (8-Question Compliance)
 
 This section provides the concrete object-oriented design and detailed structural specifications for all core components in PhysiX. Each subsystem includes a comprehensive Mermaid Class Diagram followed by an in-depth breakdown of key classes, attributes, methods, types, and behavioral patterns.
 
-#### 4.4.1 Component: Authoritative Simulation Core & Solvers {#441-component-authoritative-simulation-core--solvers}
+#### <a id="441-component-authoritative-simulation-core--solvers"></a>4.4.1 Component: Authoritative Simulation Core & Solvers
 
 ##### Architectural Role & Responsibilities
 The **Simulation Core** (`src/simulation-core/`) is a pure TypeScript domain library. It has zero dependencies on React, Three.js, DOM APIs, or external network adapters. It provides the mathematical foundation of PhysiX: numerical integration of non-linear differential equations, nodal electrical network analysis, parameter bounds enforcement, and decoupled fixed-frequency execution.
@@ -1740,7 +1740,7 @@ classDiagram
 
 ---
 
-#### 4.4.2 Component: Experiment Coordination & State Engine {#442-component-experiment-coordination--state-engine}
+#### <a id="442-component-experiment-coordination--state-engine"></a>4.4.2 Component: Experiment Coordination & State Engine
 
 ##### Architectural Role & Responsibilities
 The **Experiment Coordination** subsystem (`src/store/`, `src/features/`) manages the application runtime: it coordinates active lab modes, evaluates guided step conditions, processes user commands, and accumulates immutable trial snapshots without data loss.
@@ -1916,7 +1916,7 @@ classDiagram
 
 ---
 
-#### 4.4.3 Component: 3D Presentation & Visual Interaction {#443-component-3d-presentation--visual-interaction}
+#### <a id="443-component-3d-presentation--visual-interaction"></a>4.4.3 Component: 3D Presentation & Visual Interaction
 
 ##### Architectural Role & Responsibilities
 The **3D Presentation** subsystem (`src/rendering/`) renders the interactive laboratory bench in WebGL using React Three Fiber, Drei, and Three.js. It converts user pointer gestures into typed simulation commands and renders interpolated simulation states at native display refresh rates.
@@ -2053,7 +2053,7 @@ classDiagram
 
 ---
 
-#### 4.4.4 Component: Curriculum Content & Catalog Engine {#444-component-curriculum-content--catalog-engine}
+#### <a id="444-component-curriculum-content--catalog-engine"></a>4.4.4 Component: Curriculum Content & Catalog Engine
 
 ##### Architectural Role & Responsibilities
 The **Curriculum Content Engine** (`src/content/`) provides validated, read-only pedagogical datasets conforming to the Vietnamese GDPT 2018 curriculum.
@@ -2135,7 +2135,7 @@ classDiagram
 
 ---
 
-#### 4.4.5 Component: Contextual AI Adapter & Proxy {#445-component-contextual-ai-adapter--proxy}
+#### <a id="445-component-contextual-ai-adapter--proxy"></a>4.4.5 Component: Contextual AI Adapter & Proxy
 
 ##### Architectural Role & Responsibilities
 The **Contextual AI Adapter** (`src/services/aiAssistantService.ts` and server proxy) connects students to pedagogical LLM intelligence without compromising student privacy or physics determinism.
@@ -2255,7 +2255,7 @@ classDiagram
 
 ---
 
-#### 4.4.6 Component: User Accounts, History, Content Error Reporting & Export Services {#446-component-user-accounts-history-error-reporting--export-services}
+#### <a id="446-component-user-accounts-history-error-reporting--export-services"></a>4.4.6 Component: User Accounts, History, Content Error Reporting & Export Services
 
 ##### Architectural Role & Responsibilities
 The **Platform Services & Account Management** subsystem (`src/services/`) manages user identity, session authentication, cross-device experiment history archiving, content defect reporting, and multi-format lab report generation. It operates across two tiers: a client-side adapter for offline Guest sessions, and a serverless REST adapter connected to the lightweight Server JSON File Store for registered accounts.
@@ -2400,7 +2400,7 @@ classDiagram
 
 ---
 
-### 4.5 Component: Data Persistence — Database Design (ER Model, File System & JSON Store) {#45-data-architecture--database-design-file-system--json-persistence}
+### <a id="45-data-architecture--database-design-file-system--json-persistence"></a>4.5 Component: Data Persistence — Database Design (ER Model, File System & JSON Store)
 
 This section is the **DB component** of the architecture. It corresponds to the *Client Web Storage* container (Release 1) and the *Server JSON Data Store* (Release 2) in Section 4.2, and contains the ER model of the application data (Section 4.5.3).
 
@@ -2855,12 +2855,12 @@ Example entry in `data/experiment_history.json` after two confirmed trials:
 
 ---
 
-## 5. **Deployment View** {#deployment}
+## <a id="deployment"></a>5. **Deployment View**
 
 *Left blank for PA3, as required by the course template. This section will be completed in PA4.*
 
 ---
 
-## 6. **Implementation View** {#implementation-view}
+## <a id="implementation-view"></a>6. **Implementation View**
 
 *Left blank for PA3, as required by the course template. This section will be completed in PA4.*

@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { askAssistant, normalizeApiUrl, submitContentError } from '@/services/aiAssistantService';
+import {
+    anonymousClientId,
+    askAssistant,
+    MAX_ASSISTANT_QUESTION_LENGTH,
+    normalizeApiUrl,
+    submitContentError,
+} from '@/services/aiAssistantService';
 
 /**
  * Deployment contract of the browser adapter (SCRUM-34): the public build
@@ -32,5 +38,24 @@ describe('aiAssistantService deployment contract', () => {
         expect(reply.degraded).toBe(true);
         expect(reply.answer).toMatch(/20 Ω/);
         expect(await submitContentError({ experimentId: 'ohms-law', message: 'x' })).toBeNull();
+    });
+});
+
+describe('aiAssistantService rate-limit identity and limits', () => {
+    it('keeps one anonymous id per tab and never a personal value', () => {
+        window.sessionStorage.removeItem('physix_ai_client');
+        const first = anonymousClientId();
+        expect(first).toMatch(/^[0-9a-f-]{36}$/);
+        expect(anonymousClientId()).toBe(first);
+    });
+
+    it('answers over-long questions from built-in guidance without calling the backend', async () => {
+        const reply = await askAssistant({
+            experimentId: 'simple-pendulum',
+            stepIndex: 0,
+            question: 'x'.repeat(MAX_ASSISTANT_QUESTION_LENGTH + 1),
+        });
+        expect(MAX_ASSISTANT_QUESTION_LENGTH).toBe(500);
+        expect(reply.source).toBe('unavailable');
     });
 });

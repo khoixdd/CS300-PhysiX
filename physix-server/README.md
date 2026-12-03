@@ -6,7 +6,7 @@ The API is one Fetch-API handler (`src/app.js`, web-standard `Request`/`Response
 
 | Entry | Runtime | Used for | Storage | Rate-limit key |
 | --- | --- | --- | --- | --- |
-| `src/worker.js` | Cloudflare Workers ([`wrangler.jsonc`](../wrangler.jsonc)) | **Production**, on the same origin as the SPA | optional Workers KV (`FEEDBACK_KV`) | `CF-Connecting-IP` via the `AI_RATE_LIMITER` binding |
+| `src/worker.js` | Cloudflare Workers ([`wrangler.jsonc`](../wrangler.jsonc)) | **Production**, on the same origin as the SPA | optional Workers KV (`FEEDBACK_KV`) | IP + tab id via `AI_RATE_LIMITER`, IP via `AI_IP_RATE_LIMITER` |
 | `src/index.js` | Node 22 built-in `http` | local development, Docker, CI | JSON files in `PHYSIX_DATA_DIR` | socket address, or the first `X-Forwarded-For` hop when `PHYSIX_TRUST_PROXY=true` |
 
 ## Run
@@ -34,7 +34,12 @@ docker build -t physix-api physix-server   # from the repository root; runs as t
 | `POST` | `/api/feedback` | Record a content error report as `R-YYYY-NNNN` |
 | `GET` | `/api/feedback/:id` | Read one stored report |
 
-`POST /api/ai/assist` accepts `{ experimentId, stepIndex, question, verifiedStateSummary? }`. It strips PII, enforces 20 requests/minute per client IP (behind a hosting proxy, set `PHYSIX_TRUST_PROXY=true` so the first `X-Forwarded-For` hop is the client; otherwise the header is ignored), and calls an OpenAI-compatible provider only when `PHYSIX_AI_PROVIDER_URL` and `PHYSIX_AI_API_KEY` are set. Otherwise it returns deterministic built-in guidance with `source: "built-in"`. Provider failure degrades to the same guidance; the laboratory never depends on network availability.
+`POST /api/ai/assist` accepts `{ experimentId, stepIndex, question, verifiedStateSummary? }`. The question holds 1–500 characters. The endpoint strips PII and applies two rate limits:
+
+- 20 requests/minute per browser tab, identified by the client IP plus the anonymous `X-PhysiX-Client` header (a random UUID the browser keeps in `sessionStorage`; no personal data);
+- at most 120 requests/minute per IP (`PHYSIX_AI_RATE_MAX`, `PHYSIX_AI_IP_RATE_MAX`).
+
+Behind a hosting proxy, set `PHYSIX_TRUST_PROXY=true` so that the first `X-Forwarded-For` hop is used as the client IP; otherwise the header is ignored. The endpoint calls an OpenAI-compatible provider only when `PHYSIX_AI_PROVIDER_URL` and `PHYSIX_AI_API_KEY` are set. Otherwise it returns deterministic built-in guidance with `source: "built-in"`. Provider failure degrades to the same guidance; the laboratory never depends on network availability.
 
 ## Data
 

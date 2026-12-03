@@ -13,7 +13,7 @@ npm run build        # tsc -b && vite build
 npm run build:cloudflare   # same build with VITE_PHYSIX_API_URL=same-origin (production Worker)
 npm run preview      # serve the production build
 npm run lint         # ESLint
-npm test             # Vitest: scientific + integration suites (121 tests on 03/Dec/2026)
+npm test             # Vitest: scientific + integration suites (140 tests on 03/Dec/2026)
 npm run test:scientific
 npm run test:e2e     # Playwright browser walkthroughs (not part of the default run; PHYSIX_E2E_BASE_URL targets a deployment)
 npm run perf         # Vision performance targets, after npm run build (SCRUM-33)
