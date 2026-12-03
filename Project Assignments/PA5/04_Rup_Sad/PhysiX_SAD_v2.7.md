@@ -179,7 +179,7 @@
 | **R3F / Drei** | React Three Fiber (React reconciler for Three.js) and Drei (helper library). |
 | **Fixed Timestep (**$`dt`$**)** | Numerical physics integration step fixed at $`1\ ms`$ ($`1000\ Hz`$) independent of display refresh rate. |
 | **SI Units** | International System of Units (meters, kilograms, seconds, amperes, volts, ohms, radians). |
-| **\[Implemented\]** | Code exists on the main branch and is covered by automated tests (*[Revised in v2.7]* re-verified on 03/Dec/2026: 140 Vitest tests and 16 node:test backend tests passing; the mvp-1.0 commit had 121 and 14, and its 12 Playwright end-to-end specs passed against the deployed site, with 1 placeholder skipped). Design names may differ from code identifiers; see §1.4.1. |
+| **\[Implemented\]** | Code exists on the main branch and is covered by automated tests (*[Revised in v2.7]* re-verified on 03/Dec/2026: 141 Vitest tests and 16 node:test backend tests passing; the mvp-1.0 commit had 121 and 14, and its 12 Playwright end-to-end specs passed against the deployed site, with 1 placeholder skipped). Design names may differ from code identifiers; see §1.4.1. |
 | **\[Prototype\]** | Code exists on the main branch and runs in the browser, but has no automated test yet. |
 | **\[Designed for Build 1\]** | Architecturally specified and scheduled for integration during Build 1 / Sprint 3. |
 | **\[Future / Deferred\]** | Formally planned for future releases (Sprint 4+ / PA4). |
@@ -208,7 +208,7 @@
 | *[Revised in v2.7]* Production deployment (static host + AI proxy) | One Cloudflare Worker: wrangler.jsonc, physix-server/src/worker.js, .github/workflows/deploy-cloudflare.yml | physix-platform/scripts/smoke/deployment-smoke.mjs against https://physix.physix.workers.dev (21 passed on 03/Dec/2026); docs/test/evidence/SCRUM-34 | \[Implemented\] |
 | All other components and classes in Sections 4.3-4.4 (session store, command dispatcher, guided-step machine, AI confirmation modal, accounts, cloud history) | not on main (empty scaffold files or absent) | \- | \[Designed for Build 1\] or \[Future / Deferred\] |
 
-> Both final-demo solvers are covered by automated tests: tests/scientific/pendulumOde.test.ts, tests/scientific/pendulumGuidedFlow.test.ts, tests/scientific/ohmsLawSolver.test.ts, tests/integration/guidedModeFlow.test.tsx and tests/integration/openLabAssembly.test.tsx (59 tests passing on 22/Nov/2026; *[Revised in v2.7]* 140 Vitest tests and 16 backend tests passing on 03/Dec/2026).
+> Both final-demo solvers are covered by automated tests: tests/scientific/pendulumOde.test.ts, tests/scientific/pendulumGuidedFlow.test.ts, tests/scientific/ohmsLawSolver.test.ts, tests/integration/guidedModeFlow.test.tsx and tests/integration/openLabAssembly.test.tsx (59 tests passing on 22/Nov/2026; *[Revised in v2.7]* 141 Vitest tests and 16 backend tests passing on 03/Dec/2026).
 
 ## 1.5 References and Traceability
 - Faculty of Information Technology - HCMUS, *LN06: Software Architecture*, CS300 Software Engineering, 2026.
@@ -2377,12 +2377,12 @@ flowchart TB
   - `AI_IP_RATE_LIMITER`: 120 requests per 60 s per IP, as a ceiling. The client id can be forged, so this bounds the total load and cost per address.
   - `CF-Connecting-IP` is set by Cloudflare and cannot be forged by clients. The counts are approximate and kept per Cloudflare location. The Node entry applies the same two limits in memory (`PHYSIX_AI_RATE_MAX`, `PHYSIX_AI_IP_RATE_MAX`).
 - Payload limits enforced by the released handler:
-  - request body ≤ 64 KB (HTTP 413);
+  - request body ≤ 64 KB (HTTP 413), as the transport ceiling;
+  - live experiment context (`verifiedStateSummary`) ≤ 16 KB measured as UTF-8 JSON (HTTP 400; decided 03/Dec/2026, as specified in v2.6). The browser adapter applies the same check and answers from built-in guidance instead of sending an oversized request;
   - question 1–500 characters (decided 03/Dec/2026, as specified in v2.6; the browser input and adapter apply the same limit);
   - `stepIndex` 0–50;
   - answer truncated to 2,000 characters.
 
-  **[NEEDS-VERIFICATION]** v2.6 also specified a 16 KB limit for the live experiment context. It is currently covered only by the 64 KB body limit; add the separate check with the context builder (SCRUM-94).
 - `/api/health` reports:
   - `ai: provider | built-in`, and the model when a provider is configured;
   - `storage: none | workers-kv | json-files`;

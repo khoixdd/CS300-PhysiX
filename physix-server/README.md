@@ -34,7 +34,7 @@ docker build -t physix-api physix-server   # from the repository root; runs as t
 | `POST` | `/api/feedback` | Record a content error report as `R-YYYY-NNNN` |
 | `GET` | `/api/feedback/:id` | Read one stored report |
 
-`POST /api/ai/assist` accepts `{ experimentId, stepIndex, question, verifiedStateSummary? }`. The question holds 1–500 characters. The endpoint strips PII and applies two rate limits:
+`POST /api/ai/assist` accepts `{ experimentId, stepIndex, question, verifiedStateSummary? }`. The question holds 1–500 characters, and `verifiedStateSummary` at most 16 KB as UTF-8 JSON. The endpoint strips PII and applies two rate limits:
 
 - 20 requests/minute per browser tab, identified by the client IP plus the anonymous `X-PhysiX-Client` header (a random UUID the browser keeps in `sessionStorage`; no personal data);
 - at most 120 requests/minute per IP (`PHYSIX_AI_RATE_MAX`, `PHYSIX_AI_IP_RATE_MAX`).

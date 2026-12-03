@@ -141,6 +141,19 @@ test('AI assist validates its contract and rate-limits per client', async () => 
     // SAD 5.4: questions are limited to 500 characters.
     const ask = (question) => post('/api/ai/assist', { experimentId: 'ohms-law', stepIndex: 0, question });
     assert.equal((await ask('x'.repeat(500))).status, 200);
+    // SAD 5.4: the live experiment context is limited to 16 KB (UTF-8 JSON).
+    const withContext = (size) =>
+        post('/api/ai/assist', {
+            experimentId: 'simple-pendulum',
+            stepIndex: 0,
+            question: 'Why?',
+            verifiedStateSummary: { note: 'x'.repeat(size) },
+        });
+    assert.equal((await withContext(16 * 1024 - 20)).status, 200);
+    const bigContext = await withContext(16 * 1024);
+    assert.equal(bigContext.status, 400);
+    assert.match((await bigContext.json()).error, /16 KB/);
+
     const tooLong = await ask('x'.repeat(501));
     assert.equal(tooLong.status, 400);
     assert.match((await tooLong.json()).error, /500/);
