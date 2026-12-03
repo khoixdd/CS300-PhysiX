@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-03T06:40:19.985Z",
+  "app": "https://physix.physix.workers.dev",
+  "api": "https://physix.physix.workers.dev",
+  "browser": "chromium 156.0.8078.4",
+  "apiRelease": "50fc9777183a833f6b8780bd30d7193326566e11",
+  "aiMode": "built-in",
+  "passed": 20,
+  "failed": 0,
+  "skipped": 2,
+  "results": [
+    {
+      "id": "api-https",
+      "pass": true,
+      "detail": "https://physix.physix.workers.dev"
+    },
+    {
+      "id": "api-health",
+      "pass": true,
+      "detail": "508 ms · ai=built-in · model=— · release=50fc9777183a833f6b8780bd30d7193326566e11 · storage=none · cf-placement=remote-IAD"
+    },
+    {
+      "id": "api-ai-mode",
+      "pass": null,
+      "detail": "reported ai=built-in (no --expect-ai)"
+    },
+    {
+      "id": "api-cors-app-origin",
+      "pass": null,
+      "detail": "page and API share one origin; CORS is not used"
+    },
+    {
+      "id": "api-cors-other-origin",
+      "pass": true,
+      "detail": "foreign origin → no CORS header"
+    },
+    {
+      "id": "api-ai-assist",
+      "pass": true,
+      "detail": "200 in 373 ms · source=built-in · degraded=false"
+    },
+    {
+      "id": "api-ai-validation",
+      "pass": true,
+      "detail": "invalid request → 400"
+    },
+    {
+      "id": "api-no-secret-in-responses",
+      "pass": true,
+      "detail": "none found"
+    },
+    {
+      "id": "app-https",
+      "pass": true,
+      "detail": "http:// → 200 (no redirect) · .dev is HSTS-preloaded: browsers always use HTTPS · HSTS header: max-age=31536000"
+    },
+    {
+      "id": "app-index",
+      "pass": true,
+      "detail": "200 · Cache-Control: no-cache · nosniff=nosniff"
+    },
+    {
+      "id": "app-asset-caching",
+      "pass": true,
+      "detail": "/assets/index-DgGP8yBt.js · Cache-Control: public, max-age=31536000, immutable"
+    },
+    {
+      "id": "library-search",
+      "pass": true,
+      "detail": "\"pendulum\" → 1 card(s)"
+    },
+    {
+      "id": "launch-guided:simple-pendulum",
+      "pass": true,
+      "detail": "first 3D frame after 5559 ms · Run gated"
+    },
+    {
+      "id": "open-lab-guard:simple-pendulum",
+      "pass": true,
+      "detail": "locked Open Lab → #/experiments/simple-pendulum"
+    },
+    {
+      "id": "open-lab-unlocked:simple-pendulum",
+      "pass": true,
+      "detail": "scene ready · out-of-range length refused with a message"
+    },
+    {
+      "id": "launch-guided:ohms-law",
+      "pass": true,
+      "detail": "first 3D frame after 2979 ms · Auto-wire passes the circuit check"
+    },
+    {
+      "id": "open-lab-guard:ohms-law",
+      "pass": true,
+      "detail": "locked Open Lab → #/experiments/ohms-law"
+    },
+    {
+      "id": "open-lab-unlocked:ohms-law",
+      "pass": true,
+      "detail": "scene ready"
+    },
+    {
+      "id": "lab-usable-without-ai-service",
+      "pass": true,
+      "detail": "API blocked → built-in guidance shown, controls respond"
+    },
+    {
+      "id": "bundle-no-secrets",
+      "pass": true,
+      "detail": "7 bundles scanned · no credentials, key variable or direct provider endpoint"
+    },
+    {
+      "id": "no-page-errors",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "id": "https-only-requests",
+      "pass": true,
+      "detail": "no http:// requests"
+    }
+  ]
+}
