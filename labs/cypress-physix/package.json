@@ -1,0 +1,23 @@
+{
+  "name": "physix-cypress-e2e",
+  "version": "1.0.0",
+  "description": "In-class Lab 2: UI test automation of PhysiX with Cypress (track A)",
+  "scripts": {
+    "cy:open": "cypress open --e2e --browser edge",
+    "test": "cypress run --browser edge",
+    "test:headed": "cypress run --headed --browser edge",
+    "test:a11y": "cypress run --browser edge --spec cypress/e2e/06-accessibility.cy.js",
+    "test:local": "cypress run --browser edge --config baseUrl=http://127.0.0.1:5173",
+    "test:defects": "cypress run --browser edge --config specPattern=cypress/defects/**/*.cy.js"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "@testing-library/cypress": "^10.1.3",
+    "axe-core": "^4.14.1",
+    "cypress": "^15.21.2",
+    "cypress-axe": "^1.7.0",
+    "cypress-mochawesome-reporter": "^5.0.0",
+    "cypress-real-events": "^1.15.1"
+  },
+  "private": true
+}

@@ -1,0 +1,240 @@
+
+Warning: The allowCypressEnv configuration option is enabled. This allows any browser code to read values from Cypress.env(). This is insecure and will be removed in a future major version.
+
+1. Replace Cypress.env() calls with cy.env() (for sensitive values) or Cypress.expose() (for public configuration)
+2. Set allowCypressEnv: false in your Cypress configuration to disable Cypress.env()
+
+Learn more: https://on.cypress.io/cypress-env-migration
+
+
+====================================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        15.21.2                                                                        │
+  │ Browser:        Edge 158 (headless)                                                            │
+  │ Node Version:   v22.15.0 (C:\Program Files\nodejs\node.exe)                                    │
+  │ Specs:          6 found (01-library.cy.js, 02-language.cy.js, 03-pendulum.cy.js, 04-ohms-law.c │
+  │                 y.js, 05-assistant.cy.js, 06-accessibility.cy.js)                              │
+  │ Searched:       cypress/e2e/**/*.cy.{js,jsx,ts,tsx}                                            │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Remove output folder C:\Users\Tran Thien Phuc\orca\workspaces\CS300-PhysiX\main\labs\cypress-physix\cypress\reports
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  01-library.cy.js                                                                (1 of 6)
+
+
+  F1 Experiment library
+    √ TC-LIB-01: the library lists 17 experiments and "Có thể thực hiện" keeps the 2 runnable ones
+    √ TC-LIB-02: search ignores Vietnamese accents ("con lac" finds "Con lắc đơn")
+    √ TC-LIB-03: a planned experiment cannot be started and an unknown lab route returns to the library
+
+
+  3 passing (3s)
+
+[mochawesome] Report JSON saved to C:\Users\Tran Thien Phuc\orca\workspaces\CS300-PhysiX\main\labs\cypress-physix\cypress\reports\.jsons\mochawesome.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     2 seconds                                                                        │
+  │ Spec Ran:     01-library.cy.js                                                                 │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  02-language.cy.js                                                               (2 of 6)
+
+
+  F2 Language
+    √ TC-LANG-01: a first visit opens in Vietnamese
+    √ TC-LANG-02: choosing English is remembered after a reload
+    √ TC-LANG-03: switching language keeps a prepared pendulum length (5409ms)
+
+
+  3 passing (7s)
+
+[mochawesome] Report JSON saved to C:\Users\Tran Thien Phuc\orca\workspaces\CS300-PhysiX\main\labs\cypress-physix\cypress\reports\.jsons\mochawesome_001.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     6 seconds                                                                        │
+  │ Spec Ran:     02-language.cy.js                                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  03-pendulum.cy.js                                                               (3 of 6)
+
+
+  F3 Simple Pendulum (Guided)
+    √ TC-PEN-02: Open Lab cannot be opened before the Guided assessment passes
+    √ TC-PEN-03: the 3D bench and its essential controls are present
+    TC-PEN-01: Run is enabled only for the planned trial-1 length (data-driven)
+      √ D1: length 0.5 m → Run enabled (matches planned trial 1 (0.50 m))
+      √ D2: length 0.555 m → Run disabled (off the planned value by more than the tolerance)
+      √ D3: length 1.0 m → Run disabled (inside the 0.2–1.5 m bound, but it is trial 2's length)
+      √ D4: length 0.8 m → Run disabled (a later trial's length)
+
+
+  6 passing (15s)
+
+[mochawesome] Report JSON saved to C:\Users\Tran Thien Phuc\orca\workspaces\CS300-PhysiX\main\labs\cypress-physix\cypress\reports\.jsons\mochawesome_002.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        6                                                                                │
+  │ Passing:      6                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     15 seconds                                                                       │
+  │ Spec Ran:     03-pendulum.cy.js                                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  04-ohms-law.cy.js                                                               (4 of 6)
+
+
+  F4 Ohm's Law (Guided)
+    √ TC-OHM-01: switch K cannot close on an unwired bench
+    √ TC-OHM-02: only the next planned voltage (2 V) can be recorded
+    √ TC-OHM-03: a confirmed reading survives a reload, a provisional one does not
+
+
+  3 passing (13s)
+
+[mochawesome] Report JSON saved to C:\Users\Tran Thien Phuc\orca\workspaces\CS300-PhysiX\main\labs\cypress-physix\cypress\reports\.jsons\mochawesome_003.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     13 seconds                                                                       │
+  │ Spec Ran:     04-ohms-law.cy.js                                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  05-assistant.cy.js                                                              (5 of 6)
+
+
+  F5 Lab assistant
+    √ TC-AI-01: the pendulum assistant opens from the keyboard beside the bench
+    √ TC-AI-02: without live AI the assistant answers from built-in guidance
+    √ TC-AI-03: the Ohm's Law assistant follows the step, never acts on the circuit, and Escape closes it
+
+
+  3 passing (12s)
+
+[mochawesome] Report JSON saved to C:\Users\Tran Thien Phuc\orca\workspaces\CS300-PhysiX\main\labs\cypress-physix\cypress\reports\.jsons\mochawesome_004.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     11 seconds                                                                       │
+  │ Spec Ran:     05-assistant.cy.js                                                               │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  06-accessibility.cy.js                                                          (6 of 6)
+
+
+  Bonus: accessibility (axe-core)
+    √ TC-A11Y-01: library page has no critical or serious WCAG 2.x A/AA violations (contrast excluded)
+    √ TC-A11Y-02: pendulum Guided Lab has no critical or serious WCAG 2.x A/AA violations (contrast excluded)
+
+
+  2 passing (6s)
+
+[mochawesome] Report JSON saved to C:\Users\Tran Thien Phuc\orca\workspaces\CS300-PhysiX\main\labs\cypress-physix\cypress\reports\.jsons\mochawesome_005.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     5 seconds                                                                        │
+  │ Spec Ran:     06-accessibility.cy.js                                                           │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Start generate report process
+Read and merge jsons from "C:\Users\Tran Thien Phuc\orca\workspaces\CS300-PhysiX\main\labs\cypress-physix\cypress\reports\.jsons"
+Enhance report
+Create HTML report
+HTML report successfully created!
+C:\Users\Tran Thien Phuc\orca\workspaces\CS300-PhysiX\main\labs\cypress-physix\cypress\reports\index.html
+
+====================================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ √  01-library.cy.js                         00:02        3        3        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ √  02-language.cy.js                        00:06        3        3        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ √  03-pendulum.cy.js                        00:15        6        6        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ √  04-ohms-law.cy.js                        00:13        3        3        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ √  05-assistant.cy.js                       00:11        3        3        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ √  06-accessibility.cy.js                   00:05        2        2        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    √  All specs passed!                        00:55       20       20        -        -        -  
+

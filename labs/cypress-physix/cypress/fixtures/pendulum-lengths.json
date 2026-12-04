@@ -1,0 +1,9 @@
+{
+  "plannedTrial1LengthM": 0.5,
+  "rows": [
+    { "id": "D1", "input": "0.5", "shown": "0.50", "run": "enabled", "why": "matches planned trial 1 (0.50 m)" },
+    { "id": "D2", "input": "0.555", "shown": "0.555", "run": "disabled", "why": "off the planned value by more than the tolerance" },
+    { "id": "D3", "input": "1.0", "shown": "1.00", "run": "disabled", "why": "inside the 0.2–1.5 m bound, but it is trial 2's length" },
+    { "id": "D4", "input": "0.8", "shown": "0.80", "run": "disabled", "why": "a later trial's length" }
+  ]
+}
