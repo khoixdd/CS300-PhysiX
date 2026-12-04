@@ -26,9 +26,9 @@
     /* Colour: ink scale, one brand blue, semantic states, neutral surfaces. */
     --ink: #1f2d45;
     --ink-2: #3d4d66;
-    --muted: #66758d;
+    --muted: #5a6880; /* WCAG AA 4.5:1 on all light surfaces (DEF-01) */
     --subtle: #8e9bb0;
-    --blue: #3f6fe6;
+    --blue: #3462d0; /* was #3f6fe6: 4.05:1 on #edf2fe (DEF-01) */
     --blue-hover: #325fd3;
     --blue-soft: #edf2fe;
     --blue-line: #d9e3fb;
