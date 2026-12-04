@@ -80,14 +80,14 @@
 .trial-progress-label .eyebrow {
     font-size: 11px;
     letter-spacing: 1.2px;
-    color: #95a3bb;
+    color: #5f6d84;
 }
 .trial-progress-label strong {
     font-size: 17px;
     font-weight: 600;
 }
 .trial-progress-label strong > span {
-    color: #abb5c5;
+    color: #5f6d84;
     font-size: 13px;
     font-weight: 400;
 }
@@ -137,7 +137,7 @@
     left: -2px;
     white-space: nowrap;
     font-size: 11px;
-    color: #9aa8be;
+    color: #5f6d84;
 }
 .progress-topic {
     display: flex;
@@ -153,7 +153,7 @@
 .progress-topic span:not(.pair-symbol) {
     display: block;
     font-size: 11px;
-    color: #a4afc0;
+    color: #5f6d84;
     margin-top: 5px;
 }
 .lab-stage {
@@ -427,7 +427,7 @@
     width: 100%;
     min-width: 0;
     font-size: 13px;
-    color: #627997;
+    color: #5f6d84;
     font-variant-numeric: tabular-nums;
 }
 .precision-input > span {
@@ -694,7 +694,7 @@
     background: none;
     border: 0;
     font-size: 11px;
-    color: #95a4bb;
+    color: #5f6d84;
     cursor: pointer;
 }
 .workspace-footer > button:disabled {
@@ -900,7 +900,7 @@
     font-size: 12px;
 }
 .workspace-footer {
-    color: #899bb6;
+    color: #5f6d84;
 }
 /* Room-centred workspace: panels stay compact until their tools are needed. */
 .pendulum-workspace {
@@ -1185,7 +1185,7 @@
 }
 .action-status {
     font-size: 12px;
-    color: #6e8097;
+    color: #5f6d84;
     max-width: 220px;
     white-space: normal;
     line-height: 1.5;
