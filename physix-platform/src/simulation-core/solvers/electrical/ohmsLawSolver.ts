@@ -369,7 +369,9 @@ export function solveOhmsLawCircuit(params: CircuitSolveParams): CircuitAnalysis
     // Circuit is closed and correctly wired!
     // Equivalent resistance of resistor in parallel with voltmeter:
     // 1 / R_p = 1 / R + 1 / R_V  =>  R_p = (R * R_V) / (R + R_V)
-    const rParallel = (nominalR * rVoltmeter) / (nominalR + rVoltmeter);
+    const rParallel = realisticMeters
+        ? (nominalR * rVoltmeter) / (nominalR + rVoltmeter)
+        : nominalR;
 
     // Total resistance of loop including ammeter and wires
     const rTotal = rParallel + rAmmeter + wires.length * rWire;
@@ -394,10 +396,12 @@ export function solveOhmsLawCircuit(params: CircuitSolveParams): CircuitAnalysis
         messageVi: voltReversed
             ? 'Cảnh báo: Đảo cực vôn kế. Chốt dương (+) màu đỏ phải nối về phía cực dương của nguồn.'
             : `Mạch kín hoạt động tốt. Vật dẫn ${conductor}: U = ${voltageV.toFixed(2)} V, I = ${currentMA.toFixed(1)} mA.`,
-        voltageV: Number(displayVoltageV.toFixed(3)),
-        currentA: Number(currentA.toFixed(5)),
-        currentMA: Number((currentA * 1000).toFixed(2)),
-        powerW: Number(powerW.toFixed(4)),
+        // Preserve authoritative SI values for recordings, graphs and assessment.
+        // Instruments and tables own display rounding; mA is an exact conversion.
+        voltageV: displayVoltageV,
+        currentA,
+        currentMA,
+        powerW,
         resistanceOhm: nominalR,
         isShortCircuit: false,
         isBreakerTripped: false,

@@ -1,0 +1,194 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\ADMIN\\AppData\\Local\\npm-cache\\_npx\\165bf73430067a31\\node_modules\\node\\bin\\node.exe",
+      "C:\\Users\\ADMIN\\Desktop\\CS300-PhysiX\\physix-platform\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config=C:\\Users\\ADMIN\\AppData\\Local\\Temp\\physix-scrum97-playwright.config.mjs",
+      "--reporter=json",
+      "pendulum-guided.spec.ts",
+      "--grep=direct.3D.bob.drag"
+    ],
+    "configFile": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\physix-scrum97-playwright.config.mjs",
+    "rootDir": "C:/Users/ADMIN/Desktop/CS300-PhysiX/physix-platform/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/ADMIN/AppData/Local/Temp/physix-ui-evidence",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/ADMIN/Desktop/CS300-PhysiX/physix-platform/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\physix-ui-evidence",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\ADMIN\\Desktop\\CS300-PhysiX\\physix-platform\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\ADMIN\\Desktop\\CS300-PhysiX\\physix-platform\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 300000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5173",
+          "viewport": {
+            "width": 1600,
+            "height": 1000
+          },
+          "actionTimeout": 15000,
+          "channel": "msedge",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run build && npm run preview -- --host 127.0.0.1 --port 5173",
+      "url": "http://127.0.0.1:5173",
+      "timeout": 120000,
+      "reuseExistingServer": true,
+      "cwd": "C:/Users/ADMIN/Desktop/CS300-PhysiX/physix-platform"
+    }
+  },
+  "suites": [
+    {
+      "title": "pendulum-guided.spec.ts",
+      "file": "pendulum-guided.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "direct 3D bob drag releases motion and Retry discards only the provisional reading",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 17614,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /^Start timer/ })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: /^Start timer/ }) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /^Start timer/ })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /^Start timer/ })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: /^Start timer/ }) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /^Start timer/ })\u001b[22m\n\n    at C:\\Users\\ADMIN\\Desktop\\CS300-PhysiX\\physix-platform\\tests\\e2e\\pendulum-guided.spec.ts:216:70",
+                    "location": {
+                      "file": "C:\\Users\\ADMIN\\Desktop\\CS300-PhysiX\\physix-platform\\tests\\e2e\\pendulum-guided.spec.ts",
+                      "column": 70,
+                      "line": 216
+                    },
+                    "snippet": "  214 |     await page.mouse.up();\n  215 |     await page.waitForTimeout(300);\n> 216 |     await expect(page.getByRole('button', { name: /^Start timer/ })).toBeVisible();\n      |                                                                      ^\n  217 |     await expect(page.getByRole('button', { name: 'Lab assistant', exact: true })).toBeDisabled();\n  218 |     await page.getByRole('button', { name: /^Start timer/ }).click();\n  219 |     await expect(page.getByLabel('Stopwatch reading')).not.toHaveText('0.00s');"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\ADMIN\\Desktop\\CS300-PhysiX\\physix-platform\\tests\\e2e\\pendulum-guided.spec.ts",
+                        "column": 70,
+                        "line": 216
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /^Start timer/ })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: /^Start timer/ }) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /^Start timer/ })\u001b[22m\n\n\n  214 |     await page.mouse.up();\n  215 |     await page.waitForTimeout(300);\n> 216 |     await expect(page.getByRole('button', { name: /^Start timer/ })).toBeVisible();\n      |                                                                      ^\n  217 |     await expect(page.getByRole('button', { name: 'Lab assistant', exact: true })).toBeDisabled();\n  218 |     await page.getByRole('button', { name: /^Start timer/ }).click();\n  219 |     await expect(page.getByLabel('Stopwatch reading')).not.toHaveText('0.00s');\n    at C:\\Users\\ADMIN\\Desktop\\CS300-PhysiX\\physix-platform\\tests\\e2e\\pendulum-guided.spec.ts:216:70"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T13:21:39.877Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\physix-ui-evidence\\pendulum-guided-direct-3D--bc948-nly-the-provisional-reading\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\physix-ui-evidence\\pendulum-guided-direct-3D--bc948-nly-the-provisional-reading\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\physix-ui-evidence\\pendulum-guided-direct-3D--bc948-nly-the-provisional-reading\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\ADMIN\\Desktop\\CS300-PhysiX\\physix-platform\\tests\\e2e\\pendulum-guided.spec.ts",
+                    "column": 70,
+                    "line": 216
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a91d501f9a2b2065da1-687063e8a436db1ce724",
+          "file": "pendulum-guided.spec.ts",
+          "line": 175,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-06T13:21:34.406Z",
+    "duration": 23781.573999999997,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
