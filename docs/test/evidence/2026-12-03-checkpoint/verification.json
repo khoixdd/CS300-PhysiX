@@ -1,0 +1,97 @@
+{
+  "checkedAtUTC": "2026-12-03T14:13:34.790448+00:00",
+  "sourceCommit": "90d5ad130e0c2f456d2d30b98026cae862c5a27e",
+  "method": "AI-assisted rerun against an isolated git-archive snapshot; no changes to application source or manual case statuses. Backend tests run outside the restricted sandbox to permit local HTTP sockets.",
+  "platform": "Linux x86_64",
+  "node": "v24.22.3",
+  "projectNodePin": "22.15.0",
+  "checks": [
+    {
+      "check": "frontend-tests",
+      "package": "physix-platform",
+      "command": [
+        "node_modules/vitest/vitest.mjs",
+        "run"
+      ],
+      "exitCode": 0,
+      "output": "(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - import \"./vite.config\" without a file extension (vitest.config.ts:3:24). Add the file extension\n  - `__dirname` (vite.config.ts:10:25). Use `import.meta.dirname` instead\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n\n RUN  v5.0.5 /tmp/physix-check-20261203-90d5ad1/physix-platform\n\n\n Test Files  10 passed (10)\n      Tests  141 passed (141)\n   Start at  21:13:26\n   Duration  2.03s (environment 88%, transform 5%, import 3%, tests 3%, worker 1%)\n\n"
+    },
+    {
+      "check": "backend-tests",
+      "package": "physix-server",
+      "command": [
+        "--test"
+      ],
+      "exitCode": 0,
+      "output": "✔ health endpoint reports the custom backend and JSON storage (53.657425ms)\n✔ health reports provider mode, model and release without exposing the key (9.229591ms)\n✔ allowed origins accept bare hostnames as HTTPS origins (19.057239ms)\n✔ behind a trusted proxy the rate limit is per forwarded client, not per proxy (42.122736ms)\n✔ AI assist returns deterministic guidance with no state mutations (9.377264ms)\n✔ AI assist validates its contract and rate-limits per client (23.076512ms)\n✔ PII scrubbing removes emails and phone numbers (1.04475ms)\n✔ content error reports persist atomically with an R-2026 id (15.000192ms)\n✔ JsonStore returns an empty list for a missing collection (0.68925ms)\n✔ students behind one IP get separate allowances, bounded by a per-IP ceiling (13.569593ms)\n✔ CORS preflight allows the anonymous client header (4.635493ms)\n✔ only /api paths reach the handler; everything else is a static asset (41.998519ms)\n✔ health reports provider mode, KV storage and release without the key (4.114035ms)\n✔ assistant answers with built-in guidance and rate-limits per CF-Connecting-IP (5.349827ms)\n✔ content-error reports use KV when bound and report 503 when not (8.465163ms)\n✔ oversized and malformed bodies are rejected (3.223248ms)\nℹ tests 16\nℹ suites 0\nℹ pass 16\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 373.80033\n"
+    },
+    {
+      "check": "lint",
+      "package": "physix-platform",
+      "command": [
+        "node_modules/eslint/bin/eslint.js",
+        "."
+      ],
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "check": "typecheck",
+      "package": "physix-platform",
+      "command": [
+        "node_modules/typescript/bin/tsc",
+        "-b"
+      ],
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "check": "production-build",
+      "package": "physix-platform",
+      "command": [
+        "node_modules/vite/bin/vite.js",
+        "build"
+      ],
+      "exitCode": 0,
+      "output": "(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - `__dirname` (vite.config.ts:10:25). Use `import.meta.dirname` instead\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\nvite v8.3.5 building client environment for production...\ntransforming...\n✓ 2565 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                 0.62 kB │ gzip:   0.34 kB\ndist/assets/OhmsSeriesTable-BZPtSuw3.css       14.88 kB │ gzip:   3.38 kB\ndist/assets/PendulumWorkspace-By0mZKUz.css     20.82 kB │ gzip:   4.91 kB\ndist/assets/index-BG6GUQ7X.css                 36.57 kB │ gzip:   9.02 kB\ndist/assets/rolldown-runtime-XKyaHtl9.js        0.72 kB │ gzip:   0.42 kB\ndist/assets/OhmsLawResults-hInJScg6.js         10.91 kB │ gzip:   4.01 kB\ndist/assets/OhmsSeriesTable-q3HeSKZG.js        37.35 kB │ gzip:  12.12 kB\ndist/assets/PendulumWorkspace-BpHOO3GD.js      37.70 kB │ gzip:  11.91 kB\ndist/assets/OhmsLawWorkspace-B7XVXwEv.js       44.71 kB │ gzip:  15.09 kB\ndist/assets/useWorksheetStore-8JIGm8oF.js     107.66 kB │ gzip:  37.89 kB\ndist/assets/index-DeB8VjFj.js                 274.09 kB │ gzip:  85.28 kB\ndist/assets/sceneDebugModes-B960zxtG.js     1,037.41 kB │ gzip: 284.23 kB\n\n[plugin builtin:vite-reporter] \n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n✓ built in 684ms\n"
+    }
+  ],
+  "notRerun": [
+    "Playwright E2E",
+    "performance benchmarks",
+    "manual workbook cases",
+    "live provider requests",
+    "customer usability acceptance"
+  ],
+  "publicHealth": {
+    "url": "https://physix.physix.workers.dev/api/health",
+    "client": "curl",
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "service": "physix-api",
+      "storage": "none",
+      "ai": "built-in",
+      "release": "90d5ad130e0c2f456d2d30b98026cae862c5a27e"
+    }
+  },
+  "publicHealthAttempts": [
+    {
+      "client": "Python urllib",
+      "result": {
+        "error": "HTTP Error 403: Forbidden"
+      }
+    },
+    {
+      "client": "curl",
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "service": "physix-api",
+        "storage": "none",
+        "ai": "built-in",
+        "release": "90d5ad130e0c2f456d2d30b98026cae862c5a27e"
+      }
+    }
+  ]
+}
