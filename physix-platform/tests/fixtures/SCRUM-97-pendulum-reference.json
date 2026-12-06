@@ -1,0 +1,50 @@
+[
+  {
+    "trial": 1,
+    "lengthM": 0.5,
+    "massKg": 0.1,
+    "releaseAngleDeg": 10,
+    "smallAnglePeriodS": 1.4192268951137286,
+    "exactPeriodS": 1.4219336278206236
+  },
+  {
+    "trial": 2,
+    "lengthM": 1,
+    "massKg": 0.1,
+    "releaseAngleDeg": 10,
+    "smallAnglePeriodS": 2.007089923154493,
+    "exactPeriodS": 2.0109178212583028
+  },
+  {
+    "trial": 3,
+    "lengthM": 0.8,
+    "massKg": 0.05,
+    "releaseAngleDeg": 10,
+    "smallAnglePeriodS": 1.7951958020513104,
+    "exactPeriodS": 1.7986195781997347
+  },
+  {
+    "trial": 4,
+    "lengthM": 0.8,
+    "massKg": 0.2,
+    "releaseAngleDeg": 10,
+    "smallAnglePeriodS": 1.7951958020513104,
+    "exactPeriodS": 1.7986195781997347
+  },
+  {
+    "trial": 5,
+    "lengthM": 0.8,
+    "massKg": 0.1,
+    "releaseAngleDeg": 10,
+    "smallAnglePeriodS": 1.7951958020513104,
+    "exactPeriodS": 1.7986195781997347
+  },
+  {
+    "trial": 6,
+    "lengthM": 0.8,
+    "massKg": 0.1,
+    "releaseAngleDeg": 5,
+    "smallAnglePeriodS": 1.7951958020513104,
+    "exactPeriodS": 1.7960506248992059
+  }
+]

@@ -1,0 +1,310 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\ADMIN\\AppData\\Local\\npm-cache\\_npx\\165bf73430067a31\\node_modules\\node\\bin\\node.exe",
+      "C:\\Users\\ADMIN\\Desktop\\CS300-PhysiX\\physix-platform\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config=C:\\Users\\ADMIN\\AppData\\Local\\Temp\\physix-scrum97-playwright.config.mjs",
+      "--reporter=json",
+      "ohms-law-guided.spec.ts",
+      "pendulum-guided.spec.ts"
+    ],
+    "configFile": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\physix-scrum97-playwright.config.mjs",
+    "rootDir": "C:/Users/ADMIN/Desktop/CS300-PhysiX/physix-platform/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/ADMIN/AppData/Local/Temp/physix-ui-evidence",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/ADMIN/Desktop/CS300-PhysiX/physix-platform/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\physix-ui-evidence",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\ADMIN\\Desktop\\CS300-PhysiX\\physix-platform\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\ADMIN\\Desktop\\CS300-PhysiX\\physix-platform\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 300000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5173",
+          "viewport": {
+            "width": 1600,
+            "height": 1000
+          },
+          "actionTimeout": 15000,
+          "channel": "msedge",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run build && npm run preview -- --host 127.0.0.1 --port 5173",
+      "url": "http://127.0.0.1:5173",
+      "timeout": 120000,
+      "reuseExistingServer": true,
+      "cwd": "C:/Users/ADMIN/Desktop/CS300-PhysiX/physix-platform"
+    }
+  },
+  "suites": [
+    {
+      "title": "ohms-law-guided.spec.ts",
+      "file": "ohms-law-guided.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Guided Ohm’s Law: gated steps, both series, results and conclusions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6977,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T13:20:05.115Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b9858de755ae3a7bd9b3-38a6b33c46866cba697b",
+          "file": "ohms-law-guided.spec.ts",
+          "line": 30,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "pendulum-guided.spec.ts",
+      "file": "pendulum-guided.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Library, manual six-trial flow, four conclusion rows, PDF and Open Lab",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 900000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6265,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T13:20:12.389Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "results-vi-copy",
+                      "contentType": "text/plain",
+                      "body": "Q29uIGzhuq9jIMSRxqFuCi8KQ8OzIGjGsOG7m25nIGThuqtuCi8KS+G6v3QgcXXhuqMKVOG7qiBRVUFOIFPDgVQgxJDhur5OIEhJ4buCVSBCSeG6vlQKU+G7kSBsaeG7h3UgY+G7p2EgYuG6oW4uCkvhur90IGx14bqtbiBj4bunYSBi4bqhbi4KClNvIHPDoW5oIGJhIGPhurdwIMSRbyBjw7Mga2nhu4NtIHNvw6F0IHLhu5NpIMSRw6FuaCBnacOhIG3DtCBow6xuaCB04burIHF1YW4gc8OhdCBj4bunYSBi4bqhbi4KCjYgbMaw4bujdCDEkW8gxJHDoyBnaGkKQ2jhu4kgbMawdSB0cm9uZyBwaGnDqm4gbsOgeQpYdeG6pXQgYsOhbyBjw6FvCkhvw6BuIHRow6BuaCB0aOG7sWMgaMOgbmggY8OzIGjGsOG7m25nIGThuqtuCgpD4bqjIHPDoXUgbMaw4bujdCDEkW8sIGJhIGPhurdwIHNvIHPDoW5oIHbDoCBi4buRbiBuaMOzbSBr4bq/dCBsdeG6rW4gxJHhu4F1IMSR4bqhdC4gVGjDrSBuZ2hp4buHbSB04buxIGRvIGNvbiBs4bqvYyDEkcOjIG3hu58gdHJvbmcgcGhpw6puIG7DoHkuCgpMxrDhu6N0IMSRbzogNi82CkPhurdwIHNvIHPDoW5oOiAzLzMKTmjDs20ga+G6v3QgbHXhuq1uOiA0LzQKMDEgLyBRVUFOIFPDgVQKU+G7kSBsaeG7h3UgxJHDoyBnaGkKQ8OzIGjGsOG7m25nIGThuqtuCkNo4buNbgoJTMaw4bujdCDEkW8JbAoobSkKCW0KKGcpCgnOuOKCgAoowrApCglOCnnDqnUgY+G6p3UKCXQKKHMpIMK3IMSRbyDEkcaw4bujYwoJVAoocykgwrcgdMOtbmggdG/DoW4KCVQgdGhhbSBjaGnhur91CihzKQoJU2FpIGzhu4djaAooJSkKCgkxCTAuNTAJMTAwCTEwLjAJMTAJMTQuMjUwCTEuNDI1CTEuNDE5CTAuNDEKCTIJMS4wMAkxMDAJMTAuMAkxMAkyMC4wMDAJMi4wMDAJMi4wMDcJMC4zNQoJMwkwLjgwCTUwCTEwLjAJMTAJMTguMDAwCTEuODAwCTEuNzk1CTAuMjcKCTQJMC44MAkyMDAJMTAuMAkxMAkxOC4wMDAJMS44MDAJMS43OTUJMC4yNwoJNQkwLjgwCTEwMAkxMC4wCTEwCTE4LjAwMAkxLjgwMAkxLjc5NQkwLjI3Cgk2CTAuODAJMTAwCTUuMAkxMAkxOC4wMDAJMS44MDAJMS43OTUJMC4yNwpN4buXaSBow6BuZyBsw6Agc+G7kSBsaeG7h3UgxJHDoyBnaGkuIE4gbMOgIHPhu5EgZGFvIMSR4buZbmcgecOqdSBj4bqndSwgaOG7hyB0aOG7kW5nIGtow7RuZyB04buxIMSR4bq/bSBkYW8gxJHhu5luZy4KQ2h1IGvDrCB0aGVvIGNoaeG7gXUgZMOgaQpUIChzKSAvIGwgKG0pCjAuMAowLjkKMS45CjIuOAowLjIwCjAuNTAKMC44MAoxLjEwCjEuNTAKVCAocykKbCAobSkKIzEKIzIKIzMsIDQsIDUsIDYKQ2h1IGvDrCDEkW8gxJHGsOG7o2MKVGhhbSBjaGnhur91IGfDs2Mgbmjhu48KCjYgdHJvbmcgNiBsxrDhu6N0IMSRYW5nIMSRxrDhu6NjIG5o4bqlbiBt4bqhbmggwrcgc+G7kSBsaeG7h3Uga2jDtG5nIHRoYXkgxJHhu5VpCgowMiAvIFNPIFPDgU5ICk3hu5dpIGPhurdwIHRoYXkgxJHhu5VpIG3hu5l0IHnhur91IHThu5EKCkNow7ogw70gbmjhu69uZyB0aMO0bmcgc+G7kSBnaeG7ryBuZ3V5w6puIGtoaSBzbyBzw6FuaCB04burbmcgY+G6t3AuCgpCYSBj4bq3cCDEkW8gwrcgYmEgY8OidSBo4buPaQpsCkNoaeG7gXUgZMOgaSBkw6J5CkzGsOG7o3QgxJFvIDEgJiAyCkzGr+G7olQgxJBPIDEKMS40MjUgcwowLjUwIG0gwrcgMTAwIGcgwrcgMTAuMMKwCkzGr+G7olQgxJBPIDIKMi4wMDAgcwoxLjAwIG0gwrcgMTAwIGcgwrcgMTAuMMKwCgpHaeG7ryBuZ3V5w6puOiBLaOG7kWkgbMaw4bujbmcgMTAwIGcgwrcgZ8OzYyB0aOG6oyAxMMKwCgpU4buJIHPhu5EgxJFvIMSRxrDhu6NjCjEuNDA0ClRoYW0gY2hp4bq/dQoxLjQxNApTYWkgbOG7h2NoCjAuNzYlCkPhurdwIHNvIHPDoW5oIMSR4bqhdCB5w6p1IGPhuqd1Cm0KS2jhu5FpIGzGsOG7o25nIHF14bqjIG7hurduZwpMxrDhu6N0IMSRbyAzICYgNApMxq/hu6JUIMSQTyAzCjEuODAwIHMKMC44MCBtIMK3IDUwIGcgwrcgMTAuMMKwCkzGr+G7olQgxJBPIDQKMS44MDAgcwowLjgwIG0gwrcgMjAwIGcgwrcgMTAuMMKwCgpHaeG7ryBuZ3V5w6puOiBDaGnhu4F1IGTDoGkgMCw4MCBtIMK3IGfDs2MgdGjhuqMgMTDCsAoKVOG7iSBz4buRIMSRbyDEkcaw4bujYwoxLjAwMApUaGFtIGNoaeG6v3UKMS4wMDAKU2FpIGzhu4djaAowLjAwJQpD4bq3cCBzbyBzw6FuaCDEkeG6oXQgecOqdSBj4bqndQrOuOKCgApHw7NjIGJhbiDEkeG6p3UKTMaw4bujdCDEkW8gNSAmIDYKTMav4buiVCDEkE8gNQoxLjgwMCBzCjAuODAgbSDCtyAxMDAgZyDCtyAxMC4wwrAKTMav4buiVCDEkE8gNgoxLjgwMCBzCjAuODAgbSDCtyAxMDAgZyDCtyA1LjDCsAoKR2nhu68gbmd1ecOqbjogQ2hp4buBdSBkw6BpIDAsODAgbSDCtyBraOG7kWkgbMaw4bujbmcgMTAwIGcKClThu4kgc+G7kSDEkW8gxJHGsOG7o2MKMS4wMDAKVGhhbSBjaGnhur91CjEuMDAwClNhaSBs4buHY2gKMC4wMCUKQ+G6t3Agc28gc8OhbmggxJHhuqF0IHnDqnUgY+G6p3UKMDMgLyBL4bq+VCBMVeG6rE4KU+G7kSBsaeG7h3UgY2hvIHRo4bqleSDEkWnhu4F1IGfDrD8KCsSQ4buRaSBjaGnhur91IHPhu5EgbGnhu4d1IGLDqm4gY+G6oW5oIHThu6tuZyBuaOG6rW4gxJHhu4tuaC4gQ2jhu41uIMSQw7puZyBob+G6t2MgU2FpLCBzYXUgxJHDsyBjaOG7jW4gY8O0bmcgdGjhu6ljIGNodSBrw6wuCgpO4buZaSBkdW5nIGto4bqjbyBzw6F0CVPhu5EgbGnhu4d1IMSR4buRaSBjaGnhur91CU5o4bqtbiDEkeG7i25oIHbDoCBr4bq/dCBsdeG6rW4gY+G7p2EgYuG6oW4KbApDaGnhu4F1IGTDoGkgZMOieQpMxrDhu6N0IMSRbyAxICYgMgrEkMO6bmcJCkzGr+G7olQgxJBPIDEKMS40MjUgcwowLjUwIG0gwrcgMTAwIGcgwrcgMTAuMMKwCkzGr+G7olQgxJBPIDIKMi4wMDAgcwoxLjAwIG0gwrcgMTAwIGcgwrcgMTAuMMKwCgpLaOG7kWkgbMaw4bujbmcgMTAwIGcgwrcgZ8OzYyB0aOG6oyAxMMKwCgoJClThu4kgc+G7kSBjaHUga8OsIGfhuqduIGLhurFuZyBjxINuIGLhuq1jIGhhaSBj4bunYSB04buJIHPhu5EgY2hp4buBdSBkw6BpLgrEkMO6bmcKU2FpClTEg25nIGNoaeG7gXUgZMOgaSBn4bqlcCDEkcO0aSB0aMOsIGNodSBrw6wgdMSDbmcgZ+G6pXAgxJHDtGkuCsSQw7puZwpTYWkKCm0KS2jhu5FpIGzGsOG7o25nIHF14bqjIG7hurduZwpMxrDhu6N0IMSRbyAzICYgNArEkMO6bmcJCkzGr+G7olQgxJBPIDMKMS44MDAgcwowLjgwIG0gwrcgNTAgZyDCtyAxMC4wwrAKTMav4buiVCDEkE8gNAoxLjgwMCBzCjAuODAgbSDCtyAyMDAgZyDCtyAxMC4wwrAKCkNoaeG7gXUgZMOgaSAwLDgwIG0gwrcgZ8OzYyB0aOG6oyAxMMKwCgoJClRoYXkgxJHhu5VpIGto4buRaSBsxrDhu6NuZyBxdeG6oyBu4bq3bmcgaOG6p3UgbmjGsCBraMO0bmcgbMOgbSDEkeG7lWkgY2h1IGvDrCB0cm9uZyDEkWnhu4F1IGtp4buHbiBraOG6o28gc8OhdC4KxJDDum5nClNhaQpRdeG6oyBu4bq3bmcgY8OzIGto4buRaSBsxrDhu6NuZyBs4bubbiBoxqFuIHRow6wgcGjhuqNpIGPDsyBjaHUga8OsIGzhu5tuIGjGoW4uCsSQw7puZwpTYWkKCs644oKACkfDs2MgYmFuIMSR4bqndQpMxrDhu6N0IMSRbyA1ICYgNgrEkMO6bmcJCkzGr+G7olQgxJBPIDUKMS44MDAgcwowLjgwIG0gwrcgMTAwIGcgwrcgMTAuMMKwCkzGr+G7olQgxJBPIDYKMS44MDAgcwowLjgwIG0gwrcgMTAwIGcgwrcgNS4wwrAKCkNoaeG7gXUgZMOgaSAwLDgwIG0gwrcga2jhu5FpIGzGsOG7o25nIDEwMCBnCgoJCkNodSBrw6wgZ+G6p24gYuG6sW5nIG5oYXUg4bufIGhhaSBnw7NjIHRo4bqjIG5o4buPIDXCsCB2w6AgMTDCsC4KxJDDum5nClNhaQpDw6FjIHBow6lwIMSRbyBuw6B5IGNo4bupbmcgbWluaCBjaHUga8OsIGLhurFuZyBuaGF1IOG7nyBt4buNaSBnw7NjIHRo4bqjLgrEkMO6bmcKU2FpCgpUCkPDtG5nIHRo4bupYyBjaHUga8OsClThu5VuZyBo4bujcCBr4bq/dCBxdeG6owrEkMO6bmcJClRvw6BuIGLhu5kgc8OhdSBsxrDhu6N0IMSRbwoKTmjDs20gbsOgeSBkw7luZyB0b8OgbiBi4buZIGvhur90IHF14bqjIGto4bqjbyBzw6F0LCBraMO0bmcgcGjhuqNpIG3hu5l0IGPhurdwIMSRbyB0aOG7qSB0xrAuCgpYZW0gdG/DoG4gYuG7mSBz4buRIGxp4buHdSDihpEKCQpDw7RuZyB0aOG7qWMgY2h1IGvDrCBuw6BvIHBow7kgaOG7o3AgduG7m2kgbcO0IGjDrG5oIGfDs2Mgbmjhu48gduG7q2Ega2jhuqNvIHPDoXQ/ClQgPSAyz4DiiJoobC9nKQpUID0gMs+A4oiaKGcvbCkKVCA9IDLPgOKImihtL2spCgpLaOG6o28gc8OhdCBjaOG7iSBraeG7g20gdHJhIG3DtCBow6xuaCB0cm9uZyBjw6FjIMSRaeG7gXUga2nhu4duIMSRw6MgbsOqdTsgc8OhdSBsxrDhu6N0IMSRbyBraMO0bmcgY2jhu6luZyBtaW5oIMSRxrDhu6NjIHF1eSBsdeG6rXQgxJHDum5nIOG7nyBt4buNaSBnw7NjLgoKVuG7gSB0cmFuZyBnaeG7m2kgdGhp4buHdQpWw6BvIHRow60gbmdoaeG7h20gdOG7sSBkbwpMw6BtIGzhuqFpIHRow60gbmdoaeG7h20="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a91d501f9a2b2065da1-071be0547bbfd1b936a9",
+          "file": "pendulum-guided.spec.ts",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "direct Open Lab access is guarded and catalog availability is honest",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 773,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T13:20:18.668Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a91d501f9a2b2065da1-c59d2a7bfef14f091fdd",
+          "file": "pendulum-guided.spec.ts",
+          "line": 158,
+          "column": 1
+        },
+        {
+          "title": "direct 3D bob drag releases motion and Retry discards only the provisional reading",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 17370,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /^Start timer/ })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: /^Start timer/ }) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /^Start timer/ })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /^Start timer/ })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: /^Start timer/ }) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /^Start timer/ })\u001b[22m\n\n    at C:\\Users\\ADMIN\\Desktop\\CS300-PhysiX\\physix-platform\\tests\\e2e\\pendulum-guided.spec.ts:216:70",
+                    "location": {
+                      "file": "C:\\Users\\ADMIN\\Desktop\\CS300-PhysiX\\physix-platform\\tests\\e2e\\pendulum-guided.spec.ts",
+                      "column": 70,
+                      "line": 216
+                    },
+                    "snippet": "  214 |     await page.mouse.up();\n  215 |     await page.waitForTimeout(300);\n> 216 |     await expect(page.getByRole('button', { name: /^Start timer/ })).toBeVisible();\n      |                                                                      ^\n  217 |     await expect(page.getByRole('button', { name: 'Lab assistant', exact: true })).toBeDisabled();\n  218 |     await page.getByRole('button', { name: /^Start timer/ }).click();\n  219 |     await expect(page.getByLabel('Stopwatch reading')).not.toHaveText('0.00s');"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\ADMIN\\Desktop\\CS300-PhysiX\\physix-platform\\tests\\e2e\\pendulum-guided.spec.ts",
+                        "column": 70,
+                        "line": 216
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /^Start timer/ })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: /^Start timer/ }) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /^Start timer/ })\u001b[22m\n\n\n  214 |     await page.mouse.up();\n  215 |     await page.waitForTimeout(300);\n> 216 |     await expect(page.getByRole('button', { name: /^Start timer/ })).toBeVisible();\n      |                                                                      ^\n  217 |     await expect(page.getByRole('button', { name: 'Lab assistant', exact: true })).toBeDisabled();\n  218 |     await page.getByRole('button', { name: /^Start timer/ }).click();\n  219 |     await expect(page.getByLabel('Stopwatch reading')).not.toHaveText('0.00s');\n    at C:\\Users\\ADMIN\\Desktop\\CS300-PhysiX\\physix-platform\\tests\\e2e\\pendulum-guided.spec.ts:216:70"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T13:20:19.448Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\physix-ui-evidence\\pendulum-guided-direct-3D--bc948-nly-the-provisional-reading\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\physix-ui-evidence\\pendulum-guided-direct-3D--bc948-nly-the-provisional-reading\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\physix-ui-evidence\\pendulum-guided-direct-3D--bc948-nly-the-provisional-reading\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\ADMIN\\Desktop\\CS300-PhysiX\\physix-platform\\tests\\e2e\\pendulum-guided.spec.ts",
+                    "column": 70,
+                    "line": 216
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a91d501f9a2b2065da1-687063e8a436db1ce724",
+          "file": "pendulum-guided.spec.ts",
+          "line": 175,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-06T13:19:59.425Z",
+    "duration": 38005.123,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
