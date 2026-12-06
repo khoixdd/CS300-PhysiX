@@ -1,0 +1,182 @@
+[
+  {
+    "conductor": "X",
+    "sourceV": 2,
+    "realisticMeters": false,
+    "voltageV": 2.0,
+    "currentA": 0.1,
+    "currentMA": 100.0,
+    "ratioOhm": 20
+  },
+  {
+    "conductor": "X",
+    "sourceV": 4,
+    "realisticMeters": false,
+    "voltageV": 4.0,
+    "currentA": 0.2,
+    "currentMA": 200.0,
+    "ratioOhm": 20
+  },
+  {
+    "conductor": "X",
+    "sourceV": 6,
+    "realisticMeters": false,
+    "voltageV": 6.0,
+    "currentA": 0.3,
+    "currentMA": 300.0,
+    "ratioOhm": 20
+  },
+  {
+    "conductor": "X",
+    "sourceV": 8,
+    "realisticMeters": false,
+    "voltageV": 8.0,
+    "currentA": 0.4,
+    "currentMA": 400.0,
+    "ratioOhm": 20
+  },
+  {
+    "conductor": "X",
+    "sourceV": 10,
+    "realisticMeters": false,
+    "voltageV": 10.0,
+    "currentA": 0.5,
+    "currentMA": 500.0,
+    "ratioOhm": 20
+  },
+  {
+    "conductor": "Y",
+    "sourceV": 2,
+    "realisticMeters": false,
+    "voltageV": 2.0,
+    "currentA": 0.02,
+    "currentMA": 20.0,
+    "ratioOhm": 100
+  },
+  {
+    "conductor": "Y",
+    "sourceV": 4,
+    "realisticMeters": false,
+    "voltageV": 4.0,
+    "currentA": 0.04,
+    "currentMA": 40.0,
+    "ratioOhm": 100
+  },
+  {
+    "conductor": "Y",
+    "sourceV": 6,
+    "realisticMeters": false,
+    "voltageV": 6.0,
+    "currentA": 0.06,
+    "currentMA": 60.0,
+    "ratioOhm": 100
+  },
+  {
+    "conductor": "Y",
+    "sourceV": 8,
+    "realisticMeters": false,
+    "voltageV": 8.0,
+    "currentA": 0.08,
+    "currentMA": 80.0,
+    "ratioOhm": 100
+  },
+  {
+    "conductor": "Y",
+    "sourceV": 10,
+    "realisticMeters": false,
+    "voltageV": 10.0,
+    "currentA": 0.1,
+    "currentMA": 100.0,
+    "ratioOhm": 100
+  },
+  {
+    "conductor": "X",
+    "sourceV": 2,
+    "realisticMeters": true,
+    "voltageV": 1.9890601473101328,
+    "currentA": 0.09945320627152138,
+    "currentMA": 99.45320627152138,
+    "ratioOhm": 19.999960000079998
+  },
+  {
+    "conductor": "X",
+    "sourceV": 4,
+    "realisticMeters": true,
+    "voltageV": 3.9781202946202656,
+    "currentA": 0.19890641254304275,
+    "currentMA": 198.90641254304276,
+    "ratioOhm": 19.999960000079998
+  },
+  {
+    "conductor": "X",
+    "sourceV": 6,
+    "realisticMeters": true,
+    "voltageV": 5.967180441930398,
+    "currentA": 0.29835961881456413,
+    "currentMA": 298.35961881456416,
+    "ratioOhm": 19.999960000079998
+  },
+  {
+    "conductor": "X",
+    "sourceV": 8,
+    "realisticMeters": true,
+    "voltageV": 7.956240589240531,
+    "currentA": 0.3978128250860855,
+    "currentMA": 397.8128250860855,
+    "ratioOhm": 19.999960000079998
+  },
+  {
+    "conductor": "X",
+    "sourceV": 10,
+    "realisticMeters": true,
+    "voltageV": 9.945300736550664,
+    "currentA": 0.4972660313576069,
+    "currentMA": 497.2660313576069,
+    "ratioOhm": 19.999960000079998
+  },
+  {
+    "conductor": "Y",
+    "sourceV": 2,
+    "realisticMeters": true,
+    "voltageV": 1.9978023953892456,
+    "currentA": 0.019978223734131995,
+    "currentMA": 19.978223734131994,
+    "ratioOhm": 99.9990000099999
+  },
+  {
+    "conductor": "Y",
+    "sourceV": 4,
+    "realisticMeters": true,
+    "voltageV": 3.9956047907784913,
+    "currentA": 0.03995644746826399,
+    "currentMA": 39.95644746826399,
+    "ratioOhm": 99.9990000099999
+  },
+  {
+    "conductor": "Y",
+    "sourceV": 6,
+    "realisticMeters": true,
+    "voltageV": 5.993407186167736,
+    "currentA": 0.05993467120239598,
+    "currentMA": 59.934671202395975,
+    "ratioOhm": 99.9990000099999
+  },
+  {
+    "conductor": "Y",
+    "sourceV": 8,
+    "realisticMeters": true,
+    "voltageV": 7.991209581556983,
+    "currentA": 0.07991289493652798,
+    "currentMA": 79.91289493652798,
+    "ratioOhm": 99.9990000099999
+  },
+  {
+    "conductor": "Y",
+    "sourceV": 10,
+    "realisticMeters": true,
+    "voltageV": 9.989011976946227,
+    "currentA": 0.09989111867065996,
+    "currentMA": 99.89111867065996,
+    "ratioOhm": 99.9990000099999
+  }
+]

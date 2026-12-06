@@ -1,0 +1,66 @@
+
+ RUN  v5.0.5 C:/Users/ADMIN/Desktop/CS300-PhysiX/physix-platform
+
+┌─────────┬───────┬────────────────────┬───────────────────────┬──────────────────────┐
+│ (index) │ trial │ expectedPeriodS    │ actualMeasuredPeriodS │ deviationPercent     │
+├─────────┼───────┼────────────────────┼───────────────────────┼──────────────────────┤
+│ 0       │ 1     │ 1.4219336278206236 │ 1.421899999999756     │ 0.18834936790097523  │
+│ 1       │ 2     │ 2.0109178212583028 │ 2.0109000000001593    │ 0.18983089904004719  │
+│ 2       │ 3     │ 1.7986195781997347 │ 1.7985999999998998    │ 0.1896282257734571   │
+│ 3       │ 4     │ 1.7986195781997347 │ 1.7985999999998998    │ 0.1896282257734571   │
+│ 4       │ 5     │ 1.7986195781997347 │ 1.7985999999998998    │ 0.1896282257734571   │
+│ 5       │ 6     │ 1.7960506248992059 │ 1.7960999999998968    │ 0.050367650567878466 │
+└─────────┴───────┴────────────────────┴───────────────────────┴──────────────────────┘
+┌─────────┬───────────┬─────────┬────────────────────┬────────────────────┬──────────────────────┬──────────────────────┐
+│ (index) │ conductor │ sourceV │ expectedVoltageV   │ actualVoltageV     │ expectedCurrentA     │ actualCurrentA       │
+├─────────┼───────────┼─────────┼────────────────────┼────────────────────┼──────────────────────┼──────────────────────┤
+│ 0       │ 'X'       │ 2       │ 1.9890601473101328 │ 1.9890601473101328 │ 0.09945320627152138  │ 0.09945320627152136  │
+│ 1       │ 'X'       │ 4       │ 3.9781202946202656 │ 3.9781202946202656 │ 0.19890641254304275  │ 0.19890641254304273  │
+│ 2       │ 'X'       │ 6       │ 5.967180441930398  │ 5.967180441930398  │ 0.29835961881456413  │ 0.2983596188145641   │
+│ 3       │ 'X'       │ 8       │ 7.956240589240531  │ 7.956240589240531  │ 0.3978128250860855   │ 0.39781282508608545  │
+│ 4       │ 'X'       │ 10      │ 9.945300736550664  │ 9.945300736550664  │ 0.4972660313576069   │ 0.4972660313576068   │
+│ 5       │ 'Y'       │ 2       │ 1.9978023953892456 │ 1.9978023953892456 │ 0.019978223734131995 │ 0.019978223734131995 │
+│ 6       │ 'Y'       │ 4       │ 3.9956047907784913 │ 3.9956047907784913 │ 0.03995644746826399  │ 0.03995644746826399  │
+│ 7       │ 'Y'       │ 6       │ 5.993407186167736  │ 5.993407186167736  │ 0.05993467120239598  │ 0.05993467120239598  │
+│ 8       │ 'Y'       │ 8       │ 7.991209581556983  │ 7.991209581556983  │ 0.07991289493652798  │ 0.07991289493652798  │
+│ 9       │ 'Y'       │ 10      │ 9.989011976946227  │ 9.989011976946227  │ 0.09989111867065996  │ 0.09989111867065996  │
+└─────────┴───────────┴─────────┴────────────────────┴────────────────────┴──────────────────────┴──────────────────────┘
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > keeps the six prescribed configurations aligned with the independent dataset 2ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > trial 1: solver, stopwatch and confirmed row match references 15ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > trial 2: solver, stopwatch and confirmed row match references 5ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > trial 3: solver, stopwatch and confirmed row match references 4ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > trial 4: solver, stopwatch and confirmed row match references 4ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > trial 5: solver, stopwatch and confirmed row match references 3ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > trial 6: solver, stopwatch and confirmed row match references 3ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > passes all six trial and three pair checks and rejects an inconsistent controlled pair 11ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > X at 2 V, realistic=false: full-precision readings 1ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > X at 4 V, realistic=false: full-precision readings 0ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > X at 6 V, realistic=false: full-precision readings 0ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > X at 8 V, realistic=false: full-precision readings 0ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > X at 10 V, realistic=false: full-precision readings 0ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > Y at 2 V, realistic=false: full-precision readings 0ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > Y at 4 V, realistic=false: full-precision readings 0ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > Y at 6 V, realistic=false: full-precision readings 0ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > Y at 8 V, realistic=false: full-precision readings 0ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > Y at 10 V, realistic=false: full-precision readings 0ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > X at 2 V, realistic=true: full-precision readings 0ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > X at 4 V, realistic=true: full-precision readings 0ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > X at 6 V, realistic=true: full-precision readings 0ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > X at 8 V, realistic=true: full-precision readings 0ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > X at 10 V, realistic=true: full-precision readings 0ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > Y at 2 V, realistic=true: full-precision readings 0ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > Y at 4 V, realistic=true: full-precision readings 0ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > Y at 6 V, realistic=true: full-precision readings 0ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > Y at 8 V, realistic=true: full-precision readings 0ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > Y at 10 V, realistic=true: full-precision readings 0ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > records ten points and assesses both conductors, realistic=false 3ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > records ten points and assesses both conductors, realistic=true 2ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > uses unrounded values on either side of the 5% resistance assessment limit 2ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > handles parameter boundaries, nonfinite inputs and zero-current measurements 1ms
+ ✓ tests/integration/finalScientificValidation.test.tsx > SCRUM-97 final scientific validation > renders rounded tables and exact measured graph coordinates without mutating records 205ms
+
+ Test Files  1 passed (1)
+      Tests  33 passed (33)
+   Start at  20:22:16
+   Duration  1.33s (environment 59%, tests 21%, import 14%, transform 5%, worker 1%)
+
