@@ -1,23 +1,55 @@
-# PA5 document set (Build 3 / MVP 1.0)
+# PA5 document set (Build 3 / MVP 1.1)
 
-PA5 closes Sprint 5 (30 November–13 December 2026) with the stable MVP, its final test evidence, and the user and teacher documentation. The PA0–PA4 directories keep earlier coursework unchanged.
+The [official PA5 brief](PA5.pdf), supplied on 4 December 2026, sets the presentation at **13:00 on 29 December 2026** and the submission deadline at **31 December 2026**, for **170 points**. It supersedes the earlier assumed course deadline. SDP v2.5 still records Sprint 5 as 30 November–13 December and an internal code freeze on 11 December; those historical planning dates have not been silently changed. Khôi should publish a revised plan covering the remaining period through presentation and submission.
 
-> **[NEEDS-VERIFICATION] The official PA5 assignment brief is not in the repository.** This register follows the PA5 deliverables in [SDP v2.5](<../PA4/PA4-Group04/Phy6-PhysiX-SDP-v2.5.docx>) and the Sprint 5 Jira tasks. Add `PA5.pdf` here when it is published, and check this list against it.
+The PA0–PA4 directories retain earlier coursework. The following register combines the official requirements with the existing internal commitments; a guide or sign-off required by the SDP is not presented as a separate scored section of the PA5 brief.
+
+## Repository update — 6 December 2026
+
+The publication baseline is `d4ea71a` (PRs [#15](https://github.com/khoixdd/CS300-PhysiX/pull/15) and [#16](https://github.com/khoixdd/CS300-PhysiX/pull/16) merged). The 3 December command logs and the 4 December requirements review below retain their original dates; they are not test results for this newer build.
+
+- [Cypress classroom package](../../labs/cypress-physix/README.md) and [UI automation report](../../labs/cypress-physix/docs/UI_Test_Automation_Report.md): 15 cases over five features, recorded as 20 passing Cypress tests including data rows and bonus checks. The merged changes also fix DEF-01 text contrast. These classroom results are reusable evidence, but do not establish PA5's five scenarios per UC, functional coverage or separate unit/system code coverage.
+- [SCRUM-97 scientific validation](../../docs/test/SCRUM-97_Final_Scientific_Validation_Report.md): independent reference datasets, a raw-precision/ideal-mode correction in the Ohm solver, 33 new integration checks and a recorded full frontend result of 174 passed. Its focused browser run records **3 passed / 1 failed**; direct 3D bob dragging fails on the baseline too (OBS-97-01). Human scientific approval and integration into the final test report remain pending.
+- These are results recorded by the respective authors; they were not rerun for this documentation publication. No new production-deployment verification or Jira transition is claimed. Reports below are now **v0.4 drafts**, with a dated addendum; owner estimates, final case totals and acceptance still require review.
+
+## Official requirements and current gaps
+
+| Requirement | Official minimum | Evidence / gap at the 4 December brief review | Coordination |
+| --- | --- | --- | --- |
+| (a) Implementation | Implement the application features before the required testing; working software is graded in the presentation. | Two lab workspaces and a release exist. Live AI acceptance remains incomplete at the inspected code checkpoint. The brief does not by itself make every future experiment a committed implementation requirement. | Existing feature owners; Khôi confirms the implemented scope. |
+| (b) Cases, execution and test report — 15 points | Cover all implemented UCs with at least **3 cases each**; reuse PA4 cases where appropriate. Execute all cases written for this activity and record Actual Result, Passed/Failed, Tester and Date Tested. The summary needs UC count, case count, passed count, failed count and defect count. | Template-aligned interim draft and command logs exist, but the completed PA5 case execution record and aggregate functional-case totals have not been established. Keep deferred PA4 cases explicitly separate rather than claiming them executed. | Linh coordinates; all testers provide actual results. |
+| (c.1) Unit-testing agents | Agents must **generate, run and report** unit tests for main components without manual intervention. Assertions must cover normal, boundary and error/exception cases; isolate dependencies with mocks where needed. All unit tests run with one documented command. | Vitest and node:test suites exist. No agent inventory or demonstrated generate/run/report pipeline was located in the inspected configs/scripts. A conventional test runner alone does not prove this requirement. | Linh coordinates QA; component developers implement the relevant agents and tests. |
+| (c.2) System/UI automation | At least **5 scenarios per UC**; inventory the application's functions/features, map scenarios to them and reach **80% functional coverage**. | Playwright flows exist. Per-UC scenario counts, the feature denominator/mapping and the resulting percentage have not been demonstrated. A passing long flow is not automatically five distinct scenarios. | Linh coordinates; Huy and domain owners support scenarios. |
+| (c.3) Coverage | Report statement/line, function/method and branch coverage **separately for unit and system tests**. Statement coverage must be **at least 80% for each**. Collect system coverage while the instrumented application runs under system tests. | No corresponding coverage configuration, instrumentation or separate exported coverage reports were found in the inspected test setup. Existing pass counts do not establish coverage. The brief states no 80% threshold for function or branch coverage, but both must be reported. | QA and developers choose the instrumentation and meaningful source scope. |
+| (c.4) Automated-testing report — 30 points for all of (c) | One document listing agents/components, case names/scripts/results, feature/scenario mapping and coverage, plus screenshots or exported unit/system coverage reports. | A dedicated consolidated automated-testing document is not yet available. This is additional to the template-based test/defect report in (b). | Linh coordinates; developers supply code and generated reports. |
+| (d) Execution and tracking — 20 points | Evidence of collaboration, progress, reporting and teamwork. | Sprint 5 tracking draft exists; current board/worklogs and reviewer decisions still need owner confirmation. | Khôi and all owners. |
+| (e) Weekly reports — 5 points | Use the template, report the last project weeks leading to the presentation, and divide tasks finely with responsibilities. | Week 9 draft exists. Continue reporting after 13 December through the presentation period; do not stop at the old Week 10 assumption. | Khôi, with member updates. |
+| (f) Presentation and individual oral exam — 100 points | **15-minute** presentation, up to **10-minute Q&A**; each member speaks **at least 2 minutes** unless permitted otherwise. About **15–20 slides** advised. Each student answers independently about the whole project. | Final slides, timed roles, rehearsal and individual preparation are not verified in the repository. Individual answers account for **40/100**; content, delivery, teamwork and demo are 15 each. Absence receives zero for this section. | Khôi coordinates; all members prepare. |
+
+The brief explicitly says testers are **not required to fix every discovered defect** before presentation and the team is not judged by the number left open. Record defects and their status accurately; do not invent passes or conceal known failures. This does not waive the implementation or runnable-demo requirements.
+
+## Submission requirements
+
+- Put only the latest document versions in **`PA5-Group04/`** and compress it as **`PA5-Group04.zip`**.
+- Include a source-code README describing the features and how to install and run the application, including the required test commands.
+- If the file exceeds **10 MB**, prepare a text document with the Google Drive folder link and verify instructor access, as the brief directs.
+- Reconcile the report/templates and the final inventory before submission on **31 December**. Presentation is earlier, on **29 December at 13:00**.
 
 ## Deliverables
 
 | Deliverable | Owner (Jira) | Current file | State in the repository |
 | --- | --- | --- | --- |
 | Software Architecture Document v2.7 | Phúc ([SCRUM-34](https://physix.atlassian.net/browse/SCRUM-34)) | [04_Rup_Sad/PhysiX_SAD_v2.7.md](04_Rup_Sad/PhysiX_SAD_v2.7.md) | Revised from SAD v2.6. Sections 5 (deployment) and 6 (implementation) are rewritten for mvp-1.0, and the status baseline, container rows, storage keys, references and the 03/Dec/2026 decisions are recorded. This Markdown file is the repository copy; the formatted Word submission is kept on the team’s Google Drive |
-| MVP release and deployment | Phúc ([SCRUM-34](https://physix.atlassian.net/browse/SCRUM-34)) | [Release mvp-1.0](https://github.com/khoixdd/CS300-PhysiX/releases/tag/mvp-1.0) · [release notes](../../docs/release/mvp-1.0-release-notes.md) · [deployment guide](../../docs/release/PhysiX_Deployment_Guide.md) · [evidence](../../docs/test/evidence/SCRUM-34/README.md) | Live at <https://physix.physix.workers.dev>. Smoke test: 21 passed. E2E against the live site: 12 passed, 1 skipped. Live AI waits for the OpenAI key and SCRUM-94 |
+| MVP release and deployment | Phúc ([SCRUM-34](https://physix.atlassian.net/browse/SCRUM-34)) | [Release mvp-1.1](https://github.com/khoixdd/CS300-PhysiX/releases/tag/mvp-1.1) · [release notes](../../docs/release/mvp-1.1-release-notes.md) · [deployment guide](../../docs/release/PhysiX_Deployment_Guide.md) · [evidence](../../docs/test/evidence/SCRUM-34/README.md) | Published and deployed. Recorded MVP 1.1 smoke results: 20 passed, 2 skipped; recorded live E2E: 13 passed, 1 skipped. The 3 December checkpoint observed deployed release `90d5ad1`; live AI remains built-in until SCRUM-94 is complete |
 | Performance and accessibility report | Phúc ([SCRUM-33](https://physix.atlassian.net/browse/SCRUM-33)) | [docs/test/SCRUM-33_Performance_Accessibility_Report.md](../../docs/test/SCRUM-33_Performance_Accessibility_Report.md) | Complete. Measurement on the reference computer and Firefox/Safari checks are still open |
 | Ohm's Law workflow and data-integrity validation | Phúc ([SCRUM-96](https://physix.atlassian.net/browse/SCRUM-96)) | [docs/test/SCRUM-96_Ohms_Law_Validation_Report.md](../../docs/test/SCRUM-96_Ohms_Law_Validation_Report.md) | Complete |
-| Final system and regression test report | Linh ([SCRUM-32](https://physix.atlassian.net/browse/SCRUM-32)) | — | Not in the repository yet. It should cite the tested commit (mvp-1.0 is `53337f7`) and may reuse the SCRUM-33, SCRUM-34 and SCRUM-96 evidence |
+| Final system and regression test report | Linh ([SCRUM-32](https://physix.atlassian.net/browse/SCRUM-32)) | [Interim test report](PhysiX_System_Test_Report.md) | Version 0.4 draft, aligned to the two sheets and bug-report columns of `test-report template-v1.1.xlsx`; original rerun baseline `90d5ad1`, with 6 December evidence addendum. Manual case mapping, screenshots, missing test environments and final owner acceptance remain open |
+| Final scientific validation | Bảo ([SCRUM-97](https://physix.atlassian.net/browse/SCRUM-97)); Linh reviews | [Scientific validation report](../../docs/test/SCRUM-97_Final_Scientific_Validation_Report.md) | Merged in PR #16. Recorded numeric checks pass after precision fixes; OBS-97-01 and human scientific approval remain open |
 | GPT-4o mini integration and contextual assistant | Linh ([SCRUM-94](https://physix.atlassian.net/browse/SCRUM-94)) | — | Not merged. The backend proxy is deployed. Both labs now have an assistant panel (`AssistantPanel.tsx`), which shows built-in guidance until SCRUM-94 connects it to the proxy |
 | User guide, teacher guide and final documentation | Huy ([SCRUM-35](https://physix.atlassian.net/browse/SCRUM-35)) | — | Not in the repository yet |
 | Final presentation and live demonstration | Khôi ([SCRUM-36](https://physix.atlassian.net/browse/SCRUM-36)) | — | Not in the repository yet |
 | Usability checklist NFR-U1 to NFR-U7, signed by the customer representative (SDP) | Team | — | Not in the repository yet. Never record a signature that was not given |
-| Weekly reports (Weeks 9–10) and Sprint 5 execution and tracking (SDP) | Khôi | — | Not in the repository yet |
+| Weekly reports (Weeks 9–10) and Sprint 5 execution and tracking (SDP) | Khôi | [Week 9](Week09_Report.md) · [Sprint 5 tracking](Project_Execution_and_Tracking.md) | Version 0.4 drafts: execution checkpoint 3 December, official-brief addendum 4 December and repository addendum 6 December. Week 9 follows the course Word template; Tracking follows the team's PA4 report because no separate course Tracking template was located. Week 9 closes on 6 December; owner review, Week 10 and final acceptance remain open |
 
 Vision v2.6, Use-Case Specification v3.0, SDP v2.5, the Master Test Plan and the test cases have no PA5 revision in the repository, so the [PA4 versions](../PA4/README.md) remain current.
 
@@ -35,7 +67,7 @@ These close the points raised in the Sprint 5 document review. SAD v2.7 records 
 | 6 | Ohm's Law gets its own assistant panel, beside the bench and keyboard-operable (NFR-U8), advisory only: it never wires, switches, records or unlocks | SAD §1.4.1, §6.2; `OhmsLawAssistant.tsx` |
 | 7 | Repository course documents are **Markdown only**. The formatted Word submissions are prepared on the team’s Google Drive and submitted separately | This file |
 
-**Not released yet.** Decisions 1, 2, 4 and 6 changed the software after `mvp-1.0`. After they are merged to `main`, deployed by the workflow and smoke-tested, tag the deployed commit as `mvp-1.1` and update the release notes and the SCRUM-32 test report to cite it.
+**Released on 3 December 2026.** Decisions 1, 2, 4 and 6 are included in `mvp-1.1` (tagged code `50fc977`). At the 3 December checkpoint, main `90d5ad1` differed from that tag only in release notes and deployment evidence; the checkpoint health response reports that deployed SHA. Main has since advanced to `d4ea71a`, including application changes described in the 6 December update above. See the [MVP 1.1 release notes](../../docs/release/mvp-1.1-release-notes.md) and the [interim test report](PhysiX_System_Test_Report.md). Publication does not close the remaining acceptance work in the table above.
 
 ## Where PA5 documents live
 
@@ -45,7 +77,8 @@ These close the points raised in the Sprint 5 document review. SAD v2.7 records 
 
 ## Software references
 
-- Release [mvp-1.0](https://github.com/khoixdd/CS300-PhysiX/releases/tag/mvp-1.0), commit `53337f7b9aafe04031f3e5b1259b97de3cb1c996`, deployed and tested on 3 December 2026.
+- Current release [mvp-1.1](https://github.com/khoixdd/CS300-PhysiX/releases/tag/mvp-1.1), tagged code `50fc9777183a833f6b8780bd30d7193326566e11`. The 3 December report checkpoint is at deployed main `90d5ad130e0c2f456d2d30b98026cae862c5a27e`.
+- Earlier Build 3 release [mvp-1.0](https://github.com/khoixdd/CS300-PhysiX/releases/tag/mvp-1.0), commit `53337f7b9aafe04031f3e5b1259b97de3cb1c996`.
 - Production: <https://physix.physix.workers.dev> (health: <https://physix.physix.workers.dev/api/health>). Every merge to `main` deploys automatically through `.github/workflows/deploy-cloudflare.yml`.
 - Previous release: [v0.2.0](https://github.com/khoixdd/CS300-PhysiX/releases/tag/v0.2.0) (Build 2, PA4).
 - [Repository documentation index](../../docs/README.md)
