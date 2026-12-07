@@ -1,0 +1,69 @@
+{
+  "asOfDate": "2026-12-08",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "inspectedCommit": "317e53306cac92de8bacf4031b06fb0ad35fa45f",
+  "health": {
+    "status": "ok",
+    "service": "physix-api",
+    "storage": "none",
+    "ai": "built-in",
+    "release": "317e53306cac92de8bacf4031b06fb0ad35fa45f"
+  },
+  "ci": [
+    {
+      "conclusion": "success",
+      "head_sha": "317e53306cac92de8bacf4031b06fb0ad35fa45f",
+      "html_url": "https://github.com/khoixdd/CS300-PhysiX/actions/runs/47805223556",
+      "name": "Scientific & Integration Tests",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "317e53306cac92de8bacf4031b06fb0ad35fa45f",
+      "html_url": "https://github.com/khoixdd/CS300-PhysiX/actions/runs/47805223465",
+      "name": "Bundle Size & Production Build",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "317e53306cac92de8bacf4031b06fb0ad35fa45f",
+      "html_url": "https://github.com/khoixdd/CS300-PhysiX/actions/runs/47805223451",
+      "name": "Lint and Code Formatting",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "317e53306cac92de8bacf4031b06fb0ad35fa45f",
+      "html_url": "https://github.com/khoixdd/CS300-PhysiX/actions/runs/47805223629",
+      "name": "Cloudflare Worker Config Check",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "317e53306cac92de8bacf4031b06fb0ad35fa45f",
+      "html_url": "https://github.com/khoixdd/CS300-PhysiX/actions/runs/47805223636",
+      "name": "Docker Build, Push & Container Smoke Test",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "317e53306cac92de8bacf4031b06fb0ad35fa45f",
+      "html_url": "https://github.com/khoixdd/CS300-PhysiX/actions/runs/47805223376",
+      "name": "Deploy to Cloudflare",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "317e53306cac92de8bacf4031b06fb0ad35fa45f",
+      "html_url": "https://github.com/khoixdd/CS300-PhysiX/actions/runs/47805223428",
+      "name": "Playwright E2E Tests",
+      "status": "completed"
+    }
+  ],
+  "recordedExecutionCommit": "89b2e61649a1d2303cb2b11f186bb04e04f44b46",
+  "limitations": [
+    "CI entries are workflow-level metadata, not fresh local test runs or coverage measurements.",
+    "Published unit/system evidence predates circuit-diagnosis and workspace/camera changes.",
+    "Raw evidence files are preserved; documentation reconciliation is separate from owner/reviewer acceptance."
+  ]
+}

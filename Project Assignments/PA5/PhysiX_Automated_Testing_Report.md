@@ -2,10 +2,10 @@
 
 **PhysiX — Phy6 / Group 04**\
 **Owner:** Võ Quốc Linh, SCRUM-103; Khôi reviews\
-**Version / status:** 0.2 preparation draft, 07/12/2026 (0.2: SCRUM-100 and SCRUM-102 results supplied by Phúc, pending Linh's review)\
-**Inspected baseline:** `cb08094df391a1443663b09550e05341434e6524`
+**Version / status:** 0.3 synchronization draft, 08/12/2026; supplied outputs remain pending Linh's review\
+**Inspected baseline:** `317e53306cac92de8bacf4031b06fb0ad35fa45f`; published agent/coverage execution remains `89b2e61`
 
-This document prepares the single report required by [PA5 Section (c)](PA5.pdf). It contains the current evidence, a component inventory and the tables the assigned owners must complete. It is not a completed automation submission: SCRUM-100 and SCRUM-102 outputs are now supplied (In Progress, pending Linh's review), SCRUM-101 and SCRUM-103 remain open, and final review has not occurred.
+This document prepares the single report required by [PA5 Section (c)](PA5.pdf). It contains the current evidence, a component inventory and the tables the assigned owners must complete. It is not a completed automation submission: SCRUM-100 and SCRUM-102 outputs are now supplied (In Review, pending Linh's review), SCRUM-101 and SCRUM-103 remain open, and final review has not occurred.
 
 ## 1. Requirements, ownership and evidence gates
 
@@ -21,7 +21,7 @@ SCRUM-100/101/102 block final completion of 103; 103 blocks final completion of 
 
 ## 2. Main-component and testing-agent inventory
 
-The rows identify source groups, not implemented agents. Developers choose the technical agent design and may split the groups while preserving coverage of the main components.
+The rows map source groups to the ten supplied agents and existing suites. Case counts refer to the recorded 89b2e61 run. The new circuit-diagnosis module and workspace/camera changes were added later and require current-baseline regression/coverage reconciliation.
 
 | Component / source | Existing relevant tests | Agent/script and generated-case evidence | Responsible contributors |
 | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ The rows identify source groups, not implemented agents. Developers choose the t
 | Backend handler and supporting modules: [app.js](../../physix-server/src/app.js), [ai.js](../../physix-server/src/ai.js), [validation.js](../../physix-server/src/validation.js), [rateLimit.js](../../physix-server/src/rateLimit.js), [jsonStore.js](../../physix-server/src/jsonStore.js), [kvStore.js](../../physix-server/src/kvStore.js) | [api.test.js](../../physix-server/tests/api.test.js), [worker.test.js](../../physix-server/tests/worker.test.js) | backend-validation-agent (30), rate-limit-agent (12), pii-agent (9) as isolated unit checks; existing `api.test.js`/`worker.test.js` (16) | Phúc; Linh supports provider/error behavior |
 | Other main validators/utilities used by the MVP | Existing suite inventory to be classified | bounds-agent (39) for `parameterBounds.ts`; ownership of every unit-tested component is listed in the [SCRUM-100 report](../../docs/test/SCRUM-100_Unit_Testing_Agents_Report.md), section 2 | Phúc with component owners |
 
-The default frontend Vitest suite combines scientific and integration tests. Its total must not be labelled as a pure unit-test count without classification. Agent names, generated test names, scripts and actual results must be attached when available.
+The default frontend Vitest suite combines scientific and integration tests. Its total must not be labelled as a pure unit-test count without classification. The supplied [per-case result index](../../docs/test/evidence/SCRUM-100/unit-test-report.md) and [JSON](../../docs/test/evidence/SCRUM-100/unit-test-report.json) list agent, component, name, kind and verdict for all 377 cases. Preserve them as evidence/appendices in the final consolidated submission; they do not replace a current-baseline run.
 
 ## 3. Existing execution evidence and commands
 
@@ -41,7 +41,11 @@ The default frontend Vitest suite combines scientific and integration tests. Its
 | [SCRUM-97 validation](../../docs/test/SCRUM-97_Final_Scientific_Validation_Report.md), Windows / Node 22.15.0 | 33 new integration checks passed; full frontend suite 174 passed | Author-recorded run, not a new run for this report and not code coverage |
 | Same report, focused Edge browser run | 3 passed / 1 failed, with baseline reproduction of OBS-97-01 | Retain the failure and environment; review separately from CI |
 | [Cypress classroom report](../../labs/cypress-physix/docs/UI_Test_Automation_Report.md), recorded Edge run | 15 cases across five features; 20 passing test executions including data rows and bonus checks | Reusable evidence, not proof of five distinct scenarios per UC or PA5 functional coverage |
-| [Current CI checkpoint](../../docs/test/evidence/2026-12-07-report-preparation/checkpoint.json), `cb08094` | Seven successful workflows, including scientific/integration, Playwright and deployment | Workflow-level conclusions were read; no new per-case counts or coverage inferred |
+| [Historical CI checkpoint](../../docs/test/evidence/2026-12-07-report-preparation/checkpoint.json), `cb08094` | Seven successful workflows, including scientific/integration, Playwright and deployment | Workflow-level conclusions were read; no new per-case counts or coverage inferred |
+
+Additional supplied evidence: the unit pipeline at **89b2e61** records **377 passed / 0 failed**, including 265 generated cases and 112 hand-written cases. The same-commit system coverage run records Playwright **13 passed / 1 skipped**. See [agent report](../../docs/test/SCRUM-100_Unit_Testing_Agents_Report.md) and [coverage scope](../../docs/test/PhysiX_Code_Coverage_Scope.md).
+
+The [8 December checkpoint](../../docs/test/evidence/2026-12-08-document-sync/checkpoint.json) records seven successful workflows and the deployed release **317e533**. This is current workflow metadata; it does not update the 89b2e61 coverage percentages. No application tests were rerun during documentation synchronization.
 
 Current commands, executed from the respective package directories:
 
@@ -49,7 +53,7 @@ Current commands, executed from the respective package directories:
 | --- | --- | --- |
 | `physix-platform` | `npm test`; `npm run test:unit` (new, SCRUM-100) | `test:unit` runs the unit tests of both packages (agents + scientific + backend) with coverage; `npm test` still mixes unit and integration tests |
 | `physix-platform` | `npm run test:e2e`; `npm run coverage:system` (new, SCRUM-102) | System coverage is collected by `coverage:system`; per-UC scenarios still need reconciling (SCRUM-101) |
-| `physix-server` | `npm test` | Integrate the appropriate isolated unit activity into the documented shared command |
+| `physix-server` | `npm test` | API/Worker suite remains available; the cross-package unit pipeline is already invoked by `physix-platform` → `npm run test:unit` |
 | `labs/cypress-physix` | `npm test` / `npm run test:local` | Reuse the classroom suite with the PA5 mapping and instrumentation |
 
 The two new commands are documented in the linked SCRUM-100 and SCRUM-102 documents. Run prerequisites, browser/tool versions, environment, commit and exit status must accompany the final results. This report preparation did not rerun application tests.
@@ -103,19 +107,21 @@ No percentage is inferred from the five classroom features, the candidate rows a
 | Test level | Measured source scope | Statement/line | Function/method | Branch | Evidence / action |
 | --- | --- | --- | --- | --- | --- |
 | Unit | Frontend logic (`src/simulation-core`, `experiments`, `store`, `services`, `content`, `utils`) and `physix-server/src` | 88.77 % statements (1629/1835); lines 91.24 % (1511/1656) | 91.49 % (258/282) | 84.87 % (948/1117) | `npm run test:unit`; exports in `docs/test/evidence/SCRUM-102/unit-*`; [scope](../../docs/test/PhysiX_Code_Coverage_Scope.md) |
-| System/UI | Every `.ts`/`.tsx` file under `physix-platform/src`, including unloaded files | 82.56 % statements (1221/1479); lines 85.36 % (1201/1407) | 81.00 % (631/779) | 66.53 % (1475/2217) | `npm run coverage:system` (Playwright in Edge 158); exports in `docs/test/evidence/SCRUM-102/system-*`; [scope](../../docs/test/PhysiX_Code_Coverage_Scope.md) |
+| System/UI | Every `.ts`/`.tsx` file under `physix-platform/src`, including unloaded files | 82.56 % statements (1221/1479); lines 85.36 % (1201/1407) | 80.87 % (630/779) | 66.53 % (1475/2217) | `npm run coverage:system` (Playwright in Edge 158); exports in `docs/test/evidence/SCRUM-102/system-*`; [scope](../../docs/test/PhysiX_Code_Coverage_Scope.md) |
+
+**Execution/provenance:** both rows are recorded at **89b2e61**; they are not measured results for the newer **317e533** code. The system row uses Istanbul-format exported counts with ordinary two-decimal rounding. The native run summary has different line counts; see the [reconciliation record](../../docs/test/evidence/2026-12-08-document-sync/coverage-reconciliation.json). Backend system coverage is not claimed by the frontend system row. Phúc supplies a fresh final run and Linh reviews the scope/results before acceptance.
 
 Function and branch metrics must be reported; PA5 does not impose an additional 80% threshold on those metrics. Document source files, justified exclusions, tool versions, environment and commit. Do not reuse unit coverage as system coverage or average percentages without the underlying covered/total counts.
 
-Required final evidence: unit coverage export/screenshot, system coverage export/screenshot, measurement commands/configuration and the feature/scenario mapping. Their absence is an evidence gap, not a measured value of 0%.
+Unit and system exports/screenshots are supplied under [SCRUM-102 evidence](../../docs/test/evidence/SCRUM-102/). Final completion still needs Linh's review, a run naming the accepted current commit and the SCRUM-101 feature/scenario mapping. An unmeasured newer baseline has no implied 0% or inherited passing percentage.
 
 ## 6. Findings and completion actions
 
 | Finding | Action / owner | Exit evidence |
 | --- | --- | --- |
-| Existing runners do not establish automatic test generation | SCRUM-100 — Phúc with Bảo | Supplied 07/12 (`npm run test:unit`); Linh's review pending |
+| Agent pipeline supplied; current-baseline rerun and review open | SCRUM-100 — Phúc with Bảo | Supplied 07/12 (`npm run test:unit`); Linh's review pending |
 | Per-UC counts and functional denominator not reconciled | SCRUM-101 — Huy; Linh reviews | Named scenarios, accepted inventory and ≥80% calculation |
-| No separate measured coverage supplied | SCRUM-102 — Phúc | Supplied 07/12: both statement thresholds met, with function/branch results and exports; Linh's scope review pending |
+| Separate measured coverage supplied at the earlier commit; scope/reconciliation/rerun open | SCRUM-102 — Phúc | Supplied 07/12: both statement thresholds met, with function/branch results and exports; Linh's scope review pending |
 | Live provider AI and Open Lab selected N incomplete at source checkpoint | SCRUM-94 — Linh; SCRUM-95 — Huy | Accepted behavior and actual system-test execution |
 | OBS-97-01 differs between recorded Edge and current CI environments | Huy/Phúc triage; Linh records disposition | Reproduction/fix or reviewed disposition, with both environments retained |
 | Report remains a preparation draft | SCRUM-103 — Linh; Khôi reviews | Complete evidence index, reconciled totals and recorded review |
@@ -126,13 +132,15 @@ No due date is assigned here to SCRUM-100–103 because estimates have not been 
 
 | Review | Status |
 | --- | --- |
-| Component/agent pipeline — Linh | Awaiting actual outputs |
+| Component/agent pipeline — Linh | Outputs supplied; reproducibility/oracle review and current-baseline evidence still required |
 | Scenario mapping/functional coverage — Linh | Awaiting complete mapping and executions |
-| Coverage scope/results — Linh | Awaiting measured exports |
+| Coverage scope/results — Linh | Exports supplied; metric reconciliation, frontend system boundary and final-run review open |
 | Final report — Khôi | Preparation draft; no approval recorded |
 
-Sources: [PA5 brief](PA5.pdf), [PA4 current register](../PA4/README.md), [current Jira snapshot](../../docs/test/evidence/2026-12-07-report-preparation/jira-sprint5.json), [current CI/health checkpoint](../../docs/test/evidence/2026-12-07-report-preparation/checkpoint.json), [System Test Report](PhysiX_System_Test_Report.md), [SCRUM-97](../../docs/test/SCRUM-97_Final_Scientific_Validation_Report.md) and [Cypress report](../../labs/cypress-physix/docs/UI_Test_Automation_Report.md).
+Sources: [PA5 brief](PA5.pdf), [PA4 current register](../PA4/README.md), [current Jira snapshot](../../docs/test/evidence/2026-12-08-document-sync/jira-sprint5.json), [current CI/health checkpoint](../../docs/test/evidence/2026-12-08-document-sync/checkpoint.json), [System Test Report](PhysiX_System_Test_Report.md), [SCRUM-97](../../docs/test/SCRUM-97_Final_Scientific_Validation_Report.md) and [Cypress report](../../labs/cypress-physix/docs/UI_Test_Automation_Report.md).
 
 | Date | Version | Change |
 | --- | --- | --- |
 | 07/12/2026 | 0.1 draft | Prepared PA5(c) structure, component inventory, candidate UC/scenario mapping and honest evidence/coverage gaps using current Jira and repository sources. |
+| 07/12/2026 | 0.2 draft | Phúc supplied agent/component mappings and unit/system coverage evidence; review remained open. |
+| 08/12/2026 | 0.3 draft | Synchronized In Review statuses, command availability, case index and 317e533 metadata; corrected function count from exports and disclosed measured-commit/source-scope/line-representation differences. |

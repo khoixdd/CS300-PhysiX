@@ -1,0 +1,309 @@
+{
+  "asOfDate": "2026-12-08",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "source": "Live Atlassian read during authorized documentation synchronization",
+  "scope": "15 issues in the open PhysiX sprint",
+  "issues": [
+    {
+      "key": "SCRUM-32",
+      "url": "https://physix.atlassian.net/browse/SCRUM-32",
+      "summary": "[S5] Execute Final System and Regression Tests and Prepare Test Report",
+      "status": "In Progress",
+      "assignee": "vqlinh2433",
+      "priority": "High",
+      "dueDate": "2026-12-09",
+      "updated": "2026-12-07T08:13:14.772+0700",
+      "worklogEntries": 0,
+      "timeTracking": {},
+      "links": [
+        {
+          "type": "Relates",
+          "inward": "SCRUM-100",
+          "outward": null
+        },
+        {
+          "type": "Relates",
+          "inward": "SCRUM-101",
+          "outward": null
+        },
+        {
+          "type": "Relates",
+          "inward": "SCRUM-102",
+          "outward": null
+        },
+        {
+          "type": "Relates",
+          "inward": "SCRUM-103",
+          "outward": null
+        },
+        {
+          "type": "Blocks",
+          "inward": "SCRUM-103",
+          "outward": null
+        },
+        {
+          "type": "Blocks",
+          "inward": null,
+          "outward": "SCRUM-99"
+        }
+      ]
+    },
+    {
+      "key": "SCRUM-33",
+      "url": "https://physix.atlassian.net/browse/SCRUM-33",
+      "summary": "[S5] Optimize 3D Performance and Verify Accessibility",
+      "status": "Done",
+      "assignee": "ttphuc2438",
+      "priority": "Medium",
+      "dueDate": "2026-12-09",
+      "updated": "2026-12-07T08:13:15.700+0700",
+      "worklogEntries": 0,
+      "timeTracking": {},
+      "links": []
+    },
+    {
+      "key": "SCRUM-34",
+      "url": "https://physix.atlassian.net/browse/SCRUM-34",
+      "summary": "[S5] Deploy and Release Stable PhysiX MVP",
+      "status": "Done",
+      "assignee": "ttphuc2438",
+      "priority": "High",
+      "dueDate": "2026-12-09",
+      "updated": "2026-12-07T08:13:17.406+0700",
+      "worklogEntries": 0,
+      "timeTracking": {},
+      "links": []
+    },
+    {
+      "key": "SCRUM-35",
+      "url": "https://physix.atlassian.net/browse/SCRUM-35",
+      "summary": "[S5] Complete User Guide, Teacher Guide and Final Documentation",
+      "status": "In Progress",
+      "assignee": "Huy Trần Đặng Lê",
+      "priority": "High",
+      "dueDate": "2026-12-09",
+      "updated": "2026-12-07T07:43:55.643+0700",
+      "worklogEntries": 0,
+      "timeTracking": {},
+      "links": []
+    },
+    {
+      "key": "SCRUM-36",
+      "url": "https://physix.atlassian.net/browse/SCRUM-36",
+      "summary": "[S5] Prepare Final Presentation and Rehearse Live Demonstration",
+      "status": "In Progress",
+      "assignee": "Khôi Đặng Trần Tuấn",
+      "priority": "Medium",
+      "dueDate": "2026-12-10",
+      "updated": "2026-12-07T08:12:39.246+0700",
+      "worklogEntries": 0,
+      "timeTracking": {},
+      "links": []
+    },
+    {
+      "key": "SCRUM-94",
+      "url": "https://physix.atlassian.net/browse/SCRUM-94",
+      "summary": "[S5] Finalize GPT-4o Mini Integration and Contextual AI Assistant",
+      "status": "In Progress",
+      "assignee": "vqlinh2433",
+      "priority": "Medium",
+      "dueDate": "2026-12-04",
+      "updated": "2026-12-03T00:51:05.095+0700",
+      "worklogEntries": 0,
+      "timeTracking": {},
+      "links": []
+    },
+    {
+      "key": "SCRUM-95",
+      "url": "https://physix.atlassian.net/browse/SCRUM-95",
+      "summary": "[S5] Resolve Pendulum Guided and Open Lab Defects",
+      "status": "In Review",
+      "assignee": "Huy Trần Đặng Lê",
+      "priority": "High",
+      "dueDate": "2026-12-05",
+      "updated": "2026-12-07T08:12:41.383+0700",
+      "worklogEntries": 0,
+      "timeTracking": {},
+      "links": []
+    },
+    {
+      "key": "SCRUM-96",
+      "url": "https://physix.atlassian.net/browse/SCRUM-96",
+      "summary": "[S5] Validate Ohm's Law Workflow and Session Data Integrity",
+      "status": "Done",
+      "assignee": "ttphuc2438",
+      "priority": "Highest",
+      "dueDate": "2026-12-05",
+      "updated": "2026-12-07T08:13:18.281+0700",
+      "worklogEntries": 0,
+      "timeTracking": {},
+      "links": []
+    },
+    {
+      "key": "SCRUM-97",
+      "url": "https://physix.atlassian.net/browse/SCRUM-97",
+      "summary": "[S5] Perform Final Scientific Validation of Both Experiments",
+      "status": "In Review",
+      "assignee": "Bảo Nguyễn Văn Lê",
+      "priority": "High",
+      "dueDate": "2026-12-10",
+      "updated": "2026-12-07T08:12:43.953+0700",
+      "worklogEntries": 0,
+      "timeTracking": {},
+      "links": []
+    },
+    {
+      "key": "SCRUM-98",
+      "url": "https://physix.atlassian.net/browse/SCRUM-98",
+      "summary": "[S5] Finalize Experiment Library and Bilingual User Experience",
+      "status": "In Review",
+      "assignee": "Huy Trần Đặng Lê",
+      "priority": "High",
+      "dueDate": "2026-12-06",
+      "updated": "2026-12-07T08:12:44.966+0700",
+      "worklogEntries": 0,
+      "timeTracking": {},
+      "links": []
+    },
+    {
+      "key": "SCRUM-99",
+      "url": "https://physix.atlassian.net/browse/SCRUM-99",
+      "summary": "[S5] Conduct Final MVP Acceptance and Prepare PA5 Submission",
+      "status": "In Review",
+      "assignee": "Khôi Đặng Trần Tuấn",
+      "priority": "Highest",
+      "dueDate": "2026-12-13",
+      "updated": "2026-12-07T08:13:14.794+0700",
+      "worklogEntries": 0,
+      "timeTracking": {},
+      "links": [
+        {
+          "type": "Blocks",
+          "inward": "SCRUM-32",
+          "outward": null
+        }
+      ]
+    },
+    {
+      "key": "SCRUM-100",
+      "url": "https://physix.atlassian.net/browse/SCRUM-100",
+      "summary": "[S5] Implement Unit Testing Agents for Main Components",
+      "status": "In Review",
+      "assignee": "ttphuc2438",
+      "priority": "Highest",
+      "dueDate": null,
+      "updated": "2026-12-07T13:54:17.888+0700",
+      "worklogEntries": 0,
+      "timeTracking": {},
+      "links": [
+        {
+          "type": "Relates",
+          "inward": null,
+          "outward": "SCRUM-32"
+        },
+        {
+          "type": "Blocks",
+          "inward": null,
+          "outward": "SCRUM-103"
+        }
+      ]
+    },
+    {
+      "key": "SCRUM-101",
+      "url": "https://physix.atlassian.net/browse/SCRUM-101",
+      "summary": "[S5] Complete Automated System/UI Scenarios and Functional Coverage",
+      "status": "To Do",
+      "assignee": "Huy Trần Đặng Lê",
+      "priority": "Highest",
+      "dueDate": null,
+      "updated": "2026-12-07T08:13:11.956+0700",
+      "worklogEntries": 0,
+      "timeTracking": {},
+      "links": [
+        {
+          "type": "Relates",
+          "inward": null,
+          "outward": "SCRUM-32"
+        },
+        {
+          "type": "Blocks",
+          "inward": null,
+          "outward": "SCRUM-103"
+        }
+      ]
+    },
+    {
+      "key": "SCRUM-102",
+      "url": "https://physix.atlassian.net/browse/SCRUM-102",
+      "summary": "[S5] Measure and Meet Separate Unit and System Code Coverage",
+      "status": "In Review",
+      "assignee": "ttphuc2438",
+      "priority": "Highest",
+      "dueDate": null,
+      "updated": "2026-12-07T13:54:21.885+0700",
+      "worklogEntries": 0,
+      "timeTracking": {},
+      "links": [
+        {
+          "type": "Relates",
+          "inward": null,
+          "outward": "SCRUM-32"
+        },
+        {
+          "type": "Blocks",
+          "inward": null,
+          "outward": "SCRUM-103"
+        }
+      ]
+    },
+    {
+      "key": "SCRUM-103",
+      "url": "https://physix.atlassian.net/browse/SCRUM-103",
+      "summary": "[S5] Prepare the Consolidated Automated Testing Report",
+      "status": "To Do",
+      "assignee": "vqlinh2433",
+      "priority": "High",
+      "dueDate": null,
+      "updated": "2026-12-07T08:13:13.752+0700",
+      "worklogEntries": 0,
+      "timeTracking": {},
+      "links": [
+        {
+          "type": "Relates",
+          "inward": null,
+          "outward": "SCRUM-32"
+        },
+        {
+          "type": "Blocks",
+          "inward": "SCRUM-100",
+          "outward": null
+        },
+        {
+          "type": "Blocks",
+          "inward": "SCRUM-101",
+          "outward": null
+        },
+        {
+          "type": "Blocks",
+          "inward": "SCRUM-102",
+          "outward": null
+        },
+        {
+          "type": "Blocks",
+          "inward": null,
+          "outward": "SCRUM-32"
+        }
+      ]
+    }
+  ],
+  "statusCounts": {
+    "In Progress": 4,
+    "Done": 3,
+    "In Review": 6,
+    "To Do": 2
+  },
+  "limitations": [
+    "Jira status is recorded separately from acceptance evidence.",
+    "No application tests, worklogs, assignments or statuses were changed by this documentation synchronization."
+  ]
+}

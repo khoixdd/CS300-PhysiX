@@ -8,6 +8,17 @@
 | Date | 2026-12-07 |
 | Status | Measured; both levels meet the 80 % statement threshold. **Scope and results review by Linh pending** |
 
+## Documentation reconciliation — 8 December 2026
+
+The execution below remains at **89b2e61**, not the newer inspected main **317e533**. Later code changes include `circuitDiagnosis.ts` and the shared workspace/camera update; rerun both commands for final acceptance. Linh's review remains pending. Raw exports and screenshots have not been rewritten.
+
+- The system function row is corrected to **630/779 = 80.87%**, as recorded in both JSON exports; the earlier document value 631/779 (81.00%) did not match them.
+- The displayed system statement/line percentages use the covered/total counts from the Istanbul-format `system-coverage-summary.json`, rounded to two decimals. That export stores 82.55% and 85.35%; those same counts round to 82.56% and 85.36%. This is a presentation reconciliation, not a new measurement.
+- `system-run.json` records native-summary line counts of 11851/13628 (86.96%), while the Istanbul-format export records 1201/1407 (85.36% after rounding). Keep the two representations distinct; Phúc/Linh should confirm the final exported representation.
+- System code coverage here measures **frontend `physix-platform/src`**. Backend unit/API checks are separate evidence; backend system code coverage is not established by this frontend percentage. Linh must review and accept the documented boundary or require further instrumentation.
+
+[Reconciliation record](evidence/2026-12-08-document-sync/coverage-reconciliation.json) preserves the values and source hashes. It does not grant reviewer approval.
+
 ## 1. Results
 
 Unit and system coverage are collected by different runs and reported separately; neither reuses the other's data.
@@ -17,7 +28,7 @@ Unit and system coverage are collected by different runs and reported separately
 | **Unit**, frontend logic (Vitest, V8) | 88.48 % (1083/1224) | 84.21 % (752/893) | 90.87 % (219/241) | 92.34 % (965/1045) | |
 | **Unit**, backend (node:test, c8) | 89.36 % (546/611) | 87.50 % (196/224) | 95.12 % (39/41) | 89.36 % (546/611) | |
 | **Unit, combined** | **88.77 % (1629/1835)** | 84.87 % (948/1117) | 91.49 % (258/282) | 91.24 % (1511/1656) | ≥ 80 %: **met** |
-| **System** (Playwright E2E in Edge, whole frontend application) | **82.56 % (1221/1479)** | 66.53 % (1475/2217) | 81.00 % (631/779) | 85.36 % (1201/1407) | ≥ 80 %: **met** |
+| **System** (Playwright E2E in Edge, whole frontend application) | **82.56 % (1221/1479)** | 66.53 % (1475/2217) | 80.87 % (630/779) | 85.36 % (1201/1407) | ≥ 80 %: **met** |
 
 - **Combined unit row:** calculated by adding the covered and total counts of the two packages, never by averaging percentages.
 - **Branch and function metrics:** reported, but PA5 sets no threshold for them.
@@ -64,7 +75,7 @@ npm run coverage:system
 
 | Excluded | Level | Reason | Effect |
 | --- | --- | --- | --- |
-| `src/features/**`, `src/rendering/**`, `src/components/**`, `src/app/**`, `src/App.tsx`, `src/main.tsx`, `src/physics-rapier/**` | Unit only | React views and Three.js rendering need a real browser and WebGL, not jsdom, so they belong to system testing. **They are included in the system scope**, so no application code goes unmeasured | Unit percentage covers application logic; system percentage covers the whole application |
+| `src/features/**`, `src/rendering/**`, `src/components/**`, `src/app/**`, `src/App.tsx`, `src/main.tsx`, `src/physics-rapier/**` | Unit only | React views and Three.js rendering need a real browser and WebGL, not jsdom, so they belong to system testing. **They are included in the system scope**, so these excluded frontend views remain in the frontend system scope | Unit percentage covers application logic; system percentage covers the whole frontend application |
 | `**/*.d.ts` | Both | Type declarations, no executable code | None |
 | `**/index.ts` | Both | Re-export barrels, no behaviour | Negligible |
 | Third-party code (`node_modules`, e.g. the lucide-react icon sources inside the bundle) and the bundler runtime chunk | System | Not PhysiX application source | Removes code the team does not own |
@@ -79,3 +90,10 @@ npm run coverage:system
 1. Linh reviews this scope, the exclusion register and the results (acceptance criterion).
 2. Optional, to raise system branch coverage: E2E scenarios for the Ohm's Law Open Lab and the remaining wiring faults. Huy's functional-coverage inventory ([SCRUM-101](https://physix.atlassian.net/browse/SCRUM-101)) can point to them.
 3. Rerun both commands after any later source change, and replace the evidence so it names the new commit.
+
+## Revision history
+
+| Date | Version | Change |
+| --- | --- | --- |
+| 07/12/2026 | 1.0 | Phúc supplied measured scope, exports and results at 89b2e61; review pending. |
+| 08/12/2026 | 1.1 documentation update | AI-assisted reconciliation for Khôi: corrected function count from raw exports, distinguished line representations/frontend system boundary, and retained the measured commit and rerun/review gates. |

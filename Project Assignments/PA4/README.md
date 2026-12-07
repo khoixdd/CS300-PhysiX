@@ -48,3 +48,7 @@ sha256sum --check SHA256SUMS
 ```
 
 After an authorized document revision, update the matching checksum. Keep generated exports and local audit packages outside this document set.
+
+## Later PA5 implementation update
+
+The original PA4 files above remain unchanged. [UI Design v1.5 draft](../PA5/PhysiX_UI_Design_v1.5.md) documents the later shared workspace, instructions/diagnosis and camera changes at main 317e533. It retains open screenshot/usability/guide review and does not claim to be a newly approved Word submission. See the [current PA5 register](../PA5/README.md).

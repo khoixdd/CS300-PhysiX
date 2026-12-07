@@ -3,13 +3,21 @@
 ## Test summary report
 
 **Tester:** AI-assisted checkpoint reviewer, requested by Khôi; existing browser/release runs attributed to their original evidence\
-**Date:** 07/12/2026 (report preparation; individual executions retain their original dates)
+**Date:** 08/12/2026 (documentation synchronization; individual executions retain their original dates)
 
 **Project:** PhysiX, Phy6 (Group 04)\
 **Report owner:** Võ Quốc Linh, SCRUM-32\
-**Version / status:** 0.6 draft; historical execution results retained, with live Jira/CI/health and report-register update on 07/12/2026; final owner review and acceptance open
+**Version / status:** 0.7 draft; current Jira/code/report synchronization on 08/12/2026; historical executions retain their commits and final owner review remains open
 
-### Current reporting checkpoint — 7 December
+### Current synchronization checkpoint — 8 December
+
+Inspected/deployed code is **317e533**; [current metadata](../../docs/test/evidence/2026-12-08-document-sync/checkpoint.json) records seven successful workflows and built-in AI. [Live Jira](../../docs/test/evidence/2026-12-08-document-sync/jira-sprint5.json) records **3 Done, 6 In Review, 4 In Progress and 2 To Do**: SCRUM-100/102 are In Review, 101/103 remain To Do. No application tests, coverage measurements or workbook execution statuses were changed by this documentation task.
+
+PR #17 supplies ten agents, `npm run test:unit`, 377 recorded passes and separate measured unit/system coverage at **89b2e61**. Statement counts meet 80% in the documented measured scopes; Linh's review and a run on the accepted newer code remain open. [Agent report](../../docs/test/SCRUM-100_Unit_Testing_Agents_Report.md), [coverage scope](../../docs/test/PhysiX_Code_Coverage_Scope.md), [metric reconciliation](../../docs/test/evidence/2026-12-08-document-sync/coverage-reconciliation.json). Function coverage is reconciled to 630/779 (80.87%); raw exports remain unchanged.
+
+Later code introduces shared workspace/camera controls and a common circuit-diagnosis module. Retest workflows, fault messages, current scientific references, keyboard/panel geometry and the original Edge drag reproduction on the accepted build. These changes are documented in the [UI v1.5 working update](PhysiX_UI_Design_v1.5.md) and SAD v2.7.1. They do not establish new user-study results or resolve OBS-97-01 by assertion. The public AI mode and source-selected N gap remain open at this checkpoint.
+
+### Historical reporting checkpoint — 7 December
 
 The inspected main and live service both identify `cb08094df391a1443663b09550e05341434e6524`. All seven push workflows are successful, including Playwright and deployment. These are workflow-level metadata checks, not a fresh application-test execution by this reporting task. [CI/health checkpoint](../../docs/test/evidence/2026-12-07-report-preparation/checkpoint.json).
 
@@ -30,7 +38,7 @@ Main at `d4ea71a` includes PRs #15 and #16. The original rerun and defect snapsh
 | [Cypress classroom report](../../labs/cypress-physix/docs/UI_Test_Automation_Report.md) | 15 cases over five features; 20 passing tests including data rows and bonus accessibility checks. DEF-01 contrast was fixed and locally retested. | Classroom scope; not proof of PA5 per-UC scenario minima or measured code coverage. Production deployment/retest of the merged fix was not checked for this publication. |
 | [SCRUM-97 scientific report](../../docs/test/SCRUM-97_Final_Scientific_Validation_Report.md) | 33 new checks passed after Ohm precision/ideal-mode fixes; recorded full frontend suite: 174 passed. Focused browser run: **3 passed / 1 failed**. | OBS-97-01: direct 3D bob dragging fails against both baseline and patched solver. Root cause/assignment and human scientific approval remain open. |
 
-These runs are attributed to the linked reports and were not repeated for this publication. Do not add them to the 3 December totals, translate them into workbook execution counts or close SCRUM-32 on their basis. The linked reports document DEF-01, SCI-97-01/02 and OBS-97-01; the one-entry Bug report below is the historical checkpoint, not the cumulative current defect register. Linh must consolidate their case IDs, defects and retests into the final report.
+These runs are attributed to the linked reports and were not repeated for this publication. Do not add them to the 3 December totals, translate them into workbook execution counts or close SCRUM-32 on their basis. The linked reports document DEF-01, SCI-97-01/02 and OBS-97-01; The Bug report below now indexes these alongside the earlier W9-01 and later W10-01/DEF-02. Linh must reconcile their case IDs, defects and retests into the final execution report.
 
 ### Tested build and environments
 
@@ -70,13 +78,13 @@ The official [brief](PA5.pdf), received on 4 December, requires the following su
 | Number of test cases | Not yet reconciled for the implemented-UC execution set. The current 693-case PA4 design inventory (previously 668) is not a completed PA5 run. |
 | Number of passed test cases | Not yet reconciled from Actual Result / Status / Tester / Date Tested. |
 | Number of failed test cases | Not yet reconciled; no zero-failure claim for the functional case record. |
-| Number of defects found | **6 report entries indexed below: 3 Open / 3 Closed** from the cited source reports and source inspection. This is not a reconciled count of all defects in the final PA5 execution set. |
+| Number of defects found | **7 report entries indexed below: 3 Open / 4 Closed** from the cited source reports and source inspection. This is not a reconciled count of all defects in the final PA5 execution set. |
 
 Section (b) requires at least **3 cases per implemented UC** and execution of all cases written for this activity. Preserve PA4 future/deferred cases with their scope clearly stated, and reconcile the PA5 execution set. Do not mark unimplemented or unexecuted cases Passed or turn automated suite totals into these counts.
 
 ### PA5 Section (c) separate automation evidence
 
-Existing Vitest/node:test and Playwright runs do not yet establish the new requirements. No testing-agent generate/run/report pipeline, feature/scenario coverage matrix or separate unit/system code-coverage outputs were found in the inspected setup. This is a gap in the reviewed evidence, not a claim about uninspected external work.
+The agent pipeline and separate unit/system coverage outputs are now supplied under SCRUM-100/102 at 89b2e61. They await Linh's review and current-baseline rerun; the SCRUM-101 feature/scenario mapping and functional-coverage calculation remain incomplete. Existing pass counts do not establish the remaining per-UC or functional-coverage requirements.
 
 The dedicated automated-testing report required by (c.4) must contain: the agents and main components tested; case names, scripts and Passed/Failed results; at least **5 automated system/UI scenarios per UC**; an application feature inventory and scenario mapping showing **functional coverage ≥80%**; and **separate unit and system** statement/line, function and branch coverage reports. **Statement coverage must reach ≥80% for each test level.** System coverage must be collected from an instrumented application during the system test run. No function/branch percentage threshold is specified in the brief, but both metrics must be measured and reported.
 
@@ -109,12 +117,13 @@ This section preserves all nine columns of the supplied Excel template. Its comm
 
 | Defect ID | Defect Title | Defect Description | Function ID | Severity | Reported By | Date Reported | Status | Comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| W9-01 | Live AI is not connected to the lab panels | UI uses built-in answers and the public health checkpoint reports built-in AI; actual provider conversation is unavailable through the inspected panel flow. | UC05 | High | AI-assisted checkpoint reviewer | 03/12/2026 | Open | Existing SCRUM-94, Linh owns; retest both labs/context/confirmations/fallback after integration. Current 07/12 health corroborates built-in mode. |
+| W9-01 | Live AI is not connected to the lab panels | UI uses built-in answers and the public health checkpoint reports built-in AI; actual provider conversation is unavailable through the inspected panel flow. | UC05 | High | AI-assisted checkpoint reviewer | 03/12/2026 | Open | Existing SCRUM-94, Linh owns; retest both labs/context/confirmations/fallback after integration. Current 08/12 health corroborates built-in mode. |
 | DEF-01 | Secondary text contrast | Classroom axe checks identified low contrast; PR #15 changes the colors and the author records passing local regression checks. | UC02 / UC03.1.2 / NFR-U8 | Medium | Cypress classroom report (Phúc/team) | 04/12/2026 | Closed | Source: [Cypress report](../../labs/cypress-physix/docs/UI_Test_Automation_Report.md). Closure reflects its recorded fix/local retest; no new cross-browser or current live contrast scan performed here. |
 | SCI-97-01 | Ohm readings rounded before recording | Solver rounded U/I/mA/power before immutable storage. | UC03.2.2 / UC03.2.4 | Medium | SCRUM-97 report (Bảo owns) | 06/12/2026 | Closed | PR #16 retains raw numeric outputs; recorded before-fix 11 failed/22 passed, after-fix 33 passed. Independent scientific approval remains separate. |
 | SCI-97-02 | Ideal voltmeter approximation loads the circuit | Ideal mode used finite 1e12 ohm voltage-meter resistance rather than an unloaded ideal branch. | UC03.2.2 / UC03.2.4 | Medium | SCRUM-97 report (Bảo owns) | 06/12/2026 | Closed | PR #16 uses the ideal parallel resistance directly; all ideal reference rows covered in the recorded checks. |
 | OBS-97-01 | Edge direct bob drag does not reach Start timer | Recorded Edge direct-drag case leaves the bob at zero release angle; it also reproduces on the baseline solver. | UC03.1.2 | Medium | SCRUM-97 report (Bảo owns) | 06/12/2026 | Open | [Scientific report](../../docs/test/SCRUM-97_Final_Scientific_Validation_Report.md). Root cause/triage ownership still to be confirmed; current passing CI is separately reported and does not establish an Edge fix. |
 | W10-01 | Pendulum Open Lab does not expose selected N | UC03.1.3 and TC-UC03.1.3-02 require chosen positive integer N, including 5/20; inspected workspace uses N=10 for display/calculation. | UC03.1.3 | High | AI-assisted source reviewer | 07/12/2026 | Open | Existing SCRUM-95, Huy owns; Bảo reviews. Retest chosen and invalid N, immutable rows, results/graphs and restoration. Source inspection, not an executed workbook failure. |
+| DEF-02 | Empty unwired bench reported as a working circuit with K closed | Solver previously returned no fault and U/R current with no wires; the UI already blocked this state. | UC03.2.2 / circuit solver | Medium | SCRUM-100 report (Phúc owns) | 07/12/2026 | Closed | PR #17 fixes the validation. Two generated cases fail when the old condition is restored and pass after the fix, according to the supplied report. Later circuit-diagnosis changes require final regression evidence. |
 
 Missing hardware/browser tests, missing customer sign-off and the skipped placeholder are **test/acceptance gaps**, listed in the summary, rather than invented software defects. Optional KV storage is a documented release limitation: `storage: none` does not by itself establish a core-demo defect. No claim of zero total product defects is made.
 
@@ -128,7 +137,8 @@ Missing hardware/browser tests, missing customer sign-off and the skipped placeh
 | 06/12/2026 | 0.4 draft | Linked merged Cypress and scientific evidence; disclosed the failed baseline browser interaction and kept historical test/defect totals separate. |
 | 07/12/2026 | 0.5 draft | Synchronized references to supplied Master Test Plan v1.1 and 693 designed cases; all remain Not Run. No new execution, approval or coverage result recorded. |
 | 07/12/2026 | 0.6 draft | Added live Jira/CI/health provenance, linked the automated-testing draft and indexed six sourced defect/observation entries without inventing workbook execution or coverage. |
+| 08/12/2026 | 0.7 draft | Recorded merged agents/coverage, current Jira/CI baseline, DEF-02 and UI/circuit changes; retained historical results and final rerun/review requirements. |
 
 Template source: `APCS/template/test-report template-v1.1.xlsx`. This template is **Excel, not Word**. Its sample people, 2018 dates and example login defects are not PhysiX evidence and have been replaced. Supplementary summary tables supply the build, environment and execution details absent from the otherwise minimal template. This Markdown file is the repository representation; it is not an Excel export.
 
-Requirements: [Official PA5 brief](PA5.pdf), [Master Test Plan](../PA4/PA4-Group04/PhysiX_Test_Plan.docx), [functional case workbook](../PA4/PA4-Group04/PhysiX_Test_Cases.xlsx), [SAD v2.7](04_Rup_Sad/PhysiX_SAD_v2.7.md). See the [PA5 register](README.md) and [Week 9 report](Week09_Report.md). The SDP's **11/12 freeze and 13/12 handover** are earlier internal targets; the official **presentation is 29/12/2026 at 13:00 and submission is 31/12/2026**. Testers must record all defects, but the brief does not require every defect to be fixed before presentation. No final approval is recorded by this draft.
+Requirements: [Official PA5 brief](PA5.pdf), [Master Test Plan](../PA4/PA4-Group04/PhysiX_Test_Plan.docx), [functional case workbook](../PA4/PA4-Group04/PhysiX_Test_Cases.xlsx), [SAD v2.7.1](04_Rup_Sad/PhysiX_SAD_v2.7.md). See the [PA5 register](README.md) and [Week 9 report](Week09_Report.md). The SDP's **11/12 freeze and 13/12 handover** are earlier internal targets; the official **presentation is 29/12/2026 at 13:00 and submission is 31/12/2026**. Testers must record all defects, but the brief does not require every defect to be fixed before presentation. No final approval is recorded by this draft.
