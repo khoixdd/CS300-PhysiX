@@ -24,13 +24,14 @@ npm run smoke:deploy -- --app <site URL>   # deployment smoke test (SCRUM-34)
 
 - `src/simulation-core/` — pure TypeScript solvers, fixed-timestep loop and validation; no React, Three.js or DOM imports.
 - `src/experiments/` — Simple Pendulum and Ohm's Law domain modules plus the experiment registry.
-- `src/rendering/` — React Three Fiber scenes, the metric laboratory room, apparatus models and wiring controls; see `docs/rendering/lab-scene-layout.md`.
+- `src/rendering/` — React Three Fiber scenes, the metric laboratory room, apparatus models, wiring controls and the shared camera navigation (`controls/LabCameraControls.tsx`); see `docs/rendering/lab-scene-layout.md`.
+- `src/components/lab/workspace/` — the shared experiment workspace shell (header, progress strip, collapsible instruction and control panels, stage toolbar, action bar, footer, instruction guide); see `docs/ui/design-system.md`.
 - `src/features/` — experiment workspaces, catalog screens and worksheet panels.
 - `src/store/` — Zustand coordination stores.
 - `src/content/` — curriculum metadata and EN/VI localization.
 - `src/services/` — client-side PDF report writer and the browser adapter for the custom backend (`aiAssistantService.ts`); without a configured backend URL the lab uses deterministic built-in guidance.
 - `tests/scientific/`, `tests/integration/`, `tests/e2e/` — verification suites.
-- `docs/` — engineering notes (pendulum model, 3D scene layout, UI design system, textbook reference log).
+- `docs/` — engineering notes (pendulum model, Ohm's Law circuit diagnosis, 3D scene layout, UI design system, textbook reference log).
 
 ## Stack
 

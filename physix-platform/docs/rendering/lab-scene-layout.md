@@ -77,7 +77,15 @@ Static apparatus (`LaboratoryRoom`, `RetortStand`, `Protractor`, `MetreRule`, `B
 
 ## Camera
 
-Default views are `LAB_CAMERA` and `OHMS_CAMERA`. Orbit limits keep the camera above the bench. [`RoomCameraConstraint`](../../src/rendering/controls/RoomCameraConstraint.tsx) slides the camera toward its target whenever an orbit would pass through a wall or the ceiling (`constrainCameraToRoom`).
+Default views are `LAB_CAMERA` and `OHMS_CAMERA`. Both scenes navigate with [`LabCameraControls`](../../src/rendering/controls/LabCameraControls.tsx) (updated 07/Dec/2026):
+
+- **Rotate:** left-drag rotates all the way round the apparatus (no azimuth limit). The polar limits keep every orbit extreme above the bench top.
+- **Pan:** right-drag (or two fingers) pans. `targetBounds` in each preset keeps the orbit target near the apparatus; a pan stops at the edge.
+- **Zoom:** the wheel or a pinch zooms between `minDistance` and `maxDistance`.
+- **Room collision:** [`RoomCameraConstraint`](../../src/rendering/controls/RoomCameraConstraint.tsx) slides the camera toward its target whenever an orbit would pass through a wall or the ceiling (`constrainCameraToRoom`).
+- **Default view:** the preset is saved as the controls' home state after the target is applied. OrbitControls saves its state in its constructor, before drei sets the target, so a plain `reset()` used to return to a target at the origin. On the wide Ohm's Law bench, `AspectCameraFit` saves the fitted framing instead.
+- **Dragging the bob:** the camera stays usable in every phase, including release and timing; it is not part of the measurement. While the bob is held, `useCameraInteraction` pauses orbiting so the drag and the camera never fight. When the camera looks at the swing plane nearly edge-on, the bob drag reads the pointer on a vertical plane facing the camera instead.
+- **Pendulum default:** a three-quarter view from the front-left, 1.6 m from the swing centre. It frames the protractor and the bob for every Guided length (0.5–1.0 m), with room under the view toolbar.
 
 ## Validation
 
@@ -90,7 +98,9 @@ Default views are `LAB_CAMERA` and `OHMS_CAMERA`. Orbit limits keep the camera a
   - devices fully on the bench, without footprint overlap (separating-axis test);
   - terminal mounting and plug stacking;
   - lead drape over the bench and equipment;
-  - every orbit extreme constrained inside the room.
+  - every orbit extreme constrained inside the room, sampled all the way round for unbounded azimuth;
+  - every corner of each preset's pan bounds inside the camera bounds;
+  - the whiteboard sketches (title, formulas, pendulum, circuit) in separate, non-overlapping regions of the board texture (`WHITEBOARD_LAYOUT` in `labTextures.ts`; each sketch is drawn clipped to its region).
 - **Visual debug modes:** `?sceneDebug=orbit` lifts orbit limits; `?sceneDebug=wireframe` draws every surface as wireframe. Any debug mode exposes `window.__physixSetCamera("px,py,pz,tx,ty,tz")` and a read-only `window.__physixScene()` for fixed-view captures.
 - **Inspected views (2026-11-24):**
   - Pendulum: reference view, clamp/protractor, bob, base, side, back, elevated, low and room-corner views.
