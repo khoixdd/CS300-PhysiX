@@ -1,0 +1,81 @@
+# PhysiX code coverage — scope, exclusions and results (SCRUM-102)
+
+| | |
+| --- | --- |
+| Jira | [SCRUM-102](https://physix.atlassian.net/browse/SCRUM-102) · owner Trần Thiên Phúc · collaborators Trần Đặng Lê Huy, Nguyễn Văn Lê Bảo, Võ Quốc Linh · reviewer Võ Quốc Linh |
+| Base commit | `dcf259a` (`main`), plus the uncommitted changes of branch `phuc/scrum-100-102-testing`. Rerun after the commit for a clean commit reference |
+| Environment | Windows 11 Pro, Node.js 22.15.0, Microsoft Edge 158.0.4370.61, Playwright 1.64.1, Vitest 5.0.5 with @vitest/coverage-v8, c8, monocart-coverage-reports 2.13.2 |
+| Date | 2026-12-07 |
+| Status | Measured; both levels meet the 80 % statement threshold. **Scope and results review by Linh pending** |
+
+## 1. Results
+
+Unit and system coverage are collected by different runs and reported separately; neither reuses the other's data.
+
+| Level | Statements | Branches | Functions | Lines | Threshold (statements) |
+| --- | --- | --- | --- | --- | --- |
+| **Unit**, frontend logic (Vitest, V8) | 88.48 % (1083/1224) | 84.21 % (752/893) | 90.87 % (219/241) | 92.34 % (965/1045) | |
+| **Unit**, backend (node:test, c8) | 89.36 % (546/611) | 87.50 % (196/224) | 95.12 % (39/41) | 89.36 % (546/611) | |
+| **Unit, combined** | **88.77 % (1629/1835)** | 84.87 % (948/1117) | 91.49 % (258/282) | 91.24 % (1511/1656) | ≥ 80 %: **met** |
+| **System** (Playwright E2E in Edge, whole frontend application) | **82.56 % (1221/1479)** | 66.53 % (1475/2217) | 81.00 % (631/779) | 85.36 % (1201/1407) | ≥ 80 %: **met** |
+
+- **Combined unit row:** calculated by adding the covered and total counts of the two packages, never by averaging percentages.
+- **Branch and function metrics:** reported, but PA5 sets no threshold for them.
+- **System branch coverage (66.53 %):** low mainly because the Ohm's Law Open Lab and many wiring-fault branches are not exercised by the E2E suite. `OhmsLawExperiment.ts` reaches only 28 % in the system run.
+- **Different tools per level:** the system run uses monocart-coverage-reports, which maps browser V8 coverage through source maps; the unit run uses Vitest's V8 provider. The two count statements slightly differently, which is one more reason never to add the two levels together.
+
+Evidence in [`evidence/SCRUM-102/`](evidence/SCRUM-102/):
+- `unit-frontend-coverage-summary.json`, `unit-backend-coverage-summary.json`, and screenshots `unit-frontend-coverage.png`, `unit-backend-coverage.png`;
+- `system-coverage-summary.json` (per file), `system-run.json` (commit, browser, Playwright exit status), `system-coverage-run.log`, and the screenshot `system-coverage.png`.
+
+The per-case unit results are in [`evidence/SCRUM-100/`](evidence/SCRUM-100/).
+
+## 2. Commands
+
+```powershell
+cd physix-platform
+npm ci
+
+# Unit level: generate, run and report all unit tests with coverage (SCRUM-100 pipeline)
+npm run test:unit
+#   → reports/unit/coverage-frontend/, reports/unit/coverage-backend/, reports/unit/unit-test-report.md
+
+# System level: build with source maps, serve, run the Playwright system tests with
+# browser coverage, map back to src/. Choose the installed Chromium browser:
+$env:PHYSIX_E2E_CHANNEL = 'msedge'   # or chrome (default) / chromium
+npm run coverage:system
+#   → reports/system/coverage/index.html and coverage-summary.json
+```
+
+**System-level mechanics:**
+- `scripts/system-coverage/system.mjs` builds into `dist-coverage/`, so the deployment bundle in `dist/` is untouched, and serves it on `127.0.0.1:4174`.
+- The fixture in `tests/e2e/support/coverage.ts` records `page.coverage` with `resetOnNavigation: false`, so reloads inside a test keep their counts.
+- Without `PHYSIX_SYSTEM_COVERAGE=1` the fixture does nothing, so ordinary E2E runs are unchanged.
+
+## 3. Measured source scope
+
+| Level | Included | How |
+| --- | --- | --- |
+| Unit, frontend | `src/simulation-core`, `src/experiments`, `src/store`, `src/services`, `src/content`, `src/utils` (`*.ts`, `*.tsx`) | `coverage.include` in `vitest.config.ts` |
+| Unit, backend | `physix-server/src/**` | `c8 --include=src/**` |
+| System | **Every** `.ts`/`.tsx` file under `physix-platform/src`, including files no test loads (counted as 0 %) | `all` option in `scripts/system-coverage/system-coverage-options.mjs`; only files that exist in `src/` count, so third-party code is excluded |
+
+## 4. Exclusion register
+
+| Excluded | Level | Reason | Effect |
+| --- | --- | --- | --- |
+| `src/features/**`, `src/rendering/**`, `src/components/**`, `src/app/**`, `src/App.tsx`, `src/main.tsx`, `src/physics-rapier/**` | Unit only | React views and Three.js rendering need a real browser and WebGL, not jsdom, so they belong to system testing. **They are included in the system scope**, so no application code goes unmeasured | Unit percentage covers application logic; system percentage covers the whole application |
+| `**/*.d.ts` | Both | Type declarations, no executable code | None |
+| `**/index.ts` | Both | Re-export barrels, no behaviour | Negligible |
+| Third-party code (`node_modules`, e.g. the lucide-react icon sources inside the bundle) and the bundler runtime chunk | System | Not PhysiX application source | Removes code the team does not own |
+| `physix-server/tests/**`, `physix-platform/tests/**`, `scripts/**` | Both | Test and tooling code, not application code | None |
+
+**Not excluded:**
+- **Empty scaffolds** (for example `src/services/supabaseClient.ts`, `src/store/useTelemetryStore.ts`, `src/experiments/free-fall/*`) stay in the system scope with 0 statements. They neither raise nor lower the percentage.
+- **Untested application code:** none was removed or excluded to raise a percentage.
+
+## 5. Follow-up
+
+1. Linh reviews this scope, the exclusion register and the results (acceptance criterion).
+2. Optional, to raise system branch coverage: E2E scenarios for the Ohm's Law Open Lab and the remaining wiring faults. Huy's functional-coverage inventory ([SCRUM-101](https://physix.atlassian.net/browse/SCRUM-101)) can point to them.
+3. After the branch is committed, rerun both commands so the evidence names a clean commit.
