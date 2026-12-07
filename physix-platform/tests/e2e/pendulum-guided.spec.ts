@@ -1,8 +1,8 @@
-import { expect, test } from '@playwright/test';
 import { PerspectiveCamera, Vector3 } from 'three';
 
 import { LAB_CAMERA, pendulumBobWorld } from '../../src/rendering/scenes/labSceneConfig';
 import { setBobAngle } from './support/bobControl';
+import { expect, test } from './support/coverage';
 import { installFrameThrottle } from './support/frameThrottle';
 
 test.beforeEach(async ({ page }) => {
