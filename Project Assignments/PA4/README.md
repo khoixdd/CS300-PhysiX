@@ -1,6 +1,6 @@
 # PA4 document set
 
-The current PA4 documents supplied by Khôi are in [PA4-Group04](PA4-Group04/). They were copied into the repository on 30 November 2026 without changing their contents. Use this set when reviewing the PA4 documents; the PA0–PA3 directories retain earlier coursework.
+The current PA4 documents supplied by Khôi are in [PA4-Group04](PA4-Group04/). The initial set was copied into the repository on 30 November 2026. On **7 December 2026**, the newer Master Test Plan v1.1 and 693-case workbook were synchronized from Khôi's `PA4-Group04.zip`, preserving their original bytes under the existing repository filenames. The other eight supplied documents match the repository byte for byte. Use this set when reviewing the PA4 documents; the PA0–PA3 directories retain earlier coursework.
 
 | Artifact | Current file |
 | --- | --- |
@@ -9,13 +9,22 @@ The current PA4 documents supplied by Khôi are in [PA4-Group04](PA4-Group04/). 
 | Use-Case Specification v3.0 | [PhysiX_UseCase_Specification_v3.0.docx](PA4-Group04/PhysiX_UseCase_Specification_v3.0.docx) |
 | Software Architecture Document v2.6 | [PhysiX_SAD_v2.6.docx](PA4-Group04/PhysiX_SAD_v2.6.docx) |
 | UI Design v1.4 | [PhysiX_UI_Design.docx](PA4-Group04/PhysiX_UI_Design.docx) |
-| Master Test Plan v1.0 | [PhysiX_Test_Plan.docx](PA4-Group04/PhysiX_Test_Plan.docx) |
-| Functional test cases | [PhysiX_Test_Cases.xlsx](PA4-Group04/PhysiX_Test_Cases.xlsx) |
+| Master Test Plan v1.1 | [PhysiX_Test_Plan.docx](PA4-Group04/PhysiX_Test_Plan.docx) |
+| Functional test cases — 693 cases, all Not Run in the supplied workbook | [PhysiX_Test_Cases.xlsx](PA4-Group04/PhysiX_Test_Cases.xlsx) |
 | Project execution and tracking for Sprint 4 | [Project_Execution_and_Tracking.docx](PA4-Group04/Project_Execution_and_Tracking.docx) |
 | Week 7 report, 16–22 November 2026 | [Week07_Report.docx](PA4-Group04/Week07_Report.docx) |
 | Week 8 report, 23–29 November 2026 | [Week08_Report.docx](PA4-Group04/Week08_Report.docx) |
 
 The supplied set contains 10 files. A separate System Test Report is not included. Execution results and known defects must be reported against the tested software commit; document versions alone do not establish implementation or test completion.
+
+## Document synchronization history
+
+| Date | Source / change |
+| --- | --- |
+| 30 November 2026 | Initial 10-file PA4 consolidation: Master Test Plan v1.0 and 668 designed cases. |
+| 7 December 2026 | Imported `PhysiX_Test_Plan_2.docx` as `PhysiX_Test_Plan.docx` and `PhysiX_Test_Cases_2.xlsx` as `PhysiX_Test_Cases.xlsx`. Plan v1.1 aligns OpenAI GPT-4o mini, provisional/confirmed Ohm readings, session restoration and AI context/accessibility requirements. The workbook adds 25 unique case IDs, for 693 total; every case remains Not Run, with Actual Result, Tester and Tested Date empty. No execution result is inferred from this synchronization. |
+
+`PhysiX_UI_Design_PA3_Portrait_v1.4.docx` in the supplied ZIP is identical to the existing `PhysiX_UI_Design.docx`; it was not duplicated. The new test files retain their embedded revision history. Earlier repository versions remain in Git history.
 
 ## Assignment and software references
 

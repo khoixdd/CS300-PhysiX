@@ -7,7 +7,11 @@
 
 **Project:** PhysiX, Phy6 (Group 04)\
 **Report owner:** Võ Quốc Linh, SCRUM-32\
-**Version / status:** 0.4 draft; original rerun through 03/12/2026, official-brief addendum 04/12/2026, repository-evidence addendum 06/12/2026; final owner review and acceptance open
+**Version / status:** 0.5 draft; original rerun through 03/12/2026, official-brief addendum 04/12/2026, repository-evidence addendum 06/12/2026, testing-document synchronization 07/12/2026; final owner review and acceptance open
+
+### Testing-document update — 7 December
+
+The current [Master Test Plan](../PA4/PA4-Group04/PhysiX_Test_Plan.docx) is v1.1, and the [case workbook](../PA4/PA4-Group04/PhysiX_Test_Cases.xlsx) contains **693 unique cases**, replacing the 668-case design inventory. The additional 25 cases cover AI context/safety, session integrity, provisional Ohm readings and related NFRs. All 693 are marked **Not Run**; Actual Result, Tester and Tested Date are empty. This is newly supplied test design, not a test execution. It includes future-release scope; Linh must identify the implemented-UC PA5 execution set and record its results separately. No historical command results below have been changed.
 
 ### Additional evidence reviewed on 6 December
 
@@ -55,7 +59,7 @@ The official [brief](PA5.pdf), received on 4 December, requires the following su
 | Required metric | Current report value |
 | --- | --- |
 | Number of use cases tested | Not yet reconciled from executed PA5 case IDs. |
-| Number of test cases | Not yet reconciled for the implemented-UC execution set. The 668-case PA4 design inventory is not a completed PA5 run. |
+| Number of test cases | Not yet reconciled for the implemented-UC execution set. The current 693-case PA4 design inventory (previously 668) is not a completed PA5 run. |
 | Number of passed test cases | Not yet reconciled from Actual Result / Status / Tester / Date Tested. |
 | Number of failed test cases | Not yet reconciled; no zero-failure claim for the functional case record. |
 | Number of defects found | **1 observation entered in this checkpoint's Bug report (W9-01)**; cumulative product defect count not yet reconciled. |
@@ -109,6 +113,7 @@ Missing hardware/browser tests, missing customer sign-off and the skipped placeh
 | 03/12/2026 | 0.2 draft | Reorganized to the actual `test-report template-v1.1.xlsx`: `Test summary report` with Tester/Date, and `Bug report` with its nine original column names and permitted severity/status values. |
 | 04/12/2026 | 0.3 draft | Added the official PA5 (b) summary fields, functional/automated case minima and separate coverage/reporting requirements. No unmeasured coverage or unexecuted case results supplied. |
 | 06/12/2026 | 0.4 draft | Linked merged Cypress and scientific evidence; disclosed the failed baseline browser interaction and kept historical test/defect totals separate. |
+| 07/12/2026 | 0.5 draft | Synchronized references to supplied Master Test Plan v1.1 and 693 designed cases; all remain Not Run. No new execution, approval or coverage result recorded. |
 
 Template source: `APCS/template/test-report template-v1.1.xlsx`. This template is **Excel, not Word**. Its sample people, 2018 dates and example login defects are not PhysiX evidence and have been replaced. Supplementary summary tables supply the build, environment and execution details absent from the otherwise minimal template. This Markdown file is the repository representation; it is not an Excel export.
 
