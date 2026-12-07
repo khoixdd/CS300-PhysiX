@@ -16,7 +16,9 @@
     "test:scientific": "vitest run tests/scientific",
     "test:e2e": "playwright test",
     "perf": "node scripts/perf/measure-performance.mjs",
-    "smoke:deploy": "node scripts/smoke/deployment-smoke.mjs"
+    "smoke:deploy": "node scripts/smoke/deployment-smoke.mjs",
+    "test:unit": "node scripts/test-agents/run.mjs",
+    "coverage:system": "node scripts/system-coverage/system.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -45,7 +47,9 @@
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.186.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "@vitest/coverage-v8": "^5.0.5",
     "@vitest/ui": "^5.0.5",
+    "c8": "^12.0.0",
     "eslint": "^10.13.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-react-hooks": "^7.1.1",
@@ -53,6 +57,7 @@
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "globals": "^17.13.0",
     "jsdom": "^29.1.1",
+    "monocart-coverage-reports": "^2.13.2",
     "prettier": "^3.9.10",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.71.2",

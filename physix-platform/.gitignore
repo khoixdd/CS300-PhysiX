@@ -25,3 +25,8 @@ dist-ssr
 
 .env
 .env.local
+
+# Generated test-agent run output (evidence is copied to docs/test/evidence)
+/reports/
+/coverage/
+/dist-coverage/

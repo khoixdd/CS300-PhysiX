@@ -17,7 +17,8 @@ export default defineConfig({
         baseURL: deployedBaseUrl ?? 'http://127.0.0.1:5173',
         viewport: { width: 1600, height: 1000 },
         actionTimeout: 15_000,
-        channel: 'chrome',
+        // Installed Chromium-based browser: chrome (default), msedge or chromium.
+        channel: process.env.PHYSIX_E2E_CHANNEL ?? 'chrome',
         screenshot: 'only-on-failure',
         trace: 'retain-on-failure',
     },
