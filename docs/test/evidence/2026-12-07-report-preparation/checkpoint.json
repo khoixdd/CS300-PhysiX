@@ -1,0 +1,74 @@
+{
+  "asOfDate": "2026-12-07",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "sourceCommit": "cb08094df391a1443663b09550e05341434e6524",
+  "remoteMain": "cb08094df391a1443663b09550e05341434e6524",
+  "health": {
+    "status": "ok",
+    "service": "physix-api",
+    "storage": "none",
+    "ai": "built-in",
+    "release": "cb08094df391a1443663b09550e05341434e6524"
+  },
+  "healthMethod": "Read-only GET https://physix.physix.workers.dev/api/health using curl -fsS --max-time 20",
+  "ci": [
+    {
+      "name": "Docker Build, Push & Container Smoke Test",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/khoixdd/CS300-PhysiX/actions/runs/47723377592"
+    },
+    {
+      "name": "Deploy to Cloudflare",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/khoixdd/CS300-PhysiX/actions/runs/47723377530"
+    },
+    {
+      "name": "Bundle Size & Production Build",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/khoixdd/CS300-PhysiX/actions/runs/47723377492"
+    },
+    {
+      "name": "Lint and Code Formatting",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/khoixdd/CS300-PhysiX/actions/runs/47723377464"
+    },
+    {
+      "name": "Cloudflare Worker Config Check",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/khoixdd/CS300-PhysiX/actions/runs/47723377524"
+    },
+    {
+      "name": "Scientific & Integration Tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/khoixdd/CS300-PhysiX/actions/runs/47723377516"
+    },
+    {
+      "name": "Playwright E2E Tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/khoixdd/CS300-PhysiX/actions/runs/47723377475"
+    }
+  ],
+  "testDesign": {
+    "source": "Project Assignments/PA4/PA4-Group04/PhysiX_Test_Cases.xlsx",
+    "uniqueCases": 693,
+    "statusCounts": {
+      "Not Run": 693
+    },
+    "actualResultPopulated": 0,
+    "testerPopulated": 0,
+    "dateTestedPopulated": 0
+  },
+  "limitations": [
+    "No application tests were rerun during report preparation.",
+    "CI conclusions are workflow-level metadata; no fresh per-case counts or coverage inferred.",
+    "Historical runs and scientific reference results remain attributed to their source reports.",
+    "A planned test or a case marked Not Run is not execution evidence."
+  ]
+}
