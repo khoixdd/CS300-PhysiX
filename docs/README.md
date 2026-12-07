@@ -1,8 +1,10 @@
 # PhysiX documentation
 
-Start with the [PA5 document register](<../Project Assignments/PA5/README.md>). It lists the Build 3 / MVP 1.1 deliverables, SAD v2.7, the release evidence and the Week 9 reporting drafts, and shows which deliverables still require completion or acceptance. Vision, use cases, SDP, final UI and test plan have no PA5 revision yet, so the [PA4 document register](<../Project Assignments/PA4/README.md>) remains current for them.
+Start with the [PA5 document register](<../Project Assignments/PA5/README.md>). It lists the Build 3 / MVP 1.1 deliverables, SAD v2.7, the release evidence, Week 9–10 drafts and the system/automated-testing reports, and shows which deliverables still require completion or acceptance. Vision, use cases, SDP, final UI and test plan have no PA5 revision yet, so the [PA4 document register](<../Project Assignments/PA4/README.md>) remains current for them.
 
 The PA4 test artifacts were synchronized from Khôi's supplied package on **7 December 2026**: **Master Test Plan v1.1** and **693 designed cases** replace Plan v1.0 and the earlier 668-case workbook at their existing paths. All workbook cases remain Not Run; the synchronization is not evidence of test execution.
+
+The [report preparation register](<../Project Assignments/PA5/README.md#report-preparation--7-december-2026>) links the current drafts. [Live Jira and CI/health metadata](test/evidence/2026-12-07-report-preparation/) support the 7 December checkpoint; recorded test results retain their original dates.
 
 ## Course references and implementation records
 
