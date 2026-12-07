@@ -25,36 +25,36 @@ dist-coverage/assets/sceneDebugModes-Bao1_oy7.js     1,037.47 kB │ gzip: 284.2
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
-[32m✓ built in 2.17s[39m
+[32m✓ built in 2.00s[39m
 [coverage:system] $ node node_modules\@playwright\test\cli.js test --reporter=line
 
 Running 14 tests using 1 worker
 
-[1/14] tests\e2e\accessibility-rendering.spec.ts:19:1 › Lab assistant is keyboard-operable and opens beside the bench (NFR-U8)
-[2/14] tests\e2e\accessibility-rendering.spec.ts:103:1 › Ohm’s Law assistant follows the circuit state, beside the bench and by keyboard
-[3/14] tests\e2e\accessibility-rendering.spec.ts:174:5 › Simple Pendulum: Tab reaches the essential controls and each has a name
-[4/14] tests\e2e\accessibility-rendering.spec.ts:174:5 › Ohm’s Law: Tab reaches the essential controls and each has a name
-[5/14] tests\e2e\accessibility-rendering.spec.ts:215:5 › Simple Pendulum explains a missing WebGL 2.0 instead of a blank view
-[6/14] tests\e2e\accessibility-rendering.spec.ts:215:5 › Ohm’s Law explains a missing WebGL 2.0 instead of a blank view
-[7/14] tests\e2e\catalog.spec.ts:21:1 › library covers every experiment in the current UC registry with honest availability
-[8/14] tests\e2e\locale.spec.ts:9:1 › Vietnamese default, accent-insensitive search and persisted English preference
-[9/14] tests\e2e\locale.spec.ts:34:1 › language switching preserves prepared parameters and confirmed trial snapshots
+[1/14] tests\e2e\accessibility-rendering.spec.ts:18:1 › Lab assistant is keyboard-operable and opens beside the bench (NFR-U8)
+[2/14] tests\e2e\accessibility-rendering.spec.ts:102:1 › Ohm’s Law assistant follows the circuit state, beside the bench and by keyboard
+[3/14] tests\e2e\accessibility-rendering.spec.ts:173:5 › Simple Pendulum: Tab reaches the essential controls and each has a name
+[4/14] tests\e2e\accessibility-rendering.spec.ts:173:5 › Ohm’s Law: Tab reaches the essential controls and each has a name
+[5/14] tests\e2e\accessibility-rendering.spec.ts:214:5 › Simple Pendulum explains a missing WebGL 2.0 instead of a blank view
+[6/14] tests\e2e\accessibility-rendering.spec.ts:214:5 › Ohm’s Law explains a missing WebGL 2.0 instead of a blank view
+[7/14] tests\e2e\catalog.spec.ts:20:1 › library covers every experiment in the current UC registry with honest availability
+[8/14] tests\e2e\locale.spec.ts:8:1 › Vietnamese default, accent-insensitive search and persisted English preference
+[9/14] tests\e2e\locale.spec.ts:33:1 › language switching preserves prepared parameters and confirmed trial snapshots
 [10/14] tests\e2e\mvpDemoWalkthrough.spec.ts:4:10 › MVP Demo Walkthrough › full guided lab walkthrough
-[11/14] tests\e2e\ohms-law-guided.spec.ts:30:1 › Guided Ohm’s Law: gated steps, both series, results and conclusions
+[11/14] tests\e2e\ohms-law-guided.spec.ts:29:1 › Guided Ohm’s Law: gated steps, both series, results and conclusions
 [12/14] tests\e2e\pendulum-guided.spec.ts:13:1 › Library, manual six-trial flow, four conclusion rows, PDF and Open Lab
 [13/14] tests\e2e\pendulum-guided.spec.ts:158:1 › direct Open Lab access is guarded and catalog availability is honest
 [14/14] tests\e2e\pendulum-guided.spec.ts:175:1 › direct 3D bob drag releases motion and Retry discards only the provisional reading
   1 skipped
-  13 passed (2.2m)
+  13 passed (1.5m)
 [MCR] PhysiX system-test coverage (Playwright E2E)
 ┌────────────┬────────────┬─────────┬───────────┬─────────┐
 │ Name       │ Coverage % │ Covered │ Uncovered │   Total │
 ├────────────┼────────────┼─────────┼───────────┼─────────┤
-│ Bytes      │    88.28 % │ 571,494 │    75,854 │ 647,348 │
+│ Bytes      │    88.28 % │ 571,464 │    75,884 │ 647,348 │
 │ Statements │    82.56 % │   1,221 │       258 │   1,479 │
 │ Branches   │    66.53 % │   1,475 │       742 │   2,217 │
-│ Functions  │    81.00 % │     631 │       148 │     779 │
-│ Lines      │    86.97 % │  11,852 │     1,776 │  13,628 │
+│ Functions  │    80.87 % │     630 │       149 │     779 │
+│ Lines      │    86.96 % │  11,851 │     1,777 │  13,628 │
 └────────────┴────────────┴─────────┴───────────┴─────────┘
 [coverage:system] system statements 82.56% (1221/1479)
 [coverage:system] report → reports\system\coverage/index.html

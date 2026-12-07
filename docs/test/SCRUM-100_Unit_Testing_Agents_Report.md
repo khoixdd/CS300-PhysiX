@@ -4,7 +4,7 @@
 | --- | --- |
 | Jira | [SCRUM-100](https://physix.atlassian.net/browse/SCRUM-100) · owner Trần Thiên Phúc · collaborator Nguyễn Văn Lê Bảo · reviewer Võ Quốc Linh |
 | Related | [SCRUM-102](https://physix.atlassian.net/browse/SCRUM-102) (coverage, see [PhysiX_Code_Coverage_Scope.md](PhysiX_Code_Coverage_Scope.md)), [SCRUM-103](https://physix.atlassian.net/browse/SCRUM-103) (consolidated report), [SCRUM-32](https://physix.atlassian.net/browse/SCRUM-32) |
-| Base commit | `dcf259a` (`main`), plus the uncommitted changes of branch `phuc/scrum-100-102-testing`. The recorded report shows `workingTreeDirty: true`; rerun after the commit for a clean commit reference |
+| Measured commit | `89b2e61` on branch `phuc/scrum-100-102-testing`, clean working tree (`workingTreeDirty: false` in the report). Regenerating the tests at that commit changed no file, so generation is reproducible |
 | Environment | Windows 11 Pro, Node.js 22.15.0, Vitest 5.0.5 with @vitest/coverage-v8, node:test with c8 |
 | Command | `cd physix-platform; npm run test:unit` |
 | Result (2026-12-07) | **377 cases, 377 passed, 0 failed.** Generated cases: 265 (normal 81, boundary 105, error 79). Hand-written suites: 112 |
