@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Jira | [SCRUM-102](https://physix.atlassian.net/browse/SCRUM-102) · owner Trần Thiên Phúc · collaborators Trần Đặng Lê Huy, Nguyễn Văn Lê Bảo, Võ Quốc Linh · reviewer Võ Quốc Linh |
-| Base commit | `dcf259a` (`main`), plus the uncommitted changes of branch `phuc/scrum-100-102-testing`. Rerun after the commit for a clean commit reference |
+| Measured commit | `89b2e61` on branch `phuc/scrum-100-102-testing`, clean working tree. Both levels were measured twice, before and after the commit, with identical results |
 | Environment | Windows 11 Pro, Node.js 22.15.0, Microsoft Edge 158.0.4370.61, Playwright 1.64.1, Vitest 5.0.5 with @vitest/coverage-v8, c8, monocart-coverage-reports 2.13.2 |
 | Date | 2026-12-07 |
 | Status | Measured; both levels meet the 80 % statement threshold. **Scope and results review by Linh pending** |
@@ -78,4 +78,4 @@ npm run coverage:system
 
 1. Linh reviews this scope, the exclusion register and the results (acceptance criterion).
 2. Optional, to raise system branch coverage: E2E scenarios for the Ohm's Law Open Lab and the remaining wiring faults. Huy's functional-coverage inventory ([SCRUM-101](https://physix.atlassian.net/browse/SCRUM-101)) can point to them.
-3. After the branch is committed, rerun both commands so the evidence names a clean commit.
+3. Rerun both commands after any later source change, and replace the evidence so it names the new commit.

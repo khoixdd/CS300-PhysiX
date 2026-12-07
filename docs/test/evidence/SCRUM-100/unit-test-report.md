@@ -1,7 +1,7 @@
 # PhysiX unit-test report (generated)
 
-- Command: `npm run test:unit` · commit `dcf259a565d6f5f16ade0826daabccdf46c9b6a3` (working tree had uncommitted changes)
-- Environment: Node v22.15.0, win32 x64 · 2026-12-07T06:41:33.854Z
+- Command: `npm run test:unit` · commit `89b2e61649a1d2303cb2b11f186bb04e04f44b46`
+- Environment: Node v22.15.0, win32 x64 · 2026-12-07T06:50:56.986Z
 - Result: **377 passed, 0 failed, 0 skipped** of 377 cases (normal 81, boundary 105, error 79, unclassified 112)
 
 ## Agents
