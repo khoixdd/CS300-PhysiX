@@ -18,7 +18,7 @@
     "perf": "node scripts/perf/measure-performance.mjs",
     "smoke:deploy": "node scripts/smoke/deployment-smoke.mjs",
     "test:unit": "node scripts/test-agents/run.mjs",
-    "coverage:system": "node scripts/coverage/system.mjs"
+    "coverage:system": "node scripts/system-coverage/system.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

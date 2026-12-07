@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { test } from './support/coverage';
 
 test.describe('MVP Demo Walkthrough', () => {
     test.skip('full guided lab walkthrough', async () => {
