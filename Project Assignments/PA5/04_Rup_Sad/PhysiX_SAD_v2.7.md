@@ -2,8 +2,8 @@
 
 | | |
 | --- | --- |
-| Version | **2.7** (PA5 / Build 3) |
-| Date | 03/Dec/2026 |
+| Version | **2.7.1** (PA5 / Build 3; minor revision of 2.7 — see the Revision History) |
+| Date | 07/Dec/2026 (2.7: 03/Dec/2026) |
 | Previous version | [2.6, PA4 submission](<../../PA4/PA4-Group04/PhysiX_SAD_v2.6.docx>) |
 | Team | Phy6 (Group 04), CS300 — Elements of Software Engineering |
 | Released software | [mvp-1.0](https://github.com/khoixdd/CS300-PhysiX/releases/tag/mvp-1.0), deployed at <https://physix.physix.workers.dev> |
@@ -113,6 +113,12 @@
 <td style="text-align: left;">PA5 / Build 3 (SCRUM-34, with the Sprint 5 results of SCRUM-33 and SCRUM-96): (1) rewrote Section 5 for the released deployment: one Cloudflare Worker (static assets at the edge, /api/* on the same origin, placement near the AI provider, rate-limit binding, Worker secret for the OpenAI key, caching and security headers, automatic deployment from main, smoke tests, rollback, free-plan constraints) and replaced Figure 25 with a Mermaid deployment diagram, and redrew Figure 9 (container diagram) with the released containers and status tags; (2) re-baselined Section 6 against the mvp-1.0 source tree (runtime-agnostic API handler shared by the Worker and the Node backend, rendering controls/materials/geometry/hooks, Ohm's Law session persistence, WebGL 2.0 fallback, perf/smoke/deployment scripts, empty scaffolds marked) and the build, CI and release pipeline; (3) updated the implementation status baseline (§1.4, §1.4.1) to 03/Dec/2026, the static host, client storage and AI proxy rows of the container tables (§4.2, §4.3), Decision K5 implications, the Tier 2 browser storage keys (§4.5.2) and the references (§1.5) to the PA4 document set; (4) aligned client platforms and browser versions with Vision v2.6; (5) recorded the decisions of 03/Dec/2026: browser-session persistence for every experiment (Simple Pendulum added), assistant questions limited to 500 characters, the minimum hardware profile aligned with the Vision reference computer, per-tab rate limiting with a per-IP ceiling, and the Ohm’s Law assistant panel. Revised passages are marked “[Revised in v2.7]”.</td>
 <td style="text-align: left;">Trần Thiên Phúc</td>
 </tr>
+<tr>
+<td style="text-align: center;">07/Dec/2026</td>
+<td style="text-align: left;">2.7.1</td>
+<td style="text-align: left;">Minor revision for the laboratory UX update (commit d479490), marked *[Revised in v2.7.1]*: (1) Ohm's Law wiring is diagnosed by one node-based module, <code>circuitDiagnosis.ts</code>, used by both the readiness check and the solver; it names each specific fault (short circuit, bypass, ammeter in parallel, voltmeter in series, loose terminal, part missing from the loop, reversed ammeter or voltmeter, swapped source leads, misplaced voltmeter) and accepts any valid series order (Sections 1.4.1, 4.4.1, 6); (2) both 3D labs use one camera controller, <code>LabCameraControls</code> (free orbit, bounded pan, room collision, reset to the default view; orbiting pauses only while the bob is held), with a closer default pendulum view (Sections 1.4.1, 6); (3) both workspaces use one shared shell in <code>src/components/lab/workspace/</code> with collapsible instruction and control panels (Section 6); (4) updated the source tree and the test counts (415 Vitest tests).</td>
+<td style="text-align: left;">Trần Thiên Phúc</td>
+</tr>
 </tbody>
 </table>
 
@@ -196,8 +202,8 @@
 | FixedTimestepRunner, StateInterpolator | FixedTimestepAccumulator in src/simulation-core/loop/FixedTimestepAccumulator.ts; lerp in src/simulation-core/loop/StateInterpolator.ts | group “frame loop”; frame-rate independence test | \[Implemented\] |
 | ParameterBoundsValidator | checkBound, validateAgainstBounds in src/simulation-core/validation/parameterBounds.ts | group “input validation” | \[Implemented\] |
 | Guided measurement assessment (part of the WorksheetStore design) | evaluateTrial, evaluatePair, assessGuidedMeasurements in src/experiments/simple-pendulum/pendulumAnalysis.ts; GUIDED_TRIAL_PLAN in pendulumModel.ts | group “Guided measurement assessment (UC03.1.4)” | \[Implemented\] |
-| 3D viewport, orbit camera, pendulum apparatus mesh, bob drag, parameter sliders, pause | src/features/pendulum-workspace/PendulumWorkspace.tsx; src/rendering/scenes/GuidedLabScene.tsx (React Three Fiber, Drei OrbitControls); there is no pause (by design) | *[Revised in v2.7]* tests/e2e/pendulum-guided.spec.ts (six-trial flow, bob drag, Retry, PDF, Open Lab), tests/e2e/accessibility-rendering.spec.ts, tests/integration/pendulumControls.test.ts | \[Implemented\] |
-| NodalCircuitSolver (Ohm’s Law circuit analysis, fault detection) | solveOhmsLawCircuit, CONDUCTOR_SPECS in src/simulation-core/solvers/electrical/ohmsLawSolver.ts | tests/scientific/ohmsLawSolver.test.ts (conductors X = $`20\,\Omega`$ and Y = $`100\,\Omega`$, switch states, fault detection) | \[Implemented\] |
+| 3D viewport, orbit camera, pendulum apparatus mesh, bob drag, parameter sliders, pause | src/features/pendulum-workspace/PendulumWorkspace.tsx; src/rendering/scenes/GuidedLabScene.tsx (React Three Fiber); *[Revised in v2.7.1]* camera navigation in src/rendering/controls/LabCameraControls.tsx (free orbit, bounded pan, room collision, Default view), shared by both labs; there is no pause (by design) | *[Revised in v2.7]* tests/e2e/pendulum-guided.spec.ts (six-trial flow, bob drag, Retry, PDF, Open Lab), tests/e2e/accessibility-rendering.spec.ts, tests/integration/pendulumControls.test.ts | \[Implemented\] |
+| NodalCircuitSolver (Ohm’s Law circuit analysis, fault detection) | solveOhmsLawCircuit, CONDUCTOR_SPECS in src/simulation-core/solvers/electrical/ohmsLawSolver.ts; *[Revised in v2.7.1]* wiring diagnosis in circuitDiagnosis.ts | tests/scientific/ohmsLawSolver.test.ts (conductors X = $`20\,\Omega`$ and Y = $`100\,\Omega`$, switch states, fault detection); *[Revised in v2.7.1]* tests/scientific/circuitDiagnosis.test.ts (every wiring fault, its fix text, solver and notice agreement) | \[Implemented\] |
 | OhmsLawExperimentModel (wiring, switch, realistic/ideal meters, trial snapshots) | OhmsLawSimulation in src/experiments/ohms-law/OhmsLawExperiment.ts; guided steps in ohmsLawGuidedSteps.ts | tests/integration/guidedModeFlow.test.tsx, group “3. Ohms Law End-to-End Guided Workflow Integration” | \[Implemented\] |
 | Ohm’s Law workspace, 3D bench, live meters, graph and trial table | src/features/ohms-law-workspace/OhmsLawWorkspace.tsx; src/rendering/scenes/OhmsLawLabScene.tsx | *[Revised in v2.7]* tests/e2e/ohms-law-guided.spec.ts (gated steps, both series, provisional rows, reloads, results and conclusions) | \[Implemented\] |
 | Custom backend (ServerSideAIProxy + JSON file store) | *[Revised in v2.7]* physix-server/src/ (app.js shared handler; worker.js Cloudflare entry; index.js Node entry; ai.js, jsonStore.js, kvStore.js, rateLimit.js, pii.js, validation.js); browser adapter src/services/aiAssistantService.ts | physix-server/tests/api.test.js and worker.test.js (14 tests: health and AI mode, advisory fallback, validation, PII, CORS, rate limits, storage); deployment smoke test against the live Worker | \[Implemented\] |
@@ -208,7 +214,7 @@
 | *[Revised in v2.7]* Production deployment (static host + AI proxy) | One Cloudflare Worker: wrangler.jsonc, physix-server/src/worker.js, .github/workflows/deploy-cloudflare.yml | physix-platform/scripts/smoke/deployment-smoke.mjs against https://physix.physix.workers.dev (21 passed on 03/Dec/2026); docs/test/evidence/SCRUM-34 | \[Implemented\] |
 | All other components and classes in Sections 4.3-4.4 (session store, command dispatcher, guided-step machine, AI confirmation modal, accounts, cloud history) | not on main (empty scaffold files or absent) | \- | \[Designed for Build 1\] or \[Future / Deferred\] |
 
-> Both final-demo solvers are covered by automated tests: tests/scientific/pendulumOde.test.ts, tests/scientific/pendulumGuidedFlow.test.ts, tests/scientific/ohmsLawSolver.test.ts, tests/integration/guidedModeFlow.test.tsx and tests/integration/openLabAssembly.test.tsx (59 tests passing on 22/Nov/2026; *[Revised in v2.7]* 141 Vitest tests and 16 backend tests passing on 03/Dec/2026).
+> Both final-demo solvers are covered by automated tests: tests/scientific/pendulumOde.test.ts, tests/scientific/pendulumGuidedFlow.test.ts, tests/scientific/ohmsLawSolver.test.ts, tests/integration/guidedModeFlow.test.tsx and tests/integration/openLabAssembly.test.tsx (59 tests passing on 22/Nov/2026; *[Revised in v2.7]* 141 Vitest tests and 16 backend tests passing on 03/Dec/2026; *[Revised in v2.7.1]* 415 Vitest tests, including the generated unit tests and circuitDiagnosis.test.ts, passing on 07/Dec/2026).
 
 ## 1.5 References and Traceability
 - Faculty of Information Technology - HCMUS, *LN06: Software Architecture*, CS300 Software Engineering, 2026.
@@ -1420,7 +1426,8 @@ $`k_{1} = f(t,y),\quad k_{2} = f(t + \frac{dt}{2},y + \frac{dt}{2}k_{1}),\quad k
   - measureCurrent(): number: Returns current $`I = U/R`$ in Amperes ($`A`$).
 
 ##### 6. NodalCircuitSolver (Class)
-- **Design Role:** Pure DC circuit analysis solver. Validates the wiring topology with a port adjacency graph, then applies Ohm’s law and Kirchhoff’s voltage law to the resulting series loop. It is implemented as solveOhmsLawCircuit in src/simulation-core/solvers/electrical/ohmsLawSolver.ts.
+- **Design Role:** Pure DC circuit analysis solver. Validates the wiring topology, then applies Ohm’s law and Kirchhoff’s voltage law to the resulting series loop. It is implemented as solveOhmsLawCircuit in src/simulation-core/solvers/electrical/ohmsLawSolver.ts.
+- *[Revised in v2.7.1]* **Wiring diagnosis:** diagnoseCircuit(wires) in circuitDiagnosis.ts joins terminals into electrical nodes (union–find), follows the loop from the source’s + terminal, and returns the problems in the order a student should fix them. A correct circuit is one series loop of source, switch K, ammeter and conductor in any order, with current entering the ammeter at red (+) and the voltmeter across the conductor with red (+) on its higher-potential side. The same result feeds the Guided readiness check (switch K can close only on a correct circuit) and the solver’s fault code, so the status, the circuit check and the meters never disagree. A reversed ammeter reads a negative current.
 
 - **Methods (implemented as pure functions):**
 
@@ -2488,7 +2495,7 @@ The layered architecture (Decision K3) and its unidirectional dependencies are u
   - `useOhmsLawStore.ts`: confirmed rows, Guided progress and answers per browser session (SCRUM-96);
   - `useLocaleStore.ts`: the remembered language.
 - **3D Presentation Engine (`src/rendering/`)** is split by responsibility:
-  - `controls/`: camera fit and room constraint, wire routing, `GuardedCanvas` (WebGL 2.0 probe, error boundary, context-loss handling), `SceneReadyMark` (User Timing mark for load measurement);
+  - `controls/`: *[Revised in v2.7.1]* `LabCameraControls` (shared navigation: free orbit, bounded pan, home state, reset) and `useCameraInteraction` (pauses orbiting while the bob is dragged), camera fit and room constraint, wire routing, `GuardedCanvas` (WebGL 2.0 probe, error boundary, context-loss handling), `SceneReadyMark` (User Timing mark for load measurement);
   - `instruments/`: procedural apparatus and labels;
   - `materials/`: procedural canvas textures, cached per page;
   - `geometry/`: lathe and slab builders;
@@ -2541,6 +2548,7 @@ CS300-PhysiX/
 │   │   ├── main.tsx / App.tsx / App.css / index.css
 │   │   ├── app/router.tsx, app/providers/{Auth,Telemetry}Provider.tsx   # (scaffold)
 │   │   ├── components/lab/{LanguageSwitcher,Modal,PeriodPlot}.tsx
+│   │   ├── components/lab/workspace/ LabWorkspace.tsx, lab-workspace.css  # shared lab shell (v2.7.1)
 │   │   ├── components/math/KatexFormula.tsx                            # (scaffold)
 │   │   ├── content/
 │   │   │   ├── labContent.ts, plannedExperiments.ts, localize.tsx, vi.ts
@@ -2557,7 +2565,8 @@ CS300-PhysiX/
 │   │   │   └── light-refraction/RefractionExperiment.ts                # (scaffold)
 │   │   ├── rendering/
 │   │   │   ├── canvas/{CameraRig,GuidedSpotlightEffect,LabViewportCanvas}.tsx   # (scaffold)
-│   │   │   ├── controls/ AspectCameraFit, RoomCameraConstraint, PortWireConnector, wirePath,
+│   │   │   ├── controls/ LabCameraControls, useCameraInteraction, AspectCameraFit,
+│   │   │   │             RoomCameraConstraint, PortWireConnector, wirePath,
 │   │   │   │             GuardedCanvas, webglSupport, SceneReadyMark
 │   │   │   ├── geometry/labGeometry.ts
 │   │   │   ├── hooks/useDisposable.ts
@@ -2586,7 +2595,7 @@ CS300-PhysiX/
 │   │   │   ├── contracts/Solver.ts; ApparatusGraph.ts, Experiment.ts (scaffold)
 │   │   │   ├── loop/FixedTimestepAccumulator.ts (1 ms), StateInterpolator.ts
 │   │   │   ├── solvers/ode/rk4Solver.ts; ode/verletSolver.ts (scaffold)
-│   │   │   ├── solvers/electrical/ohmsLawSolver.ts
+│   │   │   ├── solvers/electrical/ohmsLawSolver.ts, circuitDiagnosis.ts
 │   │   │   ├── solvers/analytical/kinematicsSolver.ts, optics/snellsLawRaytracer.ts (scaffold)
 │   │   │   ├── validation/parameterBounds.ts; compatibilityMatrix.ts, guidedStepEvaluator.ts (scaffold)
 │   │   │   └── error-models/                                           # (.gitkeep)
@@ -2596,7 +2605,8 @@ CS300-PhysiX/
 │   ├── docs/ physics/simple-pendulum-model.md, rendering/lab-scene-layout.md,
 │   │         ui/design-system.md, verification/textbook-reference-log.md
 │   └── tests/
-│       ├── scientific/ pendulumOde, pendulumGuidedFlow, pendulumSession, ohmsLawSolver, ohmsLawGuidedFlow
+│       ├── scientific/ pendulumOde, pendulumGuidedFlow, pendulumSession, ohmsLawSolver, ohmsLawGuidedFlow,
+│       │               circuitDiagnosis
 │       ├── integration/ guidedModeFlow, openLabAssembly, labSceneLayout, pendulumControls,
 │       │                aiAssistantService
 │       ├── e2e/ catalog, locale, pendulum-guided, ohms-law-guided, accessibility-rendering,

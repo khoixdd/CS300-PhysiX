@@ -294,3 +294,4 @@ None of these faults was in PhysiX.
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-04 | Trần Thiên Phúc, Đặng Trần Tuấn Khôi, Trần Đặng Lê Huy | Submitted version: 15 test cases, results, DEF-01 found |
 | 1.1 | 2026-12-04 | Trần Thiên Phúc | After submission: one combined run recorded with evidence; DEF-01 fixed and verified on a local build; contrast re-enabled in the bonus checks |
+| 1.2 | 2026-12-07 | Trần Thiên Phúc | Re-run after the laboratory UX update (commit d479490: shared workspace shell, docked collapsible panels, specific wiring messages). No test case changed: the accessible names the tests use were kept. On a local production build in Edge 158: 20/20 tests and the DEF-01 contrast check 2/2 pass. The first run of the bonus accessibility check failed on the new layout (a low-contrast heading and a non-focusable scroll panel); both were fixed in the application before the commit. |

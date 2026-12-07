@@ -148,3 +148,9 @@ The physics solvers, records and Guided state machines were not modified. The pe
 - **Phones (< 760 px):** The assistant panel covers the lab until it is closed, because there is no room for a second column. Desktop/laptop is the initial target.
 - **Large 3D chunk:** The lazily loaded 3D chunk (three.js, R3F, drei) is about 1 MB minified and is the main part of first-load time. Splitting drei helpers or compressing assets could reduce it further; first loads already meet the ≤ 20 s target.
 - **Not automated:** GPU context loss and renderer failure paths; screen-reader announcement wording (only roles were checked).
+- **Update 07/Dec/2026 (laboratory UX update, commit d479490):** the layout measured in this report has since changed.
+  - Both labs use a shared workspace shell: the instruction panel (`.guidance-panel`) and the control panel are docked columns that can be collapsed, and the action bar is docked under the 3D view instead of floating over it.
+  - The pendulum camera can now be orbited during the measuring interval as well (orbiting pauses only while the bob is held).
+  - The NFR-U8 geometry checks, keyboard reachability and WebGL 2.0 fallback specs in `accessibility-rendering.spec.ts` were re-run on a production build of that commit in Edge 158 and pass (with the full Playwright suite: 13 passed, 1 placeholder skipped).
+  - An axe scan of the new layout found two serious issues, both fixed before the commit: a low-contrast "Expected result" heading (now 5.4:1), and a scrollable panel that keyboard users could not reach (panel bodies are now focusable regions).
+  - The frame-time and load figures above were measured on the earlier layout and were **not** re-measured.
