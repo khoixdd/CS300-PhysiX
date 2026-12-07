@@ -1,0 +1,751 @@
+/*
+ * Shared experiment workspace (both 3D labs). One layout, one type scale and
+ * one set of panel, card, toolbar and action-bar styles built on the design
+ * tokens in index.css. Experiment stylesheets only add widgets of their own.
+ */
+.lab-workspace {
+    --panel-left: 300px;
+    --panel-right: 340px;
+    --panel-rail: 46px;
+    --stage-bg: #e8e9e2;
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    overflow: hidden;
+    background: var(--canvas);
+    color: var(--ink);
+}
+
+/* ---------------------------------------------------------------- header */
+.lab-header {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 56px;
+    padding: var(--space-2) var(--gutter);
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    z-index: 20;
+}
+.lab-header .back-link {
+    font-size: var(--text-sm);
+    white-space: nowrap;
+}
+.header-divider {
+    flex: none;
+    width: 1px;
+    height: 22px;
+    background: var(--line);
+}
+.lab-header-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+.lab-header-title > svg {
+    flex: none;
+    color: var(--subtle);
+}
+.lab-header-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.lab-header-text strong {
+    font-size: var(--text-md);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.lab-header-text span {
+    font-size: var(--text-xs);
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.mode-badge {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    background: var(--blue-soft);
+    color: var(--blue);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: var(--text-2xs);
+    font-weight: 600;
+    white-space: nowrap;
+}
+.mode-badge.open-mode {
+    background: var(--success-soft);
+    color: var(--success);
+}
+.lab-header-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex: none;
+}
+.lab-header-actions .language-switcher select {
+    max-width: 120px;
+    font-size: var(--text-xs);
+}
+
+/* -------------------------------------------------------- progress strip */
+.lab-progress {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    min-height: 58px;
+    padding: var(--space-2) var(--gutter);
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+.trial-progress-label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 140px;
+}
+.trial-progress-label .eyebrow {
+    color: var(--muted);
+}
+.trial-progress-label strong {
+    font-size: var(--text-md);
+    font-weight: 600;
+}
+.trial-progress-label strong > span {
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-weight: 400;
+}
+.trial-dots {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    margin: 0;
+    padding: 0 0 12px;
+    list-style: none;
+}
+.trial-progress-dot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    color: var(--muted);
+    font-size: var(--text-xs);
+    font-weight: 600;
+}
+.trial-progress-dot::after {
+    content: '';
+    position: absolute;
+    left: 23px;
+    width: 35px;
+    height: 1px;
+    background: var(--line-strong);
+}
+.trial-progress-dot:last-child::after {
+    display: none;
+}
+.trial-progress-dot.current {
+    background: var(--blue-soft);
+    border-color: var(--blue);
+    color: var(--blue);
+    box-shadow: 0 0 0 4px #edf2fe99;
+}
+.trial-progress-dot.done {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+}
+.trial-progress-dot small {
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: var(--text-2xs);
+    font-weight: 400;
+    color: var(--muted);
+}
+.progress-topic {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--text-xs);
+    color: var(--muted);
+}
+.progress-topic strong {
+    display: block;
+    color: var(--ink);
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+
+/* ------------------------------------------------------ Open Lab strip */
+.open-lab-banner {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 52px;
+    padding: var(--space-2) var(--gutter);
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+.open-lab-banner > p {
+    color: var(--ink-2);
+    font-size: var(--text-sm);
+}
+.open-lab-banner > span:last-child {
+    margin-left: auto;
+}
+
+/* ------------------------------------------------------------------ body */
+.lab-body {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: var(--panel-left) minmax(0, 1fr) var(--panel-right);
+    transition: grid-template-columns 0.22s ease;
+}
+.lab-workspace[data-left='closed'] .lab-body {
+    --panel-left: var(--panel-rail);
+}
+.lab-workspace[data-right='closed'] .lab-body {
+    --panel-right: var(--panel-rail);
+}
+@media (prefers-reduced-motion: reduce) {
+    .lab-body {
+        transition: none;
+    }
+}
+
+/* ----------------------------------------------------------- side panels */
+.lab-panel {
+    /* Containing block for absolutely positioned content (sr-only captions),
+       which otherwise escapes the scroll clip and lengthens the page. */
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+}
+.lab-panel-left {
+    border-right: 1px solid var(--line);
+}
+.lab-panel-right {
+    border-left: 1px solid var(--line);
+}
+.lab-panel-bar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+    border-bottom: 1px solid var(--line);
+}
+.lab-panel-right .lab-panel-bar {
+    flex-direction: row-reverse;
+    padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+}
+.lab-panel-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.lab-panel-right .lab-panel-title {
+    text-align: left;
+}
+.lab-panel-toggle {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    color: var(--muted);
+}
+.lab-panel-body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+}
+.lab-panel-body[hidden] {
+    display: none;
+}
+/* Collapsed: a slim rail with the restore button and a vertical title. */
+.lab-panel[data-open='false'] .lab-panel-bar {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    height: 100%;
+    padding: var(--space-2) 0;
+    border-bottom: 0;
+}
+.lab-panel[data-open='false'] .lab-panel-title {
+    flex: none;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    overflow: visible;
+}
+.lab-panel-right[data-open='false'] .lab-panel-title {
+    transform: none;
+}
+
+/* ----------------------------------------------------------------- cards */
+.lab-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: var(--space-4);
+}
+.lab-panel-body > .lab-card {
+    flex: none;
+}
+.lab-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+}
+.lab-card-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    font-size: var(--text-md);
+    font-weight: 600;
+}
+.lab-card-title > svg {
+    color: var(--subtle);
+}
+.lab-card p {
+    color: var(--ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+}
+
+/* ------------------------------------------------------------ the stage */
+.lab-stage-area {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--stage-bg);
+    isolation: isolate;
+}
+.lab-stage-view {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+.scene-container {
+    position: absolute;
+    inset: 0;
+}
+.scene-container canvas {
+    touch-action: none;
+}
+.stage-overlay {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: min(420px, calc(100% - 210px));
+    pointer-events: none;
+}
+.stage-overlay > * {
+    pointer-events: auto;
+}
+.stage-toolbar {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    background: #ffffffe6;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(10px);
+}
+.stage-tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 30px;
+    padding: 5px 9px;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    color: var(--ink-2);
+    font: 500 var(--text-xs) / 1.2 var(--font-sans);
+    cursor: pointer;
+    white-space: nowrap;
+}
+.stage-tool:hover {
+    background: var(--pale);
+}
+.stage-tool[aria-pressed='true'] {
+    color: var(--blue);
+    background: var(--blue-soft);
+}
+.stage-tool.icon-only {
+    padding: 5px 7px;
+}
+.stage-quality {
+    padding: 0 4px;
+}
+.stage-quality select {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+.stage-hint {
+    position: absolute;
+    left: 50%;
+    bottom: var(--space-3);
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #ffffffd9;
+    color: var(--muted);
+    font-size: var(--text-xs);
+    white-space: nowrap;
+    pointer-events: none;
+}
+.stage-hint-sep {
+    color: var(--subtle);
+}
+
+/* Status / notice cards over the stage (same look in every experiment). */
+.stage-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 13px;
+    border: 1px solid var(--blue-line);
+    border-radius: var(--radius);
+    background: #f5f8fff2;
+    color: var(--blue);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+}
+.stage-message > svg {
+    flex: none;
+    margin-top: 2px;
+}
+.stage-message strong {
+    display: block;
+    font-weight: 600;
+}
+.stage-message p {
+    margin-top: 2px;
+    color: var(--ink-2);
+}
+.stage-message .icon-button {
+    margin-left: auto;
+    flex: none;
+}
+.stage-message.tone-danger {
+    background: #fdecedf2;
+    border-color: #f3c9cc;
+    color: var(--danger);
+}
+.stage-message.tone-warning {
+    background: #fdf4e3f2;
+    border-color: #f0dcb4;
+    color: var(--warning);
+}
+.stage-message.tone-success {
+    background: #e8f5eff2;
+    border-color: #bfe3d2;
+    color: var(--success);
+}
+
+/* ------------------------------------------------------------ action bar */
+.lab-action-bar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 60px;
+    padding: var(--space-2) var(--space-4);
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+}
+.action-status {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--ink-2);
+    font-size: var(--text-sm);
+    line-height: 1.45;
+}
+.action-status > svg {
+    flex: none;
+    color: var(--subtle);
+}
+.action-buttons {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* ---------------------------------------------------------------- footer */
+.workspace-footer {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: 34px;
+    padding: 0 var(--gutter);
+    background: var(--surface-2);
+    border-top: 1px solid var(--line);
+    font-size: var(--text-xs);
+    color: var(--muted);
+}
+.workspace-footer > button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    background: none;
+    color: var(--ink-2);
+    font: inherit;
+    cursor: pointer;
+}
+.workspace-footer > button:hover:not(:disabled) {
+    color: var(--danger);
+}
+.workspace-footer > button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------- instructions */
+.instruction-guide {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+.instruction-heading {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 6px;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.instruction-guide p,
+.instruction-guide li {
+    color: var(--ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+}
+.instruction-steps {
+    margin: 0;
+    padding-left: 20px;
+}
+.instruction-steps li + li {
+    margin-top: 4px;
+}
+.instruction-steps li::marker {
+    color: var(--blue);
+    font-weight: 600;
+}
+.instruction-expect {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--success-soft);
+}
+.instruction-expect .instruction-heading {
+    /* Darker than --success: 5.4:1 on the tinted background (WCAG AA). */
+    color: #1d6f52;
+}
+.instruction-mistakes {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--warning-soft);
+}
+.instruction-mistakes .instruction-heading {
+    color: var(--warning);
+}
+.instruction-mistakes ul {
+    margin: 0;
+    padding-left: 18px;
+}
+.instruction-mistakes li + li {
+    margin-top: 4px;
+}
+
+/* ---------------------------------------------------- Level 2 assistant */
+/* The open assistant (.assistant-drawer, App.css) takes its own column. */
+.lab-workspace.assistant-open {
+    padding-right: var(--assistant-width);
+}
+.lab-workspace.assistant-open .lab-header-text span {
+    display: none;
+}
+
+/* ------------------------------------------------------------ responsive */
+@media (max-width: 1279px) {
+    .lab-workspace {
+        --panel-left: 268px;
+        --panel-right: 300px;
+    }
+    .stage-tool > span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+    .lab-workspace.assistant-open .mode-badge {
+        display: none;
+    }
+}
+@media (max-width: 1100px) {
+    .lab-progress {
+        gap: var(--space-5);
+    }
+    .trial-dots {
+        gap: 22px;
+    }
+    .trial-progress-dot::after {
+        width: 23px;
+    }
+    .trial-progress-dot small {
+        display: none;
+    }
+    .trial-dots {
+        padding-bottom: 0;
+    }
+    .stage-hint {
+        display: none;
+    }
+}
+/* Phones and narrow tablets: one column — stage first, then the panels. */
+@media (max-width: 760px) {
+    .lab-workspace {
+        height: auto;
+        min-height: 100svh;
+        overflow: visible;
+    }
+    .lab-header {
+        flex-wrap: wrap;
+        gap: 6px 10px;
+    }
+    .header-divider,
+    .lab-header-title > svg {
+        display: none;
+    }
+    .lab-header-title {
+        flex: 1;
+    }
+    .lab-header-actions {
+        width: 100%;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+    .lab-progress {
+        flex-wrap: wrap;
+        gap: 8px 16px;
+    }
+    .progress-topic {
+        margin-left: 0;
+    }
+    .lab-body {
+        display: flex;
+        flex-direction: column;
+    }
+    .lab-stage-area {
+        order: -1;
+        height: 62svh;
+        min-height: 360px;
+    }
+    .lab-panel {
+        border: 0;
+        border-top: 1px solid var(--line);
+    }
+    .lab-panel[data-open='false'] .lab-panel-bar {
+        flex-direction: row;
+        height: auto;
+        padding: var(--space-2) var(--space-4);
+    }
+    .lab-panel[data-open='false'] .lab-panel-title {
+        writing-mode: horizontal-tb;
+        transform: none;
+    }
+    .lab-panel-right .lab-panel-bar {
+        flex-direction: row;
+    }
+    .lab-panel-body {
+        overflow: visible;
+    }
+    .stage-overlay {
+        width: calc(100% - 24px);
+        top: 56px;
+    }
+    .lab-action-bar {
+        flex-wrap: wrap;
+    }
+    .workspace-footer {
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        padding: 8px var(--gutter);
+    }
+    .lab-workspace.assistant-open {
+        padding-right: 0;
+    }
+}

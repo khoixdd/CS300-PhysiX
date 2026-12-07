@@ -239,15 +239,29 @@ describe("Ohm's law bench", () => {
 });
 
 describe('camera envelopes', () => {
-    function orbitPositions(preset: CameraPreset) {
+    /** Orbit targets: the default target and every corner of the pan bounds. */
+    function targets(preset: CameraPreset): Array<[number, number, number]> {
+        const { min, max } = preset.targetBounds;
+        const corners: Array<[number, number, number]> = [preset.target];
+        for (const x of [min[0], max[0]])
+            for (const y of [min[1], max[1]])
+                for (const z of [min[2], max[2]]) corners.push([x, y, z]);
+        return corners;
+    }
+
+    function orbitPositions(preset: CameraPreset, target = preset.target) {
         const positions: Array<[number, number, number]> = [preset.position];
-        for (const polar of [preset.minPolarAngle, preset.maxPolarAngle])
-            for (const azimuth of [preset.minAzimuthAngle, 0, preset.maxAzimuthAngle]) {
+        // Unbounded azimuth (free rotation) is sampled all the way round.
+        const azimuths = Number.isFinite(preset.minAzimuthAngle)
+            ? [preset.minAzimuthAngle, 0, preset.maxAzimuthAngle]
+            : Array.from({ length: 12 }, (_, i) => (i * Math.PI) / 6);
+        for (const polar of [preset.minPolarAngle, Math.PI / 2, preset.maxPolarAngle])
+            for (const azimuth of azimuths) {
                 const d = preset.maxDistance;
                 positions.push([
-                    preset.target[0] + d * Math.sin(polar) * Math.sin(azimuth),
-                    preset.target[1] + d * Math.cos(polar),
-                    preset.target[2] + d * Math.sin(polar) * Math.cos(azimuth),
+                    target[0] + d * Math.sin(polar) * Math.sin(azimuth),
+                    target[1] + d * Math.cos(polar),
+                    target[2] + d * Math.sin(polar) * Math.cos(azimuth),
                 ]);
             }
         return positions;
@@ -263,6 +277,14 @@ describe('camera envelopes', () => {
                 expect(preset.target[axis]).toBeGreaterThan(CAMERA_BOUNDS.min[axis]);
                 expect(preset.target[axis]).toBeLessThan(CAMERA_BOUNDS.max[axis]);
             }
+        });
+
+        it(`keeps the ${name} pan bounds inside the room`, () => {
+            for (const target of targets(preset))
+                for (let axis = 0; axis < 3; axis++) {
+                    expect(target[axis]).toBeGreaterThan(CAMERA_BOUNDS.min[axis]);
+                    expect(target[axis]).toBeLessThan(CAMERA_BOUNDS.max[axis]);
+                }
         });
 
         it(`keeps every ${name} orbit extreme inside the room above the bench`, () => {
@@ -284,4 +306,28 @@ describe('camera envelopes', () => {
             }
         });
     }
+});
+
+describe('whiteboard diagrams', () => {
+    it('places every sketch in its own region, inside the board', async () => {
+        const { WHITEBOARD_LAYOUT } = await import('../../src/rendering/materials/labTextures');
+        const regions = Object.entries(WHITEBOARD_LAYOUT.regions);
+        for (const [, r] of regions) {
+            expect(r.x).toBeGreaterThanOrEqual(0);
+            expect(r.y).toBeGreaterThanOrEqual(0);
+            expect(r.x + r.width).toBeLessThanOrEqual(WHITEBOARD_LAYOUT.width);
+            expect(r.y + r.height).toBeLessThanOrEqual(WHITEBOARD_LAYOUT.height);
+        }
+        for (let i = 0; i < regions.length; i++)
+            for (let j = i + 1; j < regions.length; j++) {
+                const [a, ra] = regions[i];
+                const [b, rb] = regions[j];
+                const apart =
+                    ra.x + ra.width <= rb.x ||
+                    rb.x + rb.width <= ra.x ||
+                    ra.y + ra.height <= rb.y ||
+                    rb.y + rb.height <= ra.y;
+                expect(apart, `${a} and ${b} overlap`).toBe(true);
+            }
+    });
 });

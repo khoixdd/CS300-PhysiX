@@ -1,209 +1,22 @@
 /*
- * Ohm's Law workspace — shares the PhysiX design language (tokens in
- * index.css): white chrome, card panels, brand blue, semantic status tints.
+ * Ohm's Law widgets (workspace and results). Layout, header, panels, stage,
+ * toolbar, action bar and footer come from
+ * components/lab/workspace/lab-workspace.css.
  */
 .ohms-workspace {
     --conductor-x: #c2414f;
-    --conductor-y: #3f6fe6;
-    display: flex;
-    flex-direction: column;
-    height: 100svh;
-    background: var(--canvas);
-    color: var(--ink);
-    overflow: hidden;
+    --conductor-y: #3462d0;
 }
-
-/* ---------------------------------------------------------------- header */
-.ohms-header {
-    flex: none;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-height: 56px;
-    padding: 8px var(--gutter);
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
-    z-index: 20;
-}
-.ohms-divider {
-    width: 1px;
-    height: 22px;
-    background: var(--line);
-    flex: none;
-}
-.ohms-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-}
-.ohms-title > svg {
-    color: var(--subtle);
-    flex: none;
-}
-.ohms-title-text {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-}
-.ohms-title-text strong {
-    font-size: var(--text-md);
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-.ohms-title-text span {
-    font-size: var(--text-xs);
-    color: var(--muted);
-}
-.ohms-mode {
-    flex: none;
-    background: var(--blue-soft);
-    color: var(--blue);
-    border-radius: 6px;
-    padding: 3px 8px;
-    font-size: var(--text-2xs);
-    font-weight: 600;
-    white-space: nowrap;
-}
-.ohms-mode.is-open {
-    background: var(--success-soft);
-    color: var(--success);
-}
-.ohms-header-actions {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex: none;
-}
-
-/* ----------------------------------------------------------- stage + HUD */
-.ohms-body {
-    flex: 1;
-    min-height: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 384px;
-}
-.ohms-stage {
-    position: relative;
-    min-height: 0;
-    background: #e8e9e2;
-}
-.ohms-scene {
-    position: absolute;
-    inset: 0;
-}
-.ohms-hud {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    z-index: 2;
-    width: min(360px, calc(100% - 32px));
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    pointer-events: none;
-}
-.ohms-hud > * {
-    pointer-events: auto;
-}
-.ohms-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 14px 16px;
-    box-shadow: var(--shadow-sm);
-}
-.ohms-hud .ohms-card {
-    background: #ffffffed;
-    border-color: #ffffffbd;
-    backdrop-filter: blur(14px);
-    box-shadow: var(--shadow);
-}
-.ohms-status {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 12px 14px;
-    border: 1px solid;
-    border-radius: var(--radius);
-    font-size: var(--text-sm);
-    line-height: 1.5;
-    box-shadow: var(--shadow);
-    backdrop-filter: blur(14px);
-}
-.ohms-status > svg {
-    flex: none;
-    margin-top: 1px;
-}
-.ohms-status strong {
-    display: block;
-    font-weight: 600;
-}
-.ohms-status p {
-    margin-top: 2px;
-    color: var(--ink-2);
-}
-.ohms-status .ohms-status-hint {
-    display: flex;
-    align-items: flex-start;
-    gap: 6px;
-    margin-top: 6px;
-    color: var(--muted);
-    font-size: var(--text-xs);
-}
-.ohms-status-hint > svg {
-    flex: none;
-    margin-top: 2px;
-}
-.status-danger {
-    background: #fdecedf2;
-    border-color: #f3c9cc;
-    color: var(--danger);
-}
-.status-warning {
-    background: #fdf4e3f2;
-    border-color: #f0dcb4;
-    color: var(--warning);
-}
-.status-success {
-    background: #e8f5eff2;
-    border-color: #bfe3d2;
-    color: var(--success);
-}
-.status-info {
-    background: #edf2fef2;
-    border-color: var(--blue-line);
-    color: var(--blue);
-}
-.ohms-wiring ul {
-    margin: 6px 0 10px;
-    padding-left: 18px;
-    color: var(--ink-2);
-    font-size: var(--text-sm);
-    line-height: 1.5;
-}
+/*
+ * Ohm's Law workspace — shares the PhysiX design language (tokens in
+ * index.css): white chrome, card panels, brand blue, semantic status tints.
+ */
 .ohms-button-row {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
 }
 
-/* --------------------------------------------------------------- sidebar */
-.ohms-sidebar {
-    min-height: 0;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 14px;
-    background: var(--canvas);
-    border-left: 1px solid var(--line);
-    scrollbar-width: thin;
-    scrollbar-color: var(--line-strong) transparent;
-}
 .ohms-card-heading {
     display: flex;
     align-items: center;
@@ -612,33 +425,6 @@
 }
 
 /* ------------------------------------------------- notices and checks */
-.ohms-notice {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 10px 12px;
-    border: 1px solid #f2d0d2;
-    border-radius: var(--radius);
-    background: #fff5f5f2;
-    color: var(--danger);
-    font-size: var(--text-sm);
-    box-shadow: var(--shadow);
-}
-.ohms-notice > svg {
-    flex: none;
-    margin-top: 2px;
-}
-.ohms-notice p {
-    flex: 1;
-    margin: 0;
-    line-height: 1.45;
-}
-.ohms-notice .icon-button {
-    flex: none;
-    width: 24px;
-    height: 24px;
-    color: inherit;
-}
 .ohms-checklist {
     display: grid;
     gap: 3px;
@@ -826,80 +612,6 @@
     }
 }
 
-/* ------------------------------------------------------------ responsive */
-@media (max-width: 1100px) {
-    .ohms-workspace {
-        height: auto;
-        min-height: 100svh;
-        overflow: visible;
-    }
-    .ohms-body {
-        grid-template-columns: 1fr;
-    }
-    .ohms-stage {
-        height: 58svh;
-        min-height: 380px;
-    }
-    .ohms-sidebar {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-        align-items: start;
-        overflow: visible;
-        padding: 14px var(--gutter) 24px;
-        border-left: 0;
-    }
-}
-@media (max-width: 760px) {
-    .ohms-header {
-        flex-wrap: wrap;
-        gap: 6px 10px;
-    }
-    .ohms-divider,
-    .ohms-back-label,
-    .ohms-title > svg {
-        display: none;
-    }
-    .ohms-title {
-        flex: 1;
-        flex-wrap: wrap;
-        gap: 4px 8px;
-    }
-    .ohms-title-text strong {
-        white-space: normal;
-    }
-    .ohms-header-actions {
-        width: 100%;
-        justify-content: space-between;
-    }
-    .ohms-stage {
-        height: auto;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-        background: transparent;
-    }
-    .ohms-scene {
-        position: relative;
-        inset: auto;
-        height: 52svh;
-        min-height: 300px;
-        background: #e8e9e2;
-    }
-    .ohms-hud {
-        position: static;
-        width: auto;
-        padding: 12px var(--gutter) 0;
-    }
-    .ohms-hud .ohms-card,
-    .ohms-status {
-        backdrop-filter: none;
-        box-shadow: var(--shadow-sm);
-    }
-    .ohms-sidebar {
-        padding-top: 12px;
-    }
-}
-
 /* Provisional reading (UC03.2.2 point 5, AF8): awaiting Confirm or Measure again. */
 .ohms-provisional {
     display: grid;
@@ -941,36 +653,76 @@
     vertical-align: middle;
 }
 
-/* ------------------------------------------------- Level 2 assistant (NFR-U8) */
-/* The open assistant panel (.assistant-drawer, App.css) takes its own column
-   beside the bench instead of covering the circuit, readings or controls. */
-.ohms-workspace.assistant-open {
-    padding-right: var(--assistant-width);
+/* -------------------------------------------------- shell-era widgets */
+.ohms-step {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
-.ohms-workspace.assistant-open .ohms-header {
-    gap: 10px;
+.ohms-step h2 {
+    margin: 0;
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: var(--leading-tight);
 }
-.ohms-workspace.assistant-open .ohms-title-text span,
-.ohms-workspace.assistant-open .ohms-back-label {
-    display: none;
+.ohms-step p {
+    color: var(--ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
 }
-@media (max-width: 1279px) {
-    .ohms-workspace.assistant-open .ohms-mode,
-    .ohms-workspace.assistant-open .ohms-header-actions .language-switcher > svg {
-        display: none;
-    }
+.ohms-rules {
+    margin: 0 0 10px;
+    padding-left: 18px;
+    color: var(--ink-2);
+    font-size: var(--text-sm);
+    line-height: 1.5;
 }
-@media (max-width: 760px) {
-    /* Phones: no room for two columns; the panel covers the lab until closed. */
-    .ohms-workspace.assistant-open {
-        padding-right: 0;
-    }
-    .ohms-assistant-trigger > span {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-        white-space: nowrap;
-    }
+.ohms-rules li + li {
+    margin-top: 4px;
+}
+.ohms-series-progress {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.ohms-series-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-size: var(--text-xs);
+}
+.ohms-series-chip::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--conductor-x);
+}
+.ohms-series-chip.is-y::before {
+    background: var(--conductor-y);
+}
+.ohms-series-chip b {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+.ohms-status .ohms-status-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 6px;
+    color: var(--ink-2);
+    font-size: var(--text-xs);
+}
+.ohms-status-hint > svg {
+    flex: none;
+    margin-top: 2px;
+}
+.ohms-step-status.is-ok {
+    color: var(--success);
+    font-weight: 600;
 }

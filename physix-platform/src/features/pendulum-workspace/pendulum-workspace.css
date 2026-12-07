@@ -1,243 +1,55 @@
-.pendulum-workspace {
-    background: #edf2f8;
-}
-.lab-header {
-    height: 70px;
-    background: #fff;
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    padding: 0 26px;
-    border-bottom: 1px solid var(--line);
-}
-.header-divider {
-    width: 1px;
-    height: 22px;
-    background: #e5ebf4;
-}
-.lab-header-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-.lab-header-title > svg {
-    color: #8197bb;
-}
-.lab-header-title strong {
-    font-size: var(--text-md);
-    font-weight: 600;
-}
-.mode-badge {
-    display: inline-flex;
-    align-items: center;
-    background: var(--blue-soft);
-    color: var(--blue);
-    border-radius: 6px;
-    padding: 3px 8px;
-    font-size: var(--text-2xs);
-    font-weight: 600;
-}
-.mode-badge.open-mode {
-    background: var(--success-soft);
-    color: var(--success);
-}
-.lab-header-actions {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-left: auto;
-}
-.subtle-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    background: none;
-    border: 0;
-    padding: 7px;
-    color: var(--muted);
-    font-size: 12px;
-    cursor: pointer;
-}
-.subtle-button.selected {
-    color: var(--blue);
-}
-.guided-progress {
-    height: 89px;
-    background: #fff;
-    border-bottom: 1px solid #e0e7f2;
-    display: flex;
-    align-items: center;
-    gap: 65px;
-    padding: 0 35px;
-}
-.trial-progress-label {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    min-width: 155px;
-}
-.trial-progress-label .eyebrow {
-    font-size: 11px;
-    letter-spacing: 1.2px;
-    color: #5f6d84;
-}
-.trial-progress-label strong {
-    font-size: 17px;
-    font-weight: 600;
-}
-.trial-progress-label strong > span {
-    color: #5f6d84;
-    font-size: 13px;
-    font-weight: 400;
-}
-.trial-dots {
-    display: flex;
-    gap: 44px;
-    align-items: center;
-    padding-bottom: 14px;
-}
-.trial-progress-dot {
-    display: grid;
-    place-items: center;
-    width: 25px;
-    height: 25px;
-    border-radius: 50%;
-    background: #f3f6fb;
-    border: 1px solid #e4eaf4;
-    color: #a8b3c6;
-    font-size: 12px;
-    position: relative;
-}
-.trial-progress-dot:after {
-    content: '';
-    height: 1px;
-    background: #e6ebf5;
-    width: 44px;
-    position: absolute;
-    left: 24px;
-}
-.trial-progress-dot:last-child:after {
-    display: none;
-}
-.trial-progress-dot.current {
-    background: #edf2ff;
-    border-color: #8facf1;
-    color: #5d84de;
-    box-shadow: 0 0 0 4px #f4f7ff;
-}
-.trial-progress-dot.done {
-    background: #5f87e6;
-    border-color: #5f87e6;
-    color: white;
-}
-.trial-progress-dot small {
-    position: absolute;
-    top: 35px;
-    left: -2px;
-    white-space: nowrap;
-    font-size: 11px;
-    color: #5f6d84;
-}
-.progress-topic {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    margin-left: auto;
-}
-.progress-topic strong {
-    display: block;
-    font-size: 12px;
-    font-weight: 500;
-}
-.progress-topic span:not(.pair-symbol) {
-    display: block;
-    font-size: 11px;
-    color: #5f6d84;
-    margin-top: 5px;
-}
-.lab-stage {
-    position: relative;
-    height: calc(100svh - 195px);
-    min-height: 720px;
-    isolation: isolate;
-    overflow: hidden;
-}
-.scene-container {
-    position: absolute;
-    inset: 0;
-}
-.scene-container canvas {
-    touch-action: none;
-}
-.floating-panel {
-    position: absolute;
-    top: 22px;
-    background: #ffffffed;
-    backdrop-filter: blur(14px);
-    border: 1px solid #fff;
-    border-radius: 14px;
-    box-shadow: 0 8px 30px #29436308;
-    z-index: 2;
-    max-height: calc(100% - 125px);
-    overflow: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #dae3f2 transparent;
-}
-.guidance-panel {
-    left: 24px;
-    width: 277px;
-    padding: 23px;
-}
+/*
+ * Simple Pendulum widgets. Layout, header, panels, stage, toolbar, action bar
+ * and footer come from components/lab/workspace/lab-workspace.css; this file
+ * only styles controls that exist in the pendulum workspace.
+ */
+
+/* ------------------------------------------------- instructions (left) */
 .guidance-stage {
     display: flex;
     align-items: center;
-    font-size: 11px;
-    color: #9ba8bb;
     gap: 6px;
+    font-size: var(--text-xs);
+    color: var(--muted);
 }
 .guidance-stage > .eyebrow {
     margin-right: auto;
-    font-size: 11px;
-    letter-spacing: 1.2px;
-    color: #8b9cba;
 }
 .phase-dot {
-    height: 5px;
-    width: 5px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    background: #86b9aa;
+    background: var(--success);
 }
 .phase-dot.pulsing {
-    background: #6d98eb;
-    box-shadow: 0 0 0 3px #edf3ff;
+    background: var(--blue);
+    box-shadow: 0 0 0 3px var(--blue-soft);
 }
-.guidance-panel h1 {
-    font-size: 23px;
-    line-height: 1.3;
-    letter-spacing: -0.6px;
+.guidance-title {
+    margin: 0;
+    font-size: var(--text-xl);
     font-weight: 600;
-    margin: 19px 0 12px;
+    line-height: var(--leading-tight);
+    letter-spacing: -0.01em;
 }
 .guidance-instruction {
-    font-size: 12px;
-    color: #8696ad;
-    line-height: 1.9;
-    margin-bottom: 19px;
+    color: var(--ink-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
 }
 .target-settings {
-    background: #f5f8fd;
-    border: 1px solid #e8eef8;
-    border-radius: 9px;
-    padding: 12px 13px;
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
 }
 .target-settings > div {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 12px;
-    color: #8b9ab2;
-    line-height: 2.5;
+    font-size: var(--text-sm);
+    color: var(--ink-2);
+    line-height: 2.1;
 }
 .target-settings > div > span:last-child {
     flex: 1;
@@ -246,268 +58,284 @@
     gap: 6px;
 }
 .target-settings b {
-    font-weight: 500;
-    color: #6e84a5;
+    font-weight: 600;
+    color: var(--ink);
 }
 .target-check {
     display: grid;
     place-items: center;
-    width: 12px;
-    height: 12px;
-    border: 1px solid #d6deec;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--line-strong);
     border-radius: 50%;
-    color: #71a18e;
+    color: var(--success);
 }
 .target-check.met {
-    background: #e8f3ee;
-    border-color: #c8e0d5;
+    background: var(--success-soft);
+    border-color: #bfe3d2;
 }
 .target-angle {
+    width: 14px;
+    text-align: center;
+    color: var(--blue);
     font:
         italic 14px Georgia,
         serif;
-    width: 12px;
-    text-align: center;
-    color: #8da2c3;
-}
-.step-list {
-    padding: 0;
-    margin: 22px 0;
-    list-style: none;
-}
-.step-list li {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    font-size: 12px;
-    color: #b0bac9;
-    padding: 8px 0;
-}
-.step-list li > span {
-    display: grid;
-    place-items: center;
-    width: 19px;
-    height: 19px;
-    border: 1px solid #e7ecf4;
-    border-radius: 50%;
-    font-size: 8px;
-}
-.step-list .current {
-    color: #6085d7;
-    font-weight: 600;
-}
-.step-list .current > span {
-    background: #eaf1ff;
-    border-color: #dbe6fe;
-}
-.step-list .done {
-    color: #7e95b1;
-}
-.step-list .done > span {
-    background: #edf6f1;
-    border-color: #dcece3;
-    color: #78a790;
-}
-.guidance-tip {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    background: #f3f7ff;
-    border-radius: 8px;
-    padding: 12px;
-    color: #8da1c5;
-}
-.guidance-tip svg {
-    flex-shrink: 0;
-    margin-top: 3px;
-}
-.guidance-tip p {
-    font-size: 11px;
-    line-height: 1.85;
-    margin: 0;
-}
-.guidance-assumptions {
-    border-top: 1px solid #ecf0f6;
-    margin-top: 19px;
-    padding-top: 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    color: #9eacc0;
-    font-size: 11px;
-}
-.guidance-assumptions .eyebrow {
-    font-size: 11px;
-    letter-spacing: 1px;
-    margin-bottom: 3px;
 }
 .bob-keyboard-control {
-    background: #edf3ff;
-    border: 1px solid #d9e5fd;
-    border-radius: 8px;
-    padding: 12px;
-    margin: 15px 0;
+    padding: 11px 12px;
+    background: var(--blue-soft);
+    border: 1px solid var(--blue-line);
+    border-radius: var(--radius-sm);
     outline-offset: 3px;
 }
 .bob-keyboard-control > span {
     display: flex;
     justify-content: space-between;
-    font-size: 12px;
-    color: #7895c3;
+    color: var(--blue);
+    font-size: var(--text-sm);
 }
 .bob-keyboard-control > small {
     display: block;
-    font-size: 11px;
-    line-height: 1.8;
-    color: #99aac5;
-    margin-top: 9px;
+    margin-top: 6px;
+    color: var(--ink-2);
+    font-size: var(--text-xs);
+    line-height: 1.6;
 }
+.trial-steps .step-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.step-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 0;
+    color: var(--muted);
+    font-size: var(--text-sm);
+}
+.step-list li > span {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    font-size: var(--text-2xs);
+}
+.step-list .current {
+    color: var(--blue);
+    font-weight: 600;
+}
+.step-list .current > span {
+    background: var(--blue-soft);
+    border-color: var(--blue-line);
+}
+.step-list .done {
+    color: var(--ink-2);
+}
+.step-list .done > span {
+    background: var(--success-soft);
+    border-color: #bfe3d2;
+    color: var(--success);
+}
+.guidance-assumptions {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: var(--text-xs);
+}
+
+/* ------------------------------------------------- controls (right) */
 .measurement-panel {
-    right: 24px;
-    width: 291px;
-    padding: 22px;
-}
-.measurement-panel > .section-heading h2 {
-    font-size: 13px;
-}
-.measurement-panel > .section-heading > svg {
-    color: #a6b2c5;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
 }
 .parameter-fields {
-    border: 0;
-    padding: 0;
-    margin: 21px 0 0;
     min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.parameter-fields:disabled {
+    opacity: 0.55;
+}
+.parameter-fields:disabled input {
+    cursor: not-allowed;
+}
+.measurement-panel[data-measuring='true'] .parameter-fields {
+    display: none;
 }
 .parameter-label {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 12px;
-    color: #8b9bb4;
-    margin: 18px 0 9px;
+    margin: 14px 0 6px;
+    color: var(--ink-2);
+    font-size: var(--text-sm);
 }
 .parameter-label:first-child {
     margin-top: 0;
 }
 .parameter-label b {
-    font:
-        italic 13px Georgia,
-        serif;
-    color: #8297b8;
     margin-right: 6px;
+    color: var(--blue);
+    font:
+        italic 14px Georgia,
+        serif;
 }
 .parameter-label em {
+    color: var(--muted);
+    font-size: var(--text-xs);
     font-style: normal;
-    font-size: 11px;
-    color: #9cafcc;
 }
 .parameter-fields input[type='range'] {
     width: 100%;
-    height: 3px;
-    accent-color: #759bef;
-    margin: 6px 0 13px;
+    margin: 4px 0 10px;
+    accent-color: var(--blue);
     cursor: pointer;
-}
-.parameter-fields:disabled input {
-    cursor: not-allowed;
 }
 .precision-input {
     display: flex;
     align-items: center;
-    background: #f7f9fc;
-    border: 1px solid #e6ecf5;
-    border-radius: 6px;
-    padding: 9px 11px;
+    padding: 8px 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+}
+.precision-input:focus-within {
+    border-color: var(--blue);
+}
+.precision-input.invalid {
+    border-color: var(--danger);
 }
 .precision-input input {
+    width: 100%;
+    min-width: 0;
     border: 0;
     outline: 0;
     background: transparent;
-    width: 100%;
-    min-width: 0;
-    font-size: 13px;
-    color: #5f6d84;
+    color: var(--ink);
+    font-size: var(--text-base);
     font-variant-numeric: tabular-nums;
 }
 .precision-input > span {
-    font-size: 12px;
-    color: #a7b2c4;
-}
-.precision-input:focus-within {
-    border-color: #9cb7ef;
-}
-.precision-input.invalid {
-    border-color: #dba59c;
-}
-.parameter-fields:disabled {
-    opacity: 0.5;
+    color: var(--muted);
+    font-size: var(--text-sm);
 }
 .release-readout {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    border-bottom: 1px solid #edf1f6;
-    padding: 17px 0;
-    font-size: 12px;
-    color: #8f9eb5;
-}
-.release-readout > span {
-    color: #8b9fc1;
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--line);
+    color: var(--ink-2);
+    font-size: var(--text-sm);
 }
 .release-readout > span > span {
     margin-left: 5px;
-    color: #9aa9be;
+    color: var(--muted);
 }
 .release-readout > b {
-    font-weight: 500;
-    font-size: 12px;
+    font-weight: 600;
+}
+.locked-conditions-summary {
+    color: var(--ink-2);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+}
+.locked-conditions-summary > span {
+    margin-inline: 6px;
+    color: var(--subtle);
+}
+.instrument-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: 600 var(--text-md) / 1.3 var(--font-sans);
+    cursor: pointer;
+}
+.instrument-toggle > svg:first-child {
+    color: var(--subtle);
+}
+.instrument-toggle > svg:last-child {
+    margin-left: auto;
+    color: var(--muted);
+}
+.instrument-toggle:disabled {
+    cursor: not-allowed;
 }
 .stopwatch-panel {
-    margin-top: 18px;
-    padding: 17px 15px;
-    background: #f4f7fc;
-    border: 1px solid #e6ecf5;
-    border-radius: 9px;
+    margin-top: var(--space-3);
+    padding: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
 }
-.stopwatch-panel .eyebrow {
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: #8ca0bf;
+.stopwatch-panel .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
 }
-.stopwatch-panel kbd {
-    font-size: 11px;
-    padding: 2px 5px;
+.stopwatch-cue {
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid var(--blue-line);
+    border-radius: var(--radius-sm);
+    background: var(--blue-soft);
+    color: var(--blue);
+}
+.stopwatch-cue > strong {
+    display: block;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+}
+.stopwatch-cue > p {
+    margin-top: 4px;
+    color: var(--ink-2);
+    font-size: var(--text-xs);
+    line-height: 1.6;
+}
+.stopwatch-cue.is-timing {
+    background: var(--warning-soft);
+    border-color: #f0dcb4;
+    color: var(--warning);
 }
 .stopwatch-reading {
     display: block;
-    color: #3c5274;
-    font-size: 34px;
-    letter-spacing: -1.7px;
-    font-weight: 400;
+    margin: 10px 0 6px;
+    color: var(--ink);
+    font-size: 32px;
     font-variant-numeric: tabular-nums;
-    margin: 12px 0 8px;
+    letter-spacing: -0.04em;
 }
 .stopwatch-reading > small {
-    font-size: 15px;
-    margin-left: 8px;
+    margin-left: 6px;
+    color: var(--muted);
+    font-size: var(--text-md);
     letter-spacing: 0;
-    color: #8d9fb9;
 }
 .timer-meta {
     display: flex;
     justify-content: space-between;
     gap: 10px;
-    color: #a2aec1;
-    font-size: 11px;
-    line-height: 1.6;
-    margin-bottom: 15px;
-}
-.stopwatch-panel .button {
-    min-height: 35px;
-    font-size: 12px;
-    padding: 9px 12px;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: var(--text-xs);
 }
 .stopwatch-panel .button kbd {
     margin-left: auto;
@@ -516,801 +344,30 @@
     color: inherit;
 }
 .stop-button {
-    background: #b7746f;
+    background: var(--danger);
     color: #fff;
 }
 .period-reading {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-top: 1px solid #e2e9f4;
-    padding-top: 12px;
-    color: #8b9db8;
-    font-size: 11px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-2);
+    font-size: var(--text-sm);
 }
 .period-reading span small {
     margin-left: 5px;
-    color: #a8b4c7;
+    color: var(--muted);
 }
 .period-reading strong {
-    font-size: 14px;
-    font-weight: 500;
-    color: #7288ab;
-}
-.period-reading strong small {
-    font-size: 11px;
-    font-weight: 400;
-}
-.workspace-records-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 22px 0 9px;
-}
-.workspace-records-heading h3 {
-    font-size: 12px;
+    font-size: var(--text-md);
     font-weight: 600;
-    margin: 0;
-}
-.workspace-records-heading > span {
-    font-size: 11px;
-    color: #a4afc1;
-}
-.measurement-panel .trial-table th {
-    font-size: 11px;
-    padding: 8px;
-}
-.measurement-panel .trial-table td {
-    font-size: 11px;
-    padding: 8px;
-}
-.measurement-panel .trial-table td:first-child,
-.measurement-panel .trial-table th:first-child {
-    padding-left: 10px;
-}
-.measurement-panel .table-empty {
-    padding: 15px 10px;
-    font-size: 11px;
-}
-.view-data-link {
-    font-size: 11px;
-    margin-top: 12px;
-}
-.stage-caption {
-    position: absolute;
-    bottom: 110px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 11px;
-    white-space: nowrap;
-    color: #9aa9bd;
-    background: #f2f6fbc9;
-    border-radius: 10px;
-    padding: 8px 12px;
-    pointer-events: none;
-}
-.caption-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: #8db1a5;
-}
-.lab-action-bar {
-    position: absolute;
-    bottom: 28px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    gap: 17px;
-    background: #fff;
-    border: 1px solid #e5ebf5;
-    border-radius: 12px;
-    padding: 11px 15px;
-    box-shadow: 0 6px 22px #233a5910;
-    z-index: 3;
-    white-space: nowrap;
-    min-height: 65px;
-}
-.action-divider {
-    height: 22px;
-    width: 1px;
-    background: #e8edf5;
-}
-.action-status {
-    font-size: 12px;
-    color: #8a9bb4;
-}
-.lab-action-bar > .button {
-    min-height: 37px;
-    font-size: 12px;
-    padding: 10px 14px;
-}
-.armed-status {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    color: #7d96bc;
-    padding: 8px;
-}
-.locked-interval-note {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    color: #9a6b1f;
-    background: #fff7e8;
-    border-radius: 8px;
-    padding: 6px 10px;
-}
-.open-lab-trigger {
-    position: absolute;
-    right: 24px;
-    bottom: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    border: 1px solid #dae3f1;
-    background: #f8faff;
-    padding: 11px 14px;
-    border-radius: 9px;
-    min-height: 40px;
-    color: #7890b6;
-    font-size: 12px;
-    cursor: pointer;
-    z-index: 3;
-}
-.open-lab-trigger > span {
-    font-size: 11px;
-    color: #a4b1c7;
-    border-left: 1px solid #dfe7f3;
-    padding-left: 7px;
-}
-.open-lab-trigger:disabled {
-    color: #9eacc2;
-    cursor: not-allowed;
-    background: #f4f7fbdc;
-}
-.workspace-footer {
-    height: 36px;
-    padding: 0 var(--gutter);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #f6f9fc;
-    border-top: 1px solid #e1e8f3;
-    font-size: 11px;
-    color: #a2afc1;
-}
-.workspace-footer > button {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    background: none;
-    border: 0;
-    font-size: 11px;
-    color: #5f6d84;
-    cursor: pointer;
-}
-.workspace-footer > button:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-}
-.workspace-alert {
-    position: absolute;
-    left: 50%;
-    bottom: 185px;
-    transform: translateX(-50%);
-    max-width: 480px;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 12px;
-    line-height: 1.7;
-    background: #fff8eb;
-    border: 1px solid #eee0c8;
-    border-radius: 9px;
-    padding: 12px 15px;
-    color: #aa9270;
-    z-index: 4;
-}
-.workspace-alert svg {
-    flex-shrink: 0;
-}
-.open-lab-banner {
-    height: 65px;
-    background: #fff;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 0 var(--gutter);
-    border-bottom: 1px solid #e1e8f2;
-}
-.open-lab-banner > p {
-    font-size: 12px;
-    color: #8596af;
-}
-.open-lab-banner > span:last-child {
-    margin-left: auto;
-}
-@media (min-width: 1500px) {
-    .guidance-panel {
-        width: 295px;
-        padding: 25px;
-    }
-    .measurement-panel {
-        width: 310px;
-        padding: 24px;
-    }
-    .guidance-panel h1 {
-        font-size: 25px;
-    }
-    .guidance-instruction {
-        font-size: 13px;
-    }
-    .step-list li {
-        font-size: 12px;
-    }
-    .measurement-panel .parameter-label {
-        font-size: 12px;
-    }
-    .lab-stage {
-        min-height: 760px;
-    }
-    .lab-action-bar {
-        gap: 22px;
-    }
-    .action-status {
-        font-size: 12px;
-    }
-}
-@media (max-width: 1100px) {
-    .lab-header {
-        gap: 13px;
-        padding: 0 18px;
-    }
-    .lab-header-actions {
-        gap: 6px;
-    }
-    .lab-header-actions > .subtle-button {
-        font-size: 0;
-        gap: 0;
-    }
-    .lab-header-title strong {
-        font-size: 13px;
-    }
-    .guided-progress {
-        gap: 30px;
-        padding: 0 23px;
-    }
-    .trial-dots {
-        gap: 28px;
-    }
-    .trial-progress-dot:after {
-        width: 28px;
-    }
-    .guidance-panel {
-        width: 235px;
-        left: 15px;
-        padding: 18px;
-    }
-    .measurement-panel {
-        width: 253px;
-        right: 15px;
-        padding: 18px;
-    }
-    .guidance-panel h1 {
-        font-size: 21px;
-    }
-    .guidance-panel .step-list {
-        margin: 15px 0;
-    }
-    .guidance-assumptions {
-        margin-top: 13px;
-    }
-    .lab-action-bar {
-        left: calc(50% - 20px);
-        gap: 10px;
-        padding: 10px;
-    }
-    .lab-action-bar > .subtle-button,
-    .action-divider {
-        display: none;
-    }
-    .lab-action-bar .action-status {
-        max-width: 140px;
-        white-space: normal;
-        line-height: 1.5;
-    }
-    .open-lab-trigger {
-        right: 15px;
-        padding: 10px;
-        font-size: 11px;
-    }
-    .open-lab-trigger > span {
-        display: none;
-    }
-    .stage-caption {
-        font-size: 11px;
-        gap: 5px;
-    }
-    .progress-topic {
-        gap: 7px;
-    }
-    .progress-topic strong {
-        font-size: 12px;
-    }
-    .workspace-footer > span:last-child {
-        font-size: 11px;
-    }
-    .workspace-alert {
-        max-width: 300px;
-    }
-    .lab-stage {
-        min-height: 750px;
-    }
-}
-.guidance-instruction {
-    color: #6e809b;
-    font-size: 13px;
-}
-.guidance-tip p {
-    font-size: 12px;
-    color: #7d92b5;
-}
-.step-list li {
-    font-size: 12px;
-}
-.parameter-label {
-    font-size: 12px;
-    color: #788ba8;
-}
-.target-settings > div {
-    font-size: 12px;
-    color: #7d8fa9;
-}
-.precision-input input {
-    font-size: 14px;
-}
-.timer-meta {
-    font-size: 11px;
-    color: #8496b1;
-}
-.action-status {
-    color: #6f84a4;
-}
-.release-readout {
-    font-size: 12px;
-}
-.stage-caption {
-    color: #7d90ab;
-}
-.guidance-assumptions {
-    color: #8a9cb7;
-}
-.lab-header .back-link {
-    font-size: 13px;
-}
-.lab-header-actions .subtle-button {
-    font-size: 12px;
-}
-.workspace-footer {
-    color: #5f6d84;
-}
-/* Room-centred workspace: panels stay compact until their tools are needed. */
-.pendulum-workspace {
-    background: #e8e9e2;
-}
-/* The open assistant panel takes its own column instead of overlaying the lab. */
-.pendulum-workspace.assistant-open {
-    padding-right: var(--assistant-width);
-}
-/* Viewport media queries do not see the reserved column, so the header
-   compacts itself while the panel is open: the title truncates, secondary
-   buttons show icons only, and the actions (with the assistant trigger that
-   focus returns to) never slide under the panel. */
-.pendulum-workspace.assistant-open .lab-header {
-    gap: 12px;
-}
-.pendulum-workspace.assistant-open .lab-header-title {
-    flex: 1 1 auto;
-    min-width: 0;
-}
-.pendulum-workspace.assistant-open .lab-header-title strong {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-.pendulum-workspace.assistant-open .lab-header-actions {
-    flex-shrink: 0;
-    margin-left: auto;
-}
-.pendulum-workspace.assistant-open .lab-header-actions > .subtle-button {
-    font-size: 0;
-    gap: 0;
-}
-@media (max-width: 1279px) {
-    .pendulum-workspace.assistant-open .mode-badge,
-    .pendulum-workspace.assistant-open .lab-header-actions .language-switcher > svg {
-        display: none;
-    }
-}
-@media (max-width: 760px) {
-    /* Phones: there is no room for two columns, so the panel covers the lab
-       until it is closed (desktop/laptop is the initial target). */
-    .pendulum-workspace.assistant-open {
-        padding-right: 0;
-    }
-}
-.lab-header {
-    height: 56px;
-    padding-inline: var(--gutter);
-}
-.lab-header-actions {
-    gap: 12px;
-}
-.lab-header-actions .language-switcher select {
-    max-width: 108px;
-    font-size: 12px;
-}
-.scene-quality select {
-    font-size: 12px;
-    max-width: 100px;
-}
-.guided-progress {
-    height: 58px;
-    padding-inline: var(--gutter);
-    background: #fffffffa;
-}
-.trial-progress-label {
-    gap: 4px;
-}
-.trial-progress-label strong {
-    font-size: 15px;
-}
-.trial-progress-label .eyebrow {
-    font-size: 11px;
-}
-.trial-dots {
-    gap: 36px;
-    padding-bottom: 9px;
-}
-.trial-progress-dot {
-    width: 22px;
-    height: 22px;
-}
-.trial-progress-dot:after {
-    left: 21px;
-    width: 36px;
-}
-.trial-progress-dot small {
-    top: 27px;
-    font-size: 11px;
-}
-.progress-topic .pair-symbol {
-    width: 29px;
-    height: 29px;
-}
-.lab-stage {
-    height: calc(100svh - 146px);
-    min-height: 600px;
-}
-.floating-panel {
-    background: #ffffffed;
-    border: 1px solid #ffffffbd;
-    backdrop-filter: blur(18px);
-    box-shadow: 0 10px 28px #26322e1c;
-    top: 23px;
-    max-height: calc(100% - 125px);
-    border-radius: 12px;
-}
-.guidance-panel {
-    width: 248px;
-    padding: 18px;
-    left: 22px;
-}
-.guidance-panel h1 {
-    font-size: 20px;
-    line-height: 1.35;
-    margin: 13px 0 9px;
-    letter-spacing: -0.35px;
-}
-.guidance-instruction {
-    font-size: 13px;
-    line-height: 1.85;
-    margin-bottom: 0;
-    color: #667991;
-}
-.guidance-stage > .eyebrow {
-    font-size: 11px;
-    letter-spacing: 0.8px;
-}
-.guide-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 9px;
-    width: 100%;
-    padding: 12px 0 2px;
-    border: 0;
-    background: none;
-    color: #6984ad;
-    font-size: 12px;
-}
-.guide-toggle:disabled {
-    opacity: 0.5;
-}
-.guide-toggle[aria-expanded='true'] {
-    margin-bottom: 12px;
-}
-.guide-toggle svg {
-    transition: transform 0.2s;
-}
-.guide-toggle[aria-expanded='true'] svg {
-    transform: rotate(180deg);
-}
-.target-settings {
-    padding: 10px;
-}
-.target-settings > div {
-    font-size: 12px;
-}
-.step-list {
-    margin: 13px 0;
-}
-.step-list li {
-    font-size: 12px;
-    padding: 7px 0;
-}
-.guidance-assumptions {
-    margin-top: 12px;
-    padding-top: 11px;
-}
-.guidance-tip {
-    padding: 10px;
-}
-.measurement-panel {
-    width: 253px;
-    padding: 18px;
-    right: 22px;
-}
-.parameter-fields {
-    margin-top: 15px;
-}
-.parameter-label {
-    margin-top: 15px;
-    font-size: 12px;
-}
-.parameter-fields input[type='range'] {
-    margin-bottom: 10px;
-    accent-color: #568be6;
-}
-.precision-input {
-    padding: 8px 10px;
-    background: #f5f8f9;
-}
-.release-readout {
-    padding: 13px 0;
-    font-size: 12px;
-}
-.measurement-panel > .section-heading h2 {
-    font-size: 13px;
-}
-.instruments-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: #8ba0b9;
-    border-top: 1px solid #e4eaf0;
-    padding-top: 15px;
-    margin-top: 1px;
-}
-.instruments-heading .eyebrow {
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: #738aab;
-}
-.instrument-toggle {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border: 0;
-    background: transparent;
-    width: 100%;
-    padding: 13px 0 0;
-    color: #6c809a;
-    font-size: 13px;
-}
-.instrument-toggle > svg:last-child {
-    margin-left: auto;
-}
-.instrument-toggle:disabled {
-    cursor: not-allowed;
-}
-.stopwatch-panel {
-    padding: 13px;
-    margin-top: 12px;
-    border-radius: 8px;
-    background: #f5f8fa;
-}
-.stopwatch-reading {
-    font-size: 32px;
-    margin: 10px 0 7px;
-}
-.timer-meta {
-    font-size: 11px;
-    line-height: 1.8;
-}
-.workspace-records-heading {
-    margin-top: 17px;
-    margin-bottom: 7px;
-}
-.workspace-records-heading h3 {
-    font-size: 12px;
-}
-.measurement-panel .trial-table td {
-    padding: 7px;
-    font-size: 12px;
-}
-.measurement-panel .trial-table th {
-    padding: 7px;
-    font-size: 11px;
-}
-.view-data-link {
-    font-size: 12px;
-    margin-top: 11px;
-}
-.stage-caption {
-    background: #ffffffe0;
-    color: #697f91;
-    bottom: 102px;
-    box-shadow: 0 2px 10px #3949360a;
-}
-.lab-action-bar {
-    bottom: 27px;
-    min-height: 59px;
-    padding: 10px 13px;
-    gap: 15px;
-    border-color: #edf0e9;
-    box-shadow: 0 8px 30px #23382d21;
-}
-.lab-action-bar > .button {
-    font-size: 12px;
-    min-height: 37px;
-}
-.action-status {
-    font-size: 12px;
-    color: #5f6d84;
-    max-width: 220px;
-    white-space: normal;
-    line-height: 1.5;
-}
-.lab-action-bar > .subtle-button {
-    font-size: 12px;
-}
-.open-lab-trigger {
-    bottom: 28px;
-    right: 22px;
-    background: #ffffffed;
-    color: #6d849e;
-}
-.open-lab-trigger:disabled {
-    background: #ffffffe5;
-    color: #96a5b5;
-}
-.workspace-footer {
-    height: 32px;
-    background: #f7f9f6;
-}
-.workspace-alert {
-    bottom: 160px;
-}
-.bob-keyboard-control {
-    padding: 11px;
-}
-.bob-keyboard-control small {
-    font-size: 12px;
-}
-.open-lab-banner {
-    height: 52px;
-}
-@media (max-width: 1200px) {
-    .lab-header-actions {
-        gap: 7px;
-    }
-    .lab-header-actions > .subtle-button {
-        font-size: 0;
-        gap: 0;
-    }
-    .lab-header-actions .small-button {
-        font-size: 12px;
-    }
-    .guidance-panel {
-        left: 16px;
-        width: 226px;
-        padding: 16px;
-    }
-    .measurement-panel {
-        right: 16px;
-        width: 236px;
-        padding: 16px;
-    }
-    .guided-progress {
-        gap: 35px;
-    }
-    .trial-dots {
-        gap: 27px;
-    }
-    .trial-progress-dot:after {
-        width: 27px;
-    }
-    .lab-action-bar {
-        left: 50%;
-        gap: 12px;
-    }
-    .lab-action-bar > .subtle-button,
-    .lab-action-bar > .action-divider {
-        display: none;
-    }
-    .action-status {
-        max-width: 165px;
-        font-size: 12px;
-    }
-    .open-lab-trigger {
-        font-size: 11px;
-        padding: 10px;
-        right: 16px;
-    }
-    .open-lab-trigger > span {
-        display: none;
-    }
-    .scene-quality select {
-        max-width: 87px;
-    }
-    .lab-header-title strong {
-        font-size: 14px;
-    }
-    .lab-header-title {
-        gap: 7px;
-    }
-}
-.stopwatch-cue {
-    margin-top: 12px;
-    padding: 10px;
-    border: 1px solid #dce7f6;
-    border-radius: 7px;
-    background: #eaf1fc;
-    color: #536f9a;
-}
-.stopwatch-cue > strong {
-    display: block;
-    font-size: 12px;
-    line-height: 1.6;
-    font-weight: 650;
-}
-.stopwatch-cue > p {
-    font-size: 12px;
-    line-height: 1.8;
-    margin-top: 5px;
-    color: #6d829f;
-}
-.stopwatch-cue.is-timing {
-    background: #faf1e8;
-    border-color: #eedfce;
-    color: #977248;
-}
-.stopwatch-cue.is-timing > p {
-    color: #9a8469;
 }
 .manual-counting-guide {
-    border-top: 1px solid #e1e8f2;
-    margin-top: 12px;
-    padding-top: 11px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
 }
 .counting-milestones {
     display: grid;
@@ -1318,177 +375,106 @@
     gap: 5px;
 }
 .counting-milestones > span {
-    text-align: center;
-    border: 1px solid #e1e7ef;
-    border-radius: 5px;
     padding: 6px 3px;
-    color: #8a9bb3;
-    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--muted);
+    text-align: center;
 }
 .counting-milestones b {
     display: block;
-    font-size: 13px;
-    font-weight: 600;
+    font-size: var(--text-sm);
 }
 .counting-milestones span span {
     display: block;
-    font-size: 8px;
-    line-height: 1.6;
     margin-top: 2px;
+    font-size: var(--text-2xs);
 }
 .counting-milestones > .active {
-    background: #eaf1fd;
-    border-color: #c9daf5;
-    color: #527ab9;
+    background: var(--blue-soft);
+    border-color: var(--blue-line);
+    color: var(--blue);
 }
 .manual-counting-guide > p {
-    font-size: 11px;
-    line-height: 1.8;
-    margin-top: 9px;
-    color: #8393aa;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: var(--text-xs);
+    line-height: 1.6;
 }
-.measurement-panel[data-measuring='true'] .parameter-fields {
-    display: none;
+.workspace-records-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
 }
-.locked-conditions-summary {
-    font-size: 12px;
-    line-height: 1.8;
-    color: #7186a0;
-    margin-top: 12px;
-    font-variant-numeric: tabular-nums;
+.workspace-records-heading h3 {
+    margin: 0;
+    font-size: var(--text-md);
+    font-weight: 600;
 }
-.locked-conditions-summary > span {
-    margin-inline: 7px;
-    color: #abb8c9;
+.workspace-records-heading > span {
+    color: var(--muted);
+    font-size: var(--text-xs);
 }
-/* Phones and narrow tablets: the scene leads, panels stack beneath it in
-   reading order, and the action bar stays reachable at the bottom edge. */
-@media (max-width: 760px) {
-    .lab-header {
-        height: auto;
-        min-height: 52px;
-        flex-wrap: wrap;
-        gap: 6px 10px;
-        padding: 8px var(--gutter);
-    }
-    .lab-header .header-divider {
+.measurement-panel .trial-table th,
+.measurement-panel .trial-table td {
+    padding: 7px;
+    font-size: var(--text-xs);
+}
+.measurement-panel .table-empty {
+    color: var(--muted);
+    font-size: var(--text-sm);
+}
+.view-data-link {
+    margin-top: 10px;
+    font-size: var(--text-sm);
+}
+
+/* ------------------------------------------------------ stage bar */
+.armed-status,
+.locked-interval-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-sm);
+}
+.armed-status {
+    color: var(--blue);
+}
+.locked-interval-note {
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--warning-soft);
+    color: var(--warning);
+}
+.open-lab-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 9px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font: 500 var(--text-sm) / 1.2 var(--font-sans);
+    cursor: pointer;
+}
+.open-lab-trigger > span {
+    padding-left: 7px;
+    border-left: 1px solid var(--line-strong);
+    color: var(--muted);
+    font-size: var(--text-xs);
+}
+.open-lab-trigger:disabled {
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+@media (max-width: 1100px) {
+    .open-lab-trigger > span,
+    .locked-interval-note {
         display: none;
-    }
-    .lab-header-title {
-        flex: 1;
-        min-width: 0;
-    }
-    .lab-header-title strong {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-    .lab-header-actions {
-        width: 100%;
-        justify-content: flex-end;
-        flex-wrap: wrap;
-        gap: 4px;
-    }
-    .lab-header-actions > .subtle-button {
-        font-size: 0;
-        gap: 0;
-    }
-    .guided-progress {
-        height: auto;
-        flex-wrap: wrap;
-        gap: 10px 18px;
-        padding: 10px var(--gutter);
-    }
-    .trial-progress-label {
-        min-width: 0;
-    }
-    .trial-dots {
-        gap: 12px;
-    }
-    .trial-progress-dot:after {
-        width: 12px;
-    }
-    .trial-progress-dot small {
-        display: none;
-    }
-    .open-lab-banner {
-        height: auto;
-        flex-wrap: wrap;
-        gap: 6px 12px;
-        padding: 10px var(--gutter);
-    }
-    .lab-stage {
-        height: auto;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-        overflow: visible;
-        padding-bottom: 12px;
-    }
-    .scene-container {
-        position: relative;
-        inset: auto;
-        height: 52svh;
-        min-height: 300px;
-    }
-    .floating-panel,
-    .guidance-panel,
-    .measurement-panel {
-        position: static;
-        width: auto;
-        max-height: none;
-        margin: 12px var(--gutter) 0;
-        backdrop-filter: none;
-    }
-    .stage-caption {
-        display: none;
-    }
-    .workspace-alert {
-        position: static;
-        transform: none;
-        max-width: none;
-        margin: 12px var(--gutter) 0;
-    }
-    .lab-action-bar {
-        position: sticky;
-        bottom: 12px;
-        left: auto;
-        transform: none;
-        margin: 12px var(--gutter) 0;
-        justify-content: space-between;
-        white-space: normal;
-        flex-wrap: wrap;
-        min-height: 0;
-    }
-    .lab-action-bar .action-status {
-        max-width: none;
-        flex: 1;
-    }
-    .open-lab-trigger {
-        position: static;
-        align-self: flex-end;
-        margin: 12px var(--gutter) 0;
-    }
-    .workspace-footer {
-        height: auto;
-        flex-wrap: wrap;
-        gap: 4px 12px;
-        padding: 8px var(--gutter);
-    }
-}
-/* Narrow phones: keep every header control on one row. The assistant button
-   shows its icon only; its text stays in the DOM as the accessible name. */
-@media (max-width: 480px) {
-    .lab-header-actions .language-switcher > svg {
-        display: none;
-    }
-    .lab-header-actions .language-switcher select,
-    .lab-header-actions .scene-quality select {
-        max-width: 84px;
-    }
-    .lab-header-actions .button.dark.small-button {
-        font-size: 0;
-        gap: 0;
-        padding: 7px 9px;
     }
 }

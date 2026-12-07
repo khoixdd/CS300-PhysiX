@@ -1,4 +1,3 @@
-import { OrbitControls } from '@react-three/drei';
 import { type ThreeEvent, useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
@@ -11,8 +10,9 @@ import {
     radToDeg,
 } from '@/experiments/simple-pendulum';
 import GuardedCanvas from '@/rendering/controls/GuardedCanvas';
-import RoomCameraConstraint from '@/rendering/controls/RoomCameraConstraint';
+import LabCameraControls from '@/rendering/controls/LabCameraControls';
 import SceneReadyMark from '@/rendering/controls/SceneReadyMark';
+import { useCameraInteraction } from '@/rendering/controls/useCameraInteraction';
 import LabelSprite from '@/rendering/instruments/LabelSprite';
 import { MetreRule, Protractor, RetortStand } from '@/rendering/instruments/PendulumApparatus';
 
@@ -27,7 +27,7 @@ import {
     type SceneQuality,
 } from './labSceneConfig';
 import { SceneDebugBridge } from './SceneDebug';
-import { orbitLimitsFor, useSceneDebugModes } from './sceneDebugModes';
+import { useSceneDebugModes } from './sceneDebugModes';
 
 const PIVOT = new THREE.Vector3(...PENDULUM_RIG.pivot);
 /** Angular label height (≈30 px on a 840 px-tall canvas at 42° FOV). */
@@ -67,6 +67,7 @@ function PendulumRig({
     const angleLabelRef = useRef<THREE.Group>(null);
     const { camera } = useThree();
     const invalidate = useThree((state) => state.invalidate);
+    const setCameraInteraction = useCameraInteraction();
     const pointer = useRef<number | null>(null);
     // Demand rendering: draw a frame whenever the authoritative snapshot or the labels change.
     useEffect(() => {
@@ -215,11 +216,35 @@ function PendulumRig({
         placeLabel(angleLabelRef, PIVOT.x, PIVOT.y, PIVOT.z, 0.067, 0.027);
     });
 
+    /**
+     * Release angle under the pointer. The bob swings in the vertical plane
+     * z = pivot.z; when the camera looks at that plane nearly edge-on (side
+     * views, now that the camera orbits freely) the ray hits it far away or not
+     * at all, so the pointer is read on a vertical plane facing the camera and
+     * its sideways offset is mapped onto the swing direction instead.
+     */
     const angleFromRay = (event: ThreeEvent<PointerEvent>) => {
         const point = new THREE.Vector3();
-        const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -PIVOT.z);
-        if (event.ray.intersectPlane(plane, point))
-            onDrag(Math.atan2(point.x - PIVOT.x, -(point.y - PIVOT.y)));
+        const facing = Math.abs(event.ray.direction.z);
+        if (facing >= 0.3) {
+            const swingPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -PIVOT.z);
+            if (event.ray.intersectPlane(swingPlane, point))
+                onDrag(Math.atan2(point.x - PIVOT.x, -(point.y - PIVOT.y)));
+            return;
+        }
+        const normal = new THREE.Vector3(event.ray.direction.x, 0, event.ray.direction.z);
+        if (normal.lengthSq() < 1e-6) return;
+        normal.normalize();
+        const viewPlane = new THREE.Plane().setFromNormalAndCoplanarPoint(normal, PIVOT);
+        if (!event.ray.intersectPlane(viewPlane, point)) return;
+        const sideways = new THREE.Vector3().crossVectors(UP, normal).normalize();
+        const offset = point.clone().sub(PIVOT).dot(sideways) * Math.sign(sideways.x || 1);
+        onDrag(Math.atan2(offset, -(point.y - PIVOT.y)));
+    };
+    const endDrag = () => {
+        pointer.current = null;
+        setCameraInteraction(true);
+        document.body.style.cursor = '';
     };
 
     const restPosition = pointFromSnapshot(snapshot);
@@ -265,6 +290,9 @@ function PendulumRig({
                         if (simulation.getSnapshot().status !== 'armed') return;
                         pointer.current = event.pointerId;
                         event.stopPropagation();
+                        // Hold the camera still only while the bob is held.
+                        setCameraInteraction(false);
+                        document.body.style.cursor = 'grabbing';
                         (
                             event.target as unknown as {
                                 setPointerCapture(pointerId: number): void;
@@ -281,7 +309,7 @@ function PendulumRig({
                     }}
                     onPointerUp={(event) => {
                         if (pointer.current !== event.pointerId) return;
-                        pointer.current = null;
+                        endDrag();
                         event.stopPropagation();
                         (
                             event.target as unknown as {
@@ -289,6 +317,9 @@ function PendulumRig({
                             }
                         ).releasePointerCapture(event.pointerId);
                         onDragEnd();
+                    }}
+                    onLostPointerCapture={() => {
+                        if (pointer.current !== null) endDrag();
                     }}
                     onPointerOver={() => {
                         if (simulation.getSnapshot().status === 'armed')
@@ -341,19 +372,9 @@ function PendulumRig({
     );
 }
 
-function CameraReset({ token }: { token: number }) {
-    const { controls } = useThree();
-    useEffect(() => {
-        if (token && controls && 'reset' in controls)
-            (controls as unknown as { reset: () => void }).reset();
-    }, [token, controls]);
-    return null;
-}
-
 export default function GuidedLabScene(
     props: PendulumRigProps & {
         resetView: number;
-        cameraEnabled: boolean;
         quality: SceneQuality;
     },
 ) {
@@ -381,7 +402,6 @@ export default function GuidedLabScene(
         );
     }
     const lightRender = renderMode === 'light';
-    const limits = orbitLimitsFor(debugModes, LAB_CAMERA);
     return (
         <GuardedCanvas
             // Render on demand: continuously only while the bob swings; otherwise a
@@ -404,16 +424,7 @@ export default function GuidedLabScene(
             <LabEnvironment quality={props.quality} />
             <PendulumRig {...props} />
             {!lightRender && <BenchContactShadows reach={PENDULUM_CONTACT_REACH} />}
-            <OrbitControls
-                makeDefault
-                enabled={props.cameraEnabled}
-                target={LAB_CAMERA.target}
-                {...limits}
-                enablePan={debugModes.has('orbit')}
-                enableDamping
-            />
-            <CameraReset token={props.resetView} />
-            <RoomCameraConstraint />
+            <LabCameraControls preset={LAB_CAMERA} resetToken={props.resetView} />
             <SceneDebugBridge modes={debugModes} />
             <SceneReadyMark name="pendulum" />
         </GuardedCanvas>

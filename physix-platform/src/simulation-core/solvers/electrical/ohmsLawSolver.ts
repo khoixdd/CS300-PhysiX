@@ -16,6 +16,8 @@
  *    Ammeter parallel / Voltmeter series miswiring.
  */
 
+import { type CircuitDiagnosis, diagnoseCircuit } from './circuitDiagnosis';
+
 export type PortId =
     | 'ps_pos'
     | 'ps_neg'
@@ -123,82 +125,43 @@ export function getStandardValidWires(): CircuitWire[] {
     ];
 }
 
-/** Helper adjacency graph builder for bidirectional port connections */
-class CircuitGraph {
-    private readonly adj = new Map<PortId, Set<PortId>>();
-
-    constructor(wires: readonly CircuitWire[]) {
-        for (const w of wires) {
-            this.addEdge(w.from, w.to);
-        }
-    }
-
-    private addEdge(u: PortId, v: PortId): void {
-        if (!this.adj.has(u)) this.adj.set(u, new Set());
-        if (!this.adj.has(v)) this.adj.set(v, new Set());
-        this.adj.get(u)!.add(v);
-        this.adj.get(v)!.add(u);
-    }
-
-    /** Returns true if there is a direct or jumper path between two ports */
-    isConnected(start: PortId, target: PortId, visited = new Set<PortId>()): boolean {
-        if (start === target) return true;
-        visited.add(start);
-        const neighbors = this.adj.get(start);
-        if (!neighbors) return false;
-        for (const next of neighbors) {
-            if (!visited.has(next)) {
-                if (this.isConnected(next, target, visited)) return true;
-            }
-        }
-        return false;
-    }
-}
-
 /** Topology facts derived only from the wire graph (switch state not included). */
 export interface CircuitTopology {
     /** Supply terminals joined by wires alone. */
     readonly supplyShorted: boolean;
-    /** Source → switch → ammeter → conductor → source loop (either meter side). */
+    /** Source, switch, ammeter and conductor form one series loop (in any order). */
     readonly loopComplete: boolean;
+    /** The ammeter is in that loop (either polarity). */
     readonly ammeterInSeries: boolean;
+    /** Current would enter the ammeter at its black (−) terminal. */
+    readonly ammeterReversed: boolean;
+    /** The ammeter is across the conductor, the switch or the source. */
+    readonly ammeterParallel: boolean;
+    /** The voltmeter is across the conductor (either polarity). */
     readonly voltmeterInParallel: boolean;
-    /** Voltmeter red (+) terminal on the conductor's negative side. */
+    /** Voltmeter red (+) terminal on the conductor's lower-potential side. */
     readonly voltmeterReversed: boolean;
+    /** The voltmeter is in the main loop instead of across the conductor. */
+    readonly voltmeterInSeries: boolean;
     /** A jumper bypasses the conductor, the ammeter or the switch. */
     readonly bypassed: boolean;
+    /** Every wiring problem, in the order a student should fix them. */
+    readonly problems: CircuitDiagnosis['problems'];
 }
 
 export function inspectCircuitTopology(wires: readonly CircuitWire[]): CircuitTopology {
-    const graph = new CircuitGraph(wires);
-    const ammeterInSeries =
-        (graph.isConnected('amm_neg', 'res_in') && graph.isConnected('amm_pos', 'sw_out')) ||
-        (graph.isConnected('amm_pos', 'res_in') && graph.isConnected('amm_neg', 'sw_out')) ||
-        (graph.isConnected('amm_neg', 'res_out') && graph.isConnected('amm_pos', 'ps_neg')) ||
-        (graph.isConnected('amm_pos', 'res_out') && graph.isConnected('amm_neg', 'ps_neg'));
-    const voltmeterInParallel =
-        (graph.isConnected('volt_pos', 'res_in') && graph.isConnected('volt_neg', 'res_out')) ||
-        (graph.isConnected('volt_neg', 'res_in') && graph.isConnected('volt_pos', 'res_out'));
-    const loopComplete =
-        (graph.isConnected('ps_pos', 'sw_in') &&
-            graph.isConnected('sw_out', 'amm_pos') &&
-            graph.isConnected('amm_neg', 'res_in') &&
-            graph.isConnected('res_out', 'ps_neg')) ||
-        (graph.isConnected('ps_pos', 'sw_in') &&
-            graph.isConnected('sw_out', 'res_in') &&
-            graph.isConnected('res_out', 'amm_pos') &&
-            graph.isConnected('amm_neg', 'ps_neg'));
+    const d = diagnoseCircuit(wires);
     return {
-        supplyShorted: graph.isConnected('ps_pos', 'ps_neg'),
-        loopComplete,
-        ammeterInSeries,
-        voltmeterInParallel,
-        voltmeterReversed:
-            graph.isConnected('volt_pos', 'res_out') && graph.isConnected('volt_neg', 'res_in'),
-        bypassed:
-            graph.isConnected('res_in', 'res_out') ||
-            graph.isConnected('amm_pos', 'amm_neg') ||
-            graph.isConnected('sw_in', 'sw_out'),
+        supplyShorted: d.sourceShorted,
+        loopComplete: d.loopComplete,
+        ammeterInSeries: d.ammeterInLoop,
+        ammeterReversed: d.ammeterReversed,
+        ammeterParallel: d.ammeterParallel,
+        voltmeterInParallel: d.voltmeterAcrossConductor,
+        voltmeterReversed: d.voltmeterReversed,
+        voltmeterInSeries: d.voltmeterInSeries,
+        bypassed: d.bypassed,
+        problems: d.problems,
     };
 }
 
@@ -213,103 +176,65 @@ export function solveOhmsLawCircuit(params: CircuitSolveParams): CircuitAnalysis
     const rVoltmeter = realisticMeters ? VOLTMETER_INTERNAL_RESISTANCE_OHM : 1e12;
     const rWire = realisticMeters ? WIRE_RESISTANCE_OHM : 0.0;
 
-    // Build port connection graph
-    const graph = new CircuitGraph(wires);
+    // One wiring diagnosis serves the readiness check and this solver, so the
+    // meters, the status message and the circuit check never disagree.
+    const d = diagnoseCircuit(wires);
+    const isAmmeterInSeries = d.ammeterInLoop;
+    const isVoltmeterInParallel = d.voltmeterAcrossConductor;
+    const tripped = (
+        faultCode: CircuitFaultCode,
+        messageEn: string,
+        messageVi: string,
+        resistanceOhm: number,
+    ) => ({
+        isValid: false,
+        faultCode,
+        messageEn,
+        messageVi,
+        voltageV: 0,
+        currentA: MAX_SAFE_CURRENT_A,
+        currentMA: MAX_SAFE_CURRENT_A * 1000,
+        powerW: 0,
+        resistanceOhm,
+        isShortCircuit: true,
+        isBreakerTripped: true,
+        isAmmeterInSeries: false,
+        isVoltmeterInParallel: false,
+    });
 
-    // Check direct power supply short circuit (e.g. ps_pos directly to ps_neg)
-    if (graph.isConnected('ps_pos', 'ps_neg')) {
-        return {
-            isValid: false,
-            faultCode: 'SHORT_CIRCUIT',
-            messageEn:
-                'Danger: Short circuit detected! Positive and negative supply terminals are connected directly.',
-            messageVi:
-                'Nguy hiểm: Đoản mạch! Cực dương và cực âm của nguồn điện đang nối trực tiếp với nhau.',
-            voltageV: 0,
-            currentA: MAX_SAFE_CURRENT_A,
-            currentMA: MAX_SAFE_CURRENT_A * 1000,
-            powerW: 0,
-            resistanceOhm: 0,
-            isShortCircuit: true,
-            isBreakerTripped: true,
-            isAmmeterInSeries: false,
-            isVoltmeterInParallel: false,
-        };
-    }
-
-    // Check if ammeter is connected across supply without resistor (Ammeter short)
-    const ammPosToPsPos = graph.isConnected('amm_pos', 'ps_pos');
-    const ammNegToPsNeg = graph.isConnected('amm_neg', 'ps_neg');
-    const ammPosToPsNeg = graph.isConnected('amm_pos', 'ps_neg');
-    const ammNegToPsPos = graph.isConnected('amm_neg', 'ps_pos');
-
-    if ((ammPosToPsPos && ammNegToPsNeg) || (ammPosToPsNeg && ammNegToPsPos)) {
-        // If resistor is NOT in the loop, ammeter directly shorts supply
-        const resInConnected =
-            graph.isConnected('res_in', 'ps_pos') || graph.isConnected('res_in', 'ps_neg');
-        const resOutConnected =
-            graph.isConnected('res_out', 'ps_pos') || graph.isConnected('res_out', 'ps_neg');
-        if (!resInConnected && !resOutConnected) {
-            return {
-                isValid: false,
-                faultCode: 'SHORT_CIRCUIT',
-                messageEn:
-                    'Short circuit through ammeter! Ammeters have very low internal resistance and cannot be connected directly across power supply.',
-                messageVi:
-                    'Đoản mạch qua ampe kế! Ampe kế có điện trở rất nhỏ, không được mắc trực tiếp vào hai cực nguồn điện.',
-                voltageV: 0,
-                currentA: MAX_SAFE_CURRENT_A,
-                currentMA: MAX_SAFE_CURRENT_A * 1000,
-                powerW: 0,
-                resistanceOhm: rAmmeter,
-                isShortCircuit: true,
-                isBreakerTripped: true,
-                isAmmeterInSeries: false,
-                isVoltmeterInParallel: false,
-            };
-        }
-    }
-
-    // Topology Verification:
-    // 1. Series Ammeter check:
-    // Ammeter terminal connects to switch and the other terminal connects to resistor
-    const ammeterSeriesToResistor =
-        (graph.isConnected('amm_neg', 'res_in') && graph.isConnected('amm_pos', 'sw_out')) ||
-        (graph.isConnected('amm_pos', 'res_in') && graph.isConnected('amm_neg', 'sw_out')) ||
-        (graph.isConnected('amm_neg', 'res_out') && graph.isConnected('amm_pos', 'ps_neg')) ||
-        (graph.isConnected('amm_pos', 'res_out') && graph.isConnected('amm_neg', 'ps_neg'));
-
-    // 3. Parallel Voltmeter check:
-    // Voltmeter terminals connect across res_in and res_out
-    const voltmeterParallelToResistor =
-        (graph.isConnected('volt_pos', 'res_in') && graph.isConnected('volt_neg', 'res_out')) ||
-        (graph.isConnected('volt_neg', 'res_in') && graph.isConnected('volt_pos', 'res_out'));
-
-    // Check complete loop through Resistor
-    // Path: ps_pos -> [Switch] -> [Ammeter] -> Resistor -> ps_neg
-    const loopComplete =
-        (graph.isConnected('ps_pos', 'sw_in') &&
-            graph.isConnected('sw_out', 'amm_pos') &&
-            graph.isConnected('amm_neg', 'res_in') &&
-            graph.isConnected('res_out', 'ps_neg')) ||
-        (graph.isConnected('ps_pos', 'sw_in') &&
-            graph.isConnected('sw_out', 'res_in') &&
-            graph.isConnected('res_out', 'amm_pos') &&
-            graph.isConnected('amm_neg', 'ps_neg'));
-
-    // Check reversed polarity on voltmeter
-    const voltReversed =
-        graph.isConnected('volt_pos', 'res_out') && graph.isConnected('volt_neg', 'res_in');
+    // Wires alone join the supply terminals: dangerous whatever the switch does.
+    if (d.sourceShorted)
+        return tripped(
+            'SHORT_CIRCUIT',
+            'Danger: Short circuit detected! Positive and negative supply terminals are connected directly.',
+            'Nguy hiểm: Đoản mạch! Cực dương và cực âm của nguồn điện đang nối trực tiếp với nhau.',
+            0,
+        );
+    // An ammeter (≈ 0 Ω) straight across the supply is also a short circuit.
+    if (d.problems.some((p) => p.code === 'AMMETER_ACROSS_SOURCE'))
+        return tripped(
+            'SHORT_CIRCUIT',
+            'Short circuit through ammeter! Ammeters have very low internal resistance and cannot be connected directly across power supply.',
+            'Đoản mạch qua ampe kế! Ampe kế có điện trở rất nhỏ, không được mắc trực tiếp vào hai cực nguồn điện.',
+            rAmmeter,
+        );
+    // With K closed, a jumper or an ammeter across the conductor leaves only
+    // the ammeter and wires in the loop: the breaker trips.
+    const conductorShorted =
+        d.problems.some((p) => p.code === 'PART_BYPASSED' && p.part === 'conductor') ||
+        d.problems.some((p) => p.code === 'AMMETER_PARALLEL' && p.across === 'conductor');
+    if (switchClosed && conductorShorted)
+        return tripped(
+            d.ammeterParallel ? 'AMMETER_PARALLEL' : 'SHORT_CIRCUIT',
+            'The conductor is short-circuited, so almost no resistance limits the current. The breaker tripped.',
+            'Vật dẫn bị nối tắt nên gần như không còn điện trở hạn chế dòng điện. Cầu chì đã ngắt.',
+            rAmmeter,
+        );
 
     // An empty bench with K open is the normal starting state (SWITCH_OPEN
     // below); with K closed it is incomplete wiring, never a working circuit.
-    if (!loopComplete && (wires.length > 0 || switchClosed)) {
-        // Check if voltmeter is placed in series instead of parallel
-        const voltInSeries =
-            (graph.isConnected('ps_pos', 'volt_pos') && graph.isConnected('volt_neg', 'res_in')) ||
-            (graph.isConnected('sw_out', 'volt_pos') && graph.isConnected('volt_neg', 'res_in'));
-
-        if (voltInSeries) {
+    if (!d.loopComplete && (wires.length > 0 || switchClosed)) {
+        if (d.voltmeterInSeries)
             return {
                 isValid: false,
                 faultCode: 'VOLTMETER_SERIES',
@@ -327,11 +252,9 @@ export function solveOhmsLawCircuit(params: CircuitSolveParams): CircuitAnalysis
                 isAmmeterInSeries: false,
                 isVoltmeterInParallel: false,
             };
-        }
-
         return {
             isValid: false,
-            faultCode: 'INCOMPLETE_WIRING',
+            faultCode: d.ammeterParallel ? 'AMMETER_PARALLEL' : 'INCOMPLETE_WIRING',
             messageEn:
                 'Incomplete circuit wiring. Connect power supply, switch, ammeter in series, resistor, and voltmeter in parallel.',
             messageVi:
@@ -343,10 +266,15 @@ export function solveOhmsLawCircuit(params: CircuitSolveParams): CircuitAnalysis
             resistanceOhm: nominalR,
             isShortCircuit: false,
             isBreakerTripped: false,
-            isAmmeterInSeries: ammeterSeriesToResistor,
-            isVoltmeterInParallel: voltmeterParallelToResistor,
+            isAmmeterInSeries,
+            isVoltmeterInParallel,
         };
     }
+    const ammeterSeriesToResistor = isAmmeterInSeries;
+    const voltmeterParallelToResistor = isVoltmeterInParallel;
+    const voltReversed = d.voltmeterReversed;
+    // Current entering the black (−) terminal deflects the ammeter needle backwards.
+    const ammeterSign = d.ammeterReversed ? -1 : 1;
 
     if (!switchClosed) {
         return {
@@ -389,20 +317,22 @@ export function solveOhmsLawCircuit(params: CircuitSolveParams): CircuitAnalysis
     // Power dissipated (W)
     const powerW = voltageV * currentA;
 
+    const reversed = voltReversed || ammeterSign < 0;
     return {
         isValid: true,
-        faultCode: voltReversed ? 'REVERSED_POLARITY' : 'NONE',
-        messageEn: voltReversed
-            ? 'Warning: Voltmeter terminals are reversed. Red (+) should connect to positive rail.'
+        faultCode: reversed ? 'REVERSED_POLARITY' : 'NONE',
+        messageEn: reversed
+            ? 'Warning: a meter is connected with reversed polarity. Its red (+) terminal must face the positive side of the source.'
             : `Circuit closed and operational. Conductor ${conductor}: U = ${voltageV.toFixed(2)} V, I = ${currentMA.toFixed(1)} mA.`,
-        messageVi: voltReversed
-            ? 'Cảnh báo: Đảo cực vôn kế. Chốt dương (+) màu đỏ phải nối về phía cực dương của nguồn.'
+        messageVi: reversed
+            ? 'Cảnh báo: có đồng hồ mắc ngược cực. Chốt dương (+) màu đỏ phải hướng về phía cực dương của nguồn.'
             : `Mạch kín hoạt động tốt. Vật dẫn ${conductor}: U = ${voltageV.toFixed(2)} V, I = ${currentMA.toFixed(1)} mA.`,
         // Preserve authoritative SI values for recordings, graphs and assessment.
         // Instruments and tables own display rounding; mA is an exact conversion.
+        // A reversed meter reads the same magnitude with the opposite sign.
         voltageV: displayVoltageV,
-        currentA,
-        currentMA,
+        currentA: ammeterSign * currentA,
+        currentMA: ammeterSign * currentMA,
         powerW,
         resistanceOhm: nominalR,
         isShortCircuit: false,
