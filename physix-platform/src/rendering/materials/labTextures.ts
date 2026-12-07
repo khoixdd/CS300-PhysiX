@@ -132,109 +132,173 @@ function drawFloorTexture(seed: number) {
     return texture;
 }
 
+/**
+ * Whiteboard layout (texture pixels, origin top-left). Every sketch is drawn
+ * inside its own region in region-relative coordinates, so the pendulum and
+ * circuit diagrams can never overlap each other or the text (they did when
+ * both were placed with absolute coordinates).
+ */
+export const WHITEBOARD_LAYOUT = {
+    width: 1536,
+    height: 768,
+    regions: {
+        title: { x: 80, y: 60, width: 660, height: 190 },
+        formulas: { x: 80, y: 270, width: 660, height: 300 },
+        pendulum: { x: 800, y: 70, width: 320, height: 420 },
+        circuit: { x: 1150, y: 300, width: 336, height: 400 },
+    },
+} as const;
+
+type Region = (typeof WHITEBOARD_LAYOUT.regions)[keyof typeof WHITEBOARD_LAYOUT.regions];
+
+/** Run `draw` with the origin at the region's top-left corner and clipped to it. */
+function inRegion(context: CanvasRenderingContext2D, region: Region, draw: () => void) {
+    context.save();
+    context.beginPath();
+    context.rect(region.x, region.y, region.width, region.height);
+    context.clip();
+    context.translate(region.x, region.y);
+    draw();
+    context.restore();
+}
+
 function drawWhiteboardTexture(locale: string) {
-    const width = 1536;
-    const height = 768;
+    const { width, height, regions } = WHITEBOARD_LAYOUT;
     const { canvas, context } = canvas2d(width, height);
     const gradient = context.createLinearGradient(0, 0, width, height);
     gradient.addColorStop(0, '#fbfcfc');
     gradient.addColorStop(1, '#eef1f1');
     context.fillStyle = gradient;
     context.fillRect(0, 0, width, height);
-    // Faint ghosting of erased marker.
-    context.strokeStyle = 'rgba(90,110,130,0.05)';
-    context.lineWidth = 18;
-    context.beginPath();
-    context.moveTo(980, 520);
-    context.bezierCurveTo(1100, 470, 1200, 600, 1380, 540);
-    context.stroke();
 
-    context.fillStyle = '#1f4f8f';
-    context.font = `600 84px ${UI_FONT}`;
-    context.fillText('PhysiX', 80, 140);
-    context.font = `500 34px ${UI_FONT}`;
-    context.fillStyle = '#4a5d70';
-    context.fillText(
-        locale === 'vi' ? 'PHÒNG THỰC HÀNH VẬT LÍ 11' : 'GRADE 11 PHYSICS LAB',
-        84,
-        196,
-    );
-    context.strokeStyle = '#1f4f8f';
-    context.lineWidth = 4;
-    context.beginPath();
-    context.moveTo(84, 226);
-    context.lineTo(700, 226);
-    context.stroke();
-
-    context.font = `italic 60px Georgia, "Times New Roman", serif`;
-    context.fillStyle = '#16233a';
-    context.fillText('T = 2π √(l / g)', 90, 330);
-    context.fillStyle = '#9c2a2a';
-    context.fillText('I = U / R', 90, 440);
-    context.font = `40px ${UI_FONT}`;
-    context.fillStyle = '#3a4a5c';
-    context.fillText(locale === 'vi' ? 'g ≈ 9,8 m/s²' : 'g ≈ 9.8 m/s²', 96, 530);
-
-    // Hand-drawn pendulum sketch.
-    context.strokeStyle = '#16233a';
-    context.lineWidth = 4;
-    context.beginPath();
-    context.moveTo(900, 120);
-    context.lineTo(1180, 120);
-    context.moveTo(1040, 120);
-    context.lineTo(1120, 380);
-    context.stroke();
-    context.setLineDash([10, 10]);
-    context.beginPath();
-    context.moveTo(1040, 120);
-    context.lineTo(1040, 400);
-    context.stroke();
-    context.setLineDash([]);
-    context.beginPath();
-    context.arc(1124, 394, 22, 0, Math.PI * 2);
-    context.stroke();
-    context.beginPath();
-    context.arc(1040, 120, 90, Math.PI / 2 - 0.3, Math.PI / 2);
-    context.stroke();
-    context.font = `italic 34px Georgia, serif`;
-    context.fillText('θ', 1050, 250);
-    context.fillText('l', 1100, 250);
-
-    // Series circuit sketch: source, resistor, ammeter; voltmeter across R.
-    context.strokeStyle = '#9c2a2a';
-    context.lineWidth = 4;
-    const x0 = 880;
-    const y0 = 500;
-    context.strokeRect(x0, y0, 460, 180);
-    context.fillStyle = '#f6f7f7';
-    context.fillRect(x0 + 160, y0 - 18, 120, 36);
-    context.strokeRect(x0 + 160, y0 - 18, 120, 36);
-    for (const [cx, cy, label] of [
-        [x0 + 460, y0 + 90, 'A'],
-        [x0 + 220, y0 - 110, 'V'],
-    ] as const) {
-        context.fillStyle = '#f6f7f7';
+    inRegion(context, regions.title, () => {
+        context.fillStyle = '#1f4f8f';
+        context.font = `600 84px ${UI_FONT}`;
+        context.fillText('PhysiX', 0, 80);
+        context.font = `500 34px ${UI_FONT}`;
+        context.fillStyle = '#4a5d70';
+        context.fillText(
+            locale === 'vi' ? 'PHÒNG THỰC HÀNH VẬT LÍ 11' : 'GRADE 11 PHYSICS LAB',
+            4,
+            136,
+        );
+        context.strokeStyle = '#1f4f8f';
+        context.lineWidth = 4;
         context.beginPath();
-        context.arc(cx, cy, 34, 0, Math.PI * 2);
-        context.fill();
+        context.moveTo(4, 166);
+        context.lineTo(620, 166);
         context.stroke();
+    });
+
+    inRegion(context, regions.formulas, () => {
+        context.font = `italic 60px Georgia, "Times New Roman", serif`;
+        context.fillStyle = '#16233a';
+        context.fillText('T = 2π √(l / g)', 10, 60);
         context.fillStyle = '#9c2a2a';
-        context.font = `600 36px ${UI_FONT}`;
-        context.fillText(label, cx - 12, cy + 13);
-    }
-    context.beginPath();
-    context.moveTo(x0 + 160, y0);
-    context.lineTo(x0 + 160, y0 - 110);
-    context.lineTo(x0 + 186, y0 - 110);
-    context.moveTo(x0 + 254, y0 - 110);
-    context.lineTo(x0 + 280, y0 - 110);
-    context.lineTo(x0 + 280, y0);
-    context.stroke();
-    context.fillStyle = '#f6f7f7';
-    context.fillRect(x0 - 14, y0 + 70, 28, 40);
-    context.fillStyle = '#9c2a2a';
-    context.fillRect(x0 - 22, y0 + 72, 44, 5);
-    context.fillRect(x0 - 12, y0 + 102, 24, 5);
+        context.fillText('I = U / R', 10, 170);
+        context.font = `40px ${UI_FONT}`;
+        context.fillStyle = '#3a4a5c';
+        context.fillText(locale === 'vi' ? 'g ≈ 9,8 m/s²' : 'g ≈ 9.8 m/s²', 16, 260);
+    });
+
+    // Pendulum sketch: support, string, bob, plumb line and the angle θ.
+    inRegion(context, regions.pendulum, () => {
+        const pivot = { x: 150, y: 50 };
+        const bob = { x: 225, y: 330 };
+        context.strokeStyle = '#16233a';
+        context.lineWidth = 4;
+        context.beginPath();
+        context.moveTo(30, pivot.y);
+        context.lineTo(290, pivot.y);
+        context.moveTo(pivot.x, pivot.y);
+        context.lineTo(bob.x, bob.y - 22);
+        context.stroke();
+        context.setLineDash([10, 10]);
+        context.beginPath();
+        context.moveTo(pivot.x, pivot.y);
+        context.lineTo(pivot.x, 380);
+        context.stroke();
+        context.setLineDash([]);
+        context.beginPath();
+        context.arc(bob.x, bob.y, 22, 0, Math.PI * 2);
+        context.stroke();
+        const swing = Math.atan2(bob.x - pivot.x, bob.y - pivot.y);
+        context.beginPath();
+        context.arc(pivot.x, pivot.y, 90, Math.PI / 2 - swing, Math.PI / 2);
+        context.stroke();
+        context.font = `italic 34px Georgia, serif`;
+        context.fillStyle = '#16233a';
+        context.fillText('θ', pivot.x + 6, pivot.y + 128);
+        context.fillText('l', pivot.x + 58, pivot.y + 150);
+    });
+
+    // Measuring circuit: source, switch K, ammeter and resistor in series,
+    // voltmeter across the resistor — the circuit students build on the bench.
+    inRegion(context, regions.circuit, () => {
+        const red = '#9c2a2a';
+        const paper = '#f6f7f7';
+        const left = 24;
+        const right = 312;
+        const top = 150;
+        const bottom = 360;
+        context.strokeStyle = red;
+        context.fillStyle = red;
+        context.lineWidth = 4;
+        context.strokeRect(left, top, right - left, bottom - top);
+        // Resistor R on the top wire, voltmeter V above it, leads to its ends.
+        const rx = 116;
+        const rw = 104;
+        context.fillStyle = paper;
+        context.fillRect(rx, top - 18, rw, 36);
+        context.strokeRect(rx, top - 18, rw, 36);
+        const meter = (cx: number, cy: number, label: string) => {
+            context.fillStyle = paper;
+            context.beginPath();
+            context.arc(cx, cy, 32, 0, Math.PI * 2);
+            context.fill();
+            context.stroke();
+            context.fillStyle = red;
+            context.font = `600 34px ${UI_FONT}`;
+            context.textAlign = 'center';
+            context.fillText(label, cx, cy + 12);
+            context.textAlign = 'start';
+        };
+        const vy = 48;
+        context.beginPath();
+        context.moveTo(rx, top);
+        context.lineTo(rx, vy);
+        context.lineTo(rx + rw / 2 - 32, vy);
+        context.moveTo(rx + rw / 2 + 32, vy);
+        context.lineTo(rx + rw, vy);
+        context.lineTo(rx + rw, top);
+        context.stroke();
+        meter(rx + rw / 2, vy, 'V');
+        // Ammeter A on the right-hand wire.
+        meter(right, (top + bottom) / 2, 'A');
+        // Cell on the left-hand wire: long (+) and short (−) plates.
+        const cy = (top + bottom) / 2;
+        context.fillStyle = paper;
+        context.fillRect(left - 16, cy - 22, 32, 44);
+        context.fillStyle = red;
+        context.fillRect(left - 24, cy - 14, 48, 5);
+        context.fillRect(left - 13, cy + 10, 26, 5);
+        // Switch K on the bottom wire: a gap bridged by an open blade.
+        const kx = 150;
+        context.fillStyle = paper;
+        context.fillRect(kx - 4, bottom - 6, 64, 12);
+        context.fillStyle = red;
+        context.beginPath();
+        context.arc(kx, bottom, 6, 0, Math.PI * 2);
+        context.arc(kx + 56, bottom, 6, 0, Math.PI * 2);
+        context.fill();
+        context.beginPath();
+        context.moveTo(kx, bottom);
+        context.lineTo(kx + 50, bottom - 28);
+        context.stroke();
+        context.font = `italic 30px Georgia, serif`;
+        context.fillText('K', kx + 18, bottom + 36);
+        context.fillText('R', rx + rw / 2 - 10, top + 52);
+    });
     return toTexture(canvas);
 }
 

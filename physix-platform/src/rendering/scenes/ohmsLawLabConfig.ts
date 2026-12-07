@@ -330,8 +330,10 @@ export const OHMS_CAMERA: CameraPreset = {
     far: 30,
     minDistance: 0.4,
     maxDistance: 2.3,
-    minPolarAngle: 0.22,
-    maxPolarAngle: Math.PI / 2.15,
-    minAzimuthAngle: -1.3,
-    maxAzimuthAngle: 1.3,
+    minPolarAngle: 0.12,
+    maxPolarAngle: Math.PI / 2.1,
+    // Same navigation model as the pendulum: free rotation all the way round.
+    minAzimuthAngle: -Infinity,
+    maxAzimuthAngle: Infinity,
+    targetBounds: { min: [-0.75, 0.8, -0.55], max: [0.6, 1.2, 0.5] },
 };

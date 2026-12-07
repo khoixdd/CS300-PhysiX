@@ -115,21 +115,33 @@ export interface CameraPreset extends OrbitLimits {
     fov: number;
     near: number;
     far: number;
+    /** Box the orbit target may be panned within (keeps the apparatus in reach). */
+    targetBounds: { min: Vec3; max: Vec3 };
 }
 
-/** Default view frames the stand from bench top to rod top. */
+/**
+ * Default view: a three-quarter view from the front-left at about eye level,
+ * centred on the swing region (suspension point down to the bob of the longest
+ * Guided string), close enough to read the protractor. The student may orbit
+ * all the way round, look from below the bob up to near-vertical, zoom from
+ * 0.6 m to 4.5 m and pan within the bench area.
+ */
 export const LAB_CAMERA: CameraPreset = {
-    position: [-0.88, 1.98, 2.96],
-    target: [-0.14, 1.6, 0.06],
+    // 1.6 m from the swing centre: the view spans y ≈ 1.39–2.61 m, i.e. the
+    // protractor above the suspension point and the bob for every Guided
+    // length (0.5–1.0 m), with room under the view toolbar.
+    position: [-0.756, 2.382, 1.563],
+    target: [-0.18, 2.0, 0.12],
     fov: 42,
     near: 0.03,
     far: 40,
-    minDistance: 1.0,
-    maxDistance: 3.5,
-    minPolarAngle: 0.72,
-    maxPolarAngle: Math.PI / 2.08,
-    minAzimuthAngle: -0.8,
-    maxAzimuthAngle: 0.8,
+    minDistance: 0.6,
+    maxDistance: 4.5,
+    minPolarAngle: 0.15,
+    maxPolarAngle: Math.PI / 2 + 0.2,
+    minAzimuthAngle: -Infinity,
+    maxAzimuthAngle: Infinity,
+    targetBounds: { min: [-1.1, 0.95, -0.6], max: [0.8, 2.5, 0.7] },
 };
 
 export const SHADOW_FRUSTUM = { halfExtent: 1.7, near: 0.5, far: 12 } as const;

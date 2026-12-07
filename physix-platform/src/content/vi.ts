@@ -549,4 +549,96 @@ export const VI: Readonly<Record<string, string>> = {
         'Không thể tạm dừng khi đang đo vì sẽ làm gián đoạn khoảng thời gian đo. Hãy dừng đồng hồ, rồi chọn Đo lại nếu bạn đếm sai.',
     'No pause during measurement · Stop, then Retry if you lost count':
         'Không tạm dừng khi đang đo · Đếm sai thì dừng đồng hồ rồi chọn Đo lại',
+    // Workspace layout and detailed instructions (UX update).
+    'Read this trial’s targets: string length l and bob mass m.':
+        'Đọc giá trị cần đặt của lượt đo này: chiều dài dây l và khối lượng quả nặng m.',
+    'Set l and m with the sliders, or type an exact value and press Enter or Tab to apply it.':
+        'Đặt l và m bằng thanh trượt, hoặc nhập giá trị chính xác rồi nhấn Enter hoặc Tab để áp dụng.',
+    'When both targets show a tick, select Run.':
+        'Khi cả hai giá trị đều được đánh dấu, bấm Chuẩn bị.',
+    'Trial conditions in the right-hand panel; Run in the bar under the 3D view.':
+        'Mục điều kiện lượt đo ở bảng bên phải; nút Chuẩn bị ở thanh dưới khung 3D.',
+    'Run becomes available only when both values match this trial’s targets. The bob then waits for you to set the release angle.':
+        'Nút Chuẩn bị chỉ dùng được khi cả hai giá trị khớp với lượt đo này. Sau đó quả nặng chờ bạn đặt góc thả.',
+    'Measuring l to the top of the bob: the string length runs from the suspension point to the centre of the bob.':
+        'Đo l đến đỉnh quả nặng: chiều dài dây tính từ điểm treo đến tâm quả nặng.',
+    'Typing a value without pressing Enter or Tab: the previous value is kept until you leave the box.':
+        'Nhập giá trị mà không nhấn Enter hoặc Tab: giá trị cũ được giữ cho đến khi bạn rời ô nhập.',
+    'Drag the bob sideways in the 3D view, or focus the angle control in this panel and use ← / →.':
+        'Kéo quả nặng sang bên trong khung 3D, hoặc chọn ô góc thả trong bảng này và dùng phím ← / →.',
+    'Stop at the requested release angle; the θ label shows the current angle.':
+        'Dừng ở góc thả yêu cầu; nhãn θ cho biết góc hiện tại.',
+    'Let go of the mouse button (or press Enter) to release the bob.':
+        'Nhả chuột (hoặc nhấn Enter) để thả quả nặng.',
+    'The bob in the 3D view, or the Bob release angle control in this panel.':
+        'Quả nặng trong khung 3D, hoặc ô Góc thả quả nặng trong bảng này.',
+    'The bob swings freely after release. The stopwatch still shows 0.00 s, because you start it yourself.':
+        'Quả nặng dao động tự do sau khi thả. Đồng hồ vẫn chỉ 0,00 s vì bạn tự bấm bắt đầu.',
+    'Releasing outside 1°–10°: the release is refused and you can adjust the angle again.':
+        'Thả ngoài khoảng 1°–10°: thao tác bị từ chối và bạn có thể chỉnh lại góc.',
+    'Expecting the stopwatch to start on release: it does not.':
+        'Nghĩ rằng đồng hồ tự chạy khi thả: đồng hồ không tự chạy.',
+    'Watch the bob cross the vertical equilibrium line.':
+        'Quan sát quả nặng đi qua đường thẳng đứng (vị trí cân bằng).',
+    'When it crosses from left to right, press T (or Start timer) and count 0.':
+        'Khi quả nặng đi qua từ trái sang phải, nhấn T (hoặc Bắt đầu đo) và đếm 0.',
+    'The T key, or Start timer in the stopwatch card on the right.':
+        'Phím T, hoặc nút Bắt đầu đo trong thẻ đồng hồ bên phải.',
+    'The stopwatch runs and the panel asks you to count ten full oscillations.':
+        'Đồng hồ chạy và bảng nhắc bạn đếm đủ 10 dao động toàn phần.',
+    'Starting on a right-to-left crossing: every later count is then half an oscillation off.':
+        'Bắt đầu khi quả nặng đi từ phải sang trái: mọi lần đếm sau đều lệch nửa dao động.',
+    'Count 1 each time the bob passes equilibrium from left to right again.':
+        'Đếm 1 mỗi lần quả nặng lại đi qua vị trí cân bằng từ trái sang phải.',
+    'Press T (or Stop timer) exactly on count 10.': 'Nhấn T (hoặc Dừng đo) đúng lần đếm thứ 10.',
+    'The T key, or Stop timer in the stopwatch card.':
+        'Phím T, hoặc nút Dừng đo trong thẻ đồng hồ.',
+    'The bob and the stopwatch freeze. The measured period is the reading divided by 10.':
+        'Quả nặng và đồng hồ cùng dừng. Chu kì đo được bằng số chỉ chia cho 10.',
+    'Counting crossings in both directions: each of those is only half an oscillation.':
+        'Đếm cả hai chiều đi qua: mỗi lần như vậy chỉ là nửa dao động.',
+    'Losing count: stop the timer, then select Retry trial. Confirmed trials are kept.':
+        'Đếm nhầm: dừng đồng hồ rồi bấm Đo lại. Các lượt đã ghi được giữ nguyên.',
+    'Check the stopwatch reading and the measured period T = t / 10.':
+        'Kiểm tra số chỉ đồng hồ và chu kì đo được T = t / 10.',
+    'Select Next trial (Confirm measurements on trial 6) to keep it, or Retry trial to measure again.':
+        'Bấm Ghi nhận và tiếp theo (Xác nhận số liệu ở lượt 6) để giữ, hoặc Đo lại để đo lại.',
+    'The bar under the 3D view.': 'Thanh dưới khung 3D.',
+    'The confirmed reading appears under Recorded trials and the next trial’s targets are shown.':
+        'Lượt đo đã ghi xuất hiện trong mục Các lượt đã ghi và giá trị của lượt tiếp theo được hiển thị.',
+    'Worrying that Retry deletes data: it discards only this provisional reading, never confirmed trials.':
+        'Lo rằng Đo lại sẽ xóa dữ liệu: thao tác này chỉ bỏ số liệu tạm, không xóa các lượt đã ghi.',
+    'Select Retry trial to start this trial again.': 'Bấm Đo lại để làm lại lượt đo này.',
+    'The trial restarts from its settings; your confirmed trials are kept.':
+        'Lượt đo bắt đầu lại từ bước đặt điều kiện; các lượt đã ghi được giữ nguyên.',
+    'Switching to another tab during a measurement interrupts it.':
+        'Chuyển sang thẻ khác trong lúc đo sẽ làm gián đoạn phép đo.',
+    'What to do': 'Cần làm',
+    'Where to interact': 'Thao tác ở đâu',
+    'Expected result': 'Kết quả mong đợi',
+    'Common mistakes': 'Lỗi thường gặp',
+    Instructions: 'Hướng dẫn',
+    'Controls & data': 'Điều khiển & số liệu',
+    'Hide instructions': 'Ẩn hướng dẫn',
+    'Show instructions': 'Hiện hướng dẫn',
+    'Hide controls & data': 'Ẩn điều khiển & số liệu',
+    'Show controls & data': 'Hiện điều khiển & số liệu',
+    'View controls': 'Điều khiển góc nhìn',
+    'Exit fullscreen': 'Thoát toàn màn hình',
+    'Drag to rotate · Right-drag to pan · Scroll to zoom':
+        'Kéo để xoay · Kéo chuột phải để dời · Cuộn để phóng to',
+    'Drag the bob to set the angle': 'Kéo quả nặng để đặt góc',
+    'This trial’s targets': 'Giá trị cần đặt của lượt này',
+    'The lab model': 'Mô hình thí nghiệm',
+    'Trial steps': 'Các bước trong lượt đo',
+    'Open Lab: choose any supported length and mass, then select Run.':
+        'Phòng thí nghiệm mở: chọn chiều dài và khối lượng bất kì trong phạm vi cho phép, rồi bấm Chuẩn bị.',
+    'Grade 11 Physics · Oscillations': 'Vật lí 11 · Dao động',
+    'Confirmed readings appear here.': 'Các lượt đo đã ghi sẽ hiển thị ở đây.',
+    'Conditions ready. Select Run.': 'Điều kiện đã sẵn sàng. Bấm Chuẩn bị.',
+    'Match the required length and mass first.': 'Hãy đặt đúng chiều dài và khối lượng trước.',
+    'Hold, drag and release the bob.': 'Giữ, kéo rồi thả quả nặng.',
+    'Confirm or retry this reading.': 'Ghi nhận hoặc đo lại số liệu này.',
+    'Retry to recover.': 'Bấm Đo lại để tiếp tục.',
+    'Use the stopwatch in the right-hand panel.': 'Dùng đồng hồ bấm giây ở bảng bên phải.',
 };

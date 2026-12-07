@@ -67,6 +67,8 @@ export interface OhmsNotice {
     readonly targetVoltageV?: number;
     readonly conductor?: ConductorId;
     readonly issue?: CircuitReadiness['issue'];
+    /** The specific wiring problem behind a CIRCUIT_NOT_READY notice. */
+    readonly problem?: CircuitReadiness['problem'];
     readonly requirement?: StepRequirement | null;
 }
 
@@ -254,7 +256,12 @@ export class OhmsLawSimulation {
             if (this.guidedStep !== 3 && this.guidedStep !== 5)
                 return { code: 'RECORD_NOT_IN_THIS_STEP' };
         }
-        if (!readiness.ready) return { code: 'CIRCUIT_NOT_READY', issue: readiness.issue };
+        if (!readiness.ready)
+            return {
+                code: 'CIRCUIT_NOT_READY',
+                issue: readiness.issue,
+                problem: readiness.problem,
+            };
         if (!this.switchClosed) return { code: 'RECORD_SWITCH_OPEN' };
         if (
             !analysis.isValid ||
@@ -310,7 +317,11 @@ export class OhmsLawSimulation {
         if (closed) {
             const readiness = this.readiness();
             if (!readiness.ready)
-                return this.refuse({ code: 'CIRCUIT_NOT_READY', issue: readiness.issue });
+                return this.refuse({
+                    code: 'CIRCUIT_NOT_READY',
+                    issue: readiness.issue,
+                    problem: readiness.problem,
+                });
             if (this.isGuided && ![2, 3, 5].includes(this.guidedStep)) {
                 const stepState = {
                     conductor: this.conductor,

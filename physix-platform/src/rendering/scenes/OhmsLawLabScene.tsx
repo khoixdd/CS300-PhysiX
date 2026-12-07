@@ -1,4 +1,3 @@
-import { OrbitControls } from '@react-three/drei';
 import React, { useMemo, useState } from 'react';
 import * as THREE from 'three';
 
@@ -10,10 +9,9 @@ import {
     type OhmsLawSnapshot,
     type PortId,
 } from '@/experiments/ohms-law';
-import AspectCameraFit from '@/rendering/controls/AspectCameraFit';
 import GuardedCanvas from '@/rendering/controls/GuardedCanvas';
+import LabCameraControls from '@/rendering/controls/LabCameraControls';
 import { PortWireConnector } from '@/rendering/controls/PortWireConnector';
-import RoomCameraConstraint from '@/rendering/controls/RoomCameraConstraint';
 import SceneReadyMark from '@/rendering/controls/SceneReadyMark';
 import {
     AnalogMeter,
@@ -35,7 +33,7 @@ import {
     OHMS_PORT_FRAMES,
 } from './ohmsLawLabConfig';
 import { SceneDebugBridge } from './SceneDebug';
-import { orbitLimitsFor, useSceneDebugModes } from './sceneDebugModes';
+import { useSceneDebugModes } from './sceneDebugModes';
 
 export interface OhmsLawLabSceneProps {
     simulation: OhmsLawSimulation;
@@ -43,6 +41,8 @@ export interface OhmsLawLabSceneProps {
     labels?: boolean;
     quality?: SceneQuality;
     wireframe?: boolean;
+    /** Incremented by "Default view" to return the camera to its preset. */
+    resetView?: number;
     onToggleSwitch?: () => void;
     onSelectConductor?: (conductor: ConductorId) => void;
 }
@@ -117,6 +117,7 @@ export const OhmsLawLabScene: React.FC<OhmsLawLabSceneProps> = ({
     labels = true,
     quality = 'standard',
     wireframe = false,
+    resetView = 0,
     onToggleSwitch,
     onSelectConductor,
 }) => {
@@ -127,7 +128,6 @@ export const OhmsLawLabScene: React.FC<OhmsLawLabSceneProps> = ({
         () => (wireframe ? new Set([...urlModes, 'wireframe']) : urlModes),
         [urlModes, wireframe],
     );
-    const limits = orbitLimitsFor(debugModes, OHMS_CAMERA);
 
     const handlePortClick = (port: PortId) => {
         if (!activePort) {
@@ -167,7 +167,6 @@ export const OhmsLawLabScene: React.FC<OhmsLawLabSceneProps> = ({
             gl={{ toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.0 }}
             style={{ width: '100%', height: '100%' }}
         >
-            <OrbitControls makeDefault target={OHMS_CAMERA.target} {...limits} enableDamping />
             <LabEnvironment quality={quality} />
 
             {/* Circuit apparatus, each device resting on the bench top. */}
@@ -220,8 +219,7 @@ export const OhmsLawLabScene: React.FC<OhmsLawLabSceneProps> = ({
             />
             {labels && <ApparatusLabels snapshot={snapshot} />}
             {/* The Ohm's Law bench is wide: keep it framed on portrait canvases. */}
-            <AspectCameraFit preset={OHMS_CAMERA} designAspect={1.25} />
-            <RoomCameraConstraint />
+            <LabCameraControls preset={OHMS_CAMERA} resetToken={resetView} designAspect={1.25} />
             <SceneDebugBridge modes={debugModes} />
             <SceneReadyMark name="ohms-law" />
         </GuardedCanvas>
