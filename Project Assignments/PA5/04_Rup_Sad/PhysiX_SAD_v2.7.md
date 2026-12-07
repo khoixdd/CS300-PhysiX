@@ -3,10 +3,10 @@
 | | |
 | --- | --- |
 | Version | **2.7.1** (PA5 / Build 3; minor revision of 2.7 — see the Revision History) |
-| Date | 07/Dec/2026 (2.7: 03/Dec/2026) |
+| Date | 08/Dec/2026 documentation synchronization; architecture revision 07/Dec/2026 (2.7: 03/Dec/2026) |
 | Previous version | [2.6, PA4 submission](<../../PA4/PA4-Group04/PhysiX_SAD_v2.6.docx>) |
 | Team | Phy6 (Group 04), CS300 — Elements of Software Engineering |
-| Released software | [mvp-1.0](https://github.com/khoixdd/CS300-PhysiX/releases/tag/mvp-1.0), deployed at <https://physix.physix.workers.dev> |
+| Software baselines | Published [mvp-1.1](https://github.com/khoixdd/CS300-PhysiX/releases/tag/mvp-1.1), code `50fc977`; subsequent inspected/deployed main `317e533` at <https://physix.physix.workers.dev>. Historical release/test sections retain their original dates; this metadata update grants no final acceptance |
 
 > **About this file.** v2.7 was produced by converting the Word SAD v2.6 with pandoc 3.10.2 (text, tables, formulas and figures preserved; figures are in [media/](media/)) and then revising it. Every revised passage is marked “*[Revised in v2.7]*”, and Sections 5 and 6 are revised as a whole. The team keeps this Markdown file as the repository copy of the SAD; the formatted Word submission (with revisions in blue) is maintained separately on the team’s Google Drive.
 
@@ -119,6 +119,12 @@
 <td style="text-align: left;">Minor revision for the laboratory UX update (commit d479490), marked *[Revised in v2.7.1]*: (1) Ohm's Law wiring is diagnosed by one node-based module, <code>circuitDiagnosis.ts</code>, used by both the readiness check and the solver; it names each specific fault (short circuit, bypass, ammeter in parallel, voltmeter in series, loose terminal, part missing from the loop, reversed ammeter or voltmeter, swapped source leads, misplaced voltmeter) and accepts any valid series order (Sections 1.4.1, 4.4.1, 6); (2) both 3D labs use one camera controller, <code>LabCameraControls</code> (free orbit, bounded pan, room collision, reset to the default view; orbiting pauses only while the bob is held), with a closer default pendulum view (Sections 1.4.1, 6); (3) both workspaces use one shared shell in <code>src/components/lab/workspace/</code> with collapsible instruction and control panels (Section 6); (4) updated the source tree and the test counts (415 Vitest tests).</td>
 <td style="text-align: left;">Trần Thiên Phúc</td>
 </tr>
+<tr>
+<td style="text-align: center;">08/Dec/2026</td>
+<td style="text-align: left;">2.7.1 documentation synchronization</td>
+<td style="text-align: left;">Updated release/main metadata and the current Test Plan reference; retained the 7 December architecture and historical execution baselines. Current UI implementation is described in the PA5 UI v1.5 draft. Agent/coverage evidence at 89b2e61 remains separate from main 317e533 and pending reviewer acceptance. No new architecture decision, measurement or customer approval is asserted.</td>
+<td style="text-align: left;">AI-assisted preparation for Khôi; technical review remains with the responsible owners</td>
+</tr>
 </tbody>
 </table>
 
@@ -227,7 +233,7 @@
 
 - *[Revised in v2.7]* [PhysiX Software Development Plan, Version 2.5](<../../PA4/PA4-Group04/Phy6-PhysiX-SDP-v2.5.docx>) (PA4 document set)
 
-- *[Revised in v2.7]* [PhysiX Master Test Plan, Version 1.0](<../../PA4/PA4-Group04/PhysiX_Test_Plan.docx>); [SCRUM-33 performance and accessibility report](../../../docs/test/SCRUM-33_Performance_Accessibility_Report.md); [SCRUM-96 Ohm's Law validation report](../../../docs/test/SCRUM-96_Ohms_Law_Validation_Report.md); [deployment guide](../../../docs/release/PhysiX_Deployment_Guide.md)
+- *[Revised in v2.7]* [PhysiX Master Test Plan, Version 1.1](<../../PA4/PA4-Group04/PhysiX_Test_Plan.docx>); [SCRUM-33 performance and accessibility report](../../../docs/test/SCRUM-33_Performance_Accessibility_Report.md); [SCRUM-96 Ohm's Law validation report](../../../docs/test/SCRUM-96_Ohms_Law_Validation_Report.md); [deployment guide](../../../docs/release/PhysiX_Deployment_Guide.md)
 
 - Simon Brown, *Software Architecture for Developers* & C4 Model Guide ([C4Model.com](https://c4model.com/)).
 

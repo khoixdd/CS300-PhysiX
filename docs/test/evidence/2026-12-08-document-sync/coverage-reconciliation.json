@@ -1,0 +1,110 @@
+{
+  "asOfDate": "2026-12-08",
+  "executionCommit": "89b2e61649a1d2303cb2b11f186bb04e04f44b46",
+  "unitSummary": {
+    "total": 377,
+    "passed": 377,
+    "failed": 0,
+    "skipped": 0,
+    "byKind": {
+      "normal": 81,
+      "boundary": 105,
+      "error": 79,
+      "unclassified": 112
+    }
+  },
+  "unitCombined": {
+    "statements": {
+      "covered": 1629,
+      "total": 1835,
+      "pct": 88.77
+    },
+    "branches": {
+      "covered": 948,
+      "total": 1117,
+      "pct": 84.87
+    },
+    "functions": {
+      "covered": 258,
+      "total": 282,
+      "pct": 91.49
+    },
+    "lines": {
+      "covered": 1511,
+      "total": 1656,
+      "pct": 91.24
+    }
+  },
+  "systemIstanbulExport": {
+    "lines": {
+      "total": 1407,
+      "covered": 1201,
+      "skipped": 0,
+      "pct": 85.35
+    },
+    "statements": {
+      "total": 1479,
+      "covered": 1221,
+      "skipped": 0,
+      "pct": 82.55
+    },
+    "functions": {
+      "total": 779,
+      "covered": 630,
+      "skipped": 0,
+      "pct": 80.87
+    },
+    "branches": {
+      "total": 2217,
+      "covered": 1475,
+      "skipped": 0,
+      "pct": 66.53
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "systemNativeRunMetrics": {
+    "statements": {
+      "covered": 1221,
+      "total": 1479,
+      "pct": 82.56
+    },
+    "branches": {
+      "covered": 1475,
+      "total": 2217,
+      "pct": 66.53
+    },
+    "functions": {
+      "covered": 630,
+      "total": 779,
+      "pct": 80.87
+    },
+    "lines": {
+      "covered": 11851,
+      "total": 13628,
+      "pct": 86.96
+    }
+  },
+  "systemNormalizedPercentages": {
+    "lines": 85.36,
+    "statements": 82.56,
+    "functions": 80.87,
+    "branches": 66.53
+  },
+  "findings": [
+    "The documents previously stated 631/779 system functions (81.00%); both JSON exports record 630/779 (80.87%).",
+    "System statement and line percentages in the exported summary differ from ordinary two-decimal rounding of the same covered/total counts; documents display the count-derived rounding and retain the original export.",
+    "The native run summary has 11851/13628 lines; the Istanbul-format export has 1201/1407. They are identified separately, not merged.",
+    "System instrumentation covers the frontend; backend system code coverage is not claimed. Linh must review the source boundary.",
+    "These executions predate later circuit-diagnosis and workspace/camera changes; an accepted final run must identify its newer commit."
+  ],
+  "rawEvidencePreserved": {
+    "docs/test/evidence/SCRUM-100/unit-test-report.json": "0774f9517c8af2bcd215d954eede569adc03494c3aafc93fdf8b628c2ee39d1d",
+    "docs/test/evidence/SCRUM-102/system-coverage-summary.json": "16d009e7561cddbcb0e61e0c0028b2915b392576908394bb28ddd5c967318e5a",
+    "docs/test/evidence/SCRUM-102/system-run.json": "ae1ccfdb31c28345f244ceaa7d35f371770584fa7cfc89f0c25ef0e02ee6b4c8"
+  }
+}

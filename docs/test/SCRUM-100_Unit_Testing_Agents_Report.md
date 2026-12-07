@@ -10,6 +10,10 @@
 | Result (2026-12-07) | **377 cases, 377 passed, 0 failed.** Generated cases: 265 (normal 81, boundary 105, error 79). Hand-written suites: 112 |
 | Status | Implemented and run by the owner; **review by Linh pending** |
 
+## Synchronization note — 8 December 2026
+
+PR #17 was merged at `961fc5c`. Jira SCRUM-100 and SCRUM-102 are now **In Review**, awaiting Linh. The 377-case results below belong to the clean **89b2e61** execution. Main has since advanced to **317e533**, including circuit diagnosis and UI/camera changes; no 377-case rerun at that newer commit is claimed by this synchronization. The default Vitest suite and this unit pipeline have different scopes and must retain separate totals. See the [current checkpoint](evidence/2026-12-08-document-sync/checkpoint.json) and [coverage reconciliation](evidence/2026-12-08-document-sync/coverage-reconciliation.json).
+
 ## 1. What was built
 
 - **[`scripts/test-agents/agents.mjs`](../../physix-platform/scripts/test-agents/agents.mjs):** ten agents. Each one owns a component, generates cases from a reviewed oracle and renders them into a test file.
@@ -74,3 +78,10 @@
 - Generated cases cover the components in section 2. Other logic modules are covered by the existing suites (see the unit coverage report).
 - The 112 hand-written cases are not labelled by kind; relabelling them is optional.
 - The pipeline is not yet a CI step. CI still runs `npm test`, which includes the frontend generated tests.
+
+## Revision history
+
+| Date | Version | Change |
+| --- | --- | --- |
+| 07/12/2026 | 1.0 | Phúc supplied the agent pipeline, 377-case clean-commit evidence and DEF-02 fix. |
+| 08/12/2026 | 1.1 documentation update | Recorded merged/live-review status and separated the measured commit from subsequent source changes; no new test or approval asserted. |
