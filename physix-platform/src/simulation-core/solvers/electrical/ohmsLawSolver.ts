@@ -301,7 +301,9 @@ export function solveOhmsLawCircuit(params: CircuitSolveParams): CircuitAnalysis
     const voltReversed =
         graph.isConnected('volt_pos', 'res_out') && graph.isConnected('volt_neg', 'res_in');
 
-    if (!loopComplete && wires.length > 0) {
+    // An empty bench with K open is the normal starting state (SWITCH_OPEN
+    // below); with K closed it is incomplete wiring, never a working circuit.
+    if (!loopComplete && (wires.length > 0 || switchClosed)) {
         // Check if voltmeter is placed in series instead of parallel
         const voltInSeries =
             (graph.isConnected('ps_pos', 'volt_pos') && graph.isConnected('volt_neg', 'res_in')) ||

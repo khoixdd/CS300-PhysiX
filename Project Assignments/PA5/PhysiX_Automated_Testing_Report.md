@@ -2,19 +2,19 @@
 
 **PhysiX — Phy6 / Group 04**\
 **Owner:** Võ Quốc Linh, SCRUM-103; Khôi reviews\
-**Version / status:** 0.1 preparation draft, 07/12/2026\
+**Version / status:** 0.2 preparation draft, 07/12/2026 (0.2: SCRUM-100 and SCRUM-102 results supplied by Phúc, pending Linh's review)\
 **Inspected baseline:** `cb08094df391a1443663b09550e05341434e6524`
 
-This document prepares the single report required by [PA5 Section (c)](PA5.pdf). It contains the current evidence, a component inventory and the tables the assigned owners must complete. It is not a completed automation submission: SCRUM-100–103 are To Do, agent outputs and coverage measurements have not been supplied, and final review has not occurred.
+This document prepares the single report required by [PA5 Section (c)](PA5.pdf). It contains the current evidence, a component inventory and the tables the assigned owners must complete. It is not a completed automation submission: SCRUM-100 and SCRUM-102 outputs are now supplied (In Progress, pending Linh's review), SCRUM-101 and SCRUM-103 remain open, and final review has not occurred.
 
 ## 1. Requirements, ownership and evidence gates
 
 | Requirement | Required evidence | Owner / Jira | Current evidence |
 | --- | --- | --- | --- |
-| Unit-testing agents | Main components; generation → execution → reporting; assertions for normal, boundary and error cases; one documented command | Phúc, Bảo supports — [SCRUM-100](https://physix.atlassian.net/browse/SCRUM-100) | Existing fixed tests are available; the required agent pipeline has not been demonstrated |
+| Unit-testing agents | Main components; generation → execution → reporting; assertions for normal, boundary and error cases; one documented command | Phúc, Bảo supports — [SCRUM-100](https://physix.atlassian.net/browse/SCRUM-100) | Supplied, review pending: ten agents and `npm run test:unit` (generate → execute → report); 377 cases passed (265 generated: 81 normal, 105 boundary, 79 error). See the [SCRUM-100 report](../../docs/test/SCRUM-100_Unit_Testing_Agents_Report.md) |
 | System/UI automation | At least five scenarios per implemented UC; scripts, data and results | Huy; Linh reviews — [SCRUM-101](https://physix.atlassian.net/browse/SCRUM-101) | Playwright flows and the Cypress classroom suite are reusable; per-UC scenario counts are not reconciled |
 | Functional coverage | Complete feature inventory, scenario mapping, tested/total counts and ≥80% | Huy; Linh reviews — SCRUM-101 | No approved denominator or resulting percentage supplied |
-| Code coverage | Separate unit/system statement/line, function/method and branch reports; statement ≥80% for each level | Phúc — [SCRUM-102](https://physix.atlassian.net/browse/SCRUM-102) | Instrumentation and measured exports not supplied |
+| Code coverage | Separate unit/system statement/line, function/method and branch reports; statement ≥80% for each level | Phúc — [SCRUM-102](https://physix.atlassian.net/browse/SCRUM-102) | Supplied, review pending: unit 88.77 % statements (1629/1835), system 82.56 % (1221/1479), measured separately. See [PhysiX_Code_Coverage_Scope.md](../../docs/test/PhysiX_Code_Coverage_Scope.md) |
 | Consolidated report | Agent/component/case/script/result records, mapping and coverage screenshots or exports | Linh; Khôi reviews — [SCRUM-103](https://physix.atlassian.net/browse/SCRUM-103) | This preparation draft |
 
 SCRUM-100/101/102 block final completion of 103; 103 blocks final completion of SCRUM-32; 32 feeds final acceptance under SCRUM-99. Preparation may proceed in parallel. These are recorded Jira links, not claims that the dependent work has finished.
@@ -25,12 +25,12 @@ The rows identify source groups, not implemented agents. Developers choose the t
 
 | Component / source | Existing relevant tests | Agent/script and generated-case evidence | Responsible contributors |
 | --- | --- | --- | --- |
-| Pendulum solver and experiment: [PendulumExperiment.ts](../../physix-platform/src/experiments/simple-pendulum/PendulumExperiment.ts), [pendulumSolver.ts](../../physix-platform/src/experiments/simple-pendulum/pendulumSolver.ts), [RK4](../../physix-platform/src/simulation-core/solvers/ode/rk4Solver.ts) | [pendulumOde.test.ts](../../physix-platform/tests/scientific/pendulumOde.test.ts), [finalScientificValidation.test.tsx](../../physix-platform/tests/integration/finalScientificValidation.test.tsx) | Not supplied; SCRUM-100 must identify the generation/run/report entry point and cases | Phúc coordinates; Bảo supplies scientific oracles |
-| Ohm solver, circuit and assessment: [ohmsLawSolver.ts](../../physix-platform/src/simulation-core/solvers/electrical/ohmsLawSolver.ts), [OhmsLawExperiment.ts](../../physix-platform/src/experiments/ohms-law/OhmsLawExperiment.ts), [ohmsLawAnalysis.ts](../../physix-platform/src/experiments/ohms-law/ohmsLawAnalysis.ts) | [ohmsLawSolver.test.ts](../../physix-platform/tests/scientific/ohmsLawSolver.test.ts), [ohmsLawGuidedFlow.test.ts](../../physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts) | Not supplied; normal, voltage/resistance boundaries, invalid wiring and zero-current behavior need an explicit mapping | Phúc and Bảo |
-| Workflow/session state: [useWorksheetStore.ts](../../physix-platform/src/store/useWorksheetStore.ts), [useOhmsLawStore.ts](../../physix-platform/src/store/useOhmsLawStore.ts), [pendulumSession.ts](../../physix-platform/src/experiments/simple-pendulum/pendulumSession.ts), [ohmsLawSession.ts](../../physix-platform/src/experiments/ohms-law/ohmsLawSession.ts) | [pendulumSession.test.ts](../../physix-platform/tests/scientific/pendulumSession.test.ts), workflow tests | Not supplied; include reset/data preservation, corrupt sessions and provisional/confirmed separation | Phúc; Huy supports workflow behavior |
-| Browser/backend adapter: [aiAssistantService.ts](../../physix-platform/src/services/aiAssistantService.ts) | [aiAssistantService.test.ts](../../physix-platform/tests/integration/aiAssistantService.test.ts) | Not supplied; mock external requests and cover valid responses, contract boundaries, timeout/failure and stale-state handling where implemented | Phúc coordinates; Linh supplies AI contracts |
-| Backend handler and supporting modules: [app.js](../../physix-server/src/app.js), [ai.js](../../physix-server/src/ai.js), [validation.js](../../physix-server/src/validation.js), [rateLimit.js](../../physix-server/src/rateLimit.js), [jsonStore.js](../../physix-server/src/jsonStore.js), [kvStore.js](../../physix-server/src/kvStore.js) | [api.test.js](../../physix-server/tests/api.test.js), [worker.test.js](../../physix-server/tests/worker.test.js) | Not supplied; distinguish isolated unit checks from API/Worker integration checks | Phúc; Linh supports provider/error behavior |
-| Other main validators/utilities used by the MVP | Existing suite inventory to be classified | SCRUM-100 must reconcile remaining executable modules; a filename or an empty scaffold alone is not an implemented component | Phúc with component owners |
+| Pendulum solver and experiment: [PendulumExperiment.ts](../../physix-platform/src/experiments/simple-pendulum/PendulumExperiment.ts), [pendulumSolver.ts](../../physix-platform/src/experiments/simple-pendulum/pendulumSolver.ts), [RK4](../../physix-platform/src/simulation-core/solvers/ode/rk4Solver.ts) | [pendulumOde.test.ts](../../physix-platform/tests/scientific/pendulumOde.test.ts), [finalScientificValidation.test.tsx](../../physix-platform/tests/integration/finalScientificValidation.test.tsx) | pendulum-model-agent (17), timestep-agent (19) + existing `pendulumOde.test.ts` (26), run by `npm run test:unit` | Phúc coordinates; Bảo supplies scientific oracles |
+| Ohm solver, circuit and assessment: [ohmsLawSolver.ts](../../physix-platform/src/simulation-core/solvers/electrical/ohmsLawSolver.ts), [OhmsLawExperiment.ts](../../physix-platform/src/experiments/ohms-law/OhmsLawExperiment.ts), [ohmsLawAnalysis.ts](../../physix-platform/src/experiments/ohms-law/ohmsLawAnalysis.ts) | [ohmsLawSolver.test.ts](../../physix-platform/tests/scientific/ohmsLawSolver.test.ts), [ohmsLawGuidedFlow.test.ts](../../physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts) | ohm-solver-agent (28: I = U/R for X/Y at 2–10 V, 0 V, open switch, short circuit, empty bench; found and fixed DEF-02) + existing suites | Phúc and Bảo |
+| Workflow/session state: [useWorksheetStore.ts](../../physix-platform/src/store/useWorksheetStore.ts), [useOhmsLawStore.ts](../../physix-platform/src/store/useOhmsLawStore.ts), [pendulumSession.ts](../../physix-platform/src/experiments/simple-pendulum/pendulumSession.ts), [ohmsLawSession.ts](../../physix-platform/src/experiments/ohms-law/ohmsLawSession.ts) | [pendulumSession.test.ts](../../physix-platform/tests/scientific/pendulumSession.test.ts), workflow tests | controls-agent (72, UI Design §6.3 table), locale-agent (23) + existing session and Guided-flow suites (59) | Phúc; Huy supports workflow behavior |
+| Browser/backend adapter: [aiAssistantService.ts](../../physix-platform/src/services/aiAssistantService.ts) | [aiAssistantService.test.ts](../../physix-platform/tests/integration/aiAssistantService.test.ts) | ai-adapter-agent (16, `fetch` mocked: provider/built-in replies, 500-character and 16 KB boundaries, HTTP and network failures, feedback) | Phúc coordinates; Linh supplies AI contracts |
+| Backend handler and supporting modules: [app.js](../../physix-server/src/app.js), [ai.js](../../physix-server/src/ai.js), [validation.js](../../physix-server/src/validation.js), [rateLimit.js](../../physix-server/src/rateLimit.js), [jsonStore.js](../../physix-server/src/jsonStore.js), [kvStore.js](../../physix-server/src/kvStore.js) | [api.test.js](../../physix-server/tests/api.test.js), [worker.test.js](../../physix-server/tests/worker.test.js) | backend-validation-agent (30), rate-limit-agent (12), pii-agent (9) as isolated unit checks; existing `api.test.js`/`worker.test.js` (16) | Phúc; Linh supports provider/error behavior |
+| Other main validators/utilities used by the MVP | Existing suite inventory to be classified | bounds-agent (39) for `parameterBounds.ts`; ownership of every unit-tested component is listed in the [SCRUM-100 report](../../docs/test/SCRUM-100_Unit_Testing_Agents_Report.md), section 2 | Phúc with component owners |
 
 The default frontend Vitest suite combines scientific and integration tests. Its total must not be labelled as a pure unit-test count without classification. Agent names, generated test names, scripts and actual results must be attached when available.
 
@@ -47,12 +47,12 @@ Current commands, executed from the respective package directories:
 
 | Package | Existing command | Remaining PA5 work |
 | --- | --- | --- |
-| `physix-platform` | `npm test` | Classify unit versus integration tests; provide the agent pipeline and one-command unit activity |
-| `physix-platform` | `npm run test:e2e` | Reconcile per-UC scenarios and collect system coverage from the instrumented app |
+| `physix-platform` | `npm test`; `npm run test:unit` (new, SCRUM-100) | `test:unit` runs the unit tests of both packages (agents + scientific + backend) with coverage; `npm test` still mixes unit and integration tests |
+| `physix-platform` | `npm run test:e2e`; `npm run coverage:system` (new, SCRUM-102) | System coverage is collected by `coverage:system`; per-UC scenarios still need reconciling (SCRUM-101) |
 | `physix-server` | `npm test` | Integrate the appropriate isolated unit activity into the documented shared command |
 | `labs/cypress-physix` | `npm test` / `npm run test:local` | Reuse the classroom suite with the PA5 mapping and instrumentation |
 
-No new command is claimed to exist. Run prerequisites, browser/tool versions, environment, commit and exit status must accompany the final results. This report preparation did not rerun application tests.
+The two new commands are documented in the linked SCRUM-100 and SCRUM-102 documents. Run prerequisites, browser/tool versions, environment, commit and exit status must accompany the final results. This report preparation did not rerun application tests.
 
 ### Recorded test-case detail sample
 
@@ -102,8 +102,8 @@ No percentage is inferred from the five classroom features, the candidate rows a
 
 | Test level | Measured source scope | Statement/line | Function/method | Branch | Evidence / action |
 | --- | --- | --- | --- | --- | --- |
-| Unit | To be documented under SCRUM-102 | Not measured; statement target ≥80% | Not measured | Not measured | Phúc supplies instrumented run, raw covered/total counts and export |
-| System/UI | To be documented under SCRUM-102 | Not measured; statement target ≥80% | Not measured | Not measured | Instrument application during the actual system run and export separately |
+| Unit | Frontend logic (`src/simulation-core`, `experiments`, `store`, `services`, `content`, `utils`) and `physix-server/src` | 88.77 % statements (1629/1835); lines 91.24 % (1511/1656) | 91.49 % (258/282) | 84.87 % (948/1117) | `npm run test:unit`; exports in `docs/test/evidence/SCRUM-102/unit-*`; [scope](../../docs/test/PhysiX_Code_Coverage_Scope.md) |
+| System/UI | Every `.ts`/`.tsx` file under `physix-platform/src`, including unloaded files | 82.56 % statements (1221/1479); lines 85.36 % (1201/1407) | 81.00 % (631/779) | 66.53 % (1475/2217) | `npm run coverage:system` (Playwright in Edge 158); exports in `docs/test/evidence/SCRUM-102/system-*`; [scope](../../docs/test/PhysiX_Code_Coverage_Scope.md) |
 
 Function and branch metrics must be reported; PA5 does not impose an additional 80% threshold on those metrics. Document source files, justified exclusions, tool versions, environment and commit. Do not reuse unit coverage as system coverage or average percentages without the underlying covered/total counts.
 
@@ -113,9 +113,9 @@ Required final evidence: unit coverage export/screenshot, system coverage export
 
 | Finding | Action / owner | Exit evidence |
 | --- | --- | --- |
-| Existing runners do not establish automatic test generation | SCRUM-100 — Phúc with Bảo | Demonstrated generate/run/report pipeline and one documented command |
+| Existing runners do not establish automatic test generation | SCRUM-100 — Phúc with Bảo | Supplied 07/12 (`npm run test:unit`); Linh's review pending |
 | Per-UC counts and functional denominator not reconciled | SCRUM-101 — Huy; Linh reviews | Named scenarios, accepted inventory and ≥80% calculation |
-| No separate measured coverage supplied | SCRUM-102 — Phúc | Both statement thresholds met with function/branch results and exports |
+| No separate measured coverage supplied | SCRUM-102 — Phúc | Supplied 07/12: both statement thresholds met, with function/branch results and exports; Linh's scope review pending |
 | Live provider AI and Open Lab selected N incomplete at source checkpoint | SCRUM-94 — Linh; SCRUM-95 — Huy | Accepted behavior and actual system-test execution |
 | OBS-97-01 differs between recorded Edge and current CI environments | Huy/Phúc triage; Linh records disposition | Reproduction/fix or reviewed disposition, with both environments retained |
 | Report remains a preparation draft | SCRUM-103 — Linh; Khôi reviews | Complete evidence index, reconciled totals and recorded review |

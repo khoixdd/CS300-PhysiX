@@ -1,5 +1,4 @@
-import { expect, test } from '@playwright/test';
-
+import { expect, test } from './support/coverage';
 import { installFrameThrottle } from './support/frameThrottle';
 
 test.beforeEach(async ({ page }) => {

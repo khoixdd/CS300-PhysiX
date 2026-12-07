@@ -1,0 +1,144 @@
+[test-agents] generated  39 cases  bounds-agent               → physix-platform/tests/unit/generated/bounds-agent.generated.test.ts
+[test-agents] generated  19 cases  timestep-agent             → physix-platform/tests/unit/generated/timestep-agent.generated.test.ts
+[test-agents] generated  72 cases  controls-agent             → physix-platform/tests/unit/generated/controls-agent.generated.test.ts
+[test-agents] generated  28 cases  ohm-solver-agent           → physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts
+[test-agents] generated  17 cases  pendulum-model-agent       → physix-platform/tests/unit/generated/pendulum-model-agent.generated.test.ts
+[test-agents] generated  23 cases  locale-agent               → physix-platform/tests/unit/generated/locale-agent.generated.test.ts
+[test-agents] generated  16 cases  ai-adapter-agent           → physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts
+[test-agents] generated  30 cases  backend-validation-agent   → physix-server/tests/generated/backend-validation-agent.generated.test.js
+[test-agents] generated  12 cases  rate-limit-agent           → physix-server/tests/generated/rate-limit-agent.generated.test.js
+[test-agents] generated   9 cases  pii-agent                  → physix-server/tests/generated/pii-agent.generated.test.js
+[test-agents] $ C:\Program Files\nodejs\node.exe C:\Users\Tran Thien Phuc\orca\workspaces\CS300-PhysiX\main\physix-platform\node_modules\vitest\vitest.mjs run tests/scientific tests/unit --reporter=default --reporter=json --outputFile.json=C:\Users\Tran Thien Phuc\orca\workspaces\CS300-PhysiX\main\physix-platform\reports\unit\vitest-results.json --coverage.enabled --coverage.reportsDirectory=C:\Users\Tran Thien Phuc\orca\workspaces\CS300-PhysiX\main\physix-platform\reports\unit\coverage-frontend   (in physix-platform)
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vite.config" without a file extension (vitest.config.ts:3:24). Add the file extension
+  - `__dirname` (vite.config.ts:10:25). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.0.5 C:/Users/Tran Thien Phuc/orca/workspaces/CS300-PhysiX/main/physix-platform
+      Coverage enabled with v8
+
+ ✓ tests/unit/generated/ai-adapter-agent.generated.test.ts (16 tests) 64ms
+ ✓ tests/unit/generated/controls-agent.generated.test.ts (72 tests) 51ms
+ ✓ tests/unit/generated/locale-agent.generated.test.ts (23 tests) 36ms
+ ✓ tests/scientific/pendulumSession.test.ts (17 tests) 39ms
+ ✓ tests/scientific/pendulumGuidedFlow.test.ts (10 tests) 118ms
+ ✓ tests/scientific/ohmsLawGuidedFlow.test.ts (32 tests) 180ms
+ ✓ tests/scientific/pendulumOde.test.ts (26 tests) 320ms
+ ✓ tests/unit/generated/bounds-agent.generated.test.ts (39 tests) 32ms
+ ✓ tests/unit/generated/timestep-agent.generated.test.ts (19 tests) 15ms
+ ✓ tests/unit/generated/ohm-solver-agent.generated.test.ts (28 tests) 22ms
+ ✓ tests/scientific/ohmsLawSolver.test.ts (11 tests) 16ms
+ ✓ tests/unit/generated/pendulum-model-agent.generated.test.ts (17 tests) 12ms
+
+ Test Files  12 passed (12)
+      Tests  310 passed (310)
+   Start at  13:50:44
+   Duration  10.85s (environment 93%, worker 3%, tests 2%, import 1%, transform 1%)
+
+Environment  jsdom was created 12 times · 53.58s total, 93% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+JSON report written to C:/Users/Tran Thien Phuc/orca/workspaces/CS300-PhysiX/main/physix-platform/reports/unit/vitest-results.json
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+
+=============================== Coverage summary ===============================
+Statements   : 88.48% ( 1083/1224 )
+Branches     : 84.21% ( 752/893 )
+Functions    : 90.87% ( 219/241 )
+Lines        : 92.34% ( 965/1045 )
+================================================================================
+[test-agents] $ C:\Program Files\nodejs\node.exe C:\Users\Tran Thien Phuc\orca\workspaces\CS300-PhysiX\main\physix-platform\node_modules\c8\bin\c8.js --reporter=text-summary --reporter=json-summary --reporter=html --report-dir=C:\Users\Tran Thien Phuc\orca\workspaces\CS300-PhysiX\main\physix-platform\reports\unit\coverage-backend --include=src/** C:\Program Files\nodejs\node.exe --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=file:///C:/Users/Tran%20Thien%20Phuc/orca/workspaces/CS300-PhysiX/main/physix-platform/scripts/test-agents/node-json-reporter.mjs --test-reporter-destination=C:\Users\Tran Thien Phuc\orca\workspaces\CS300-PhysiX\main\physix-platform\reports\unit\node-test-results.json tests/*.test.js tests/generated/*.test.js   (in physix-server)
+✔ health endpoint reports the custom backend and JSON storage (93.6074ms)
+✔ health reports provider mode, model and release without exposing the key (17.8407ms)
+✔ allowed origins accept bare hostnames as HTTPS origins (16.1276ms)
+✔ behind a trusted proxy the rate limit is per forwarded client, not per proxy (47.6883ms)
+✔ AI assist returns deterministic guidance with no state mutations (6.5008ms)
+✔ AI assist validates its contract and rate-limits per client (23.9003ms)
+✔ PII scrubbing removes emails and phone numbers (0.4171ms)
+✔ content error reports persist atomically with an R-2026 id (20.5415ms)
+✔ JsonStore returns an empty list for a missing collection (1.1646ms)
+✔ students behind one IP get separate allowances, bounded by a per-IP ceiling (29.6881ms)
+✔ CORS preflight allows the anonymous client header (6.6417ms)
+▶ backend-validation-agent: physix-server/src/validation.js
+  ✔ [normal] a valid simple-pendulum request is accepted (2.0214ms)
+  ✔ [normal] a valid ohms-law request is accepted (0.1807ms)
+  ✔ [boundary] a question of 1 characters is accepted (1.6061ms)
+  ✔ [boundary] a question of 500 characters is accepted (0.144ms)
+  ✔ [boundary] a question of 501 characters is refused (0.3671ms)
+  ✔ [boundary] stepIndex 0 is accepted (0.2456ms)
+  ✔ [boundary] stepIndex 50 is accepted (0.1195ms)
+  ✔ [error] stepIndex -1 is refused (0.1228ms)
+  ✔ [error] stepIndex 51 is refused (0.1313ms)
+  ✔ [error] stepIndex 1.5 is refused (0.1086ms)
+  ✔ [error] stepIndex "2" is refused (0.1054ms)
+  ✔ [boundary] a context of exactly 16 384 bytes is accepted (0.3116ms)
+  ✔ [boundary] a context of 16 385 bytes is refused (0.2125ms)
+  ✔ [boundary] multi-byte text is measured in UTF-8 bytes, not characters (0.2442ms)
+  ✔ [error] a blank question is refused (0.1176ms)
+  ✔ [error] a missing question is refused (0.1186ms)
+  ✔ [error] an unknown experiment is refused (0.1044ms)
+  ✔ [error] an array context is refused (0.1218ms)
+  ✔ [error] a null context is refused (0.124ms)
+  ✔ [error] a JSON array body is refused (0.254ms)
+  ✔ [error] a null body is refused (0.1024ms)
+  ✔ [normal] a report with experiment and page is accepted (0.3222ms)
+  ✔ [normal] a report without optional fields is accepted (0.1191ms)
+  ✔ [boundary] a 2000-character message is accepted (0.186ms)
+  ✔ [boundary] a 2001-character message is refused (0.1959ms)
+  ✔ [boundary] a 200-character page is accepted (0.164ms)
+  ✔ [boundary] a 201-character page is refused (0.1911ms)
+  ✔ [error] a blank message is refused (0.1815ms)
+  ✔ [error] an unknown experiment is refused (0.1937ms)
+  ✔ [error] a non-object body is refused (0.1763ms)
+✔ backend-validation-agent: physix-server/src/validation.js (12.1982ms)
+▶ pii-agent: physix-server/src/pii.js
+  ✔ [normal] an email is replaced (1.8636ms)
+  ✔ [normal] a Vietnamese mobile number is replaced (0.1784ms)
+  ✔ [normal] an international number is replaced (0.1799ms)
+  ✔ [normal] a student ID is replaced (0.2281ms)
+  ✔ [normal] several kinds in one question are all replaced (0.1926ms)
+  ✔ [boundary] physics values with units are kept (0.3597ms)
+  ✔ [boundary] a period with decimals is kept (0.2868ms)
+  ✔ [boundary] surrounding whitespace is trimmed (0.1644ms)
+  ✔ [error] a non-string input is converted, not thrown (0.1441ms)
+✔ pii-agent: physix-server/src/pii.js (6.1101ms)
+▶ rate-limit-agent: physix-server/src/rateLimit.js
+  ✔ [normal] limit 1: the first 1 requests in a window are allowed (1.9188ms)
+  ✔ [boundary] limit 1: request 2 in the same window is refused (0.2893ms)
+  ✔ [boundary] limit 1: a new window starts at exactly 60 000 ms (0.2327ms)
+  ✔ [normal] limit 20: the first 20 requests in a window are allowed (0.1949ms)
+  ✔ [boundary] limit 20: request 21 in the same window is refused (0.1824ms)
+  ✔ [boundary] limit 20: a new window starts at exactly 60 000 ms (0.4391ms)
+  ✔ [normal] limit 120: the first 120 requests in a window are allowed (0.3295ms)
+  ✔ [boundary] limit 120: request 121 in the same window is refused (0.3027ms)
+  ✔ [boundary] limit 120: a new window starts at exactly 60 000 ms (2.0093ms)
+  ✔ [normal] separate keys keep separate allowances (0.2172ms)
+  ✔ [error] a refused key stays refused until the window ends (0.1885ms)
+  ✔ [normal] reset() clears every allowance (0.2502ms)
+✔ rate-limit-agent: physix-server/src/rateLimit.js (9.8159ms)
+✔ only /api paths reach the handler; everything else is a static asset (61.9649ms)
+✔ health reports provider mode, KV storage and release without the key (4.5728ms)
+✔ assistant answers with built-in guidance and rate-limits per CF-Connecting-IP (4.16ms)
+✔ content-error reports use KV when bound and report 503 when not (6.159ms)
+✔ oversized and malformed bodies are rejected (2.2151ms)
+ℹ tests 67
+ℹ suites 3
+ℹ pass 67
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 522.1354
+
+=============================== Coverage summary ===============================
+Statements   : 89.36% ( 546/611 )
+Branches     : 87.5% ( 196/224 )
+Functions    : 95.12% ( 39/41 )
+Lines        : 89.36% ( 546/611 )
+================================================================================
+[test-agents] report → physix-platform/reports/unit/unit-test-report.md
+[test-agents] 377 passed, 0 failed, 0 skipped (377 cases)
+[test-agents] unit coverage frontend statements 88.48% (1083/1224)
+[test-agents] unit coverage backend  statements 89.36% (546/611)
+[test-agents] unit coverage combined statements 88.77% (1629/1835)
