@@ -1,0 +1,185 @@
+{
+  "asOfDate": "2026-12-10",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "source": "Live Jira read for Khôi's PA5 submission checklist and individual interview preparation",
+  "repositoryCommit": "aaaf9af5a014e8ebf15d07acb23a00d193b3760d",
+  "issues": [
+    {
+      "key": "SCRUM-32",
+      "url": "https://physix.atlassian.net/browse/SCRUM-32",
+      "summary": "[S5] Execute Final System and Regression Tests and Prepare Test Report",
+      "status": "In Progress",
+      "assignee": "vqlinh2433",
+      "dueDate": "2026-12-09",
+      "updated": "2026-12-10T16:13:17.689+0700",
+      "commentCount": 1,
+      "worklogCount": 0
+    },
+    {
+      "key": "SCRUM-33",
+      "url": "https://physix.atlassian.net/browse/SCRUM-33",
+      "summary": "[S5] Optimize 3D Performance and Verify Accessibility",
+      "status": "Done",
+      "assignee": "ttphuc2438",
+      "dueDate": "2026-12-09",
+      "updated": "2026-12-07T08:13:15.700+0700",
+      "commentCount": 0,
+      "worklogCount": 0
+    },
+    {
+      "key": "SCRUM-34",
+      "url": "https://physix.atlassian.net/browse/SCRUM-34",
+      "summary": "[S5] Deploy and Release Stable PhysiX MVP",
+      "status": "Done",
+      "assignee": "ttphuc2438",
+      "dueDate": "2026-12-09",
+      "updated": "2026-12-07T08:13:17.406+0700",
+      "commentCount": 0,
+      "worklogCount": 0
+    },
+    {
+      "key": "SCRUM-35",
+      "url": "https://physix.atlassian.net/browse/SCRUM-35",
+      "summary": "[S5] Complete User Guide, Teacher Guide and Final Documentation",
+      "status": "In Progress",
+      "assignee": "Huy Trần Đặng Lê",
+      "dueDate": "2026-12-09",
+      "updated": "2026-12-10T22:06:31.191+0700",
+      "commentCount": 2,
+      "worklogCount": 0
+    },
+    {
+      "key": "SCRUM-36",
+      "url": "https://physix.atlassian.net/browse/SCRUM-36",
+      "summary": "[S5] Prepare Final Presentation and Rehearse Live Demonstration",
+      "status": "In Progress",
+      "assignee": "Khôi Đặng Trần Tuấn",
+      "dueDate": "2026-12-10",
+      "updated": "2026-12-10T16:13:22.929+0700",
+      "commentCount": 1,
+      "worklogCount": 0
+    },
+    {
+      "key": "SCRUM-94",
+      "url": "https://physix.atlassian.net/browse/SCRUM-94",
+      "summary": "[S5] Finalize GPT-4o Mini Integration and Contextual AI Assistant",
+      "status": "In Progress",
+      "assignee": "vqlinh2433",
+      "dueDate": "2026-12-04",
+      "updated": "2026-12-10T16:13:11.629+0700",
+      "commentCount": 1,
+      "worklogCount": 0
+    },
+    {
+      "key": "SCRUM-95",
+      "url": "https://physix.atlassian.net/browse/SCRUM-95",
+      "summary": "[S5] Resolve Pendulum Guided and Open Lab Defects",
+      "status": "In Progress",
+      "assignee": "Huy Trần Đặng Lê",
+      "dueDate": "2026-12-05",
+      "updated": "2026-12-10T22:06:30.310+0700",
+      "commentCount": 2,
+      "worklogCount": 0
+    },
+    {
+      "key": "SCRUM-96",
+      "url": "https://physix.atlassian.net/browse/SCRUM-96",
+      "summary": "[S5] Validate Ohm's Law Workflow and Session Data Integrity",
+      "status": "Done",
+      "assignee": "ttphuc2438",
+      "dueDate": "2026-12-05",
+      "updated": "2026-12-07T08:13:18.281+0700",
+      "commentCount": 0,
+      "worklogCount": 0
+    },
+    {
+      "key": "SCRUM-97",
+      "url": "https://physix.atlassian.net/browse/SCRUM-97",
+      "summary": "[S5] Perform Final Scientific Validation of Both Experiments",
+      "status": "In Review",
+      "assignee": "Bảo Nguyễn Văn Lê",
+      "dueDate": "2026-12-10",
+      "updated": "2026-12-10T22:06:31.891+0700",
+      "commentCount": 3,
+      "worklogCount": 0
+    },
+    {
+      "key": "SCRUM-98",
+      "url": "https://physix.atlassian.net/browse/SCRUM-98",
+      "summary": "[S5] Finalize Experiment Library and Bilingual User Experience",
+      "status": "In Review",
+      "assignee": "Huy Trần Đặng Lê",
+      "dueDate": "2026-12-06",
+      "updated": "2026-12-10T22:06:29.425+0700",
+      "commentCount": 2,
+      "worklogCount": 0
+    },
+    {
+      "key": "SCRUM-99",
+      "url": "https://physix.atlassian.net/browse/SCRUM-99",
+      "summary": "[S5] Conduct Final MVP Acceptance and Prepare PA5 Submission",
+      "status": "In Progress",
+      "assignee": "Khôi Đặng Trần Tuấn",
+      "dueDate": "2026-12-13",
+      "updated": "2026-12-10T16:13:13.777+0700",
+      "commentCount": 1,
+      "worklogCount": 0
+    },
+    {
+      "key": "SCRUM-100",
+      "url": "https://physix.atlassian.net/browse/SCRUM-100",
+      "summary": "[S5] Implement Unit Testing Agents for Main Components",
+      "status": "In Review",
+      "assignee": "ttphuc2438",
+      "dueDate": null,
+      "updated": "2026-12-10T16:13:15.045+0700",
+      "commentCount": 4,
+      "worklogCount": 0
+    },
+    {
+      "key": "SCRUM-101",
+      "url": "https://physix.atlassian.net/browse/SCRUM-101",
+      "summary": "[S5] Complete Automated System/UI Scenarios and Functional Coverage",
+      "status": "To Do",
+      "assignee": "Huy Trần Đặng Lê",
+      "dueDate": null,
+      "updated": "2026-12-10T22:06:32.592+0700",
+      "commentCount": 2,
+      "worklogCount": 0
+    },
+    {
+      "key": "SCRUM-102",
+      "url": "https://physix.atlassian.net/browse/SCRUM-102",
+      "summary": "[S5] Measure and Meet Separate Unit and System Code Coverage",
+      "status": "In Review",
+      "assignee": "ttphuc2438",
+      "dueDate": null,
+      "updated": "2026-12-10T16:13:16.729+0700",
+      "commentCount": 3,
+      "worklogCount": 0
+    },
+    {
+      "key": "SCRUM-103",
+      "url": "https://physix.atlassian.net/browse/SCRUM-103",
+      "summary": "[S5] Prepare the Consolidated Automated Testing Report",
+      "status": "To Do",
+      "assignee": "vqlinh2433",
+      "dueDate": null,
+      "updated": "2026-12-10T16:13:18.744+0700",
+      "commentCount": 1,
+      "worklogCount": 0
+    }
+  ],
+  "statusCounts": {
+    "In Progress": 6,
+    "Done": 3,
+    "In Review": 4,
+    "To Do": 2
+  },
+  "limitations": [
+    "Assignments and statuses do not establish individual authorship or acceptance.",
+    "No issue was changed for checklist preparation.",
+    "Application tests were not rerun; recorded executions retain their original commits.",
+    "Drive Word/Excel copies and unshared slides/guides were not inspected."
+  ]
+}

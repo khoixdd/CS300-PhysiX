@@ -2,6 +2,10 @@
 
 Start with the [PA5 document register](<../Project Assignments/PA5/README.md>). It lists the Build 3 / MVP 1.1 deliverables, SAD v2.7.1, the release evidence, Week 9–10 drafts and the system/automated-testing reports, and shows which deliverables still require completion or acceptance. Vision, use cases, SDP and test-plan/workbook baselines remain in the [PA4 register](<../Project Assignments/PA4/README.md>); the [PA5 UI v1.5 implementation draft](<../Project Assignments/PA5/PhysiX_UI_Design_v1.5.md>) records later workspace/camera changes and open review evidence.
 
+The [PA5 Scope and Acceptance Matrix](<../Project Assignments/PA5/PhysiX_PA5_Scope_and_Acceptance_Matrix.md>), dated 10 December, defines the two-demo execution/test scope, deferred accounts, supporting UC traceability, existing PDF/API regression slices and the initial functional-feature denominator.
+
+The [PA5 Submission Checklist](<../Project Assignments/PA5/PhysiX_PA5_Submission_Checklist.md>) and [Individual Interview Preparation](<../Project Assignments/PA5/PhysiX_PA5_Individual_Interview_Preparation.md>) track artifact gaps/owners and evidence-based preparation for each member's role and teammate knowledge. Their [10 December Jira snapshot](test/evidence/2026-12-10-pa5-checklist/jira-sprint5.json) is separate from the earlier dated report checkpoints.
+
 The PA4 test artifacts were synchronized from Khôi's supplied package on **7 December 2026**: **Master Test Plan v1.1** and **693 designed cases** replace Plan v1.0 and the earlier 668-case workbook at their existing paths. All workbook cases remain Not Run; the synchronization is not evidence of test execution.
 
 The [report preparation register](<../Project Assignments/PA5/README.md#current-documentation-register--8-december-2026>) links the current drafts. [Live Jira and CI/health metadata](test/evidence/2026-12-08-document-sync/) support the 8 December checkpoint; recorded test results retain their original dates.

@@ -4,6 +4,12 @@ The [official PA5 brief](PA5.pdf), supplied on 4 December 2026, sets the present
 
 The PA0–PA4 directories retain earlier coursework. The following register combines the official requirements with the existing internal commitments; a guide or sign-off required by the SDP is not presented as a separate scored section of the PA5 brief.
 
+## PA5 execution scope — 10 December 2026
+
+The [Scope and Acceptance Matrix v1.0](PhysiX_PA5_Scope_and_Acceptance_Matrix.md) defines the two-lab guest MVP, main/supporting UC test boundaries, existing Pendulum PDF and feedback-API regression slices, the initial 43-feature denominator, owners and remaining decision gates. User/account and cloud History remain deferred under Khôi's instruction. Functional/system mapping can start now; this is not an executed-case inventory or final acceptance. The dated register below retains its 8 December checkpoint rather than implying a fresh run.
+
+The [Submission Checklist v1.0](PhysiX_PA5_Submission_Checklist.md) records available artifacts, remaining work and owners against the 10 December live Jira read (**3 Done, 4 In Review, 6 In Progress, 2 To Do**). The [Individual Interview Preparation v1.0](PhysiX_PA5_Individual_Interview_Preparation.md) separates assigned roles from evidenced contributions and prepares every member to explain their own work and all four teammates' work. These Vietnamese internal coordination documents do not replace the final English template-based reports or record a completed rehearsal/acceptance.
+
 ## Current documentation register — 8 December 2026
 
 The inspected code and deployment are **317e533**. Current [Jira evidence](../../docs/test/evidence/2026-12-08-document-sync/jira-sprint5.json) records **3 Done, 6 In Review, 4 In Progress and 2 To Do**; SCRUM-100/102 are In Review and 101/103 remain To Do. [CI/health metadata](../../docs/test/evidence/2026-12-08-document-sync/checkpoint.json) records seven successful workflows and built-in AI. No local application test or coverage run was performed during this document synchronization.
