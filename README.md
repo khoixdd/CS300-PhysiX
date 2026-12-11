@@ -1,217 +1,277 @@
-# PhysiX
+# PhysiX — Interactive 3D Physics Laboratory
 
-**Current release — MVP 1.0 / Build 3 (PA5, Sprint 5):** a browser-based 3D laboratory with the **Simple Pendulum** and **Ohm's Law** Guided labs, an Open Lab for each one (unlocked by passing the Guided assessment), live measurements, tables, graphs and trial comparison, and VI/EN copy. A custom backend (`physix-server/`) proxies the Level 2 assistant to OpenAI `gpt-4o-mini` and keeps the key server-side; the lab falls back to built-in guidance whenever the AI service is unavailable. Connecting the in-lab assistant panels to that proxy is [SCRUM-94](https://physix.atlassian.net/browse/SCRUM-94); until it merges, the panel shows built-in guidance. Production is one Cloudflare Worker ([`wrangler.jsonc`](wrangler.jsonc)) at <https://physix.physix.workers.dev>, deployed automatically from `main`. See the [deployment guide](docs/release/PhysiX_Deployment_Guide.md) and the [mvp-1.0 release notes](docs/release/mvp-1.0-release-notes.md), which also list the known limitations.
+[![Status](https://img.shields.io/badge/Status-Build%203%20%2F%20PA5-blue.svg)](#status)
+![Course](https://img.shields.io/badge/Course-CS300-green.svg)
+[![Group](https://img.shields.io/badge/Group-04-orange.svg)](#team)
+[![Release](https://img.shields.io/badge/Release-MVP%201.1-0B573F.svg)](https://github.com/khoixdd/CS300-PhysiX/releases/tag/mvp-1.1)
 
-**Current course documents:**
-- The [PA5 document register](<Project Assignments/PA5/README.md>) covers SAD v2.7, the mvp-1.0 release, the Sprint 5 reports and the deliverables still pending.
-- The [PA4 document register](<Project Assignments/PA4/README.md>) covers Vision v2.6, Use-Case Specification v3.0, final UI Design, test planning, tracking and Week 7–8 reports. These have no PA5 revision yet.
-- See also the [documentation index](docs/README.md).
+> A browser-based physics laboratory where students operate 3D apparatus, take measurements and compare experimental results.
 
-Earlier coursework and implementation reports remain historical records.
+Developed by **Phy6 / Group 04** for **CS300 — Elements of Software Engineering**, Advanced Program in Computer Science (APCS), Faculty of Information Technology, University of Science, VNU-HCM.
 
-**Historical implementation snapshot — 23 November 2026 (before release v0.2.0):** the current app opens an experiment library plus working **Simple Pendulum** and **Ohm's Law** Guided workspaces in 3D laboratory rooms. The pendulum uses six manually timed trials, a results panel and three conclusion groups (length, mass, release angle); the Ohm's Law lab supports circuit wiring, realistic/ideal meters, a voltage sweep and a live $I\text{-}U$ graph. Vietnamese is the default and the VI/EN selector remembers the preference. `npm test` runs 59 automated tests; `npm run lint` and `npm run build` pass. Level 2 AI, accounts and persistence are not implemented. Run `npm.cmd run dev` inside `physix-platform` on Windows PowerShell. The audit snapshot and roadmap below remain historical context. See also the [Build 1 UI design and limitations](docs/analysis-and-design/PhysiX_UI_Design_Build1.md).
+PhysiX targets **Grade 11 Physics — Kết nối tri thức với cuộc sống**. The runnable MVP covers **Simple Pendulum** and **Ohm's Law**. Students and teachers use the same laboratory interface, with Vietnamese as the default language and a remembered VI/EN selector.
 
-PhysiX is an interactive 3D physics laboratory being developed by **Phy6 (Group 04)** for CS300 — Elements of Software Engineering. It aims to help students operate virtual apparatus, conduct guided experiments or explore supported setups in an Open Laboratory, record measurements, and compare trials. The approved final demo requires Level 2 contextual AI assistance (with confirmation before supported changes and a fallback when the AI service is unavailable).
+## Quick Links
 
-**Historical repository audit snapshot as of 26 October 2026 (superseded):** at that date the repository contained a working React/Vite starter and a partial architectural scaffold, with no functioning physics laboratory. **Current status is the Build 2 baseline** described at the top of this file and in [the Build 2 integration report](docs/management/PhysiX_Build2_Integration_Report.md); the audit below is retained only as a record of what was incomplete.
+- **Live application:** [physix.physix.workers.dev](https://physix.physix.workers.dev)
+- **Source code:** [khoixdd/CS300-PhysiX](https://github.com/khoixdd/CS300-PhysiX)
+- **Jira board:** [PhysiX / SCRUM](https://physix.atlassian.net/jira/software/projects/SCRUM/boards/1)
+- **Published release baseline:** [MVP 1.1](https://github.com/khoixdd/CS300-PhysiX/releases/tag/mvp-1.1) and [release notes](docs/release/mvp-1.1-release-notes.md)
+- **Getting started:** [Quickstart](#quickstart)
+- **Current coursework and acceptance tracking:** [PA5 document register](<Project Assignments/PA5/README.md>)
 
-## Run the application
+## Quickstart
 
-Use Node.js **22.15.0** (pinned in [`.nvmrc`](.nvmrc); the Vite and Vitest engine declarations accept Node 22.12+ within the Node 22 line) and npm 10 or later.
+### 1. Prerequisites
 
-From the repository root:
+- **Node.js 22.15.0**, pinned in [`.nvmrc`](.nvmrc), and **npm 10+**.
+- **Git** to clone the repository.
+- A desktop/laptop browser with **WebGL 2.0** for the 3D workspaces.
 
-```powershell
-cd physix-platform
+The basic laboratory runs without accounts, API keys or a separately running backend. Local installation requires access to the npm registry.
+
+### 2. Clone and install
+
+```bash
+git clone https://github.com/khoixdd/CS300-PhysiX.git
+cd CS300-PhysiX/physix-platform
 npm ci
+```
+
+The application has two packages, `physix-platform/` and `physix-server/`, without a root npm workspace. Run each command in its indicated directory. The Cypress classroom exercise is a separate package under `labs/`.
+
+### 3. Start the frontend
+
+```bash
 npm run dev
 ```
 
-Open the URL printed by Vite to reach the experiment library. No backend credentials are required to run the laboratory: built-in guidance works offline. Start `physix-server/` separately (see its README) and set `VITE_PHYSIX_API_URL` to enable the optional live AI proxy and error-report endpoint.
+Open the URL printed by Vite, normally `http://localhost:5173`. Start from the experiment library and choose **Simple Pendulum** or **Ohm's Law**.
 
-```powershell
+To build and preview the production frontend locally:
+
+```bash
 npm run build
 npm run preview
-npm run lint
 ```
 
-These commands run inside `physix-platform/`. `build` runs TypeScript and generates `dist/`; `preview` serves that build locally. There is no root npm package or configured npm workspace.
+### 4. Run the backend when needed
 
-| Command (in `physix-platform/`) | Purpose |
-| --- | --- |
-| `npm test` | Vitest scientific and integration suites |
-| `npm run test:e2e` | Playwright suites against a production preview. Requires Chrome, or run `npx playwright install chromium` and clear `channel` locally. Set `PHYSIX_E2E_BASE_URL` to test a deployment instead |
-| `npm run perf` | Vision performance targets, after `npm run build` (see the [SCRUM-33 report](docs/test/SCRUM-33_Performance_Accessibility_Report.md)) |
-| `npm run smoke:deploy -- --app <site URL> --api <API URL>` | Deployment smoke test (see the [deployment guide](docs/release/PhysiX_Deployment_Guide.md)) |
+In another terminal, from the repository root:
 
-### Run the backend (optional)
-
-```powershell
+```bash
 cd physix-server
-npm test        # node:test suite
-npm start       # http://localhost:8787 — built-in guidance unless an AI key is set
+npm start
 ```
 
-The backend has no dependencies. To use the live assistant locally, copy `physix-server/.env.example` to `physix-server/.env` and set `PHYSIX_AI_PROVIDER_URL=https://api.openai.com/v1/chat/completions` and `PHYSIX_AI_API_KEY`. `npm start` loads that file, and `.env*` files are git-ignored. For `wrangler dev`, put the key in `.dev.vars` (see `.dev.vars.example`). The [deployment guide](docs/release/PhysiX_Deployment_Guide.md#which-values-you-must-provide-and-where-they-come-from) lists every value and where to get it. Then build or run the frontend with `VITE_PHYSIX_API_URL=http://localhost:8787`. See [physix-server/README.md](physix-server/README.md).
+The API runs on `http://localhost:8787`; check `/api/health` for its configured mode. It uses Node's built-in modules and requires no dependency installation.
 
-### Deploy
+For local configuration, copy `physix-server/.env.example` to `physix-server/.env`. To point the browser adapter at this API, copy `physix-platform/.env.dev.example` to `physix-platform/.env.local`, retain `VITE_PHYSIX_API_URL=http://localhost:8787`, and restart Vite. See the [backend guide](physix-server/README.md) for endpoints and storage.
 
-Production is one Cloudflare Worker, `physix`, defined in [`wrangler.jsonc`](wrangler.jsonc):
-- **Page:** Workers Static Assets serve the SPA from the edge location nearest the visitor.
-- **API:** `/api/*` runs the same API handler as `physix-server` on the same origin. Isolates have no cold start, so the API is never asleep.
+**Assistant integration status:** the backend proxy and browser adapter exist, but the current in-lab panels answer from built-in guidance. Connecting those panels to the live provider remains [SCRUM-94](https://physix.atlassian.net/browse/SCRUM-94). Configuring a key alone does not complete that UI integration.
 
-Deploy from your own machine; no Git integration or repository-owner access is needed:
+The backend can call the provider when `PHYSIX_AI_PROVIDER_URL` and `PHYSIX_AI_API_KEY` are configured. Keep private keys in the server environment or Cloudflare secrets. Every `VITE_*` value is public browser configuration.
+
+## Overview
+
+PhysiX gives learners a prepared experiment workspace with instructions, apparatus and controls. They conduct the procedure, record measurements, inspect tables and graphs, and compare trials before drawing conclusions.
+
+**Guided Lab** is the primary experience. A **bounded Open Lab** unlocks after the experiment's Guided assessment, allowing exploration of supported parameters and apparatus configurations. It does not support arbitrary combinations of equipment.
+
+The MVP uses guest access. Accounts, cloud history, class management, grading, LMS integration and CSV export are outside the current scope. Other curriculum entries do not imply additional runnable experiments.
+
+## Key Features
+
+| Feature | Current implementation |
+| --- | --- |
+| **Experiment library** | Browse the curriculum catalog and enter the two implemented experiments. |
+| **Simple Pendulum** | A prepared 3D workspace, manual release and stopwatch timing, six Guided trials, results and comparisons of length, mass and release angle. |
+| **Ohm's Law** | A 3D circuit bench, wiring validation, ideal/realistic meter behavior, voltage sweeps, confirmed measurements and I–U graphs. |
+| **Guided workflows** | Experiment-specific steps, parameter bounds and recoverable feedback for invalid or out-of-order actions. |
+| **Open Lab** | Supported exploration within each experiment after its Guided assessment. |
+| **Trial data and session recovery** | Recorded trial snapshots and same-tab reload recovery through browser `sessionStorage`. This is not cloud history. |
+| **Shared workspace and camera** | Common instruction/control panels, workspace actions and bounded camera navigation across both labs. |
+| **VI/EN interface** | Vietnamese default, a remembered language preference and localized experiment content; final language review remains tracked. |
+| **Contextual guidance** | Both labs provide built-in instructions based on experiment state. The Pendulum setting suggestion requires confirmation and validation. Live AI panel integration remains incomplete. |
+| **Custom backend** | Health endpoint, an advisory AI proxy and content-error report endpoints. Node stores reports in JSON files; production persistence requires an optional Workers KV binding. |
+
+See the [PA5 Scope and Acceptance Matrix](<Project Assignments/PA5/PhysiX_PA5_Scope_and_Acceptance_Matrix.md>) for feature boundaries, use-case mapping and owners. Implementation does not by itself establish final acceptance.
+
+## How It Works
+
+```mermaid
+flowchart LR
+    User[Student or teacher] --> UI[Guided Lab / Open Lab]
+    UI --> Validation[Validated experiment actions]
+    Validation --> State[Authoritative simulation state]
+    State --> Scene[3D apparatus and instruments]
+    State --> Results[Measurements, tables and graphs]
+    UI --> Guidance[Built-in contextual guidance]
+    Adapter[Browser service adapter] --> API[Custom backend]
+    API --> Provider[External AI provider]
+```
+
+The diagram shows the implemented boundaries. The in-lab guidance panels still need their live-provider connection. External AI cannot override the deterministic solvers or experiment validation.
+
+### Primary user journeys
+
+1. **Simple Pendulum:** choose the experiment, prepare a trial, release the bob, manually time the required oscillations, review/confirm the reading, then compare the recorded trials.
+2. **Ohm's Law:** prepare a valid circuit, follow the Guided voltage sequence, inspect U and I, confirm measurements and compare the two conductors using the I–U results.
+3. **Open Lab:** pass the experiment's Guided assessment, enter Open Lab and explore the supported setup while continuing to record measurements.
+
+Detailed procedures and acceptance requirements are linked from the [PA4 baseline](<Project Assignments/PA4/README.md>) and [PA5 register](<Project Assignments/PA5/README.md>).
+
+## Platform and Services
+
+| Component | Technology | Responsibility |
+| --- | --- | --- |
+| **Browser application** | React, TypeScript, Vite, React Router | Experiment selection, Guided/Open Lab UI and workspace coordination. |
+| **3D presentation** | Three.js, React Three Fiber, Drei | Laboratory scenes, cameras, apparatus and pointer interactions. |
+| **Scientific core** | Pure TypeScript solvers and validation | Authoritative physics and measurements, independent of React and rendering. The pendulum uses a fixed 1 ms timestep. |
+| **State and results** | Zustand, browser `sessionStorage`, SVG | Workflow state, trial snapshots, same-tab recovery and graphs. |
+| **Backend** | Shared Fetch-API handler, Node.js local entry, Cloudflare Worker production entry | AI proxy, request validation, rate limits and content-error storage. |
+| **External AI** | OpenAI-compatible API, configured for `gpt-4o-mini` | Provider adapter implemented; final live assistant integration and acceptance remain open. |
+| **Production hosting** | Cloudflare Workers Static Assets and `/api/*` on one Worker | SPA and backend share one origin. Configuration: [`wrangler.jsonc`](wrangler.jsonc). |
+| **Verification** | Vitest, `node:test`, Playwright, generated unit-testing agents | Scientific/unit/integration tests, browser workflows and separate unit/system coverage. |
+| **Classroom UI exercise** | Cypress | Standalone 15-case / five-feature exercise, separate from the PA5 coverage requirements. |
+
+Rapier is available for supported rigid-body use; it is not the authority for scientific measurements. Package manifests and lockfiles record the exact dependency versions.
+
+## Testing and Quality Checks
+
+After `npm ci`, run these commands from **`physix-platform/`**:
+
+| Command | Purpose |
+| --- | --- |
+| `npm run lint` | ESLint checks. |
+| `npm run format:check` | Formatting checks for frontend TypeScript source. |
+| `npm run build` | TypeScript compilation and production build. |
+| `npm test` | Default Vitest scientific, generated unit and integration suites. |
+| `npm run test:scientific` | Scientific reference tests only. |
+| `npm run test:unit` | Generate, run and report unit tests for both application packages, including unit coverage. |
+| `npm run test:e2e` | Playwright browser workflows; starts a local production preview unless a deployment URL is configured. |
+| `npm run coverage:system` | Run Playwright against a source-mapped build and collect frontend system coverage separately from unit coverage. |
+| `npm run perf` | Measure performance after `npm run build`; record the environment when interpreting results. |
+| `npm run smoke:deploy -- --app https://physix.physix.workers.dev` | Check the deployed site and its same-origin API. |
+
+The browser suites default to installed Google Chrome. To use Playwright Chromium instead:
+
+```bash
+npx playwright install chromium
+PHYSIX_E2E_CHANNEL=chromium npm run test:e2e
+PHYSIX_E2E_CHANNEL=chromium npm run coverage:system
+```
+
+In **PowerShell**, set the environment variable separately:
 
 ```powershell
-wrangler login
-wrangler deploy --var "PHYSIX_RELEASE:$(git rev-parse HEAD)"   # builds physix-platform, uploads, prints the URL
-wrangler secret put PHYSIX_AI_API_KEY                          # OpenAI key, stored only as a Worker secret
+$env:PHYSIX_E2E_CHANNEL = "chromium"
+npm run test:e2e
+npm run coverage:system
 ```
 
-Run `wrangler dev` to try the production Worker locally. The self-hosted alternative is `docker compose -f docker-compose.prod.yml up --build` (frontend on http://localhost, API on :8787).
+Use `msedge` for installed Microsoft Edge. Set `PHYSIX_E2E_BASE_URL` to run `test:e2e` against a deployment. `coverage:system` runs its own local instrumented build.
 
-Follow the [deployment guide](docs/release/PhysiX_Deployment_Guide.md) for setup, verification, rollback and key rotation.
+Run the backend's direct tests from **`physix-server/`** with `npm test`. For the separate Cypress exercise, follow [its install/run guide](labs/cypress-physix/README.md).
 
-The `.env.dev.example` and `.env.prod.example` files document the single public browser variable `VITE_PHYSIX_API_URL`. Its value is the backend URL, `same-origin` (used by the committed `.env.cloudflare` for the Worker build, `npm run build:cloudflare`), or empty for offline built-in guidance. Keep private credentials server-side in `physix-server/.env.example`; `VITE_*` values are public browser configuration.
+**Generated reports:** `test:unit` writes `physix-platform/reports/unit/` and regenerates the tracked frontend/backend unit cases. `coverage:system` writes `physix-platform/reports/system/`. Read the [unit-agent guide](physix-platform/scripts/test-agents/README.md) and [coverage scope](docs/test/PhysiX_Code_Coverage_Scope.md) before interpreting the results.
 
-## Repository layout
+Recorded test counts and coverage belong to the commit and environment named in each report. They are not fresh results for the current checkout, and designed test cases are not automatically executed cases.
+
+## Deployment
+
+Production serves the frontend and `/api/*` through one Cloudflare Worker. Pushes to `main` trigger [verification, deployment and a live smoke test](.github/workflows/deploy-cloudflare.yml) when the required Cloudflare repository secrets are configured.
+
+For local deployment setup, Wrangler commands, Worker secrets, optional feedback storage, Docker alternatives and rollback, follow the [Deployment Guide](docs/release/PhysiX_Deployment_Guide.md). The [backend guide](physix-server/README.md) explains the Node/Worker entries and their storage differences.
+
+## Project Layout
 
 ```text
 CS300-PhysiX/
-├── AGENTS.md                    Contributor and agent instructions
-├── README.md                    Project overview and setup audit
-├── .github/workflows/           Seven workflows: lint, tests, E2E, bundle size, Docker, Worker dry run, Cloudflare deploy
-├── Project Assignments/         PA0–PA5 briefs and coursework (PA5 = Build 3 / MVP 1.0 set)
-├── docs/                        Course management, requirements, analysis, tests, release
-├── wrangler.jsonc               Production deployment (Cloudflare Worker: static assets + /api)
-├── .nvmrc                       Node 22.15.0
-├── Dockerfile / docker-compose.*.yml   NGINX + Vite build and local orchestration
-├── physix-server/               Custom backend (AI proxy + content-error store), no dependencies
-│   ├── src/                     app.js shared handler; worker.js (Cloudflare) and index.js (Node) entries
-│   ├── cloudflare/, scripts/    Static-asset headers and the Worker build step
-│   ├── tests/                   node:test suites for the Node and Worker entries
-│   ├── .env.example             Server-only configuration names
-│   └── README.md                Backend run guide and boundaries
-└── physix-platform/             Frontend application package
-    ├── package.json / package-lock.json
-    ├── src/
-    │   ├── main.tsx / App.tsx    React entry and router
-    │   ├── simulation-core/     Pure solvers, loop, validation, contracts
-    │   ├── experiments/         Pendulum and Ohm's Law domain modules + registry
-    │   ├── rendering/           R3F scenes, camera, wiring controls
-    │   ├── features/            Workspaces, catalog, worksheet, AI sidebar
-    │   ├── store/               Zustand stores (worksheet, locale, lab mode)
-    │   ├── services/            PDF report writer + custom-backend adapter
-    │   ├── content/             Curriculum metadata and EN/VI localization
-    │   └── utils/               Plotting and formatting helpers
-    ├── tests/{scientific,integration,e2e}   Vitest and Playwright suites
-    ├── docs/                    Physics model and textbook verification log
-    └── playwright.config.ts     Production-preview E2E configuration
+├── .github/workflows/             CI, browser tests, Docker and Cloudflare deployment
+├── Project Assignments/           PA0–PA5 coursework and document registers
+├── docs/                          Management, requirements, design, test and release records
+├── physix-platform/               Browser application package
+│   ├── src/
+│   │   ├── main.tsx / App.tsx     React entry and routing
+│   │   ├── simulation-core/      Pure physics, validation and fixed-step loop
+│   │   ├── experiments/          Pendulum and Ohm domain modules and registry
+│   │   ├── rendering/            3D scenes, cameras and interaction controls
+│   │   ├── components/lab/       Shared workspace components
+│   │   ├── features/            Catalog, experiment workspaces and assistant panels
+│   │   ├── store/                Application state and trial/session coordination
+│   │   ├── content/              Curriculum metadata and localization
+│   │   └── services/             Backend adapter and PDF report writer
+│   ├── tests/                    Scientific, unit, integration and E2E suites
+│   ├── scripts/                  Testing agents, coverage, performance and smoke tools
+│   └── docs/                     Application engineering and physics notes
+├── physix-server/                 Custom backend package
+│   ├── src/                      Shared handler, Node/Worker entries and storage adapters
+│   ├── tests/                    Backend tests and generated unit cases
+│   ├── scripts/                  Cloudflare asset build tooling
+│   └── README.md                 Backend configuration and API guide
+├── labs/cypress-physix/           Standalone classroom automation exercise
+├── wrangler.jsonc                Cloudflare production configuration
+├── Dockerfile                    Frontend container build
+├── docker-compose.*.yml           Local and production container alternatives
+├── .nvmrc                        Shared Node.js version
+├── AGENTS.md                     Contributor instructions
+└── README.md                     Project overview, setup and navigation
 ```
 
-Some directories exist only locally: Git does not preserve empty directories. The tree is an orientation map, not a claim that every directory contains tracked implementation.
+## Documentation Index
 
-Keep `.github/` at the repository root, as it is now. Every workflow step sets its working directory explicitly (`physix-platform`, `physix-server` or the repository root for Wrangler), and Node caching uses the `physix-platform` lockfile. Two packages exist without an npm workspace: the browser application (`physix-platform/`) and the custom backend (`physix-server/`). This separation keeps the pure TypeScript physics core independent of any server concern.
-
-The PA0 instructions prescribe root `/src`, `/docs`, and `/pa`. This repository instead uses `physix-platform/src` and `Project Assignments/`, and names the design category `analysis-and-design`. These serve similar purposes but are not a literal match. Align the structure with course expectations or obtain acceptance of this documented mapping. Keep submitted snapshots separate from living documents and link root course docs to application engineering docs.
-
-## Approved scope and proposed architecture
-
-**[APPROVED — PHYSIX_PA2_SKILL.md v1.1, 27 October 2026]** PhysiX targets **Grade 11 Physics — Kết nối tri thức với cuộc sống**. PA2 documentation should specify all verified textbook experimental activities once the inventory is approved; the **final runnable demo** is limited to **Simple Pendulum and Ohm's Law**. A separate, pre-arranged 3D **Guided Lab** is the primary experience. A **bounded Open Lab** is secondary and available after completing the Guided flow, with its option at the bottom-right of the experiment UI. Both demos need live measurements, tables, graphs, and multi-trial comparison. **Level 2 contextual AI is mandatory**, with deterministic fallback if the provider fails. Teachers use the same UI; accounts, class management, grading, unrestricted apparatus assembly and CSV export are not current core. **Vietnamese is the default UI language** with a remembered VI/EN selector; source copy stays localization-friendly.
-
-**Baseline availability:** The approved `PHYSIX_PA2_SKILL.md` v1.1 is team-provided; its canonical shared URL/path has not yet been confirmed for this repository. For course submission, the official PA2 instructions and RUP templates take precedence over this product baseline.
-
-### Technical direction
-
-**[APPROVED technical direction]** React + TypeScript, Three.js through React Three Fiber (R3F), pure TypeScript experiment-specific scientific solvers independent from rendering, Zustand coordination, and Rapier only where rigid-body behavior warrants it. **Backend:** a custom Node.js service (`physix-server/`) for the contextual AI proxy and atomic JSON file storage. Supabase / cloud RDBMS is **rejected** by SAD Decision K4 and its dependency and empty scaffold have been removed. Charts and UI libraries are plain SVG/CSS plus Lucide icons; no BaaS is used. The 26 October audit below is historical — verify against the current checkout before asserting those findings are still current.
-
-The central boundary is:
-
-```text
-User actions → validated experiment commands → authoritative simulation state
-                                             ├→ 3D rendering
-                                             └→ measurements → charts / trial snapshots
-```
-
-`simulation-core` must stay independent of React, Three.js, external services and the backend. The committed pendulum solver steps at a fixed 1 ms (1000 Hz), independent of rendering; renderers and meters consume solver output. Rapier is reserved for labs needing collisions or joints and should load on demand.
-
-**[APPROVED]** The demo experiments are **Simple Pendulum and Ohm's Law**. Free Fall and Light Refraction are **[FUTURE / PROPOSED]**, not committed demo scope. Each experiment has a specific Guided workflow, supported interactions, validation, and scientific model; Open Lab may reuse the same model within supported bounds. Measurements, data tables, graphs, multi-trial comparisons, and contextual Level 2 AI are **core requirements**, not optional follow-ups. Worksheets and persistence are unapproved proposals. No classroom/assignment management or unrestricted natural-language experiment generation in the current core.
-
-Proposed engineering targets are <=1% numerical error under documented model assumptions, median >=60 FPS, p95 frame time <=20 ms, and physics step time <=4 ms on recorded target hardware. These are roadmap targets, not measured results or finalized PA2 Vision requirements. Define tolerances near zero, small-angle limits, and benchmark conditions before treating them as release gates.
-
-## Historical setup audit — 26 October 2026 (superseded)
-
-The table below records the *original* audit findings in the present tense of that date. It is not a description of the current checkout: the demos, solvers, tests, CI, Docker and backend have since been implemented.
-
-| Area | Evidence in this checkout | Remaining work |
-| --- | --- | --- |
-| Frontend tooling | Package/lockfile, TypeScript, Vite, ESLint, React starter | Replace starter with the application; name package appropriately (`name` is currently `src`); pin shared Node/npm versions; decide strict TypeScript settings |
-| Runtime integration | `src/main.tsx` mounts `src/App.tsx` | Router/providers are empty; planned `src/app/` layout must be connected without duplicate entry points |
-| Simulation and 3D | All domain `.ts`/`.tsx` scaffold files are empty | Implement contracts, deterministic solvers, fixed-step loop, validation, scenes, interactions, and tests |
-| Curriculum | Three schema files, two catalogs, two experiment JSON files existed but contained zero bytes at audit | Write validated schemas/content for approved demos; document all verified Grade 11 textbook experiments in the PA2 inventory, without treating additional lesson implementations as committed scope |
-| Scientific testing | Vitest dependency and two empty files | Add test scripts/configuration and meaningful reference tests; isolate scientific, integration, and browser suites |
-| Browser testing | Playwright dependency | Add configuration, browser installation instructions, server startup, WebGL smoke test, and lab flow tests |
-| CI and issue reporting | Three workflow files and two issue templates are empty | Write executable workflows/templates; include build/lint, scientific tests, browser tests, and defined JS/WASM budgets |
-| Performance and ADRs | No tracked ADR or benchmark results; reference log is empty | Record engine decision, comparison methodology, hardware, raw measurements, and scorecard |
-| Assets and localization | Only starter public assets are tracked | Supply GLB models or procedural apparatus, port conventions, loading/error states, and locale resources; validate Rapier loading strategy |
-| Persistence and AI | Supabase/AI dependencies or directories and empty adapters at audit | Implement mandatory contextual Level 2 AI with secure server-side keys, confirmation and fallback. Treat persistence/authentication as future proposals requiring approval |
-| Docker and environment | Dockerfile, both Compose files, and both environment examples are empty | Implement if needed; Docker is not needed to run the current Vite starter. Add a `.dockerignore` before building an image |
-| Documentation and handoff | Assignment exports and five PA1 screenshots exist | Populate working docs, reconcile scope, add verification evidence, and update the nested starter README |
-
-The app `.gitignore` excludes `.env` and `*.local`, but does not generally exclude `.env.dev`, `.env.prod`, `.env.development`, or `.env.production`. Establish an ignore policy that excludes credential-bearing files while retaining examples before introducing those files. There is no root `.gitignore` covering future root-level local configuration.
-
-Verification during this audit: **`npm run build` and `npm run lint` passed** for the starter. **`npx vitest run` failed** with “No test suite found” in both scientific files (zero tests). Build success does not establish simulation correctness, WebGL behavior, persistence, or roadmap completion. No fresh dependency install, browser suite, deployment, or target-hardware benchmark was performed.
-
-## Assignment alignment and unresolved decisions
-
-The [PA2 rubric](<Project Assignments/PA2/PA2.pdf>) was reported in the 26 October audit as due **1 November 2026**; verify against the latest LMS announcement. It requires revised plan and Vision documents with revision history and blue-font changes, a use-case model aligned with the Vision, detailed flows for each modeled use case, UI for at least three key use cases, weekly reports, and collaboration/tracking evidence. The submission directory/archive should follow `PA2-Group04` naming.
-
-The **26 October 2026 audit** identified the following document gaps; they are historical findings that must be re-checked against the latest Google Drive/Jira documents, not claims of their current status:
-
-- **Scope conflicts:** older PA2 drafts listed Pendulum/Projectile Motion, broad Grade 6–12 audiences, class administration, and account features. The approved baseline instead targets Grade 11 Kết nối tri thức, with Pendulum and Ohm final demos and no administrative core. Update the document owners' current artifacts and revision histories, not the submitted PA1 snapshots.
-- **Use-case coverage:** the old UC01–UC06 and UC-01–UC-22 mappings cannot be treated as the approved registry. Linh and Bao must verify the Grade 11 textbook experiment inventory, and Khoi must approve the candidate list before Phuc freezes IDs and assigns experiment-specific execution UCs. Student is the primary actor; Teacher follows the same flows.
-- **Scientific and UI details:** the earlier pendulum `>15°` versus `>20°` discrepancy, reset semantics, apparatus parameters, UI labels, and exact experiment steps still require evidence or agreement. Do not turn historical drafts into approved physical constraints.
-- **PA2 formatting and evidence:** check exact RUP requirements, blue-font changes, specific revision history, traceability, updated weekly reports, peer review, and UI prototypes against the current official rubric and shared documents. The 26 October checkout cannot prove that newer Drive artifacts remain incomplete.
-- **Interview evidence:** the older PA0 proposal listed four interviews and a survey; check the required interview count and any TA-approved alternative rather than treating the survey as a fifth interview.
-
-The audit did not verify external Jira updates, current Drive revisions, or final submission acceptance.
-
-## Roadmap and next steps
-
-The pasted five-phase engineering sequence is useful, but its “Weeks 1–2 / PA2” label does not match the course calendar: PA2 is in Sprint 2. Use the dated course milestones when planning the remaining work.
-
-| Course sprint | Dates (2026) | Planned milestone |
-| --- | --- | --- |
-| S1 — Inception | 5–18 October | PA0/PA1: proposal, initial plan/Vision, UI sketches |
-| S2 — Elaboration | 19 October–1 November | PA2: requirements, approved scope, verified textbook inventory, use cases, UI prototypes, research, architecture comparison, and small feasibility spikes (not official feature implementation) |
-| S3 — Elaboration | 2–15 November | PA3 / Build 1: start official implementation, architecture/interfaces, first Guided experiment, controls, measurements, reference tests |
-| S4 — Construction | 16–29 November | PA4 / Build 2: agreed Guided/Open Lab subset, instruments, graphs, integration tests |
-| S5 — Construction | 30 November–13 December | PA5 / Build 3: regression, usability/performance evidence, stable demo and handoff |
-
-PA4 contains its own SAD; PA3 and PA4 assignment PDFs and artifacts are present in `Project Assignments/`. The original audit's recommended order below is retained as historical planning, not current work.
-
-Recommended execution order:
-
-1. Sync repository guidance with the approved baseline; reconcile PA2 scope, approved experiment inventory, UC IDs/UI/report details, and engine-selection spike evidence. Account/classroom features are excluded from the current core unless a newer explicit Product Owner decision supersedes this.
-2. Complete minimum engineering setup: runtime pin, build/lint/test scripts, meaningful scientific tests, Playwright smoke test, and functioning CI. Populate environment examples only for integrations actually used.
-3. Starting Sprint 3, implement the two approved Guided experiment flows: curriculum → validated solver → 3D interaction → live measurements → data table/graph → preserved multi-trial comparison, with experiment-specific tests. CSV export is future scope.
-4. Integrate **mandatory Level 2 contextual AI** (with confirmation and deterministic fallback) into the final demo; implement only the approved bounded Open Lab subset. Worksheets, persistence, extra experiments, and unrestricted sandbox features require separate approval.
-
-There is no need to reproduce every filename in the proposed tree immediately. Implemented boundaries and demonstrated behavior are stronger completion evidence than empty files.
-
-## Team and project references
-
-| Member | Primary role |
+| Deliverable / artifact | Location |
 | --- | --- |
-| Đặng Trần Tuấn Khôi | Project Manager, Business Analyst |
-| Trần Thiên Phúc | Software Architect, Developer |
-| Võ Quốc Linh | Backend Developer, Tester |
-| Trần Đặng Lê Huy | UI/UX Designer, Frontend Developer |
-| Nguyễn Văn Lê Bảo | Developer, Tester |
+| **Project proposal and user research** | [PA0 proposal](<Project Assignments/PA0/PA0_PhysiX_Proposal.md>) |
+| **Vision, Use Cases, SDP and test-design baseline** | [PA4 document register](<Project Assignments/PA4/README.md>) |
+| **Current PA5 deliverables and remaining acceptance work** | [PA5 document register](<Project Assignments/PA5/README.md>) |
+| **Software Architecture Document v2.7.1** | [SAD](<Project Assignments/PA5/04_Rup_Sad/PhysiX_SAD_v2.7.md>) |
+| **PA5 scope and use-case/feature mapping** | [Scope and Acceptance Matrix](<Project Assignments/PA5/PhysiX_PA5_Scope_and_Acceptance_Matrix.md>) |
+| **UI implementation update** | [UI Design v1.5 draft](<Project Assignments/PA5/PhysiX_UI_Design_v1.5.md>) |
+| **System test report** | [Working report](<Project Assignments/PA5/PhysiX_System_Test_Report.md>) |
+| **Automated testing report** | [Working report](<Project Assignments/PA5/PhysiX_Automated_Testing_Report.md>) |
+| **Scientific validation** | [SCRUM-97 report](docs/test/SCRUM-97_Final_Scientific_Validation_Report.md) |
+| **Unit-testing agents and coverage** | [SCRUM-100 report](docs/test/SCRUM-100_Unit_Testing_Agents_Report.md) and [coverage scope/results](docs/test/PhysiX_Code_Coverage_Scope.md) |
+| **Weekly reports and execution tracking** | [Week 9](<Project Assignments/PA5/Week09_Report.md>), [Week 10](<Project Assignments/PA5/Week10_Report.md>) and [Tracking](<Project Assignments/PA5/Project_Execution_and_Tracking.md>) |
+| **Submission and individual interview preparation** | [Submission Checklist](<Project Assignments/PA5/PhysiX_PA5_Submission_Checklist.md>) and [Interview Preparation](<Project Assignments/PA5/PhysiX_PA5_Individual_Interview_Preparation.md>) |
+| **Release and operations** | [MVP 1.1 release notes](docs/release/mvp-1.1-release-notes.md) and [Deployment Guide](docs/release/PhysiX_Deployment_Guide.md) |
+| **Documentation library** | [docs/README.md](docs/README.md) |
+| **Contributor guidance** | [AGENTS.md](AGENTS.md) |
 
-- [PA0 proposal and user research](<Project Assignments/PA0/PA0_PhysiX_Proposal.md>)
-- [PA2 project plan](<Project Assignments/PA2/01_Project_Plan/PhysiX_Project_Plan.md>)
-- [PA2 Vision](<Project Assignments/PA2/02_Vision/PhysiX_Vision.md>)
-- [PA2 use cases](<Project Assignments/PA2/03_UseCase_Specs/PhysiX_UseCase_Specs.md>)
-- [PA1 UI screenshots](<Project Assignments/PA1/03_UI_Prototyping/>)
-- [Contributor instructions](AGENTS.md)
+Existing PA0–PA4 submissions retain their history. Current repository course updates are Markdown; formatted Word/Excel submissions are prepared separately on the team's Google Drive. Drafts and published releases do not establish customer or instructor acceptance.
+
+## Status
+
+**Current stage:** Build 3 / PA5, with published release baseline **MVP 1.1** and subsequent changes on `main`. Use the [PA5 register](<Project Assignments/PA5/README.md>) for dated code, test and document checkpoints.
+
+- [x] Proposal, requirements and design artifacts for PA0–PA3.
+- [x] Two 3D experiment workspaces and the Build 2 / PA4 baseline.
+- [x] Published MVP 1.1, custom backend and Cloudflare deployment workflow.
+- [x] Unit-testing agents, browser automation and separate coverage tooling.
+- [ ] Complete and accept live Level 2 AI in both laboratory panels.
+- [ ] Reconcile final use-case/scenario execution and coverage evidence on the accepted build.
+- [ ] Close or document remaining scientific/usability findings and complete the user/teacher guides.
+- [ ] Complete final presentation, individual preparation and the PA5 submission package.
+
+Known boundaries include incomplete live AI integration, reference-hardware performance and Firefox/Safari verification still requiring evidence, and optional production feedback persistence. See the [release limitations](docs/release/mvp-1.1-release-notes.md#known-limitations), [scientific validation findings](docs/test/SCRUM-97_Final_Scientific_Validation_Report.md) and [PA5 tracking](<Project Assignments/PA5/Project_Execution_and_Tracking.md>) for their dated context.
+
+### Historical setup audit
+
+The **26 October 2026** starter/scaffold audit and earlier roadmap remain available in the [README snapshot before this rewrite](https://github.com/khoixdd/CS300-PhysiX/blob/a293860145588a7193c0095e39af0f44c846f429/README.md#historical-setup-audit--26-october-2026-superseded). For implementation history, see the [Build 1 source audit](docs/management/PhysiX_Build1_Source_Code_Audit_Report.md) and [Build 2 integration report](docs/management/PhysiX_Build2_Integration_Report.md). Those records describe their original dates, not the current application's readiness.
+
+## Team
+
+**Phy6 / Group 04 — CS300, APCS, University of Science, VNU-HCM**
+
+| Student ID | Name | Primary responsibility |
+| --- | --- | --- |
+| `24125034` | Đặng Trần Tuấn Khôi | Project Manager, Product Owner and Business Analyst |
+| `24125076` | Trần Thiên Phúc | Software Architecture, 3D Development, Integration and Deployment |
+| `24125057` | Trần Đặng Lê Huy | UI/UX Design and Frontend Development |
+| `24125053` | Nguyễn Văn Lê Bảo | Physics Development and Scientific Testing |
+| `24125065` | Võ Quốc Linh | Backend/AI Development and Quality Assurance |
+
+*Faculty of Information Technology — Advanced Program in Computer Science (APCS)*
+
+*University of Science, VNU-HCM*
