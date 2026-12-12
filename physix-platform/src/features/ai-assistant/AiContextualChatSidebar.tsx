@@ -26,7 +26,7 @@ export default function AiContextualChatSidebar({
         topic.includes('period')
             ? 'For this small-angle pendulum model, T = 2π√(l/g). Length affects the period; bob mass does not. Compare your own timed readings before drawing a conclusion.'
             : topic.includes('timer')
-              ? 'Run only prepares the bob. After releasing it, start the stopwatch yourself with T or Start timer. Count ten full oscillations, then use T or Stop timer. The system does not count or stop for you.'
+              ? 'Press T or Start timer as the bob crosses the centre from left to right. Count 0 there. Count each return in the same direction, then stop at N shown beside the stopwatch.'
               : phase === 'setup' && mode === 'guided'
                 ? `Prepare trial ${count + 1}: set the length to ${target.lengthM.toFixed(2)} m and mass to ${target.massKg * 1000} g. Then select Run, drag the bob to ${target.releaseAngleDeg}° and release it.`
                 : phase === 'provisional'

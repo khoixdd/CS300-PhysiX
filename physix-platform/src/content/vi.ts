@@ -63,6 +63,71 @@ export const VI: Readonly<Record<string, string>> = {
     'Review this reading, then confirm it or retry the trial.':
         'Xem số liệu rồi ghi nhận hoặc đo lại lượt này.',
     'Manual oscillation counting guide': 'Hướng dẫn tự đếm dao động',
+    'How to count one oscillation': 'Cách đếm một dao động',
+    'Start at 0': 'Bắt đầu ở 0',
+    'Rightmost point': 'Biên phải',
+    'Half a cycle': 'Nửa chu kì',
+    'Leftmost point': 'Biên trái',
+    'Count 1': 'Đếm 1',
+    'Start with T as the bob crosses the centre from left to right. Skip the right-to-left crossing. Count 1 at the next left-to-right crossing. Press T again on return N to stop.':
+        'Nhấn T khi quả nặng qua vị trí cân bằng từ trái sang phải. Bỏ qua lượt đi từ phải sang trái. Đếm 1 khi quả nặng qua vị trí cân bằng từ trái sang phải lần tiếp theo. Nhấn T lần nữa khi đếm đến N để dừng.',
+    'Leftmost point → rightmost point → leftmost point is also one full cycle. For this measurement, use the centre crossing as your reference.':
+        'Biên trái → biên phải → biên trái cũng là một chu kì. Trong phép đo này, lấy lượt qua vị trí cân bằng làm mốc.',
+    'Oscillation count (N)': 'Số dao động (N)',
+    'Match the target length and mass.': 'Đặt chiều dài và khối lượng theo mẫu.',
+    'Set the length, mass and oscillation count N.': 'Chọn chiều dài, khối lượng và số dao động N.',
+    'Trial conditions on the right': 'Điều kiện thí nghiệm ở cột phải',
+    'Select Run, then drag and release the bob.': 'Bấm Chuẩn bị, sau đó kéo và thả quả nặng.',
+    'Drag the bob to the target angle and let go.': 'Kéo quả nặng đến góc cần đo rồi thả.',
+    'Bob in the 3D view': 'Quả nặng trong khung 3D',
+    'Press T when the bob crosses the centre from left to right.':
+        'Nhấn T khi quả nặng đi qua giữa từ trái sang phải.',
+    'Stopwatch on the right': 'Đồng hồ bấm giờ ở cột phải',
+    'Count the returns in the same direction. Press T at N.':
+        'Đếm lượt qua giữa cùng chiều. Đến N thì nhấn T.',
+    'Check the reading. Record it or measure again.': 'Kiểm tra số đo rồi ghi lại hoặc đo lại.',
+    'Retry this measurement.': 'Đo lại lượt này.',
+    'Action bar below the 3D view': 'Thanh thao tác dưới khung 3D',
+    'Detailed instructions': 'Hướng dẫn chi tiết',
+    'Set length to {value} m': 'Đặt chiều dài {value} m',
+    'Set mass to {value} g': 'Đặt khối lượng {value} g',
+    'Check the length': 'Kiểm tra chiều dài',
+    'Check the mass': 'Kiểm tra khối lượng',
+    'Check the oscillation count': 'Kiểm tra số dao động',
+    'Start at count 0': 'Bắt đầu ở mốc 0',
+    'Stop at count {count}': 'Dừng khi đếm đến {count}',
+    'Drag and release here': 'Kéo và thả quả nặng',
+    'Run here': 'Bấm Chuẩn bị',
+    'Save the reading here': 'Ghi số đo ở đây',
+    'Watch one measurement': 'Xem thử một lượt đo',
+    'Pendulum measurement demonstration': 'Video minh họa một lượt đo con lắc',
+    'Prepare the trial, drag and release the bob, press T to start and stop, then confirm the reading.':
+        'Bấm Chuẩn bị, kéo rồi thả quả nặng, nhấn T để bắt đầu và dừng, sau đó xác nhận số đo.',
+    'Enter a positive whole number of oscillations, such as 5 or 20.':
+        'Nhập số dao động là số nguyên dương, ví dụ 5 hoặc 20.',
+    'Set the length, mass and oscillation count N, then select Run.':
+        'Chọn chiều dài, khối lượng và số dao động N rồi bấm Chuẩn bị.',
+    'Select Record trial to save the reading, or Retry trial to measure again.':
+        'Chọn Ghi lượt đo để lưu số liệu hoặc chọn Đo lại lượt này.',
+    'The confirmed reading appears under Recorded trials.':
+        'Số liệu đã xác nhận xuất hiện trong mục Lượt đo đã ghi.',
+    'Press T on return {count}.': 'Nhấn T đúng lần đếm thứ {count}.',
+    'Press T or Start timer as the bob crosses the centre from left to right. Count 0 there. Count each return in the same direction, then stop at N shown beside the stopwatch.':
+        'Nhấn T hoặc Bắt đầu đo khi quả nặng qua vị trí cân bằng từ trái sang phải. Đếm 0 tại đó. Đếm mỗi lần trở lại cùng chiều và dừng khi đạt N hiển thị cạnh đồng hồ.',
+    'Count each left-to-right return through the vertical line.':
+        'Đếm mỗi lần quả nặng trở lại qua vị trí cân bằng từ trái sang phải.',
+    'Count complete oscillations': 'Đếm các dao động toàn phần',
+    'The stopwatch runs while you count up to the target N.':
+        'Đồng hồ chạy trong khi bạn đếm đến số dao động N đã chọn.',
+    'Starting in one direction and counting returns in the other adds a half-cycle error.':
+        'Bắt đầu theo một chiều và đếm lượt về theo chiều ngược lại sẽ làm lệch nửa chu kì.',
+    'Count each left-to-right return through the vertical line. Press T on return N.':
+        'Đếm mỗi lần quả nặng trở lại qua vị trí cân bằng từ trái sang phải. Nhấn T khi đếm đến N.',
+    'Press T (or Stop timer) on return N.': 'Nhấn T (hoặc Dừng đo) khi đếm đến N.',
+    'The bob and stopwatch freeze. The measured period is the reading divided by N.':
+        'Quả nặng và đồng hồ dừng lại. Chu kì đo được bằng số chỉ đồng hồ chia cho N.',
+    'Check the stopwatch reading and the measured period T = t / N.':
+        'Kiểm tra số chỉ đồng hồ và chu kì đo được T = t / N.',
     'Start · T': 'Bắt đầu · T',
     'Same direction': 'Cùng chiều',
     'Stop · T': 'Dừng · T',

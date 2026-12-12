@@ -5,6 +5,7 @@ import {
     degToRad,
     exportPendulumSession,
     GUIDED_TRIAL_PLAN,
+    measuredPeriod,
     parsePendulumSession,
     PendulumSimulation,
     type PendulumTrialRecord,
@@ -62,6 +63,7 @@ describe('parsePendulumSession (stored data is untrusted)', () => {
             { openRecords: [{ ...plan[0], releaseAngleRad: degToRad(25) }] },
         ],
         ['a zero stopwatch interval', { guidedRecords: [{ ...plan[0], elapsedS: 0 }] }],
+        ['a Guided count other than ten', { guidedRecords: [{ ...plan[0], oscillationCount: 5 }] }],
         ['a non-numeric field', { guidedRecords: [{ ...plan[0], elapsedS: '14.2' }] }],
         ['more than six Guided records', { guidedRecords: [...plan, { ...plan[0], trial: 7 }] }],
         ['submitted with fewer than six trials', { submitted: true }],
@@ -119,6 +121,39 @@ describe('useWorksheetStore session persistence', () => {
         ).toEqual([]);
         reloadPendulumSessionForTest();
         expect(useWorksheetStore.getState().guidedRecords).toHaveLength(0);
+    });
+
+    it('preserves each selected Open Lab count and reading across reloads', () => {
+        useWorksheetStore.getState().unlockExperiment('simple-pendulum');
+        const sim = new PendulumSimulation(GUIDED_TRIAL_PLAN[0]);
+        sim.arm();
+        sim.setDragAngle(degToRad(10));
+        sim.release();
+        sim.startTimer();
+        sim.advance(1.5);
+        sim.stopTimer();
+        const frozen = sim.getSnapshot();
+        for (const count of [5, 20]) {
+            useWorksheetStore.getState().confirmReading(frozen, 'open', count);
+        }
+        for (const invalidCount of [0, -1, 2.5, NaN, Infinity]) {
+            expect(() =>
+                useWorksheetStore.getState().confirmReading(frozen, 'open', invalidCount),
+            ).toThrow('positive whole number');
+        }
+        const stored = window.sessionStorage.getItem(PENDULUM_SESSION_STORAGE_KEY)!;
+        useWorksheetStore.setState({ openRecords: [] });
+        window.sessionStorage.setItem(PENDULUM_SESSION_STORAGE_KEY, stored);
+        expect(reloadPendulumSessionForTest()).toBe(true);
+        const records = useWorksheetStore.getState().openRecords;
+        expect(records.map((record) => record.oscillationCount)).toEqual([5, 20]);
+        expect(records.map((record) => record.elapsedS)).toEqual([
+            frozen.stopwatch.readingS,
+            frozen.stopwatch.readingS,
+        ]);
+        expect(measuredPeriod(records[0].elapsedS, records[0].oscillationCount)).toBeCloseTo(
+            4 * measuredPeriod(records[1].elapsedS, records[1].oscillationCount),
+        );
     });
 
     it('recomputes a submitted assessment instead of trusting it', () => {

@@ -5,6 +5,7 @@
 import {
     assessGuidedMeasurements,
     type GuidedMeasurementAssessment,
+    isValidOscillationCount,
     type PendulumTrialRecord,
 } from './pendulumAnalysis';
 import type { PendulumSnapshot } from './PendulumExperiment';
@@ -167,6 +168,7 @@ export function confirmFrozenTrial(
     records: readonly PendulumTrialRecord[],
     snapshot: PendulumSnapshot,
     mode: LabMode,
+    openOscillationCount = GUIDED_OSCILLATION_COUNT,
 ): readonly PendulumTrialRecord[] {
     if (
         snapshot.status !== 'frozen' ||
@@ -187,12 +189,15 @@ export function confirmFrozenTrial(
         if (!match.lengthOk || !match.massOk)
             throw new Error('The settings do not match this Guided trial.');
     }
+    const oscillationCount = mode === 'guided' ? GUIDED_OSCILLATION_COUNT : openOscillationCount;
+    if (!isValidOscillationCount(oscillationCount))
+        throw new Error('Enter a positive whole number of oscillations, such as 5 or 20.');
     const record = Object.freeze({
         trial: records.length + 1,
         lengthM: snapshot.parameters.lengthM,
         massKg: snapshot.parameters.massKg,
         releaseAngleRad: snapshot.releaseAngleRad,
-        oscillationCount: GUIDED_OSCILLATION_COUNT,
+        oscillationCount,
         elapsedS: snapshot.stopwatch.readingS,
     });
     return Object.freeze([...records, record]);

@@ -27,12 +27,27 @@ test('Library, manual six-trial flow, four conclusion rows, PDF and Open Lab', a
     await page.getByRole('textbox', { name: 'Search experiments' }).fill('pendulum');
     await expect(page.locator('.experiment-card')).toHaveCount(1);
     await page.getByRole('link', { name: 'Explore experiment' }).click();
+    const video = page.getByLabel('Pendulum measurement demonstration');
+    await expect(video).toBeVisible();
+    await expect(video).toHaveAttribute('preload', 'none');
+    await video.evaluate((element: HTMLVideoElement) => element.load());
+    await expect
+        .poll(() => video.evaluate((element: HTMLVideoElement) => element.duration))
+        .toBeGreaterThan(10);
     await expect(page.getByRole('link', { name: 'Locked', exact: true })).toHaveAttribute(
         'aria-disabled',
         'true',
     );
     await page.screenshot({ path: testInfo.outputPath('introduction.png'), fullPage: false });
     await page.getByRole('button', { name: 'Start Guided', exact: true }).click();
+    const trialSteps = page.getByRole('list', { name: 'Trial steps' });
+    await expect(trialSteps).toBeVisible();
+    await expect(trialSteps.locator('[aria-current="step"]')).toContainText('Set conditions');
+    const detailed = page.getByText('Detailed instructions', { exact: true });
+    await expect(page.getByRole('heading', { name: 'What to do' })).toBeHidden();
+    await detailed.press('Enter');
+    await expect(page.getByRole('heading', { name: 'What to do' })).toBeVisible();
+    await detailed.press('Enter');
     await expect(page.getByRole('button', { name: 'Run', exact: true })).toBeDisabled();
     await page.getByRole('textbox', { name: 'Length in metres' }).fill('bad');
     await page.getByRole('textbox', { name: 'Length in metres' }).press('Tab');
@@ -153,6 +168,115 @@ test('Library, manual six-trial flow, four conclusion rows, PDF and Open Lab', a
         contentType: 'text/plain',
     });
     expect(errors).toEqual([]);
+});
+
+test('Vietnamese cues follow the next control without shrinking the 3D view', async ({ page }) => {
+    await page.setViewportSize({ width: 1536, height: 744 });
+    await page.addInitScript(() => localStorage.setItem('physix.render', 'none'));
+    await page.goto('/#/lab/pendulum/guided');
+    await page.getByRole('combobox', { name: 'Language' }).selectOption('vi');
+    const cue = page.locator('.pendulum-target-cue');
+    const bar = page.locator('.lab-action-bar');
+    const stage = page.locator('.lab-stage-view');
+    const restart = bar.getByRole('button', { name: 'Làm lại thí nghiệm' });
+    await expect(restart).toBeEnabled();
+    await expect(cue).toHaveText('Đặt chiều dài 0.50 m');
+    const initialHeight = await stage.evaluate((el) => el.clientHeight);
+    await expect(cue).toBeInViewport();
+    if (
+        await page.evaluate(
+            () =>
+                CSS.supports('position-visibility: anchors-visible') &&
+                CSS.supports('position-area: left'),
+        )
+    ) {
+        const bubble = await cue.boundingBox();
+        const field = await page.locator('#length-input').boundingBox();
+        const scene = await stage.boundingBox();
+        if (!bubble || !field || !scene) throw new Error('Expected visible cue, field and stage');
+        expect(bubble.x + bubble.width).toBeLessThanOrEqual(scene.x + scene.width);
+        expect(Math.abs(bubble.y + bubble.height / 2 - field.y - field.height / 2)).toBeLessThan(2);
+    }
+    for (const [id, value] of [
+        ['mass', '150'],
+        ['length', '0.50'],
+        ['mass', '100'],
+    ]) {
+        const input = page.locator(`#${id}-input`);
+        await input.fill(value);
+        await input.press('Enter');
+        if (id === 'length') await expect(cue).toHaveText('Đặt khối lượng 100 g');
+    }
+    await expect(cue).toHaveCount(0);
+    await bar.getByRole('button', { name: 'Chuẩn bị', exact: true }).click();
+    await expect(restart).toBeDisabled();
+    const bob = page.locator('.bob-keyboard-control');
+    for (let i = 0; i < 20; i++) await bob.press('ArrowLeft');
+    await bob.press('Enter');
+    await expect(cue).toHaveText('Bắt đầu ở mốc 0');
+    await expect(cue).toBeInViewport();
+    await page.keyboard.press('t');
+    await expect(cue).toHaveText('Dừng khi đếm đến 10');
+    expect(await stage.evaluate((el) => el.clientHeight)).toBe(initialHeight);
+    await page.setViewportSize({ width: 1366, height: 645 });
+    await expect(cue).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.stop-button')).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press('t');
+    await expect(page.locator('.period-reading')).toBeInViewport({ ratio: 1 });
+});
+
+test('Open Lab explains manual timing and restores each chosen oscillation count', async ({
+    page,
+}) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.addInitScript(() => {
+        localStorage.setItem('physix.render', 'none');
+        sessionStorage.setItem('physix_unlocked_experiments', '{"simple-pendulum":true}');
+    });
+    await page.goto('/#/lab/pendulum/open');
+    const showInstructions = page.getByRole('button', { name: 'Show instructions' });
+    await expect(showInstructions).toBeVisible();
+    const guide = page.getByText('How to count one oscillation', { exact: true });
+    await guide.press('Enter');
+    await expect(page.getByText('Half a cycle', { exact: true })).toBeVisible();
+    await guide.press('Enter');
+    await expect(page.getByText('Half a cycle', { exact: true })).toBeHidden();
+    await showInstructions.click();
+
+    const count = page.getByRole('textbox', { name: 'Oscillation count (N)' });
+    const run = page.getByRole('button', { name: 'Run', exact: true });
+    for (const selected of ['5', '20']) {
+        await count.fill(selected);
+        await run.click();
+        await expect(count).toBeDisabled();
+        await setBobAngle(page, 5);
+        await page.getByRole('slider', { name: 'Bob release angle' }).press('Enter');
+        await page.getByRole('button', { name: /^Start timer/ }).click();
+        await expect(page.getByText(`Press T on return ${selected}.`)).toBeVisible();
+        await expect(page.getByLabel('Stopwatch reading')).not.toHaveText('0.00s');
+        await page.getByRole('button', { name: /^Stop timer/ }).click();
+        await expect(page.getByText(`t / ${selected}`, { exact: true })).toBeVisible();
+        await page.getByRole('button', { name: 'Record trial', exact: true }).click();
+    }
+    for (const invalid of ['0', '-1', '2.5', 'Infinity']) {
+        await count.fill(invalid);
+        await expect(run).toBeDisabled();
+        await expect(count).toHaveAttribute('aria-invalid', 'true');
+    }
+    await page.reload();
+    await expect(page.locator('.workspace-records-heading')).toContainText('2 confirmed');
+    await page.getByRole('button', { name: 'View Open Lab results' }).click();
+    const rows = page
+        .getByRole('table', { name: 'Confirmed pendulum measurements' })
+        .locator('tbody tr');
+    for (const [index, selected] of [5, 20].entries()) {
+        const cells = rows.nth(index).getByRole('cell');
+        await expect(cells.nth(-3)).toHaveText(String(selected));
+        const elapsed = Number(await cells.nth(-2).innerText());
+        const period = Number(await cells.nth(-1).innerText());
+        expect(period).toBeCloseTo(elapsed / selected, 2);
+    }
+    await expect(page.getByRole('img', { name: /period against length/i })).toBeVisible();
 });
 
 test('direct Open Lab access is guarded and catalog availability is honest', async ({ page }) => {
