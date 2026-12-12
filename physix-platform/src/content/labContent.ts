@@ -151,23 +151,23 @@ export const PHASE_COPY = {
                 'When it crosses from left to right, press T (or Start timer) and count 0.',
             ],
             where: 'The T key, or Start timer in the stopwatch card on the right.',
-            expect: 'The stopwatch runs and the panel asks you to count ten full oscillations.',
+            expect: 'The stopwatch runs while you count up to the target N.',
             mistakes: [
-                'Starting on a right-to-left crossing: every later count is then half an oscillation off.',
+                'Starting in one direction and counting returns in the other adds a half-cycle error.',
             ],
         },
     },
     timing: {
-        title: 'Observe ten oscillations',
+        title: 'Count complete oscillations',
         instruction:
-            'Count 1 each time the bob returns through equilibrium from left to right. Press T on the 10th return. Do not count the right-to-left crossing.',
+            'Count each left-to-right return through the vertical line. Press T on return N.',
         guide: {
             steps: [
                 'Count 1 each time the bob passes equilibrium from left to right again.',
-                'Press T (or Stop timer) exactly on count 10.',
+                'Press T (or Stop timer) on return N.',
             ],
             where: 'The T key, or Stop timer in the stopwatch card.',
-            expect: 'The bob and the stopwatch freeze. The measured period is the reading divided by 10.',
+            expect: 'The bob and stopwatch freeze. The measured period is the reading divided by N.',
             mistakes: [
                 'Counting crossings in both directions: each of those is only half an oscillation.',
                 'Losing count: stop the timer, then select Retry trial. Confirmed trials are kept.',
@@ -180,7 +180,7 @@ export const PHASE_COPY = {
             'This reading is provisional. Retry to measure again, or confirm it before moving to the next trial.',
         guide: {
             steps: [
-                'Check the stopwatch reading and the measured period T = t / 10.',
+                'Check the stopwatch reading and the measured period T = t / N.',
                 'Select Next trial (Confirm measurements on trial 6) to keep it, or Retry trial to measure again.',
             ],
             where: 'The bar under the 3D view.',

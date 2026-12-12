@@ -7,6 +7,7 @@ import {
     Info,
     LockKeyhole,
     MoveRight,
+    Play,
     Target,
 } from 'lucide-react';
 import { Link, Navigate, useParams } from 'react-router-dom';
@@ -20,7 +21,7 @@ export default function ExperimentIntroduction({
 }: {
     onStart: (experimentId?: string) => void;
 }) {
-    const { localize } = useLocale();
+    const { locale, localize } = useLocale();
 
     const { experimentId } = useParams();
     const experiment = CATALOG.find((item) => item.id === experimentId);
@@ -38,33 +39,53 @@ export default function ExperimentIntroduction({
                 {UI.back}
             </Link>
             <div className="intro-grid">
-                <div className={`intro-visual art-${experiment.id}`}>
-                    <span className="visual-tag">
-                        <FlaskConical size={15} /> THE EXPERIMENT BENCH
-                    </span>
-                    {experiment.id === 'simple-pendulum' ? (
-                        <div className="intro-pendulum">
-                            <div className="pendulum-illustration" aria-hidden="true">
-                                <span className="art-base" />
-                                <span className="art-stand" />
-                                <span className="art-arm" />
-                                <span className="art-string" />
-                                <span className="art-bob" />
-                                <span className="art-guide" />
-                            </div>
-                            <span className="apparatus-tag tag-stand">Support stand</span>
-                            <span className="apparatus-tag tag-string">String</span>
-                            <span className="apparatus-tag tag-bob">Bob</span>
-                        </div>
-                    ) : (
+                {experiment.id === 'simple-pendulum' ? (
+                    <figure className="intro-demonstration">
+                        <figcaption>
+                            <Play size={17} aria-hidden="true" />
+                            Watch one measurement
+                        </figcaption>
+                        <video
+                            controls
+                            playsInline
+                            preload="none"
+                            poster={`${import.meta.env.BASE_URL}media/pendulum-walkthrough.jpg`}
+                            aria-label="Pendulum measurement demonstration"
+                        >
+                            <source
+                                src={`${import.meta.env.BASE_URL}media/pendulum-walkthrough.webm`}
+                                type="video/webm"
+                            />
+                            <track
+                                kind="captions"
+                                srcLang="vi"
+                                label="Tiếng Việt"
+                                src={`${import.meta.env.BASE_URL}media/pendulum-walkthrough.vi.vtt`}
+                            />
+                            <track
+                                kind="captions"
+                                srcLang="en"
+                                label="English"
+                                src={`${import.meta.env.BASE_URL}media/pendulum-walkthrough.en.vtt`}
+                                default={locale === 'en'}
+                            />
+                            Prepare the trial, drag and release the bob, press T to start and stop,
+                            then confirm the reading.
+                        </video>
+                    </figure>
+                ) : (
+                    <div className={`intro-visual art-${experiment.id}`}>
+                        <span className="visual-tag">
+                            <FlaskConical size={15} /> THE EXPERIMENT BENCH
+                        </span>
                         <div className="intro-formula-art">{experiment.formula}</div>
-                    )}
-                    <p className="visual-caption">
-                        {experiment.available
-                            ? 'Prepared apparatus. Your observations.'
-                            : 'Introduction preview · interactive workspace coming soon'}
-                    </p>
-                </div>
+                        <p className="visual-caption">
+                            {experiment.available
+                                ? 'Prepared apparatus. Your observations.'
+                                : 'Introduction preview · interactive workspace coming soon'}
+                        </p>
+                    </div>
+                )}
                 <section className="intro-content">
                     <div className="intro-tags">
                         <span className="eyebrow">

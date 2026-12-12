@@ -1,3 +1,4 @@
+import { Html } from '@react-three/drei';
 import { type ThreeEvent, useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
@@ -45,6 +46,7 @@ interface PendulumRigProps {
     onDrag: (angleRad: number) => void;
     labels: boolean;
     onDragEnd: () => void;
+    bobCue?: string;
 }
 
 function PendulumRig({
@@ -54,6 +56,7 @@ function PendulumRig({
     onDrag,
     onDragEnd,
     labels,
+    bobCue,
 }: PendulumRigProps) {
     const { t } = useLocale();
     const bobRef = useRef<THREE.Group>(null);
@@ -275,6 +278,17 @@ function PendulumRig({
 
             {/* Solid steel bob with a screw eye; the group's +Y follows the string. */}
             <group ref={bobRef} position={restPosition}>
+                {bobCue && (
+                    <Html
+                        zIndexRange={[4, 0]}
+                        pointerEvents="none"
+                        style={{ pointerEvents: 'none' }}
+                    >
+                        <span className="pendulum-bob-cue" aria-hidden="true">
+                            {bobCue}
+                        </span>
+                    </Html>
+                )}
                 <mesh castShadow scale={bobRadius}>
                     <sphereGeometry args={[1, 48, 32]} />
                     <meshStandardMaterial color="#d4d8dc" metalness={0.95} roughness={0.14} />
