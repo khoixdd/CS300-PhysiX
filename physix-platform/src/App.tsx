@@ -57,7 +57,6 @@ function LaboratoryApp() {
                             <Link className={location.pathname === '/' ? 'active' : ''} to="/">
                                 {UI.library}
                             </Link>
-                            <button onClick={() => setHelp(true)}>How it works</button>
                         </nav>
                         <div className="app-header-end">
                             <LanguageSwitcher />
@@ -66,11 +65,13 @@ function LaboratoryApp() {
                                 Physics laboratory
                             </span>
                             <button
-                                className="icon-button"
-                                aria-label="Open lab guide"
+                                className="icon-button header-help"
+                                aria-label="How it works"
+                                aria-haspopup="dialog"
                                 onClick={() => setHelp(true)}
                             >
-                                <CircleHelp size={20} />
+                                <CircleHelp size={18} aria-hidden="true" />
+                                <span>How it works</span>
                             </button>
                         </div>
                     </div>
