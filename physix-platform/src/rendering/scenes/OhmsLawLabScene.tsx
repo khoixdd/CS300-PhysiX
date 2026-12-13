@@ -1,3 +1,4 @@
+import { useFrame } from '@react-three/fiber';
 import React, { useMemo, useState } from 'react';
 import * as THREE from 'three';
 
@@ -39,6 +40,7 @@ export interface OhmsLawLabSceneProps {
     simulation: OhmsLawSimulation;
     snapshot: OhmsLawSnapshot;
     labels?: boolean;
+    portHint?: (active: PortId | null) => { port: PortId; text: string } | null;
     quality?: SceneQuality;
     wireframe?: boolean;
     /** Incremented by "Default view" to return the camera to its preset. */
@@ -111,10 +113,33 @@ function ApparatusLabels({ snapshot }: { snapshot: OhmsLawSnapshot }) {
     );
 }
 
+function PortAnchor({
+    port,
+    label,
+}: {
+    port: PortId;
+    label: React.RefObject<HTMLSpanElement | null>;
+}) {
+    const point = useMemo(() => new THREE.Vector3(), []);
+    useFrame(({ camera, size }) => {
+        const element = label.current;
+        if (!element) return;
+        point.fromArray(OHMS_PORT_FRAMES[port].position).project(camera);
+        element.toggleAttribute(
+            'hidden',
+            Math.abs(point.z) > 1 || Math.abs(point.x) > 1 || Math.abs(point.y) > 1,
+        );
+        element.style.setProperty('left', ((point.x + 1) * size.width) / 2 + 'px');
+        element.style.setProperty('top', ((1 - point.y) * size.height) / 2 + 'px');
+    });
+    return null;
+}
+
 export const OhmsLawLabScene: React.FC<OhmsLawLabSceneProps> = ({
     simulation,
     snapshot,
     labels = true,
+    portHint,
     quality = 'standard',
     wireframe = false,
     resetView = 0,
@@ -149,79 +174,97 @@ export const OhmsLawLabScene: React.FC<OhmsLawLabSceneProps> = ({
         simulation.removeWire(wireId);
     };
 
+    const label = React.useRef<HTMLSpanElement>(null);
+    const hint = portHint?.(activePort);
     const conductor = CONDUCTOR_SPECS[snapshot.conductor];
     const selectConductor = onSelectConductor || ((id: ConductorId) => simulation.setConductor(id));
 
     return (
-        <GuardedCanvas
-            // The bench is static between actions: draw frames only on change.
-            frameloop="demand"
-            shadows="percentage"
-            dpr={[1, quality === 'high' ? 1.75 : 1.25]}
-            camera={{
-                position: OHMS_CAMERA.position,
-                fov: OHMS_CAMERA.fov,
-                near: OHMS_CAMERA.near,
-                far: OHMS_CAMERA.far,
-            }}
-            gl={{ toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.0 }}
-            style={{ width: '100%', height: '100%' }}
-        >
-            <LabEnvironment quality={quality} />
+        <>
+            <GuardedCanvas
+                // The bench is static between actions: draw frames only on change.
+                frameloop="demand"
+                shadows="percentage"
+                dpr={[1, quality === 'high' ? 1.75 : 1.25]}
+                camera={{
+                    position: OHMS_CAMERA.position,
+                    fov: OHMS_CAMERA.fov,
+                    near: OHMS_CAMERA.near,
+                    far: OHMS_CAMERA.far,
+                }}
+                gl={{ toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.0 }}
+                style={{ width: '100%', height: '100%' }}
+            >
+                <LabEnvironment quality={quality} />
 
-            {/* Circuit apparatus, each device resting on the bench top. */}
-            <group name="ohms-law-apparatus">
-                <DcPowerSupply
-                    voltage={snapshot.voltageSupplyV}
-                    active={snapshot.switchClosed && snapshot.analysis.isValid}
-                    onKnobClick={() => {
-                        const nextV = (snapshot.voltageSupplyV + 2) % 14;
-                        simulation.setVoltageSupply(nextV);
-                    }}
-                />
-                <KnifeSwitch
-                    closed={snapshot.switchClosed}
-                    onToggle={onToggleSwitch || (() => simulation.toggleSwitch())}
-                />
-                <ResistorBoard
-                    letter={conductor.id}
-                    resistanceLabel={`R = ${conductor.resistanceOhm} Ω ±${conductor.tolerancePercent}%`}
-                    materialLabel={
-                        (locale === 'vi' ? conductor.nameVi : conductor.nameEn).match(
-                            /\(([^)]+)\)/,
-                        )?.[1] ?? ''
-                    }
-                    nichrome={snapshot.conductor === 'Y'}
-                    onSelect={() => selectConductor(snapshot.conductor === 'X' ? 'Y' : 'X')}
-                />
-                <AnalogMeter device="ammeter" kind="ammeter" value={snapshot.analysis.currentMA} />
-                <AnalogMeter
-                    device="voltmeter"
-                    kind="voltmeter"
-                    value={snapshot.analysis.voltageV}
-                />
-                <PortWireConnector
-                    wires={snapshot.wires}
-                    ports={OHMS_PORT_FRAMES}
-                    activePort={activePort}
-                    onPortClick={handlePortClick}
-                    onWireClick={handleWireClick}
-                    clearanceAt={benchClearanceAt}
-                />
-            </group>
-            {/* Re-captured whenever what rests on the bench changes. The knife-switch
+                {/* Circuit apparatus, each device resting on the bench top. */}
+                <group name="ohms-law-apparatus">
+                    <DcPowerSupply
+                        voltage={snapshot.voltageSupplyV}
+                        active={snapshot.switchClosed && snapshot.analysis.isValid}
+                        onKnobClick={() => {
+                            const nextV = (snapshot.voltageSupplyV + 2) % 14;
+                            simulation.setVoltageSupply(nextV);
+                        }}
+                    />
+                    <KnifeSwitch
+                        closed={snapshot.switchClosed}
+                        onToggle={onToggleSwitch || (() => simulation.toggleSwitch())}
+                    />
+                    <ResistorBoard
+                        letter={conductor.id}
+                        resistanceLabel={`R = ${conductor.resistanceOhm} Ω ±${conductor.tolerancePercent}%`}
+                        materialLabel={
+                            (locale === 'vi' ? conductor.nameVi : conductor.nameEn).match(
+                                /\(([^)]+)\)/,
+                            )?.[1] ?? ''
+                        }
+                        nichrome={snapshot.conductor === 'Y'}
+                        onSelect={() => selectConductor(snapshot.conductor === 'X' ? 'Y' : 'X')}
+                    />
+                    <AnalogMeter
+                        device="ammeter"
+                        kind="ammeter"
+                        value={snapshot.analysis.currentMA}
+                    />
+                    <AnalogMeter
+                        device="voltmeter"
+                        kind="voltmeter"
+                        value={snapshot.analysis.voltageV}
+                    />
+                    {hint && <PortAnchor port={hint.port} label={label} />}
+                    <PortWireConnector
+                        wires={snapshot.wires}
+                        ports={OHMS_PORT_FRAMES}
+                        activePort={activePort}
+                        onPortClick={handlePortClick}
+                        onWireClick={handleWireClick}
+                        clearanceAt={benchClearanceAt}
+                    />
+                </group>
+                {/* Re-captured whenever what rests on the bench changes. The knife-switch
                 blade is left out: it animates after the change, so a capture on the
                 change frame would be wrong anyway, and re-capturing made every
                 switch toggle re-render the whole shadow pass (SCRUM-33). */}
-            <BenchContactShadows
-                reach={0.13}
-                captureKey={`${snapshot.wires.map((wire) => wire.id).join(',')}|${snapshot.conductor}`}
-            />
-            {labels && <ApparatusLabels snapshot={snapshot} />}
-            {/* The Ohm's Law bench is wide: keep it framed on portrait canvases. */}
-            <LabCameraControls preset={OHMS_CAMERA} resetToken={resetView} designAspect={1.25} />
-            <SceneDebugBridge modes={debugModes} />
-            <SceneReadyMark name="ohms-law" />
-        </GuardedCanvas>
+                <BenchContactShadows
+                    reach={0.13}
+                    captureKey={`${snapshot.wires.map((wire) => wire.id).join(',')}|${snapshot.conductor}`}
+                />
+                {labels && <ApparatusLabels snapshot={snapshot} />}
+                {/* The Ohm's Law bench is wide: keep it framed on portrait canvases. */}
+                <LabCameraControls
+                    preset={OHMS_CAMERA}
+                    resetToken={resetView}
+                    designAspect={1.25}
+                />
+                <SceneDebugBridge modes={debugModes} />
+                <SceneReadyMark name="ohms-law" />
+            </GuardedCanvas>
+            {hint && (
+                <span ref={label} className="ohms-port-cue" role="status">
+                    {hint.text}
+                </span>
+            )}
+        </>
     );
 };

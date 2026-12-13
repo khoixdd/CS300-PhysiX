@@ -33,7 +33,19 @@ export default function AspectCameraFit({
 
     useEffect(() => {
         if (!controls) return;
-        const aspect = width / Math.max(1, height);
+        // A full-width canvas can extend under the floating instrument panels.
+        // Leave symmetric room around the target so either side stays reachable.
+        const workspace = get().gl.domElement.closest('.lab-body');
+        const panels = workspace?.querySelectorAll<HTMLElement>('.lab-panel');
+        const canvas = get().gl.domElement.getBoundingClientRect();
+        let inset = 0;
+        panels?.forEach((panel) => {
+            const box = panel.getBoundingClientRect();
+            if (box.top < canvas.bottom && box.bottom > canvas.top) {
+                inset = Math.max(inset, box.width + 12);
+            }
+        });
+        const aspect = Math.max(1, width - 2 * inset) / Math.max(1, height);
         const factor = Math.min(maxFactor, Math.max(1, designAspect / aspect));
         const [px, py, pz] = preset.position;
         const [tx, ty, tz] = preset.target;

@@ -164,7 +164,7 @@ export const PHASE_COPY = {
         guide: {
             steps: [
                 'Count 1 each time the bob passes equilibrium from left to right again.',
-                'Press T (or Stop timer) on return N.',
+                'Press T (or Stop timer) after {count} full cycles.',
             ],
             where: 'The T key, or Stop timer in the stopwatch card.',
             expect: 'The bob and stopwatch freeze. The measured period is the reading divided by N.',

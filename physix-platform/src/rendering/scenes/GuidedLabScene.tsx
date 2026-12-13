@@ -216,7 +216,17 @@ function PendulumRig({
         );
         placeLabel(bobLabelRef, bob.x, bob.y, bob.z, -0.087, 0);
         placeLabel(equilibriumLabelRef, PIVOT.x, PIVOT.y - lengthM - radius, PIVOT.z, 0.1, -0.022);
-        placeLabel(angleLabelRef, PIVOT.x, PIVOT.y, PIVOT.z, 0.067, 0.027);
+        placeLabel(
+            angleLabelRef,
+            PIVOT.x,
+            PIVOT.y,
+            PIVOT.z,
+            Math.max(
+                0.127,
+                PENDULUM_RIG.protractorRadius / camera.position.distanceTo(PIVOT) + 0.056,
+            ),
+            -0.017,
+        );
     });
 
     /**
@@ -270,10 +280,10 @@ function PendulumRig({
                 <cylinderGeometry
                     args={[PENDULUM_RIG.stringRadius, PENDULUM_RIG.stringRadius, 1, 8]}
                 />
-                <meshStandardMaterial color="#2c3440" roughness={0.75} />
+                <meshStandardMaterial color="#47392f" roughness={0.75} />
             </mesh>
             <mesh ref={angleArcRef} visible={Math.abs(angle) > 0.001} renderOrder={5}>
-                <meshBasicMaterial color="#2563eb" depthTest={false} toneMapped={false} />
+                <meshBasicMaterial color="#ba481c" depthTest={false} toneMapped={false} />
             </mesh>
 
             {/* Solid steel bob with a screw eye; the group's +Y follows the string. */}
@@ -291,7 +301,12 @@ function PendulumRig({
                 )}
                 <mesh castShadow scale={bobRadius}>
                     <sphereGeometry args={[1, 48, 32]} />
-                    <meshStandardMaterial color="#d4d8dc" metalness={0.95} roughness={0.14} />
+                    <meshStandardMaterial
+                        color="#dce1e4"
+                        metalness={0.92}
+                        roughness={0.2}
+                        envMapIntensity={1.35}
+                    />
                 </mesh>
                 <mesh position={[0, bobRadius + hookLength / 2, 0]}>
                     <torusGeometry args={[hookLength / 2, 0.0009, 8, 20]} />
@@ -377,7 +392,7 @@ function PendulumRig({
                         <LabelSprite
                             text={`θ = ${Math.abs(radToDeg(angle)).toFixed(1)}°`}
                             tone="accent"
-                            height={LABEL_HEIGHT}
+                            height={LABEL_HEIGHT * 1.6}
                         />
                     </group>
                 </>
@@ -386,9 +401,93 @@ function PendulumRig({
     );
 }
 
+export type PendulumView = 'default' | 'room' | 'bench' | 'scale';
+
+function PendulumCamera({ view, length }: { view: { name: PendulumView } | null; length: number }) {
+    const controls = useThree((state) => state.controls) as React.ComponentRef<
+        typeof import('@react-three/drei').OrbitControls
+    > | null;
+    const camera = useThree((state) => state.camera);
+    const invalidate = useThree((state) => state.invalidate);
+    const flight = useRef<{
+        from: THREE.Spherical;
+        start: THREE.Vector3;
+        to: THREE.Spherical;
+        orbit: THREE.Spherical;
+        target: THREE.Vector3;
+        elapsed: number;
+    } | null>(null);
+    const span = view?.name === 'bench' ? length : 0;
+    useEffect(() => {
+        if (!controls || !view) return;
+        const target = new THREE.Vector3(...LAB_CAMERA.target);
+        const to = new THREE.Vector3(...LAB_CAMERA.position);
+        if (view.name === 'room') {
+            target.set(-0.14, 1.54, 0.1);
+            to.set(-1.48, 2.25, 2.71);
+        } else if (view.name === 'bench') {
+            target.copy(PIVOT);
+            target.y -= span * 0.48;
+            to.copy(target).add(
+                new THREE.Vector3(-0.26, 0.16, 1).multiplyScalar(
+                    Math.max(0.62, (span + 0.22) / 0.76),
+                ),
+            );
+        } else if (view.name === 'scale') {
+            target.copy(PIVOT);
+            target.y -= 0.065;
+            to.copy(target).add(new THREE.Vector3(0, 0, 0.61));
+        }
+        // Follow the shorter orbit even when the user starts behind the bench.
+        const from = new THREE.Spherical().setFromVector3(
+            camera.position.clone().sub(controls.target),
+        );
+        const end = new THREE.Spherical().setFromVector3(to.sub(target));
+        end.theta -= 2 * Math.PI * Math.round((end.theta - from.theta) / (2 * Math.PI));
+        flight.current = {
+            from,
+            orbit: from.clone(),
+            start: controls.target.clone(),
+            to: end,
+            target,
+            elapsed: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0,
+        };
+        const cancel = () => {
+            flight.current = null;
+        };
+        controls.addEventListener('start', cancel);
+        invalidate();
+        return () => {
+            controls.removeEventListener('start', cancel);
+            cancel();
+        };
+    }, [camera, controls, invalidate, view, span]);
+    useFrame((_, delta) => {
+        const move = flight.current;
+        if (!move || !controls) return;
+        if (!controls.enabled) {
+            flight.current = null;
+            return;
+        }
+        move.elapsed += Math.min(delta, 0.05);
+        const t = THREE.MathUtils.smoothstep(move.elapsed, 0, 0.58);
+        move.orbit.set(
+            THREE.MathUtils.lerp(move.from.radius, move.to.radius, t),
+            THREE.MathUtils.lerp(move.from.phi, move.to.phi, t),
+            THREE.MathUtils.lerp(move.from.theta, move.to.theta, t),
+        );
+        controls.target.lerpVectors(move.start, move.target, t);
+        camera.position.setFromSpherical(move.orbit).add(controls.target);
+        controls.update();
+        if (t === 1) flight.current = null;
+        else invalidate();
+    });
+    return null;
+}
+
 export default function GuidedLabScene(
     props: PendulumRigProps & {
-        resetView: number;
+        view: { name: PendulumView } | null;
         quality: SceneQuality;
     },
 ) {
@@ -432,13 +531,14 @@ export default function GuidedLabScene(
             gl={{
                 antialias: !lightRender,
                 toneMapping: lightRender ? THREE.NoToneMapping : THREE.NeutralToneMapping,
-                toneMappingExposure: 1.0,
+                toneMappingExposure: 1.05,
             }}
         >
-            <LabEnvironment quality={props.quality} />
+            <LabEnvironment quality={props.quality} daylight />
             <PendulumRig {...props} />
             {!lightRender && <BenchContactShadows reach={PENDULUM_CONTACT_REACH} />}
-            <LabCameraControls preset={LAB_CAMERA} resetToken={props.resetView} />
+            <LabCameraControls preset={LAB_CAMERA} resetToken={0} />
+            <PendulumCamera view={props.view} length={props.snapshot.parameters.lengthM} />
             <SceneDebugBridge modes={debugModes} />
             <SceneReadyMark name="pendulum" />
         </GuardedCanvas>

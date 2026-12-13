@@ -55,7 +55,7 @@ export default function PeriodPlot({
                                 x2={width - right}
                                 y1={y(value)}
                                 y2={y(value)}
-                                stroke="#e6edf5"
+                                stroke="var(--line)"
                             />
                             <text x={left - 12} y={y(value) + 4} textAnchor="end">
                                 {value.toFixed(1)}
@@ -78,7 +78,7 @@ export default function PeriodPlot({
                     <polyline
                         points={curve}
                         fill="none"
-                        stroke="#94a3b8"
+                        stroke="var(--subtle)"
                         strokeWidth="1.8"
                         strokeDasharray="5 5"
                     />
@@ -94,7 +94,7 @@ export default function PeriodPlot({
                             cx={x(lengthM)}
                             cy={y(periodS)}
                             r="6"
-                            fill="#648ce0"
+                            fill="var(--blue)"
                             stroke="white"
                             strokeWidth="2"
                         >
