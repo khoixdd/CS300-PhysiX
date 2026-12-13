@@ -10,11 +10,15 @@ import {
     Play,
     Target,
 } from 'lucide-react';
+import { useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 
 import { CATALOG, UI } from '@/content/labContent';
 import { useLocale } from '@/content/localize';
 import { useWorksheetStore } from '@/store/useWorksheetStore';
+
+// Same-direction returns in pendulum-walkthrough.webm, including the two T presses.
+const demoCrossings = [14.45, 15.9, 17.3, 18.72, 20.15, 21.57, 22.99, 24.4, 25.82, 27.25, 28.7];
 
 export default function ExperimentIntroduction({
     onStart,
@@ -23,6 +27,7 @@ export default function ExperimentIntroduction({
 }) {
     const { locale, localize } = useLocale();
 
+    const [demoCount, setDemoCount] = useState(-1);
     const { experimentId } = useParams();
     const experiment = CATALOG.find((item) => item.id === experimentId);
     const unlocked = useWorksheetStore((state) =>
@@ -46,9 +51,27 @@ export default function ExperimentIntroduction({
                     <figure className="intro-demonstration">
                         <figcaption>
                             <Play size={17} aria-hidden="true" />
-                            Watch one measurement
+                            <span>Watch one measurement</span>
+                            {!isOhms && demoCount >= 0 && (
+                                <span className="demo-count" data-complete={demoCount === 10}>
+                                    {demoCount}/10 {locale === 'vi' ? 'chu kì' : 'cycles'}
+                                </span>
+                            )}
                         </figcaption>
                         <video
+                            key={experiment.id}
+                            onTimeUpdate={
+                                isOhms
+                                    ? undefined
+                                    : (event) => {
+                                          const time = event.currentTarget.currentTime;
+                                          setDemoCount(
+                                              demoCrossings.findLastIndex(
+                                                  (crossing) => time >= crossing,
+                                              ),
+                                          );
+                                      }
+                            }
                             controls
                             playsInline
                             preload="none"

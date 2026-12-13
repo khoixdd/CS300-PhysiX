@@ -815,7 +815,7 @@
     padding: 6px 9px;
     white-space: nowrap;
 }
-.ohms-wire-actions .button:first-child:not(:disabled) {
+.ohms-wire-actions .button:not(:disabled) {
     color: var(--blue);
     border-color: var(--blue-line);
     background: var(--blue-soft);

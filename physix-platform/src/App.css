@@ -52,8 +52,7 @@
     font-size: var(--text-sm);
     font-weight: 600;
 }
-.app-header nav a,
-.app-header nav button {
+.app-header nav a {
     height: 100%;
     display: flex;
     align-items: center;
@@ -568,6 +567,19 @@ kbd {
 }
 .intro-demonstration figcaption svg {
     color: var(--blue);
+}
+.demo-count {
+    margin-left: auto;
+    padding: 0 8px;
+    border-radius: 6px;
+    color: var(--blue-hover);
+    background: var(--blue-soft);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.demo-count[data-complete='true'] {
+    color: var(--success);
+    background: var(--success-soft);
 }
 .intro-demonstration video {
     display: block;
@@ -2183,10 +2195,16 @@ kbd {
         flex-wrap: wrap;
     }
 }
-/* Narrow phones: the help icon already opens the guide, so the duplicate
-   "How it works" nav item and the language icon give way to the brand. */
-@media (max-width: 560px) {
-    .app-header nav button,
+.icon-button.header-help {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    white-space: nowrap;
+}
+@media (max-width: 760px) {
+    .header-help span,
     .app-header .language-switcher > svg {
         display: none;
     }
