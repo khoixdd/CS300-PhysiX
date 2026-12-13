@@ -39,6 +39,8 @@ const EXISTING = {
     'tests/scientific/pendulumSession.test.ts': 'src/experiments/simple-pendulum/pendulumSession.ts + src/store/useWorksheetStore.ts',
     'tests/scientific/ohmsLawSolver.test.ts': 'src/simulation-core/solvers/electrical/ohmsLawSolver.ts',
     'tests/scientific/ohmsLawGuidedFlow.test.ts': 'src/experiments/ohms-law + src/store/useOhmsLawStore.ts',
+    'tests/scientific/circuitDiagnosis.test.ts':
+        'src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)',
     'physix-server/tests/api.test.js': 'physix-server/src (app, config, ai, jsonStore, worker entry)',
     'physix-server/tests/worker.test.js': 'physix-server/src/worker.js',
 };
@@ -104,12 +106,17 @@ const dirty = git('status --porcelain') !== '';
 const kindOf = (name) => /^\[(normal|boundary|error)\]/.exec(name)?.[1] ?? 'unclassified';
 const agentByFile = new Map(generated.map((g) => [g.file, g]));
 
+const unmapped = new Set();
+
 function owner(file) {
     const key = rel(file);
     const agent = agentByFile.get(key);
     if (agent) return { agent: agent.agent, component: agent.component };
     const local = key.replace(/^physix-platform\//, '');
-    return { agent: 'existing-suite', component: EXISTING[local] ?? EXISTING[key] ?? local };
+    const component = EXISTING[local] ?? EXISTING[key];
+    // Every hand-written suite needs an explicit owner mapping; flag gaps loudly.
+    if (!component) unmapped.add(key);
+    return { agent: 'existing-suite', component: component ?? `UNMAPPED: ${local}` };
 }
 
 const cases = [];
@@ -213,5 +220,6 @@ writeFileSync(path.join(out, 'unit-test-report.md'), md);
 log(`report → ${rel(path.join(out, 'unit-test-report.md'))}`);
 log(`${summary.passed} passed, ${summary.failed} failed, ${summary.skipped} skipped (${summary.total} cases)`);
 if (coverage) for (const k of ['frontend', 'backend', 'combined']) if (coverage[k]) log(`unit coverage ${k.padEnd(8)} statements ${pct(coverage[k].statements)}`);
+if (unmapped.size) log(`warning: suites without an owner mapping in EXISTING: ${[...unmapped].join(', ')}`);
 const failed = frontendStatus !== 0 || backendStatus !== 0 || summary.failed > 0 || summary.total === 0;
 process.exit(failed ? 1 : 0);

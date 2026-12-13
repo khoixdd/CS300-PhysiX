@@ -1,0 +1,12 @@
+{
+  "commit": "ff6fa00f0cf28f28ce0d9c6c4e4d785dc13f98f1",
+  "branch": "main",
+  "date": "2026-12-13T15:22:11.3914389+07:00",
+  "node": "v22.15.0",
+  "npm": "11.6.4",
+  "os": "Microsoft Windows 11 Pro 10.0.26200",
+  "edge": "158.0.4370.61",
+  "playwright": "Version 1.64.1",
+  "vitest": "5.0.5",
+  "uncommitted": "physix-platform/scripts/test-agents/run.mjs (report owner mapping only; see working-tree-diff.patch)"
+}
