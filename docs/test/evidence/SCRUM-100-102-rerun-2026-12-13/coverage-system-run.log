@@ -1,0 +1,65 @@
+[coverage:system] $ node node_modules\vite\bin\vite.js build --sourcemap --outDir dist-coverage --emptyOutDir
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:10:25). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 2570 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-coverage/index.html                                 0.64 kB │ gzip:   0.35 kB
+dist-coverage/assets/PendulumWorkspace-DNvPVUsH.css      7.92 kB │ gzip:   1.88 kB
+dist-coverage/assets/OhmsSeriesTable-BkMmksWv.css       11.03 kB │ gzip:   2.49 kB
+dist-coverage/assets/SceneDebug-CwqNVWPd.css            11.58 kB │ gzip:   2.68 kB
+dist-coverage/assets/index-CaaD505_.css                 36.56 kB │ gzip:   8.99 kB
+dist-coverage/assets/rolldown-runtime-XKyaHtl9.js        0.72 kB │ gzip:   0.42 kB
+dist-coverage/assets/OhmsLawResults-Dkx_LAqj.js         10.96 kB │ gzip:   4.04 kB │ map:    37.37 kB
+dist-coverage/assets/PendulumWorkspace-CUoatCkF.js      36.14 kB │ gzip:  11.88 kB │ map:   135.67 kB
+dist-coverage/assets/OhmsLawWorkspace-CRycMFFq.js       47.45 kB │ gzip:  16.20 kB │ map:   159.99 kB
+dist-coverage/assets/OhmsSeriesTable-CC5gUKy4.js        59.92 kB │ gzip:  18.88 kB │ map:   187.91 kB
+dist-coverage/assets/useWorksheetStore-D2TSg6qF.js     115.37 kB │ gzip:  40.14 kB │ map:   647.05 kB
+dist-coverage/assets/index-BMWr2KeR.js                 276.80 kB │ gzip:  86.20 kB │ map: 1,205.73 kB
+dist-coverage/assets/SceneDebug-DpqToKVp.js          1,049.54 kB │ gzip: 288.01 kB │ map: 4,831.25 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.03s
+[coverage:system] $ node node_modules\@playwright\test\cli.js test --reporter=line
+
+Running 14 tests using 1 worker
+
+(node:24168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/14] tests\e2e\accessibility-rendering.spec.ts:18:1 › Lab assistant is keyboard-operable and opens beside the bench (NFR-U8)
+[2/14] tests\e2e\accessibility-rendering.spec.ts:102:1 › Ohm’s Law assistant follows the circuit state, beside the bench and by keyboard
+[3/14] tests\e2e\accessibility-rendering.spec.ts:173:5 › Simple Pendulum: Tab reaches the essential controls and each has a name
+[4/14] tests\e2e\accessibility-rendering.spec.ts:173:5 › Ohm’s Law: Tab reaches the essential controls and each has a name
+[5/14] tests\e2e\accessibility-rendering.spec.ts:214:5 › Simple Pendulum explains a missing WebGL 2.0 instead of a blank view
+[6/14] tests\e2e\accessibility-rendering.spec.ts:214:5 › Ohm’s Law explains a missing WebGL 2.0 instead of a blank view
+[7/14] tests\e2e\catalog.spec.ts:20:1 › library covers every experiment in the current UC registry with honest availability
+[8/14] tests\e2e\locale.spec.ts:8:1 › Vietnamese default, accent-insensitive search and persisted English preference
+[9/14] tests\e2e\locale.spec.ts:33:1 › language switching preserves prepared parameters and confirmed trial snapshots
+[10/14] tests\e2e\mvpDemoWalkthrough.spec.ts:4:10 › MVP Demo Walkthrough › full guided lab walkthrough
+[11/14] tests\e2e\ohms-law-guided.spec.ts:29:1 › Guided Ohm’s Law: gated steps, both series, results and conclusions
+[12/14] tests\e2e\pendulum-guided.spec.ts:13:1 › Library, manual six-trial flow, four conclusion rows, PDF and Open Lab
+[13/14] tests\e2e\pendulum-guided.spec.ts:158:1 › direct Open Lab access is guarded and catalog availability is honest
+[14/14] tests\e2e\pendulum-guided.spec.ts:175:1 › direct 3D bob drag releases motion and Retry discards only the provisional reading
+  1 skipped
+  13 passed (2.1m)
+[MCR] PhysiX system-test coverage (Playwright E2E)
+┌────────────┬────────────┬─────────┬───────────┬─────────┐
+│ Name       │ Coverage % │ Covered │ Uncovered │   Total │
+├────────────┼────────────┼─────────┼───────────┼─────────┤
+│ Bytes      │    87.83 % │ 630,897 │    87,453 │ 718,350 │
+│ Statements │    81.17 % │   1,358 │       315 │   1,673 │
+│ Branches   │    66.17 % │   1,590 │       813 │   2,403 │
+│ Functions  │    81.14 % │     697 │       162 │     859 │
+│ Lines      │    86.66 % │  13,077 │     2,013 │  15,090 │
+└────────────┴────────────┴─────────┴───────────┴─────────┘
+[coverage:system] system statements 81.17% (1358/1673)
+[coverage:system] report → reports\system\coverage/index.html

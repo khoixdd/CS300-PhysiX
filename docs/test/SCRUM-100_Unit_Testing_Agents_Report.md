@@ -14,6 +14,17 @@
 
 PR #17 was merged at `961fc5c`. Jira SCRUM-100 and SCRUM-102 are now **In Review**, awaiting Linh. The 377-case results below belong to the clean **89b2e61** execution. Main has since advanced to **317e533**, including circuit diagnosis and UI/camera changes; no 377-case rerun at that newer commit is claimed by this synchronization. The default Vitest suite and this unit pipeline have different scopes and must retain separate totals. See the [current checkpoint](evidence/2026-12-08-document-sync/checkpoint.json) and [coverage reconciliation](evidence/2026-12-08-document-sync/coverage-reconciliation.json).
 
+## Re-run on current main — 13 December 2026
+
+Requested in Khôi's 10–11 December review. `npm run test:unit` was run again on `main` at **ff6fa00**, which includes the circuit diagnosis and the UI/camera changes. The only uncommitted change was the report's owner map in `scripts/test-agents/run.mjs`; the diff is saved with the evidence.
+
+- **Result: 401 cases, 401 passed, 0 failed, 0 skipped.** Kinds: 265 generated (normal 81, boundary 105, error 79) and 136 hand-written. Vitest ran 13 files with 334 tests; `node:test` ran 67 backend tests. Unit coverage: 89.38 % statements (1751/1959).
+- **`circuitDiagnosis.ts` now has an explicit owner:** the existing suite `circuitDiagnosis.test.ts`, with 24 cases, all passed (section 2). The orchestrator now warns about any hand-written suite without an owner mapping; this run had none.
+- **Reproducibility:** regenerating the agent tests changed no file content.
+- **Raw evidence:** [evidence/SCRUM-100-102-rerun-2026-12-13/](evidence/SCRUM-100-102-rerun-2026-12-13/README.md) holds the console log, the per-case report, the coverage exports, the environment and the working-tree diff.
+
+The 377-case results below remain the record of 89b2e61. Linh's review is still pending.
+
 ## 1. What was built
 
 - **[`scripts/test-agents/agents.mjs`](../../physix-platform/scripts/test-agents/agents.mjs):** ten agents. Each one owns a component, generates cases from a reviewed oracle and renders them into a test file.
@@ -46,6 +57,7 @@ PR #17 was merged at `961fc5c`. Jira SCRUM-100 and SCRUM-102 are now **In Review
 | Backend | `physix-server/src/rateLimit.js` | rate-limit-agent | 12 |
 | Backend | `physix-server/src/pii.js` | pii-agent | 9 |
 | Backend | `physix-server/src/app.js`, `config.js`, `ai.js`, `jsonStore.js`, `worker.js` | existing `api.test.js`, `worker.test.js` | 11 + 5 |
+| Main simulation + validation (added 13/12/2026) | `simulation-core/solvers/electrical/circuitDiagnosis.ts` and its student-facing wiring feedback in `features/ohms-law-workspace/ohmsLawCopy.ts` | existing `circuitDiagnosis.test.ts` (rules-based oracle: one series loop, current enters the ammeter at red +, voltmeter across the conductor) | 24 |
 
 **Not unit-tested:** React views and Three.js rendering under `src/features`, `src/rendering` and `src/components`. They need a real browser, so they are measured by the system tests (see the coverage document). Empty scaffolds have no executable code and are not counted as components.
 
@@ -85,3 +97,4 @@ PR #17 was merged at `961fc5c`. Jira SCRUM-100 and SCRUM-102 are now **In Review
 | --- | --- | --- |
 | 07/12/2026 | 1.0 | Phúc supplied the agent pipeline, 377-case clean-commit evidence and DEF-02 fix. |
 | 08/12/2026 | 1.1 documentation update | Recorded merged/live-review status and separated the measured commit from subsequent source changes; no new test or approval asserted. |
+| 13/12/2026 | 1.2 | Phúc: re-ran `npm run test:unit` on main ff6fa00 (401/401, raw evidence saved), added the explicit `circuitDiagnosis` owner mapping and the unmapped-suite warning. No reviewer approval asserted. |
