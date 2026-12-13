@@ -69,7 +69,7 @@ export const PENDULUM_RIG = {
     },
     stringRadius: 0.0011,
     hookLength: 0.006,
-    protractorRadius: 0.09,
+    protractorRadius: 0.12,
     angleArcRadius: 0.13,
     bobDensity: STEEL_DENSITY_KG_PER_M3,
     /** Invisible pick target around the bob; the visible ball keeps its real size. */

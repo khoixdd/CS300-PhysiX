@@ -170,6 +170,34 @@ test('Library, manual six-trial flow, four conclusion rows, PDF and Open Lab', a
     expect(errors).toEqual([]);
 });
 
+test('Guided length snaps from both sides without trapping the slider', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('physix.render', 'none'));
+    await page.goto('/#/lab/pendulum/guided');
+    const slider = page.getByRole('slider', { name: 'Length slider' });
+    const length = page.getByRole('textbox', { name: 'Length in metres' });
+    const box = await slider.boundingBox();
+    if (!box) throw new Error('Missing length slider');
+    // Chromium reserves half the 16px thumb at either end of this 0.2–1.5 m track.
+    const move = (metres: number) =>
+        page.mouse.move(
+            box.x + 8 + ((metres - 0.2) / 1.3) * (box.width - 16),
+            box.y + box.height / 2,
+            { steps: 4 },
+        );
+    await move(0.8);
+    await page.mouse.down();
+    await move(0.52);
+    await expect(length).toHaveValue('0.50');
+    await move(0.4);
+    expect(Number(await length.inputValue())).toBeLessThan(0.43);
+    await move(0.48);
+    await page.mouse.up();
+    await expect(length).toHaveValue('0.50');
+    await expect(page.getByRole('button', { name: 'Run', exact: true })).toBeEnabled();
+    await slider.press('ArrowRight');
+    await expect(length).toHaveValue('0.51');
+});
+
 test('Vietnamese cues follow the next control without shrinking the 3D view', async ({ page }) => {
     await page.setViewportSize({ width: 1536, height: 744 });
     await page.addInitScript(() => localStorage.setItem('physix.render', 'none'));
@@ -182,6 +210,13 @@ test('Vietnamese cues follow the next control without shrinking the 3D view', as
     await expect(restart).toBeEnabled();
     await expect(cue).toHaveText('Đặt chiều dài 0.50 m');
     const initialHeight = await stage.evaluate((el) => el.clientHeight);
+    expect(initialHeight).toBeGreaterThan(500);
+    expect(await stage.evaluate((el) => el.clientWidth)).toBe(1536);
+    const panel = page.locator('.lab-panel-left');
+    const compactWidth = await panel.evaluate((el) => el.clientWidth);
+    await panel.locator('summary').click();
+    expect(await panel.evaluate((el) => el.clientWidth)).toBeGreaterThan(compactWidth);
+    await panel.locator('summary').click();
     await expect(cue).toBeInViewport();
     if (
         await page.evaluate(
@@ -213,10 +248,10 @@ test('Vietnamese cues follow the next control without shrinking the 3D view', as
     const bob = page.locator('.bob-keyboard-control');
     for (let i = 0; i < 20; i++) await bob.press('ArrowLeft');
     await bob.press('Enter');
-    await expect(cue).toHaveText('Bắt đầu ở mốc 0');
+    await expect(cue).toHaveText('Bắt đầu khi qua góc 0° từ trái sang phải');
     await expect(cue).toBeInViewport();
     await page.keyboard.press('t');
-    await expect(cue).toHaveText('Dừng khi đếm đến 10');
+    await expect(cue).toHaveText('Dừng khi đủ 10 chu kì');
     expect(await stage.evaluate((el) => el.clientHeight)).toBe(initialHeight);
     await page.setViewportSize({ width: 1366, height: 645 });
     await expect(cue).toBeInViewport({ ratio: 1 });
@@ -252,7 +287,7 @@ test('Open Lab explains manual timing and restores each chosen oscillation count
         await setBobAngle(page, 5);
         await page.getByRole('slider', { name: 'Bob release angle' }).press('Enter');
         await page.getByRole('button', { name: /^Start timer/ }).click();
-        await expect(page.getByText(`Press T on return ${selected}.`)).toBeVisible();
+        await expect(page.getByText(`Press T after ${selected} full cycles.`)).toBeVisible();
         await expect(page.getByLabel('Stopwatch reading')).not.toHaveText('0.00s');
         await page.getByRole('button', { name: /^Stop timer/ }).click();
         await expect(page.getByText(`t / ${selected}`, { exact: true })).toBeVisible();

@@ -134,8 +134,7 @@ function LaboratoryApp() {
                         </p>
                         <p>
                             <b>04 / Explore further</b>A successful Guided attempt unlocks Pendulum
-                            Open Lab for this session. Records live in browser memory and are
-                            cleared on reload.
+                            Open Lab for this session. Confirmed readings survive a reload in this tab.
                         </p>
                     </div>
                     <div className="modal-actions">

@@ -32,6 +32,9 @@ export default function ExperimentIntroduction({
     const assessment = useWorksheetStore((state) => state.assessment);
     if (!experiment || !experiment.introductionAvailable)
         return localize(<Navigate to="/" replace />);
+    const isOhms = experiment.id === 'ohms-law';
+    const videoPath =
+        import.meta.env.BASE_URL + 'media/' + (isOhms ? 'ohms-law' : 'pendulum') + '-walkthrough';
     return localize(
         <main className="intro-page page-container">
             <Link className="back-link" to="/">
@@ -39,7 +42,7 @@ export default function ExperimentIntroduction({
                 {UI.back}
             </Link>
             <div className="intro-grid">
-                {experiment.id === 'simple-pendulum' ? (
+                {experiment.id === 'simple-pendulum' || isOhms ? (
                     <figure className="intro-demonstration">
                         <figcaption>
                             <Play size={17} aria-hidden="true" />
@@ -49,28 +52,30 @@ export default function ExperimentIntroduction({
                             controls
                             playsInline
                             preload="none"
-                            poster={`${import.meta.env.BASE_URL}media/pendulum-walkthrough.jpg`}
-                            aria-label="Pendulum measurement demonstration"
+                            poster={`${videoPath}.jpg`}
+                            aria-label={
+                                isOhms
+                                    ? 'Ohm’s law measurement demonstration'
+                                    : 'Pendulum measurement demonstration'
+                            }
                         >
-                            <source
-                                src={`${import.meta.env.BASE_URL}media/pendulum-walkthrough.webm`}
-                                type="video/webm"
-                            />
+                            <source src={`${videoPath}.webm`} type="video/webm" />
                             <track
                                 kind="captions"
                                 srcLang="vi"
                                 label="Tiếng Việt"
-                                src={`${import.meta.env.BASE_URL}media/pendulum-walkthrough.vi.vtt`}
+                                src={`${videoPath}.vi.vtt`}
                             />
                             <track
                                 kind="captions"
                                 srcLang="en"
                                 label="English"
-                                src={`${import.meta.env.BASE_URL}media/pendulum-walkthrough.en.vtt`}
+                                src={`${videoPath}.en.vtt`}
                                 default={locale === 'en'}
                             />
-                            Prepare the trial, drag and release the bob, press T to start and stop,
-                            then confirm the reading.
+                            {isOhms
+                                ? 'Connect six wires and record the first reading at 2 V.'
+                                : 'Prepare the trial, drag and release the bob, press T to start and stop, then confirm the reading.'}
                         </video>
                     </figure>
                 ) : (

@@ -44,66 +44,32 @@
     background: var(--blue-soft);
 }
 .pendulum-instruction-details .instruction-guide > section:first-child .instruction-heading {
-    color: #2148ab;
+    color: var(--blue);
     font-size: var(--text-sm);
     font-weight: 700;
 }
-.target-settings {
-    padding: 10px 12px;
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
+.target-settings,
+.bob-keyboard-control {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--blue-line);
+    outline-offset: 3px;
 }
-.target-settings h2 {
-    margin: 0 0 5px;
-    font-size: var(--text-sm);
-    font-weight: 600;
-}
-.target-settings > div {
+.target-settings > span {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: var(--text-sm);
+    gap: 4px;
     color: var(--ink-2);
-    line-height: 2.1;
-}
-.target-settings > div > span:last-child {
-    flex: 1;
-    display: flex;
-    justify-content: space-between;
-    gap: 6px;
+    font-size: var(--text-sm);
+    line-height: 1.9;
 }
 .target-settings b {
-    font-weight: 600;
+    margin-left: auto;
     color: var(--ink);
+    white-space: nowrap;
 }
-.target-check {
-    display: grid;
-    place-items: center;
-    width: 14px;
-    height: 14px;
-    border: 1px solid var(--line-strong);
-    border-radius: 50%;
+.target-settings svg {
     color: var(--success);
-}
-.target-check.met {
-    background: var(--success-soft);
-    border-color: #bfe3d2;
-}
-.target-angle {
-    width: 14px;
-    text-align: center;
-    color: var(--blue);
-    font:
-        italic 14px Georgia,
-        serif;
-}
-.bob-keyboard-control {
-    padding: 11px 12px;
-    background: var(--blue-soft);
-    border: 1px solid var(--blue-line);
-    border-radius: var(--radius-sm);
-    outline-offset: 3px;
 }
 .bob-keyboard-control > span {
     display: flex;
@@ -117,6 +83,48 @@
     color: var(--ink-2);
     font-size: var(--text-xs);
     line-height: 1.6;
+}
+.pendulum-trial-counter {
+    white-space: nowrap;
+    font-size: var(--text-md);
+}
+.pendulum-pairs {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 16px;
+    font-size: var(--text-xs);
+    white-space: nowrap;
+}
+.pendulum-pairs li {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--muted);
+}
+.pendulum-pairs li[aria-current] {
+    color: var(--blue);
+    font-weight: 600;
+}
+.pendulum-pairs li.done {
+    color: var(--success);
+}
+.pendulum-pairs li:not(.done, [aria-current]),
+.pendulum-phase-progress li:not(.done, .current) {
+    color: #766c63;
+}
+.pendulum-phase-progress li:not(.done, .current) .pendulum-phase-marker {
+    opacity: 0.65;
+}
+@media (max-width: 1150px) {
+    .pendulum-pairs li:not([aria-current]) {
+        display: none;
+    }
+}
+.pendulum-workspace.assistant-open .pendulum-pairs li:not([aria-current]) {
+    display: none;
 }
 .pendulum-phase-progress {
     display: flex;
@@ -173,8 +181,7 @@
 
 /* Point to the next control or the actual bob without intercepting input. */
 .pendulum-target-cue,
-.pendulum-bob-cue,
-.pendulum-workspace [data-action-cue]::before {
+.pendulum-bob-cue {
     border-radius: 6px;
     background: var(--blue);
     color: #fff;
@@ -198,21 +205,35 @@
 }
 .measurement-panel [data-cue-target='true'] {
     anchor-name: --pendulum-target;
-    box-shadow: 0 0 0 4px #3462d01f;
+    box-shadow: 0 0 0 4px var(--blue-soft);
 }
 .measurement-panel .precision-input[data-cue-target='true']:not(.invalid) {
     border-color: var(--blue);
     background: var(--blue-soft);
+}
+/* Align the pointer with the slider and its editable reading. */
+.parameter-fields input[type='range']:has(+ [data-cue-target='true']) {
+    anchor-name: --pendulum-slider;
+}
+@supports (position-anchor: --pendulum-slider) {
+    .pendulum-workspace:not(.assistant-open)
+        .parameter-fields
+        input[type='range']
+        + .precision-input
+        + .pendulum-target-cue {
+        position-anchor: --pendulum-slider;
+    }
 }
 /* On smaller screens or without anchor positioning the cue stays below the field. */
 @supports (position-area: left) and (position-visibility: anchors-visible) {
     @media (min-width: 1100px) {
         .pendulum-workspace:not(.assistant-open) .pendulum-target-cue {
             position: fixed;
+            max-width: min(240px, 21vw);
             position-anchor: --pendulum-target;
             position-visibility: anchors-visible;
             top: anchor(center);
-            right: calc(anchor(left) + 56px);
+            right: calc(anchor(left) + 44px);
             z-index: 4;
             transform: translateY(-50%);
             flex-direction: row;
@@ -293,10 +314,21 @@
     gap: var(--space-3);
 }
 .parameter-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 90px;
+    align-items: center;
+    gap: 4px 12px;
     min-width: 0;
     margin: 0;
     padding: 0;
     border: 0;
+}
+.parameter-fields > :is(label, p, .pendulum-target-cue),
+.parameter-fields > .precision-input:has(#oscillation-count) {
+    grid-column: 1 / -1;
+}
+.parameter-fields .precision-input {
+    min-width: 0;
 }
 .parameter-fields:disabled {
     opacity: 0.55;
@@ -321,7 +353,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 14px 0 6px;
+    margin: 10px 0 0;
     color: var(--ink-2);
     font-size: var(--text-sm);
 }
@@ -335,21 +367,16 @@
         italic 14px Georgia,
         serif;
 }
-.parameter-label em {
-    color: var(--muted);
-    font-size: var(--text-xs);
-    font-style: normal;
-}
 .parameter-fields input[type='range'] {
     width: 100%;
-    margin: 4px 0 10px;
+    margin: 5px 0 4px;
     accent-color: var(--blue);
     cursor: pointer;
 }
 .precision-input {
     display: flex;
     align-items: center;
-    padding: 8px 10px;
+    padding: 4px 9px;
     background: var(--surface-2);
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-sm);
@@ -623,7 +650,7 @@
     font-size: var(--text-xs);
     color: var(--muted);
 }
-.pendulum-workspace .lab-stage-area {
+.pendulum-workspace .lab-body {
     container-type: inline-size;
 }
 .pendulum-workspace .lab-action-bar {
@@ -703,6 +730,12 @@
     color: var(--muted);
     cursor: not-allowed;
 }
+/* Keep the prompt above Run and Confirm clear of the floating panel. */
+@container (min-width: 841px) {
+    .pendulum-workspace:not(.assistant-open) .open-lab-trigger {
+        margin-left: max(0px, calc(var(--panel-right) - 162px));
+    }
+}
 @container (max-width: 840px) {
     .pendulum-status-copy {
         display: none;
@@ -739,7 +772,7 @@
     }
 }
 
-@media (max-width: 1350px) {
+@media (max-width: 1400px) {
     .pendulum-phase-progress li:not(.current) .pendulum-phase-label {
         position: absolute;
         width: 1px;

@@ -1,11 +1,35 @@
-import { ArrowRight, Clock3, FlaskConical, LockKeyhole, Search, Sparkles } from 'lucide-react';
+import {
+    Activity,
+    ArrowRight,
+    Clock3,
+    DraftingCompass,
+    FlaskConical,
+    LayoutGrid,
+    LockKeyhole,
+    Magnet,
+    Ruler,
+    Search,
+    Sparkles,
+    Thermometer,
+    Zap,
+} from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { CATALOG, EXPERIMENT_CATEGORIES, UI } from '@/content/labContent';
 import { useLocale } from '@/content/localize';
 
-import ExperimentArtwork from './ExperimentArtwork';
+import LibraryIllustration from './LibraryIllustration';
+
+const categoryIcons = {
+    'All experiments': LayoutGrid,
+    Measurement: Ruler,
+    Mechanics: DraftingCompass,
+    Waves: Activity,
+    Electricity: Zap,
+    Thermodynamics: Thermometer,
+    Magnetism: Magnet,
+};
 
 export default function ExperimentGrid() {
     const { localize, t } = useLocale();
@@ -29,49 +53,49 @@ export default function ExperimentGrid() {
     ).sort((a, b) => Number(a.useCaseId.split('.')[1]) - Number(b.useCaseId.split('.')[1]));
     return localize(
         <main className="library-page page-container">
-            <div className="library-heading">
-                <span className="eyebrow">
-                    <FlaskConical size={14} /> YOUR VIRTUAL PHYSICS LAB
-                </span>
-                <h1>
-                    A little curiosity.
-                    <br />
-                    <span>A whole world to discover.</span>
-                </h1>
-                <p>
-                    Explore physics with your own hands. Set up an experiment,
-                    <br className="desktop-break" /> make observations, and discover what your
-                    measurements tell you.
-                </p>
-            </div>
-            <div className="library-meta">
-                <span className="grade-pill">
-                    Physics <span>·</span> Experiment collection
-                </span>
-                <span>Explore the full experiment collection</span>
-            </div>
             <section aria-label="Search and filter experiments" className="library-toolbar">
-                <label className="search-field">
-                    <Search size={19} />
-                    <input
-                        aria-label="Search experiments"
-                        placeholder="Find an experiment or a topic…"
-                        value={query}
-                        onChange={(event) => setQuery(event.target.value)}
-                    />
-                    <kbd>Search</kbd>
-                </label>
+                <div className="library-heading">
+                    <LibraryIllustration />
+                    <span className="eyebrow">
+                        <FlaskConical size={14} /> YOUR VIRTUAL PHYSICS LAB
+                    </span>
+                    <h1>
+                        A little curiosity.
+                        <br />
+                        <span>A whole world to discover.</span>
+                    </h1>
+                    <p>
+                        Explore physics with your own hands. Set up an experiment,
+                        <br className="desktop-break" /> make observations, and discover what your
+                        measurements tell you.
+                    </p>
+                    <label className="search-field">
+                        <Search size={19} />
+                        <input
+                            aria-label="Search experiments"
+                            placeholder="Find an experiment or a topic…"
+                            value={query}
+                            onChange={(event) => setQuery(event.target.value)}
+                        />
+                    </label>
+                </div>
                 <div className="library-filters" role="group" aria-label="Experiment category">
-                    {EXPERIMENT_CATEGORIES.map((label) => (
-                        <button
-                            key={label}
-                            className={category === label ? 'filter-chip active' : 'filter-chip'}
-                            aria-pressed={category === label}
-                            onClick={() => setCategory(label)}
-                        >
-                            {label}
-                        </button>
-                    ))}
+                    {EXPERIMENT_CATEGORIES.map((label) => {
+                        const Icon = categoryIcons[label];
+                        return (
+                            <button
+                                key={label}
+                                className={
+                                    category === label ? 'filter-chip active' : 'filter-chip'
+                                }
+                                aria-pressed={category === label}
+                                onClick={() => setCategory(label)}
+                            >
+                                <Icon size={16} aria-hidden="true" />
+                                {label}
+                            </button>
+                        );
+                    })}
                     <label className="available-filter">
                         <input
                             type="checkbox"
@@ -103,45 +127,12 @@ export default function ExperimentGrid() {
                                 <i />
                                 {experiment.available ? UI.available : UI.comingSoon}
                             </span>
-                            {!experiment.introductionAvailable ? (
-                                <ExperimentArtwork kind={experiment.artwork} />
-                            ) : experiment.id === 'simple-pendulum' ? (
-                                <div className="pendulum-illustration" aria-hidden="true">
-                                    <span className="art-base" />
-                                    <span className="art-stand" />
-                                    <span className="art-arm" />
-                                    <span className="art-string" />
-                                    <span className="art-bob" />
-                                    <span className="art-guide" />
-                                </div>
-                            ) : experiment.id === 'ohms-law' ? (
-                                <div className="circuit-illustration" aria-hidden="true">
-                                    <span className="art-supply">
-                                        <small>DC SOURCE</small>
-                                        <b>
-                                            2.00<span> V</span>
-                                        </b>
-                                        <i />
-                                        <i />
-                                    </span>
-                                    <span className="art-meter">
-                                        A<small>0.02</small>
-                                    </span>
-                                    <span className="art-wire" />
-                                    <span className="art-resistor">100 Ω</span>
-                                </div>
-                            ) : (
-                                <div className="wave-illustration" aria-hidden="true">
-                                    <span>∿</span>
-                                    <span>∿</span>
-                                    <span>∿</span>
-                                </div>
-                            )}
-                            <span className="art-caption">
-                                {experiment.id === 'simple-pendulum'
-                                    ? 'Observe. Measure. Discover.'
-                                    : 'A new investigation is on its way.'}
-                            </span>
+                            <img
+                                className="catalogue-artwork"
+                                src={`${import.meta.env.BASE_URL}media/catalog/${experiment.id}.webp`}
+                                alt=""
+                                loading="lazy"
+                            />
                             {experiment.introductionAvailable && (
                                 <Link
                                     className="art-open-link"

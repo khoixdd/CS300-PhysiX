@@ -28,7 +28,17 @@ test('library covers every experiment in the current UC registry with honest ava
             .locator('.experiment-card')
             .evaluateAll((cards) => cards.map((card) => card.getAttribute('data-use-case'))),
     ).toEqual(useCases);
-    await expect(page.locator('.experiment-card .catalogue-artwork')).toHaveCount(14);
+    const photos = page.locator('.experiment-card img.catalogue-artwork');
+    await expect(photos).toHaveCount(useCases.length);
+    await photos.evaluateAll((images) =>
+        Promise.all(
+            images.map((image) => {
+                const photo = image as HTMLImageElement;
+                photo.loading = 'eager';
+                return photo.decode();
+            }),
+        ),
+    );
     await expect(
         page.getByRole('heading', { name: 'Nhiệt hóa hơi riêng của nước', exact: true }),
     ).toHaveCount(1);
