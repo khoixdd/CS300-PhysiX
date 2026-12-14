@@ -7,7 +7,7 @@
 **Prepared by:** AI-assisted draft for Đặng Trần Tuấn Khôi, Project Manager / Business Analyst\
 **Reporting cut-off:** 06/12/2026; week-end evidence draft, reviewed for preparation on 07/12; owner percentages/effort and PM acceptance outstanding
 
-**Version:** 0.5 draft. The repeated command checks remain dated 03/12; the later dated addenda identify their own evidence. Jira closures and document synchronization performed on 07/12 belong to [Week 10](Week10_Report.md), not to Week 9 achievements.
+**Version:** 0.6 draft. The repeated command checks remain dated 03/12; the later dated addenda identify their own evidence. Jira closures and document synchronization performed on 07/12 belong to [Week 10](Week10_Report.md), not to Week 9 achievements.
 
 > **6 December repository addendum (v0.4 draft):** the original command-verification cut-off above is retained. Main now includes PR #15 (Cypress classroom tests and DEF-01 contrast fix) and PR #16 (SCRUM-97 scientific validation and Ohm precision fixes), inspected at `d4ea71a`. The [Cypress report](../../labs/cypress-physix/docs/UI_Test_Automation_Report.md) records 20 tests passed; the [scientific report](../../docs/test/SCRUM-97_Final_Scientific_Validation_Report.md) records 174 frontend tests passed and a focused browser run of 3 passed / 1 failed (OBS-97-01, direct bob dragging, also reproduced on baseline). These author-recorded runs were not repeated for publication. Scientific approval, owner percentages/hours and final Week 9 acceptance remain pending.
 
@@ -47,6 +47,10 @@ The performance report uses an i7 laptop with throttling, while the reference i3
 
 The guides and presentation have not been verified in the repository. The PA5 brief received on 04/12 adds testing-agent, automation and coverage deliverables that were not included in the earlier draft. Impact: the internal handover checklist and remaining schedule need revision. **Responsible:** Huy for guides; Linh and developers for testing evidence; Khôi for replanning, presentation and submission inventory. **Action date:** review on 06/12/2026; official presentation 29/12 and submission 31/12.
 
+### Handover to Week 10
+
+Khôi will carry the 6 December scientific report into the defect review. Bảo documented a precision correction and an unresolved Edge drag observation. Linh needs to reconcile those records with the functional cases. The classroom Cypress run covers five features and does not establish PA5-wide functional coverage. See [Week 10](Week10_Report.md) for subsequent work. Owner effort and percentages remain unconfirmed.
+
 ## Next week's goals
 
 | STT | Description | Due Date | Responsibility |
@@ -67,6 +71,7 @@ The guides and presentation have not been verified in the repository. The PA5 br
 | 04/12/2026 | 0.3 draft | Added the official PA5 dates and newly required automation/coverage work; retained the original checkpoint and marked the earlier schedule as internal. |
 | 06/12/2026 | 0.4 draft | Added merged Cypress and scientific-validation evidence with author attribution, the open browser observation and explicit separation from the original rerun. |
 | 07/12/2026 | 0.5 draft | Prepared the Week 9 closing draft through 06/12; separated 07/12 Jira/document activity into Week 10 and retained unconfirmed effort/percentages. |
+| 15/12/2026 | 0.6 draft | Clarified carry-over and retained the 6 December cut-off. |
 
 Template source: `APCS/template/Weekly Report Template(1).docx`. Sample people, dates and tasks from the template have been replaced. This Markdown file follows its content structure; it does not claim to reproduce Word formatting.
 
