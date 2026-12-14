@@ -6,9 +6,9 @@
 | Field | Record |
 | --- | --- |
 | Prepared by | AI-assisted draft for Đặng Trần Tuấn Khôi, PM / PO / BA |
-| Version / cut-off | 0.6 draft; live Jira/code/CI/health synchronized 08/12/2026; historical executions retain their dates/commits |
-| Evidence basis | SDP v2.5; official PA5 brief; SAD v2.7.1; PRs #12–17; Master Test Plan v1.1; live Jira and linked CI/release evidence |
-| Repository baseline | Current inspected/deployed `317e53306cac92de8bacf4031b06fb0ad35fa45f`; agent/coverage evidence at `89b2e61`, original repeated checks at `90d5ad1` |
+| Version / cut-off | 0.7 draft, 15 December 2026. Repository review through 15 December. Jira fields and all visible Sprint 5 discussions reviewed on 15 December. |
+| Evidence basis | SDP v2.5; official PA5 brief; SAD v2.7.1; PRs #12–17; Master Test Plan v1.1; live Jira review, historical snapshots and linked CI/release evidence |
+| Repository baseline | Main `f50d5ea`, measurement `ff6fa00` with report mapping change, [Huy’s branch](https://github.com/khoixdd/CS300-PhysiX/compare/a293860...87f44f6) at `87f44f6` pending integration. No new deployment verification. |
 | Structure reference | The team's [PA4 tracking report](../PA4/PA4-Group04/Project_Execution_and_Tracking.docx), Sections 1–10. No separate course Tracking template was found in `APCS/template`. |
 
 ## 1. Purpose and assessment basis
@@ -27,33 +27,43 @@ This report records Sprint 5 execution, ownership, collaboration, quality eviden
 
 ## 3. Sprint progress and Jira evidence
 
-The live Jira read on **8 December** returns **15 issues: 3 Done, 6 In Review, 4 In Progress and 2 To Do**. SCRUM-100 and SCRUM-102 moved from To Do to In Review after the owner supplied evidence. The [snapshot](../../docs/test/evidence/2026-12-08-document-sync/jira-sprint5.json) records owners, dates, priorities and links after the authorized backlog corrections. Issue counts are not an effort-weighted completion percentage.
+The archived Jira read on **8 December** returns **15 issues: 3 Done, 6 In Review, 4 In Progress and 2 To Do**. SCRUM-100 and SCRUM-102 moved from To Do to In Review after the owner supplied evidence. The [snapshot](../../docs/test/evidence/2026-12-08-document-sync/jira-sprint5.json) records owners, dates, priorities and links after the authorized backlog corrections. Issue counts are not an effort-weighted completion percentage.
 
 No worklog entries were returned for these selected issues, and time-tracking fields are empty. Actual person-hours and remaining estimates are **unconfirmed**, not zero. No burndown or team-capacity conclusion is inferred from this issue search. Recorded Done status remains separate from reviewer acceptance and unresolved evidence limitations.
 
+### 15 December review
+
+The [Sprint 5 review](PA5_Jira_Review_2026-12-15.md) covers 15 issues and 29 comments across 12 threads. **4 Done, 4 In Review, 7 In Progress and 0 To Do.** Compared with the [10 December snapshot](../../docs/test/evidence/2026-12-10-pa5-checklist/jira-sprint5.json), SCRUM-95 moved from In Progress to Done and SCRUM-101/103 moved from To Do to In Progress. SCRUM-100–103 still have no due dates. No Jira records were changed during this review.
+
+Phúc’s [13 December run](../../docs/test/evidence/SCRUM-100-102-rerun-2026-12-13/README.md) used `ff6fa00` plus a documented report-mapping edit. All 401 unit cases passed. Playwright recorded 13 passes and one intentional skip. Unit statement coverage reached 89.38% and frontend system statement coverage reached 81.17%. These figures exclude [Huy’s branch](https://github.com/khoixdd/CS300-PhysiX/compare/a293860...87f44f6). Linh’s review and a run on the integrated candidate remain open.
+
+Khôi published the scope matrix and reporting checklist on 10 December and refreshed the root README on 12 December. Huy’s 12–14 December changes cover selectable N, walkthroughs, cues and wiring. Phúc published the rerun and SAD tree correction on 13 December. For the continuation through 31 December, see [Week 11](Week11_Report.md) and the [presentation plan](PA5_Presentation_Plan.md). The planned sprint end on 13 December does not establish Jira closure.
+
 ## 4. Sprint 5 issue register
 
-| Issue / owner | Scope | Live Jira status | Due date | Evidence / next acceptance action |
-| --- | --- | --- | --- | --- | --- |
-| SCRUM-32 / Linh; Khôi review | System/regression reporting | In Progress | 09/12 | [System report](PhysiX_System_Test_Report.md), v0.7 draft; execute/map the PA5 cases and receive 100–103 outputs |
-| SCRUM-33 / Phúc; Huy review | Performance/accessibility | Done | 09/12 | [Report](../../docs/test/SCRUM-33_Performance_Accessibility_Report.md); actual reference hardware and missing browser checks remain disclosed |
-| SCRUM-34 / Phúc; Linh review | Deployment/release | Done | 09/12 | Public deployment and release evidence; live AI/final release acceptance remain separate open gates |
-| SCRUM-35 / Huy; Khôi review | Guides/final UI/help | In Progress | 09/12 | PA4 UI v1.4 retained; [UI v1.5 working update](PhysiX_UI_Design_v1.5.md) now documents the new shell/camera. Guides/screenshots and reviewer walkthrough remain open |
-| SCRUM-36 / Khôi; Phúc review | Presentation/demo | In Progress | 10/12 | Official timing/oral-exam criteria added; final slides/rehearsal not verified |
-| SCRUM-94 / Linh; Phúc review | Live contextual AI | In Progress | 04/12 — overdue | Proxy/panels exist; current health is built-in and UI provider integration remains incomplete |
-| SCRUM-95 / Huy; Bảo review | Pendulum workflow/Open Lab | In Review | 05/12 — overdue | Explicit selected-N and OBS-97-01 criteria added; source gap and environment triage remain open |
-| SCRUM-96 / Phúc; Bảo review | Ohm workflow/session integrity | Done | 05/12 | [Report](../../docs/test/SCRUM-96_Ohms_Law_Validation_Report.md) linked as evidence; retain explicit reviewer decision |
-| SCRUM-97 / Bảo; Linh review | Scientific validation | In Review | 10/12 | [Report](../../docs/test/SCRUM-97_Final_Scientific_Validation_Report.md) and Jira progress comment; human approval and report integration remain open |
-| SCRUM-98 / Huy; Khôi review | Library/bilingual UX | In Review | 06/12 — overdue | Complete curriculum organization, NFR-U1–U8 evidence and PO resolution of NFR-U7 |
-| SCRUM-99 / Khôi; Linh review | Final acceptance/package | In Review | 13/12 — internal checkpoint | Final acceptance, manifest and submission still open; official dates 29/31 December recorded |
-| SCRUM-100 / Phúc; Bảo supports, Linh review | Unit-testing agents | In Review | Not assigned | [Owner report](../../docs/test/SCRUM-100_Unit_Testing_Agents_Report.md): 10 agents and 377 recorded passes at 89b2e61; Linh reviews pipeline/oracles and final-run reproducibility |
-| SCRUM-101 / Huy; Linh review | System/UI scenarios and functional coverage | To Do | Not assigned | ≥5 scenarios per implemented UC and feature mapping with ≥80% functional coverage |
-| SCRUM-102 / Phúc; team supports, Linh review | Separate unit/system coverage | In Review | Not assigned | [Scope/results](../../docs/test/PhysiX_Code_Coverage_Scope.md): unit 88.77%, frontend system 82.56% at 89b2e61; scope/metric reconciliation and newer-baseline rerun remain open |
-| SCRUM-103 / Linh; Khôi review | Automated-testing report | To Do | Not assigned | [Preparation draft](PhysiX_Automated_Testing_Report.md); 100/102 outputs supplied, pending review/rerun; 101 mapping and final consolidation still required |
+| Issue / owner | Scope | Status on 15 Dec · comments | Due date | Evidence / next acceptance action |
+| --- | --- | --- | --- | --- |
+| [SCRUM-32](https://physix.atlassian.net/browse/SCRUM-32) / Linh; Khôi review | System/regression reporting | In Progress · 1 | 09/12 | [System report](PhysiX_System_Test_Report.md), v0.8 draft; execute/map the PA5 cases and receive 100–103 outputs |
+| [SCRUM-33](https://physix.atlassian.net/browse/SCRUM-33) / Phúc; Huy review | Performance/accessibility | Done · 0 | 09/12 | [Report](../../docs/test/SCRUM-33_Performance_Accessibility_Report.md); actual reference hardware and missing browser checks remain disclosed |
+| [SCRUM-34](https://physix.atlassian.net/browse/SCRUM-34) / Phúc; Linh review | Deployment/release | Done · 0 | 09/12 | Public deployment and release evidence; live AI/final release acceptance remain separate open gates |
+| [SCRUM-35](https://physix.atlassian.net/browse/SCRUM-35) / Huy; Khôi review | Guides/final UI/help | In Progress · 2 | 09/12 | Huy aligns both guides and Help in VI/EN with manual timing, collapsed panels and data retention. Bảo checks the explanation and Khôi observes use. |
+| [SCRUM-36](https://physix.atlassian.net/browse/SCRUM-36) / Khôi; Phúc review | Presentation/demo | In Progress · 1 | 10/12 | [Proposed speaking plan](PA5_Presentation_Plan.md). Confirm slides, handoffs and rehearsal. |
+| [SCRUM-94](https://physix.atlassian.net/browse/SCRUM-94) / Linh; Phúc review | Live contextual AI | In Progress · 1 | 04/12 — overdue | Built-in panels on main. Linh supplies the PR, tested SHA and actual provider, confirmation and recovery evidence for both labs. |
+| [SCRUM-95](https://physix.atlassian.net/browse/SCRUM-95) / Huy; Bảo review | Pendulum workflow/Open Lab | Done · 3 | 05/12 | Huy reported a local pass on 1171734. Confirm scientific review, learner comprehension and original Edge disposition. Merge and retest the later 87f44f6 changes. |
+| [SCRUM-96](https://physix.atlassian.net/browse/SCRUM-96) / Phúc; Bảo review | Ohm workflow/session integrity | Done · 0 | 05/12 | [Report](../../docs/test/SCRUM-96_Ohms_Law_Validation_Report.md) linked as evidence; retain explicit reviewer decision |
+| [SCRUM-97](https://physix.atlassian.net/browse/SCRUM-97) / Bảo; Linh review | Scientific validation | In Review · 4 | 10/12 | [Bảo’s delivery](https://physix.atlassian.net/browse/SCRUM-97?focusedCommentId=10077) includes 33 checks and precision fixes. Linh reviews the [report](../../docs/test/SCRUM-97_Final_Scientific_Validation_Report.md) and incorporates accepted results into SCRUM-32. |
+| [SCRUM-98](https://physix.atlassian.net/browse/SCRUM-98) / Huy; Khôi review | Library/bilingual UX | In Review · 2 | 06/12 — overdue | Complete curriculum organization, NFR-U1–U8 evidence and PO resolution of NFR-U7 |
+| [SCRUM-99](https://physix.atlassian.net/browse/SCRUM-99) / Khôi; Linh review | Final acceptance/package | In Progress · 1 | 13/12 — internal checkpoint | Final acceptance, manifest and submission still open; official dates 29/31 December recorded |
+| [SCRUM-100](https://physix.atlassian.net/browse/SCRUM-100) / Phúc; Bảo supports, Linh review | Unit-testing agents | In Review · 6 | Not assigned | Phúc supplied the mapping and 401 passes on 13 December. Linh records a decision on the pipeline, independent oracles and reproducibility. |
+| [SCRUM-101](https://physix.atlassian.net/browse/SCRUM-101) / Huy; Linh review | System/UI scenarios and functional coverage | In Progress · 2 | Not assigned | Map ≥5 automated scenarios per UC. At 43 features the minimum is 35 covered. Include Ohm Open Lab and invalid wiring. |
+| [SCRUM-102](https://physix.atlassian.net/browse/SCRUM-102) / Phúc; team supports, Linh review | Separate unit/system coverage | In Review · 5 | Not assigned | Phúc supplied 89.38% unit and 81.17% frontend system statements. Linh reviews scope, exclusions and line counts. Rerun on the integrated build. |
+| [SCRUM-103](https://physix.atlassian.net/browse/SCRUM-103) / Linh; Khôi review | Automated-testing report | In Progress · 1 | Not assigned | [Automation draft](PhysiX_Automated_Testing_Report.md) incorporates the rerun. Reconcile mappings and final results. |
 
 Priorities/dates were reconciled with existing descriptions: SCRUM-95/97/98 High; 96/99 Highest; 97 due 10/12, 99 due internal 13/12. SCRUM-100–103 now have reviewer/context details and `sprint-05` labels. No status, assignee, new due date or owner estimate was invented during that update.
 
 **Recorded dependencies:** 100/101/102 block 103; 103 blocks 32; 32 blocks 99. All four automation tasks also relate to 32. They remain standalone Tasks. These are final-completion gates; preparation and instrumentation can begin in parallel. Evidence web links were attached to 33/34/96 without asserting reviewer approval.
+
+**Review workload.** Linh is the requested reviewer for SCRUM-97, 100 and 102. No explicit acceptance by Linh was visible in those threads. Khôi reviews 98 and decides NFR-U7. Huy maps test scenarios under 101. Phúc said he would supply dates and remaining estimates for 100 and 102. The proposed schedule does not set these Jira fields.
 
 ## 5. Execution timeline and collaboration
 
@@ -70,7 +80,7 @@ Priorities/dates were reconciled with existing descriptions: SCRUM-95/97/98 High
 | 7 December | Synced the supplied Plan v1.1 and 693-case workbook; reconciled Jira descriptions/fields and added automation dependencies/evidence links. | `cb08094`; live Jira snapshot and issue records |
 | 7 December | Prepared Week 10 and updated reporting drafts; verified CI/health metadata. | [Checkpoint](../../docs/test/evidence/2026-12-07-report-preparation/checkpoint.json); no application test rerun |
 
-PR #11 remained open at the inspected checkpoint, while main already contains related session/provisional-row work. Huy and Phúc should compare the remaining deltas before deciding whether to supersede, close or integrate it. No PR disposition or peer approval is claimed here.
+PR #11 was recorded as open in the earlier review, while main already contains related session/provisional-row work. Huy and Phúc should compare the remaining deltas before deciding whether to supersede, close or integrate it. No PR disposition or peer approval is claimed here.
 
 Further source updates on 7 December: PR #17 merged at `961fc5c` (agents, separate coverage and DEF-02), followed by `d479490` (circuit diagnosis), `71c5980` (shared workspace/camera) and `317e533` (favicon). The tests/coverage measured at 89b2e61 predate those later source changes. Their evidence must not be relabelled as a measured run of 317e533.
 
@@ -78,10 +88,10 @@ Further source updates on 7 December: PR #17 merged at `961fc5c` (agents, separa
 
 | Member / role | Recorded contribution or responsibility | Evidence and confirmation needed |
 | --- | --- | --- |
-| Khôi / PM, PO, BA | PA4 repository consolidation; Week 9 review and reporting coordination. | `0e8700f`; confirm hours, decisions, current Jira and final acceptance records. |
+| Khôi / PM, PO, BA | PA4 consolidation, scope matrix, submission checklist and README (a293860, ff6fa00). | `0e8700f`; confirm hours, decisions, current Jira and final acceptance records. |
 | Phúc / architect, developer | Authored implementation/deployment work, SCRUM-33/96 reports and the Cypress/contrast package. Owns 100/102 and supplied agents/coverage, diagnosis and workspace/camera changes. | PRs #12–15/17, SAD/release/test evidence; current Done statuses are recorded separately from final acceptance. |
 | Linh / AI, QA | Owns 94/32/103 and reviews scientific/automation evidence. Plan v1.1 and 693 designed cases are available as team artifacts. | Owner execution/review records must be supplied; AI-assisted drafts are not proof of individual testing. |
-| Huy / UI, frontend | Named reviewer/collaborator for UI and Ohm work; owns guides and usability review. | Link completed guides and review/sign-off evidence when available. |
+| Huy / UI, frontend | Implemented branch-only timing, VI/EN walkthrough and Ohm wiring changes through 87f44f6. Owns guides and UI scenarios. | Link completed guides and review/sign-off evidence when available. |
 | Bảo / physics, testing | SCRUM-97 reference datasets, integrated checks and Ohm precision corrections; supports SCRUM-100 and reviews domain behavior. | PR #16 and the detailed Jira progress comment; scientific reviewer approval remains pending. |
 
 Commit authorship, document drafting and issue counts are not substitutes for verified hours or completed acceptance criteria.
@@ -97,7 +107,9 @@ Commit authorship, document drafting and issue counts are not substitutes for ve
 
 ## 8. Working software and test evidence
 
-**Current checkpoint — 8 December:** main and public health identify `317e533`; all seven push workflows are successful, including scientific/integration, Playwright and Cloudflare deployment. Health reports `ai: built-in`, `storage: none`. [Recorded metadata](../../docs/test/evidence/2026-12-08-document-sync/checkpoint.json). No application tests were rerun for report preparation; no fresh case counts or coverage are inferred.
+**13 December measurement.** See the [automated testing report](PhysiX_Automated_Testing_Report.md) for the 401-case rerun, exclusions and direct links to exports. The 8 December deployment evidence below does not verify the new build.
+
+**Historical checkpoint — 8 December:** main and public health identify `317e533`; all seven push workflows are successful, including scientific/integration, Playwright and Cloudflare deployment. Health reports `ai: built-in`, `storage: none`. [Recorded metadata](../../docs/test/evidence/2026-12-08-document-sync/checkpoint.json). No application tests were rerun for report preparation; no fresh case counts or coverage are inferred.
 
 At `90d5ad1`, the AI-assisted Linux/Node 24.22.3 rerun passed **141 frontend tests, 16 backend tests, lint, TypeScript and production build**. The project pin remains Node 22.15.0. The public health response reported `status: ok`, `ai: built-in`, `storage: none` and deployed SHA `90d5ad1…`.
 
@@ -115,12 +127,12 @@ Existing MVP 1.1 evidence separately reports **13 E2E passes / 1 skip** and **20
 | Test report | [Template-aligned interim draft](PhysiX_System_Test_Report.md), with command logs. | Linh: review, complete execution mapping, screenshots and defect retests. |
 | Performance, compatibility and usability | Task-level reports; incomplete final acceptance. | Phúc/Huy/Khôi: finish actual reference hardware, missing browsers and customer sign-off. |
 | User and teacher guides | Not verified in repository. | Huy: finish and validate both guides. |
-| Presentation and demo | Not verified in repository. | Khôi: prepare slides, roles and rehearsal. |
-| Weekly reports and tracking | [Week 9](Week09_Report.md) closing draft, [Week 10](Week10_Report.md) opening draft and this live-Jira update. | Khôi: collect hours/estimates, review updates and continue reporting through presentation. |
+| Presentation and demo | [Outline](PA5_Presentation_Plan.md) available. | Khôi coordinates slides and a timed rehearsal. |
+| Weekly reports and tracking | [Week 9](Week09_Report.md) closing draft, [Week 10](Week10_Report.md) closing draft and [Week 11](Week11_Report.md) opening draft. | Khôi: collect hours/estimates, review updates and continue reporting through presentation. |
 | Official brief / submission inventory | [PA5.pdf](PA5.pdf) added on 04/12. | Khôi: latest files in PA5-Group04.zip; source/test-command README; Drive access if over 10 MB. |
 | Cases and automated testing under PA5 (b)–(c) | Agents and old-commit unit/system statement thresholds are evidenced, pending scope/reproducibility review. Per-UC execution/scenario minima and functional coverage remain unestablished. | Linh coordinates developers: ≥3 executed cases per implemented UC, ≥5 automated scenarios per UC, ≥80% functional coverage, testing agents and separate unit/system statement coverage ≥80% with function/branch metrics. Complete the [v0.3 automated-testing draft](PhysiX_Automated_Testing_Report.md), including reviewed supplied outputs and the remaining scenario mapping. |
 
-The SDP plans code freeze on **11 December** and an internal handover on **13 December 2026**. The newly supplied official course dates are **29 December, 13:00 (presentation)** and **31 December (submission)**. Khôi should publish a revised schedule for the intervening testing, reports, rehearsals and weekly updates. This checkpoint does not record final acceptance. The brief permits accurately reported unresolved defects; it does not require all bugs to be fixed before presentation.
+The SDP plans code freeze on **11 December** and an internal handover on **13 December 2026**. The newly supplied official course dates are **29 December, 13:00 (presentation)** and **31 December (submission)**. Khôi should confirm the proposed dates in the [continuation plan](PA5_Presentation_Plan.md) with the team. This checkpoint does not record final acceptance. The brief permits accurately reported unresolved defects; it does not require all bugs to be fixed before presentation.
 
 ## 10. Evidence index and follow-up
 
@@ -130,11 +142,11 @@ The SDP plans code freeze on **11 December** and an internal handover on **13 De
 | Official PA5 requirements | [PA5.pdf](PA5.pdf), Sections (a)–(f) and Submission; received 04/12/2026 |
 | Structure reference | [PA4 tracking report](../PA4/PA4-Group04/Project_Execution_and_Tracking.docx), Sections 1–10; used for continuity, not called a course-issued template |
 | Course register | [PA5 README](README.md) |
-| Weekly reporting | [Week 9](Week09_Report.md), [Week 10](Week10_Report.md); continue through presentation |
+| Weekly reporting | [Week 9](Week09_Report.md), [Week 10](Week10_Report.md), [Week 11](Week11_Report.md). Continue through presentation |
 | Quality evidence | [Automated-testing draft](PhysiX_Automated_Testing_Report.md), [Interim test report](PhysiX_System_Test_Report.md), [SCRUM-33](../../docs/test/SCRUM-33_Performance_Accessibility_Report.md), [SCRUM-96](../../docs/test/SCRUM-96_Ohms_Law_Validation_Report.md) |
 | Historical command record | [verification.json](../../docs/test/evidence/2026-12-03-checkpoint/verification.json) and [verification.txt](../../docs/test/evidence/2026-12-03-checkpoint/verification.txt) |
 
-Next PM review: **8 December planning checkpoint, completion not asserted**. Collect estimates/dates for the remaining work, Linh's reviews of 100/102, recovery plans for overdue work, actual hours and authentic sign-off. Publish the remaining schedule through 29/31 December; this recommendation is not a new Jira due date.
+**Next PM review proposed for 16 December.** Collect estimates/dates for the remaining work, Linh's reviews of 100/102, recovery plans for overdue work, actual hours and authentic sign-off. Publish the remaining schedule through 29/31 December; this recommendation is not a new Jira due date.
 
 ## Revision history
 
@@ -146,3 +158,4 @@ Next PM review: **8 December planning checkpoint, completion not asserted**. Col
 | 06/12/2026 | 0.4 draft | Added the supplied 11-issue board snapshot, PRs #15–16 and dated Cypress/scientific evidence; retained open approval and browser-test observation. |
 | 07/12/2026 | 0.5 draft | Replaced the board screenshot with a live 15-issue register, reconciled dates/dependencies, added current CI/health metadata and linked the opening Week 10/automation drafts. |
 | 08/12/2026 | 0.6 draft | Updated 100/102 to In Review, recorded PR #17 and later source changes, current CI/health, corrected evidence references and retained final-run/approval gates. |
+| 15/12/2026 | 0.7 draft | Read all 15 live Jira items and 29 comments, including expanded history. Updated status, owner evidence and remaining reviews. |
