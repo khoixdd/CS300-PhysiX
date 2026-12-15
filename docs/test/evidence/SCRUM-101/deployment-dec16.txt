@@ -1,0 +1,15 @@
+Read-only deployment checks https://physix.physix.workers.dev 2026-12-15T18:09:14.972Z
+SPA asset /assets/index-DNO0AFsH.js
+✔ D01 SPA shell and client-side route use the same entry script (3642.9908ms)
+Public release 08d87e0a0d47196a933742734099f4a8057b8909 storage none
+✔ D02 public health exposes a release and uses non-cacheable JSON (349.893ms)
+✔ D03 allowed local origin and unrelated origin have distinct CORS responses (1068.5458ms)
+✔ D04 unknown API route returns JSON 404 rather than the app shell (353.5549ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5421.9351

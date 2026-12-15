@@ -121,21 +121,32 @@ function LaboratoryApp() {
                 <Modal title="A guided path to discovery" onClose={() => setHelp(false)}>
                     <div className="guide-steps">
                         <p>
-                            <b>01 / Choose an investigation</b>Read its introduction, goals and
-                            model assumptions.
+                            <b>01 / Choose an experiment</b>
+                            Choose a grade and chapter or search by name. Open the introduction,
+                            then start Guided Lab.
                         </p>
                         <p>
-                            <b>02 / Make your own measurements</b>Follow the six-trial Pendulum
-                            plan. Run arms release; dragging and releasing starts motion. You start
-                            and stop the stopwatch yourself with T.
+                            <b>02 / Move the camera</b>
+                            Drag on empty space to rotate, right-drag to pan and scroll to zoom.
+                            Select Default view to reset the camera.
                         </p>
                         <p>
-                            <b>03 / Compare & conclude</b>Confirm your observations, compare the
-                            three controlled pairs, then answer four conclusion groups.
+                            <b>03 / Simple Pendulum</b>
+                            Select Run, then drag and release the bob. Press T at the first
+                            left-to-right crossing of 0°. Count from zero. Count only crossings in
+                            the same direction. Press T again after 10 full cycles in Guided Lab or
+                            the chosen N in Open Lab.
                         </p>
                         <p>
-                            <b>04 / Explore further</b>A successful Guided attempt unlocks Pendulum
-                            Open Lab for this session. Confirmed readings survive a reload in this tab.
+                            <b>04 / Ohm’s Law</b>
+                            Open switch K before wiring. Select two terminals or use Auto-wire.
+                            Close K, set the voltage, then select Record trial and Confirm. Use
+                            Measure again to discard the provisional reading.
+                        </p>
+                        <p>
+                            <b>05 / Keep your readings</b>
+                            Pass Guided Lab to unlock Open Lab for that experiment. Reloading this
+                            tab keeps confirmed readings only. Closing the tab ends the session.
                         </p>
                     </div>
                     <div className="modal-actions">

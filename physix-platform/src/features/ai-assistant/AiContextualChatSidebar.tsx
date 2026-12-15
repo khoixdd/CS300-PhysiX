@@ -1,5 +1,5 @@
 import { ArrowUpRight, Check } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { GUIDED_TRIAL_PLAN, type LabMode } from '@/experiments/simple-pendulum';
 import { useWorksheetStore } from '@/store/useWorksheetStore';
@@ -75,6 +75,13 @@ function SettingSuggestion({
     onApply: (lengthM: number, massKg: number) => void;
 }) {
     const [review, setReview] = useState(false);
+    const firstAction = useRef<HTMLButtonElement>(null);
+    const previousReview = useRef(review);
+    // The clicked button unmounts on each transition. Keep Escape inside the panel.
+    useEffect(() => {
+        if (previousReview.current !== review) firstAction.current?.focus();
+        previousReview.current = review;
+    }, [review]);
     return (
         <div className="suggestion-card">
             <span className="eyebrow">OPTIONAL SETTING CHANGE</span>
@@ -89,7 +96,11 @@ function SettingSuggestion({
                         again.
                     </p>
                     <div className="button-row">
-                        <button className="button secondary" onClick={() => setReview(false)}>
+                        <button
+                            ref={firstAction}
+                            className="button secondary"
+                            onClick={() => setReview(false)}
+                        >
                             Ignore
                         </button>
                         <button
@@ -105,7 +116,7 @@ function SettingSuggestion({
                     </div>
                 </>
             ) : (
-                <button className="text-link" onClick={() => setReview(true)}>
+                <button ref={firstAction} className="text-link" onClick={() => setReview(true)}>
                     Review suggestion <ArrowUpRight size={15} />
                 </button>
             )}

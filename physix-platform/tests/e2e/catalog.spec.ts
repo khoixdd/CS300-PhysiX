@@ -46,17 +46,18 @@ test('library covers every experiment in the current UC registry with honest ava
         1,
     );
     await page.screenshot({ path: testInfo.outputPath('catalogue-17-vi.png'), fullPage: true });
-    await page.getByRole('checkbox', { name: 'Có thể thực hiện' }).check();
-    await expect(page.locator('.experiment-card')).toHaveCount(2);
+    await expect(page.locator('.experiment-card .is-available')).toHaveCount(2);
+    await expect(page.locator('.library-toolbar input[type=checkbox], .filter-chip')).toHaveCount(
+        0,
+    );
     await expect(page.getByRole('heading', { name: 'Con lắc đơn', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Định luật Ohm', exact: true })).toBeVisible();
-    await page.getByRole('checkbox', { name: 'Có thể thực hiện' }).uncheck();
-    await page.getByRole('button', { name: 'Nhiệt học', exact: true }).click();
+    await page.getByRole('textbox', { name: 'Tìm thí nghiệm' }).fill('Nhiệt học');
     await expect(page.locator('.experiment-card')).toHaveCount(5);
     await expect(page.getByRole('link', { name: 'Tìm hiểu thí nghiệm' })).toHaveCount(0);
+    await page.getByRole('textbox', { name: 'Tìm thí nghiệm' }).fill('');
     await page.getByRole('combobox', { name: 'Ngôn ngữ' }).selectOption('en');
     await expect(page.getByRole('heading', { name: 'Boyle Law', exact: true })).toBeVisible();
-    await page.getByRole('button', { name: 'All experiments', exact: true }).click();
     await page.getByRole('textbox', { name: 'Search experiments' }).fill('UC03.17');
     await expect(page.locator('.experiment-card')).toHaveCount(1);
     await expect(

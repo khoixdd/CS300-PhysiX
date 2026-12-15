@@ -1,56 +1,61 @@
 import {
-    Activity,
     ArrowRight,
+    BookOpen,
     Clock3,
-    DraftingCompass,
     FlaskConical,
-    LayoutGrid,
     LockKeyhole,
-    Magnet,
-    Ruler,
     Search,
     Sparkles,
-    Thermometer,
-    Zap,
 } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import { CATALOG, EXPERIMENT_CATEGORIES, UI } from '@/content/labContent';
+import { CATALOG, UI } from '@/content/labContent';
 import { useLocale } from '@/content/localize';
 
 import LibraryIllustration from './LibraryIllustration';
-
-const categoryIcons = {
-    'All experiments': LayoutGrid,
-    Measurement: Ruler,
-    Mechanics: DraftingCompass,
-    Waves: Activity,
-    Electricity: Zap,
-    Thermodynamics: Thermometer,
-    Magnetism: Magnet,
-};
+import { grades, useCurriculum } from './useCurriculum';
 
 export default function ExperimentGrid() {
-    const { localize, t } = useLocale();
+    const { localize, t, locale } = useLocale();
+    const vi = locale === 'vi';
+    const { grade, chooseGrade, chapters, chapter, setChapter, entries, loading, failed, retry } =
+        useCurriculum();
+    const lessons = new Map(entries);
+    const upcoming = !!grade && !loading && !failed && !chapters.length;
+    const chapterLabel = vi ? 'Chương' : 'Chapter';
+    const ordered = grade
+        ? entries.flatMap(([id]) => CATALOG.filter((item) => item.useCaseId === id))
+        : [...CATALOG].sort(
+              (a, b) => Number(a.useCaseId.split('.')[1]) - Number(b.useCaseId.split('.')[1]),
+          );
 
     const [query, setQuery] = useState('');
-    const [category, setCategory] = useState('All experiments');
-    const [availableOnly, setAvailableOnly] = useState(false);
     const normalize = (value: string) =>
         value
             .toLowerCase()
             .normalize('NFD')
             .replace(/\p{Diacritic}/gu, '')
             .replace(/đ/g, 'd');
-    const visible = CATALOG.filter(
-        (experiment) =>
-            normalize(
-                `${experiment.title} ${experiment.description} ${experiment.category} ${experiment.useCaseId} ${t(experiment.title)} ${t(experiment.description)} ${t(experiment.category)} ${experiment.introductionAvailable ? t(experiment.chapter) : ''}`,
-            ).includes(normalize(query.trim())) &&
-            (category === 'All experiments' || experiment.category === category) &&
-            (!availableOnly || experiment.available),
-    ).sort((a, b) => Number(a.useCaseId.split('.')[1]) - Number(b.useCaseId.split('.')[1]));
+    const term = normalize(query.trim());
+    const visible = ordered.filter((experiment) => {
+        if (!term) return true;
+        const fields: string[] = [experiment.title, experiment.description, experiment.category];
+        const curriculum = lessons.get(experiment.useCaseId);
+        if (curriculum) {
+            fields.push(curriculum.chapter[locale]);
+            if (curriculum.lesson) fields.push((vi ? 'Bài ' : 'Lesson ') + curriculum.lesson);
+        }
+        if (experiment.introductionAvailable) {
+            fields.push(experiment.chapter, ...experiment.apparatus);
+        }
+        return (
+            normalize(experiment.useCaseId).includes(term) ||
+            fields.some(
+                (field) => normalize(field).includes(term) || normalize(t(field)).includes(term),
+            )
+        );
+    });
     return localize(
         <main className="library-page page-container">
             <section aria-label="Search and filter experiments" className="library-toolbar">
@@ -79,36 +84,56 @@ export default function ExperimentGrid() {
                         />
                     </label>
                 </div>
-                <div className="library-filters" role="group" aria-label="Experiment category">
-                    {EXPERIMENT_CATEGORIES.map((label) => {
-                        const Icon = categoryIcons[label];
-                        return (
+                <div className="curriculum-row">
+                    <div
+                        className="grade-picker"
+                        role="group"
+                        aria-label={vi ? 'Chọn lớp' : 'Choose grade'}
+                    >
+                        {[0, ...grades].map((value) => (
                             <button
-                                key={label}
-                                className={
-                                    category === label ? 'filter-chip active' : 'filter-chip'
-                                }
-                                aria-pressed={category === label}
-                                onClick={() => setCategory(label)}
+                                key={value}
+                                type="button"
+                                aria-pressed={grade === value}
+                                onClick={() => chooseGrade(value)}
                             >
-                                <Icon size={16} aria-hidden="true" />
-                                {label}
+                                {value === 0
+                                    ? vi
+                                        ? 'Tất cả lớp'
+                                        : 'All grades'
+                                    : (vi ? 'Lớp ' : 'Grade ') + value}
                             </button>
-                        );
-                    })}
-                    <label className="available-filter">
-                        <input
-                            type="checkbox"
-                            checked={availableOnly}
-                            onChange={(event) => setAvailableOnly(event.target.checked)}
-                        />
-                        Available now
+                        ))}
+                    </div>
+                    <label className="chapter-picker">
+                        <BookOpen size={16} aria-hidden="true" />
+                        <select
+                            aria-label={vi ? 'Chọn chương' : 'Choose chapter'}
+                            value={chapter}
+                            disabled={!chapters.length}
+                            onChange={(event) => setChapter(event.target.value)}
+                        >
+                            <option value="">
+                                {!grade
+                                    ? vi
+                                        ? 'Chọn lớp để xem chương'
+                                        : 'Choose a grade first'
+                                    : vi
+                                      ? 'Tất cả chương'
+                                      : 'All chapters'}
+                            </option>
+                            {chapters.map((item) => (
+                                <option key={item.number} value={item.number}>
+                                    {chapterLabel + ' ' + item.number + ' · ' + item[locale]}
+                                </option>
+                            ))}
+                        </select>
                     </label>
                 </div>
             </section>
             <div className="section-heading catalogue-heading">
                 <h2>Choose your next discovery</h2>
-                <span className="muted small">
+                <span className="muted small" role="status">
                     {visible.length} {visible.length === 1 ? 'experiment' : 'experiments'}
                 </span>
             </div>
@@ -143,7 +168,20 @@ export default function ExperimentGrid() {
                             )}
                         </div>
                         <div className="experiment-card-body">
-                            <span className="eyebrow">{experiment.category}</span>
+                            <span className="eyebrow">
+                                {experiment.category}
+                                {grade !== 0 && (
+                                    <span className="lesson-tag">
+                                        {' · ' +
+                                            chapterLabel +
+                                            ' ' +
+                                            lessons.get(experiment.useCaseId)?.chapter.number}
+                                        {lessons.get(experiment.useCaseId)?.lesson &&
+                                            (vi ? ' · Bài ' : ' · Lesson ') +
+                                                lessons.get(experiment.useCaseId)?.lesson}
+                                    </span>
+                                )}
+                            </span>
                             <h3>
                                 {experiment.introductionAvailable ? (
                                     <Link to={`/experiments/${experiment.id}`}>
@@ -179,7 +217,31 @@ export default function ExperimentGrid() {
                     </article>
                 ))}
             </div>
-            {!visible.length && (
+            {loading && (
+                <p role="status">{vi ? 'Đang tải danh sách chương…' : 'Loading chapters…'}</p>
+            )}
+            {failed && (
+                <div className="empty-state" role="alert">
+                    <h3>{vi ? 'Không tải được danh sách chương' : 'Could not load chapters'}</h3>
+                    <button className="button secondary" onClick={retry}>
+                        {vi ? 'Thử lại' : 'Retry'}
+                    </button>
+                </div>
+            )}
+            {upcoming && (
+                <div className="empty-state" role="status">
+                    <BookOpen size={30} />
+                    <h3>
+                        {vi
+                            ? 'Thí nghiệm lớp ' + grade + ' sắp ra mắt'
+                            : 'Grade ' + grade + ' experiments coming soon'}
+                    </h3>
+                    <button className="button secondary" onClick={() => chooseGrade(11)}>
+                        {vi ? 'Xem lớp 11' : 'Explore Grade 11'}
+                    </button>
+                </div>
+            )}
+            {!loading && !failed && !upcoming && !visible.length && (
                 <div className="empty-state">
                     <Search size={32} />
                     <h3>No experiments found</h3>
@@ -187,9 +249,8 @@ export default function ExperimentGrid() {
                     <button
                         className="button secondary"
                         onClick={() => {
+                            chooseGrade(0);
                             setQuery('');
-                            setCategory('All experiments');
-                            setAvailableOnly(false);
                         }}
                     >
                         Clear filters

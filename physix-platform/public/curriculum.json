@@ -1,0 +1,12 @@
+[
+    {"grade":10,"number":"I","vi":"Mở đầu","en":"Introduction","lessons":{"UC03.3":3}},
+    {"grade":10,"number":"II","vi":"Động học","en":"Kinematics","lessons":{"UC03.4":6,"UC03.5":11}},
+    {"grade":10,"number":"III","vi":"Động lực học","en":"Dynamics","lessons":{"UC03.6":22}},
+    {"grade":10,"number":"V","vi":"Động lượng","en":"Momentum","lessons":{"UC03.7":30}},
+    {"grade":11,"number":"I","vi":"Dao động","en":"Oscillations","lessons":{"UC03.1":null}},
+    {"grade":11,"number":"II","vi":"Sóng","en":"Waves","lessons":{"UC03.8":10,"UC03.9":15}},
+    {"grade":11,"number":"IV","vi":"Dòng điện, mạch điện","en":"Current and circuits","lessons":{"UC03.2":23,"UC03.10":26}},
+    {"grade":12,"number":"I","vi":"Vật lí nhiệt","en":"Thermal physics","lessons":{"UC03.11":4,"UC03.12":5,"UC03.13":6}},
+    {"grade":12,"number":"II","vi":"Khí lí tưởng","en":"Ideal gases","lessons":{"UC03.14":9,"UC03.15":10}},
+    {"grade":12,"number":"III","vi":"Từ trường","en":"Magnetic fields","lessons":{"UC03.16":15,"UC03.17":16}}
+]
