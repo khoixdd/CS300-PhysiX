@@ -1,0 +1,131 @@
+import { LAB_CAMERA } from '../../src/rendering/scenes/labSceneConfig';
+import { OHMS_CAMERA } from '../../src/rendering/scenes/ohmsLawLabConfig';
+import { cameraState } from './support/camera';
+import { expect, test } from './support/coverage';
+
+function gap(a: readonly number[], b: readonly number[]) {
+    return Math.hypot(...a.map((v, i) => v - b[i]));
+}
+
+for (const [id, preset] of [
+    ['pendulum', LAB_CAMERA],
+    ['ohms-law', OHMS_CAMERA],
+] as const) {
+    test(`F37 orbit, pan, zoom and restore on ${id}`, async ({ page }, info) => {
+        await page.addInitScript(() => {
+            localStorage.setItem('physix.locale', 'en');
+            localStorage.setItem('physix.render', 'light');
+        });
+        await page.goto('/?sceneDebug=inspect#/lab/' + id + '/guided');
+        await expect
+            .poll(async () => (await cameraState(page))?.enabled, { timeout: 60000 })
+            .toBe(true);
+        const canvas = page.locator('canvas').first();
+        const box = await canvas.boundingBox();
+        if (!box) throw Error('Missing 3D canvas');
+        const home = (await cameraState(page))!;
+        expect(gap(home.target, preset.target)).toBeLessThan(0.001);
+        const x = box.x + box.width * 0.4,
+            y = box.y + box.height * 0.22;
+        const drag = async (button: 'left' | 'right', dx: number, dy: number) => {
+            await page.mouse.move(x, y);
+            await page.mouse.down({ button });
+            await page.mouse.move(x + dx, y + dy, { steps: 5 });
+            await page.mouse.up({ button });
+        };
+        const read = async () => (await cameraState(page))!;
+        await drag('left', 115, 30);
+        await expect
+            .poll(async () => gap((await read()).position, home.position))
+            .toBeGreaterThan(0.05);
+        expect(gap((await read()).target, home.target)).toBeLessThan(0.001);
+        await page.screenshot({ path: info.outputPath(id + '-orbit.png') });
+        for (let i = 0; i < 3; i++) await drag('right', box.width * 0.32, box.height * 0.55);
+        await expect
+            .poll(async () => gap((await read()).target, home.target))
+            .toBeGreaterThan(0.05);
+        const panned = await read();
+        panned.target.forEach((value, i) => {
+            expect(value).toBeGreaterThanOrEqual(preset.targetBounds.min[i] - 0.0001);
+            expect(value).toBeLessThanOrEqual(preset.targetBounds.max[i] + 0.0001);
+        });
+        await page.mouse.move(x, y);
+        for (let i = 0; i < 32; i++) await page.mouse.wheel(0, -800);
+        await expect.poll(async () => (await read()).distance).toBeLessThan(panned.distance - 0.01);
+        const near = await read();
+        expect(near.distance).toBeCloseTo(preset.minDistance, 3);
+        for (let i = 0; i < 55; i++) await page.mouse.wheel(0, 800);
+        await expect
+            .poll(async () => (await read()).distance)
+            .toBeGreaterThan(near.distance + 0.01);
+        const far = await read();
+        for (const state of [near, far]) {
+            state.target.forEach((v, i) => {
+                expect(v).toBeGreaterThanOrEqual(preset.targetBounds.min[i] - 0.0001);
+                expect(v).toBeLessThanOrEqual(preset.targetBounds.max[i] + 0.0001);
+            });
+        }
+        expect(far.distance).toBeLessThanOrEqual(preset.maxDistance + 0.001);
+        await page.getByRole('button', { name: 'Default view', exact: true }).click();
+        await expect
+            .poll(async () => gap((await read()).position, home.position))
+            .toBeLessThan(0.01);
+        const restored = await read();
+        expect(gap(restored.target, home.target)).toBeLessThan(0.01);
+        console.log(id, JSON.stringify({ home, panned, near, far, restored }));
+        await page.screenshot({ path: info.outputPath(id + '-reset.png') });
+    });
+}
+
+test('F40 bilingual Help describes both labs and keeps the selected filters', async ({
+    page,
+}, info) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Lớp 11', exact: true }).click();
+    await page.getByRole('combobox', { name: 'Chọn chương' }).selectOption('IV');
+    for (const vi of [true, false]) {
+        if (!vi) await page.getByRole('combobox', { name: 'Ngôn ngữ' }).selectOption('en');
+        const open = page.getByRole('button', { name: vi ? 'Cách sử dụng' : 'How it works' });
+        await open.press('Enter');
+        const modal = page.getByRole('dialog');
+        await expect(modal).toBeVisible();
+        for (const part of vi
+            ? [
+                  'Chọn lớp và chương',
+                  'kéo chuột phải',
+                  'Góc nhìn mặc định',
+                  'Nhấn T',
+                  '10 chu kì',
+                  'N chu kì',
+                  'Ngắt khóa K',
+                  'Nối dây mẫu',
+                  'Ghi số liệu',
+                  'Xác nhận',
+                  'Đo lại',
+                  'Đóng tab',
+              ]
+            : [
+                  'grade and chapter',
+                  'right-drag',
+                  'Default view',
+                  'Press T',
+                  '10 full cycles',
+                  'chosen N',
+                  'Open switch K',
+                  'Auto-wire',
+                  'Record trial',
+                  'Confirm',
+                  'Measure again',
+                  'Closing the tab',
+              ]) {
+            await expect(modal).toContainText(part);
+        }
+        await page.screenshot({ path: info.outputPath(vi ? 'help-vi.png' : 'help-en.png') });
+        if (vi) await page.keyboard.press('Escape');
+        else await modal.getByRole('button', { name: 'Let’s explore' }).click();
+        await expect(modal).toBeHidden();
+        await expect(page.locator('.chapter-picker select')).toHaveValue('IV');
+        await expect(page.locator('.experiment-card')).toHaveCount(2);
+    }
+});

@@ -339,41 +339,6 @@ kbd {
     color: var(--muted);
 }
 
-.library-filters {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-    row-gap: 6px;
-}
-.filter-chip {
-    display:inline-flex;
-    align-items:center;
-    gap:7px;
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    background: var(--surface);
-    padding: 6px 12px;
-    color: var(--muted);
-    font-size: var(--text-sm);
-    cursor: pointer;
-    white-space: nowrap;
-}
-.filter-chip:hover { background:var(--blue-soft); }
-.filter-chip.active {
-    background: var(--blue);
-    color: white;
-    border-color: var(--blue);
-}
-.available-filter {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    color: var(--muted);
-    font-size: 12px;
-    white-space: nowrap;
-}
 .catalogue-heading {
     margin: 22px 0 12px;
 }
@@ -1639,12 +1604,6 @@ kbd {
     .library-heading .search-field {max-width:none;}
     .library-scope {display:none;}
     .library-heading .desktop-break {display:none;}
-    .library-filters {
-        flex-wrap: wrap;
-    }
-    .available-filter {
-        margin-left: 8px;
-    }
     .experiment-grid {
         grid-template-columns: 1fr;
     }
@@ -2242,4 +2201,62 @@ kbd {
 .webgl-unavailable .webgl-unavailable-note {
     color: var(--muted);
     font-size: var(--text-xs);
+}
+
+/* Grade and chapter filters */
+.curriculum-row, .grade-picker, .chapter-picker {
+    display: flex;
+    align-items: center;
+}
+.curriculum-row {
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.grade-picker {
+    gap: 3px;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 4px;
+}
+.grade-picker button {
+    border: none;
+    border-radius: 8px;
+    color: var(--muted);
+    background: transparent;
+    cursor: pointer;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    padding: 8px 14px;
+}
+.grade-picker button:hover { background: var(--blue-soft); }
+.grade-picker button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.chapter-picker {
+    padding: 0 12px;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    color: var(--blue);
+    max-width: 100%;
+}
+.chapter-picker select {
+    font: inherit;
+    font-size: var(--text-sm);
+    background: transparent;
+    border: none;
+    min-width: 0;
+    width: 270px;
+    height: 41px;
+    color: var(--ink);
+    cursor: pointer;
+}
+.chapter-picker select:disabled { cursor: default; color: var(--muted); }
+.lesson-tag { color: var(--muted); }
+@media (max-width: 760px) {
+    .grade-picker { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; }
+    .grade-picker button { padding: 8px 2px; }
+    .chapter-picker, .chapter-picker select { width: 100%; }
 }

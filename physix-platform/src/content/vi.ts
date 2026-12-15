@@ -567,18 +567,16 @@ export const VI: Readonly<Record<string, string>> = {
     'The PDF includes model assumptions, the selected measurements, a labeled plot, and the recorded Guided assessment when applicable. An assessment refers to the complete attempt, even when a subset of its rows is selected.':
         'PDF gồm giả định mô hình, các lượt đo đã chọn, đồ thị và đánh giá thực hành (nếu có). Đánh giá luôn áp dụng cho toàn bộ lần thực hành, kể cả khi chỉ xuất một phần số liệu.',
     'A guided path to discovery': 'Khám phá qua từng bước',
-    '01 / Choose an investigation': '01 / Chọn thí nghiệm',
-    'Read its introduction, goals and model assumptions.':
-        'Đọc giới thiệu, mục tiêu và giả định của mô hình.',
-    '02 / Make your own measurements': '02 / Tự thực hiện phép đo',
-    'Follow the six-trial Pendulum plan. Run arms release; dragging and releasing starts motion. You start and stop the stopwatch yourself with T.':
-        'Thực hiện sáu lượt đo con lắc. Chuẩn bị để kéo thả; chuyển động bắt đầu khi thả. Bạn tự bắt đầu và dừng đồng hồ bằng T.',
-    '03 / Compare & conclude': '03 / So sánh và kết luận',
-    'Confirm your observations, compare the three controlled pairs, then answer four conclusion groups.':
-        'Ghi nhận quan sát, so sánh ba cặp rồi trả lời bốn nhóm kết luận.',
-    '04 / Explore further': '04 / Khám phá thêm',
-    'A successful Guided attempt unlocks Pendulum Open Lab for this session. Confirmed readings survive a reload in this tab.':
-        'Hoàn thành đạt yêu cầu để mở thí nghiệm tự do trong phiên này. Tải lại tab này vẫn giữ số liệu đã ghi.',
+    '01 / Choose an experiment': '01 / Chọn thí nghiệm',
+    'Choose a grade and chapter or search by name. Open the introduction, then start Guided Lab.': 'Chọn lớp và chương hoặc tìm theo tên. Mở trang giới thiệu rồi bắt đầu thực hành có hướng dẫn.',
+    '02 / Move the camera': '02 / Điều khiển góc nhìn',
+    'Drag on empty space to rotate, right-drag to pan and scroll to zoom. Select Default view to reset the camera.': 'Kéo vùng trống để xoay, kéo chuột phải để dịch chuyển và cuộn để thu phóng. Chọn Góc nhìn mặc định để đặt lại camera.',
+    '03 / Simple Pendulum': '03 / Con lắc đơn',
+    'Select Run, then drag and release the bob. Press T at the first left-to-right crossing of 0°. Count from zero. Count only crossings in the same direction. Press T again after 10 full cycles in Guided Lab or the chosen N in Open Lab.': 'Bấm Chuẩn bị, kéo rồi thả quả nặng. Nhấn T khi quả nặng qua 0° từ trái sang phải, đếm từ 0. Mỗi lần qua 0° cùng chiều tính một chu kì. Nhấn T lần nữa sau 10 chu kì ở chế độ có hướng dẫn hoặc đủ N chu kì ở chế độ tự do.',
+    '04 / Ohm’s Law': '04 / Định luật Ohm',
+    'Open switch K before wiring. Select two terminals or use Auto-wire. Close K, set the voltage, then select Record trial and Confirm. Use Measure again to discard the provisional reading.': 'Ngắt khóa K trước khi nối dây. Bấm hai chốt hoặc chọn Nối dây mẫu. Đóng K, đặt điện áp, bấm Ghi số liệu rồi Xác nhận. Chọn Đo lại để bỏ số liệu tạm.',
+    '05 / Keep your readings': '05 / Lưu số liệu',
+    'Pass Guided Lab to unlock Open Lab for that experiment. Reloading this tab keeps confirmed readings only. Closing the tab ends the session.': 'Hoàn thành đạt yêu cầu để mở chế độ tự do cho thí nghiệm đó. Khi tải lại tab, chỉ số liệu đã xác nhận được giữ lại. Đóng tab sẽ kết thúc phiên.',
     'Let’s explore': 'Bắt đầu khám phá',
     'Start a new Guided attempt?': 'Bắt đầu lần thực hành mới?',
     'This clears the previous attempt’s measurements and conclusions. An Open Lab unlock earned in this session is preserved.':

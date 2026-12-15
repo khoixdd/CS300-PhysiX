@@ -93,15 +93,6 @@ export const CATALOG = [
     },
     ...LIBRARY_ONLY_EXPERIMENTS,
 ] as const;
-export const EXPERIMENT_CATEGORIES = [
-    'All experiments',
-    'Measurement',
-    'Mechanics',
-    'Waves',
-    'Electricity',
-    'Thermodynamics',
-    'Magnetism',
-] as const;
 export type CatalogExperiment = (typeof CATALOG)[number];
 
 export const PHASE_COPY = {

@@ -1,12 +1,10 @@
-// Feature 1 — Experiment library (UC01, Vietnamese default UI).
+// Feature 1 — Experiment library (UC02, Vietnamese default UI).
 describe('F1 Experiment library', () => {
   beforeEach(() => cy.openPhysix('/', 'vi'));
 
-  it('TC-LIB-01: the library lists 17 experiments and "Có thể thực hiện" keeps the 2 runnable ones', () => {
+  it('TC-LIB-01: the library lists 17 experiments and marks the 2 runnable ones', () => {
     cy.get('.experiment-card').should('have.length', 17);
-    cy.findByRole('checkbox', { name: 'Có thể thực hiện' }).check();
-
-    cy.get('.experiment-card').should('have.length', 2);
+    cy.get('.experiment-card .is-available').should('have.length', 2);
     cy.findByRole('heading', { name: 'Con lắc đơn' }).should('be.visible');
     cy.findByRole('heading', { name: 'Định luật Ohm' }).should('be.visible');
   });

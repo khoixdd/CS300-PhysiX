@@ -2,6 +2,7 @@ import { PerspectiveCamera, Vector3 } from 'three';
 
 import { LAB_CAMERA, pendulumBobWorld } from '../../src/rendering/scenes/labSceneConfig';
 import { setBobAngle } from './support/bobControl';
+import { cameraState } from './support/camera';
 import { expect, test } from './support/coverage';
 import { installFrameThrottle } from './support/frameThrottle';
 
@@ -139,9 +140,45 @@ test('Library, manual six-trial flow, four conclusion rows, PDF and Open Lab', a
     await expect(
         page.getByRole('heading', { name: 'Guided investigation completed' }),
     ).toBeVisible();
+    await expect(page.locator('.pair-title span')).toHaveText([
+        'Trials 1 & 2',
+        'Trials 3 & 4',
+        'Trials 5 & 6',
+    ]);
+    await expect(page.locator('.pair-card .check-result.good')).toHaveCount(3);
     await page.clock.runFor(800);
     await page.screenshot({ path: testInfo.outputPath('results-passed.png'), fullPage: false });
     await page.getByRole('link', { name: 'Export report' }).click();
+    // E01–E05. Filter the preview, cancel, then recover a browser download failure.
+    const choices = page.getByRole('checkbox');
+    const downloadButton = page.getByRole('button', { name: 'Download PDF', exact: true });
+    const preview = page.locator('.report-preview');
+    await expect(choices).toHaveCount(6);
+    await expect(preview).toContainText('6 selected trials');
+    await choices.first().uncheck();
+    await expect(preview).toContainText('5 selected trials');
+    await page.getByRole('link', { name: 'Back to results' }).click();
+    await expect(
+        page.getByRole('heading', { name: 'Guided investigation completed' }),
+    ).toBeVisible();
+    await page.getByRole('link', { name: 'Export report' }).click();
+    for (const choice of await choices.all()) await choice.uncheck();
+    await expect(downloadButton).toBeDisabled();
+    await expect(page.getByText('Select at least one trial.')).toBeVisible();
+    for (const choice of await choices.all()) await choice.check();
+    await page.evaluate(() => {
+        const original = URL.createObjectURL;
+        URL.createObjectURL = (value) => {
+            if (value instanceof Blob && value.type === 'application/pdf') {
+                URL.createObjectURL = original;
+                throw new Error('PDF download unavailable');
+            }
+            return original(value);
+        };
+    });
+    await downloadButton.click();
+    await expect(page.getByRole('alert')).toContainText('PDF download unavailable');
+    await expect(preview).toContainText('6 selected trials');
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
     const file = await download;
@@ -153,6 +190,20 @@ test('Library, manual six-trial flow, four conclusion rows, PDF and Open Lab', a
     await expect(page.locator('.open-lab-banner')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Run', exact: true })).toBeEnabled();
     await page.screenshot({ path: testInfo.outputPath('open-lab.png'), fullPage: false });
+    // P05: use the real six-trial pass, including submitted conclusions and unlock.
+    const session = () =>
+        page.evaluate(() => [
+            sessionStorage.getItem('physix_pendulum_session'),
+            sessionStorage.getItem('physix_unlocked_experiments'),
+        ]);
+    const beforeGuide = await session();
+    expect(beforeGuide[0]).toBeTruthy();
+    expect(beforeGuide[1]).toBeTruthy();
+    const guide = page.locator('.manual-counting-guide summary');
+    await guide.press('Enter');
+    await expect(page.locator('.counting-milestones')).toBeVisible();
+    await guide.press('Enter');
+    expect(await session()).toEqual(beforeGuide);
     await page.getByRole('combobox', { name: 'Language' }).selectOption('vi');
     await page.evaluate(() => {
         location.hash = '/results/guided';
@@ -282,6 +333,11 @@ test('Open Lab explains manual timing and restores each chosen oscillation count
     const run = page.getByRole('button', { name: 'Run', exact: true });
     for (const selected of ['5', '20']) {
         await count.fill(selected);
+        await guide.press('Enter');
+        await expect(page.locator('.manual-counting-guide p').first()).toContainText(
+            `Press T again after ${selected} cycles.`,
+        );
+        await guide.press('Enter');
         await run.click();
         await expect(count).toBeDisabled();
         await setBobAngle(page, 5);
@@ -318,12 +374,9 @@ test('direct Open Lab access is guarded and catalog availability is honest', asy
     await page.goto('/#/lab/pendulum/open');
     await expect(page).toHaveURL(/experiments\/simple-pendulum/);
     await page.getByRole('link', { name: 'Back to library' }).click();
-    await page.getByRole('button', { name: 'Electricity', exact: true }).click();
+    await page.getByRole('textbox', { name: 'Search experiments' }).fill('ohm');
     await expect(page.getByRole('heading', { name: 'Ohm’s Law', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Explore experiment' })).toHaveCount(1);
-    // The one Electricity experiment is available; a planned experiment with an
-    // introduction is the honest "coming soon" case.
-    await page.getByRole('button', { name: 'All experiments', exact: true }).click();
     await page.getByRole('textbox', { name: 'Search experiments' }).fill('sound');
     await page.getByRole('link', { name: 'Explore experiment' }).click();
     await expect(
@@ -335,7 +388,7 @@ test('direct 3D bob drag releases motion and Retry discards only the provisional
     page,
 }, testInfo) => {
     test.setTimeout(600_000);
-    await page.goto('/#/lab/pendulum/guided');
+    await page.goto('/?sceneDebug=inspect#/lab/pendulum/guided');
     // Faster frames for pointer hit-testing; light render mode keeps this cheap.
     await page.evaluate(() => {
         window.requestAnimationFrame = (callback) =>
@@ -368,9 +421,14 @@ test('direct 3D bob drag releases motion and Retry discards only the provisional
     const x = bounds.x + ((point.x + 1) * bounds.width) / 2;
     const y = bounds.y + ((1 - point.y) * bounds.height) / 2;
     await page.mouse.move(x, y);
+    const beforeDrag = await cameraState(page);
+    expect(beforeDrag?.enabled).toBe(true);
     await page.mouse.down();
+    expect((await cameraState(page))?.enabled).toBe(false);
     await page.mouse.move(x + 50, y, { steps: 12 });
+    expect((await cameraState(page))?.position).toEqual(beforeDrag?.position);
     await page.mouse.up();
+    expect((await cameraState(page))?.enabled).toBe(true);
     await page.waitForTimeout(300);
     await expect(page.getByRole('button', { name: /^Start timer/ })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Lab assistant', exact: true })).toBeDisabled();

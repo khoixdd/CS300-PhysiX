@@ -1,0 +1,15 @@
+✔ B01 create and retrieve the submitted feedback (60.8151ms)
+✔ B02 redact private contact details before retrieval (20.1606ms)
+✔ B03 invalid reports consume no IDs and valid boundary recovers (24.3097ms)
+✔ B04 unknown record returns an explicit missing result (5.3775ms)
+✔ B05 unavailable storage rejects both reads and writes (8.1208ms)
+✔ B06 health identifies the local build and API errors are non-cacheable (7.056ms)
+✔ B07 AI rejects blank questions, returns local guidance and enforces its quota (8.1544ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 260.4117
