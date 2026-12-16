@@ -52,9 +52,8 @@ function validIndex(value: unknown): value is Chapter[] {
     return remaining.size === 0;
 }
 
-export function useCurriculum() {
+export function useCurriculum(chapter: string, setChapter: (chapter: string) => void) {
     const [grade, setGrade] = useState(initialGrade);
-    const [chapter, setChapter] = useState('');
     const [index, setIndex] = useState<Chapter[] | null>(null);
     const [failed, setFailed] = useState(false);
     const active = grade !== 0;
@@ -102,8 +101,6 @@ export function useCurriculum() {
     return {
         grade,
         chooseGrade,
-        chapter,
-        setChapter,
         chapters,
         entries,
         loading: active && !index && !failed,

@@ -84,48 +84,81 @@ test('F40 bilingual Help describes both labs and keeps the selected filters', as
     await page.goto('/');
     await page.getByRole('button', { name: 'Lớp 11', exact: true }).click();
     await page.getByRole('combobox', { name: 'Chọn chương' }).selectOption('IV');
+    await page.getByRole('textbox', { name: 'Tìm thí nghiệm' }).fill('ohm');
     for (const vi of [true, false]) {
         if (!vi) await page.getByRole('combobox', { name: 'Ngôn ngữ' }).selectOption('en');
-        const open = page.getByRole('button', { name: vi ? 'Cách sử dụng' : 'How it works' });
-        await open.press('Enter');
-        const modal = page.getByRole('dialog');
-        await expect(modal).toBeVisible();
-        for (const part of vi
-            ? [
-                  'Chọn lớp và chương',
-                  'kéo chuột phải',
-                  'Góc nhìn mặc định',
-                  'Nhấn T',
-                  '10 chu kì',
-                  'N chu kì',
-                  'Ngắt khóa K',
-                  'Nối dây mẫu',
-                  'Ghi số liệu',
-                  'Xác nhận',
-                  'Đo lại',
-                  'Đóng tab',
-              ]
-            : [
-                  'grade and chapter',
-                  'right-drag',
-                  'Default view',
-                  'Press T',
-                  '10 full cycles',
-                  'chosen N',
-                  'Open switch K',
-                  'Auto-wire',
-                  'Record trial',
-                  'Confirm',
-                  'Measure again',
-                  'Closing the tab',
-              ]) {
-            await expect(modal).toContainText(part);
-        }
+        const guide = page.locator('a[href="#/guide/student"]').first();
+        await expect(guide).toHaveText(vi ? 'Hướng dẫn' : 'Instructions');
+        await guide.press('Enter');
+        const article = page.locator('.guide-page article');
+        await expect(article).toContainText(vi ? 'Tiếng Việt' : 'English');
         await page.screenshot({ path: info.outputPath(vi ? 'help-vi.png' : 'help-en.png') });
-        if (vi) await page.keyboard.press('Escape');
-        else await modal.getByRole('button', { name: 'Let’s explore' }).click();
-        await expect(modal).toBeHidden();
+        const topics = vi
+            ? {
+                  library: ['Chọn lớp'],
+                  camera: ['kéo chuột phải', 'Góc nhìn mặc định'],
+                  pendulum: ['Nhấn T', '10 chu kì', 'nửa chu kì'],
+                  ohm: ['Ngắt khóa K', 'Nối dây mẫu', 'Ghi số liệu', 'Xác nhận', 'Đo lại'],
+                  open: ['N chu kì'],
+                  help: ['Đóng tab'],
+              }
+            : {
+                  library: ['grade and chapter'],
+                  camera: ['right-drag', 'Default view'],
+                  pendulum: ['Press T', '10 full cycles', 'half a cycle'],
+                  ohm: ['Open switch K', 'Auto-wire', 'Record trial', 'Confirm', 'Measure again'],
+                  open: ['chosen N'],
+                  help: ['Closing the tab'],
+              };
+        for (const [slug, parts] of Object.entries(topics)) {
+            await page.locator(`.guide-index a[href="#/guide/student/${slug}"]`).click();
+            for (const part of parts) await expect(article).toContainText(part);
+            if (slug === 'pendulum' || slug === 'ohm') {
+                await expect(article.locator('ol li strong')).toHaveCount(6);
+                if (slug === 'pendulum') {
+                    await article.locator('summary').click();
+                    const rows = article.locator('tbody tr');
+                    await expect(rows).toHaveCount(6);
+                    await expect(rows.last().locator('td')).toHaveText([
+                        vi ? '0,80 m' : '0.80 m',
+                        '100 g',
+                        '5°',
+                    ]);
+                } else {
+                    await expect(article.locator('li').nth(3)).toContainText('0 V');
+                    await expect(article.locator('li').nth(4)).toContainText('5/5');
+                }
+                await expect(article.locator('video')).toBeVisible();
+                await expect(article.locator('video track')).toHaveCount(2);
+            }
+        }
+        await page.locator('.guide-audiences a').last().click();
+        await page.locator('.guide-index a[href="#/guide/teacher/pendulum"]').click();
+        await expect(article).toContainText('N = 20');
+        await page.locator('.app-header nav a[href="#/"]').click();
         await expect(page.locator('.chapter-picker select')).toHaveValue('IV');
-        await expect(page.locator('.experiment-card')).toHaveCount(2);
+        await expect(page.getByRole('textbox')).toHaveValue('ohm');
+        await expect(page.locator('.experiment-card')).toHaveCount(1);
     }
+});
+
+test('F40 shared teacher link survives language changes and mobile reload', async ({
+    page,
+}, info) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/#/guide/teacher/ohm');
+    const article = page.locator('.guide-page article');
+    await expect(article).toContainText('Minh họa định luật Ohm');
+    await page.getByRole('combobox', { name: 'Ngôn ngữ' }).selectOption('en');
+    await page.reload();
+    await expect(article).toContainText('Demonstrating Ohm’s law');
+    await expect(article.locator('video source')).toHaveAttribute('src', /ohms-law-walkthrough/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        390,
+    );
+    await page.screenshot({ path: info.outputPath('teacher-mobile.png'), fullPage: true });
+    await page.locator('.guide-index a[href="#/guide/teacher/pendulum"]').click();
+    await article.locator('summary').click();
+    await expect(article.locator('tbody tr')).toHaveCount(6);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
