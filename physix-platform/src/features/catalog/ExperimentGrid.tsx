@@ -7,7 +7,7 @@ import {
     Search,
     Sparkles,
 } from 'lucide-react';
-import { useState } from 'react';
+import type { Dispatch, SetStateAction } from 'react';
 import { Link } from 'react-router-dom';
 
 import { CATALOG, UI } from '@/content/labContent';
@@ -16,11 +16,21 @@ import { useLocale } from '@/content/localize';
 import LibraryIllustration from './LibraryIllustration';
 import { grades, useCurriculum } from './useCurriculum';
 
-export default function ExperimentGrid() {
+type TextState = [string, Dispatch<SetStateAction<string>>];
+
+export default function ExperimentGrid({
+    queryState,
+    chapterState,
+}: {
+    queryState: TextState;
+    chapterState: TextState;
+}) {
     const { localize, t, locale } = useLocale();
     const vi = locale === 'vi';
-    const { grade, chooseGrade, chapters, chapter, setChapter, entries, loading, failed, retry } =
-        useCurriculum();
+    const { grade, chooseGrade, chapters, entries, loading, failed, retry } = useCurriculum(
+        ...chapterState,
+    );
+    const [chapter, setChapter] = chapterState;
     const lessons = new Map(entries);
     const upcoming = !!grade && !loading && !failed && !chapters.length;
     const chapterLabel = vi ? 'Chương' : 'Chapter';
@@ -30,7 +40,7 @@ export default function ExperimentGrid() {
               (a, b) => Number(a.useCaseId.split('.')[1]) - Number(b.useCaseId.split('.')[1]),
           );
 
-    const [query, setQuery] = useState('');
+    const [query, setQuery] = queryState;
     const normalize = (value: string) =>
         value
             .toLowerCase()
