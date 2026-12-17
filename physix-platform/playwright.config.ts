@@ -9,6 +9,8 @@ const deployedBaseUrl = process.env.PHYSIX_E2E_BASE_URL?.replace(/\/+$/, '');
 
 export default defineConfig({
     testDir: './tests/e2e',
+    // The live-AI spec needs the AI stack (npm run test:e2e:ai); the default build is offline.
+    testIgnore: process.env.PHYSIX_E2E_AI === '1' ? [] : ['**/ai-assistant-live.spec.ts'],
     timeout: 300_000,
     expect: { timeout: 15_000 },
     workers: 1,

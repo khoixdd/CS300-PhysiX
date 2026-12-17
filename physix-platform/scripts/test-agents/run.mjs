@@ -43,6 +43,8 @@ const EXISTING = {
         'src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)',
     'physix-server/tests/api.test.js': 'physix-server/src (app, config, ai, jsonStore, worker entry)',
     'physix-server/tests/worker.test.js': 'physix-server/src/worker.js',
+    'physix-server/tests/ai-live.test.js':
+        'physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)',
 };
 
 function run(cmd, cmdArgs, cwd, env = {}) {

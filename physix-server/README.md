@@ -34,12 +34,28 @@ docker build -t physix-api physix-server   # from the repository root; runs as t
 | `POST` | `/api/feedback` | Record a content error report as `R-YYYY-NNNN` |
 | `GET` | `/api/feedback/:id` | Read one stored report |
 
-`POST /api/ai/assist` accepts `{ experimentId, stepIndex, question, verifiedStateSummary? }`. The question holds 1–500 characters, and `verifiedStateSummary` at most 16 KB as UTF-8 JSON. The endpoint strips PII and applies two rate limits:
+`POST /api/ai/assist` accepts the live context of SAD v2.7.1 (Table AI-A), sent by both lab workspaces since SCRUM-94:
+
+```json
+{ "experimentId": "ohms-law", "experimentVersion": "ohms-law@1.1", "labMode": "guided",
+  "guidedStep": { "index": 3, "title": "Measure conductor X at 2, 4, 6, 8, 10 V" },
+  "settings": { "conductor": "X", "sourceVoltageV": 6 }, "readings": { "voltmeterV": 5.99 },
+  "pendingReading": null, "confirmedTrials": [ { "conductor": "X", "sourceV": 2, "U_V": 2.0, "I_A": 0.0998 } ],
+  "interactionState": { "pendingRow": false }, "contextRevision": 12, "locale": "vi", "question": "…" }
+```
+
+`guidedStep` is required in Guided mode and refused in Open Lab (`400 INVALID_REQUEST`). The question holds 1–500 characters, the context at most 16 KB as UTF-8 JSON and at most 60 confirmed rows. The Build 2 body `{ experimentId, stepIndex, question, verifiedStateSummary? }` is still accepted.
+
+The proxy sends a grounded system prompt (answer only from the context, "not measured yet" when a value is missing, a pending reading is provisional, the AI cannot operate the lab) to the Chat Completions API with `gpt-4o-mini`, `temperature 0.2` and JSON output. The reply is `{ answer, source, degraded, error, suggestedAction, experimentId, contextRevision }`. `suggestedAction` is kept only for the allow-list of Table AI-C (`lengthM`, `massKg` for the pendulum; `sourceVoltageV`, `conductor` for Ohm's Law) and is applied by the browser only after the learner confirms it and the experiment validates it. On timeout (`PHYSIX_AI_TIMEOUT_MS`, 15 s) or provider failure the reply is built-in guidance in the learner's language with `degraded: true` and `error: "TIMEOUT"` or `"PROVIDER_ERROR"`. The endpoint strips PII and applies two rate limits (`429` with `code: "RATE_LIMITED"`):
 
 - 20 requests/minute per browser tab, identified by the client IP plus the anonymous `X-PhysiX-Client` header (a random UUID the browser keeps in `sessionStorage`; no personal data);
 - at most 120 requests/minute per IP (`PHYSIX_AI_RATE_MAX`, `PHYSIX_AI_IP_RATE_MAX`).
 
 Behind a hosting proxy, set `PHYSIX_TRUST_PROXY=true` so that the first `X-Forwarded-For` hop is used as the client IP; otherwise the header is ignored. The endpoint calls an OpenAI-compatible provider only when `PHYSIX_AI_PROVIDER_URL` and `PHYSIX_AI_API_KEY` are set. Otherwise it returns deterministic built-in guidance with `source: "built-in"`. Provider failure degrades to the same guidance; the laboratory never depends on network availability.
+
+## Testing the AI without a key
+
+`node scripts/stub-openai.mjs 8790` starts a local stand-in for the Chat Completions endpoint. Point the server at it with `PHYSIX_AI_PROVIDER_URL=http://127.0.0.1:8790/v1/chat/completions PHYSIX_AI_API_KEY=stub`. Its answers quote the received context, and question markers select failures: `[fail]`, `[slow]`, `[delay=ms]`, `[suggest:lengthM=0.5]`, `[plain]`. The browser system scenarios (`npm run test:e2e:ai` in `physix-platform/`) use it. For the real model, run `node scripts/ai-live-smoke.mjs <base URL>` against a server that has the key.
 
 ## Data
 
@@ -47,7 +63,7 @@ Behind a hosting proxy, set `PHYSIX_TRUST_PROXY=true` so that the first `X-Forwa
 
 ## Boundaries
 
-- The backend never computes physics values and never returns a `SuggestedAction` that changes simulation state.
+- The backend never computes physics values and never changes simulation state. A `suggestedAction` is only a proposal from the allow-list; the browser revalidates it and applies it after the learner's confirmation.
 - The SPA remains fully usable with this service offline; the built-in step guidance is authoritative for the lab workflow.
 - CORS accepts only `PHYSIX_ALLOWED_ORIGINS` (default: localhost/127.0.0.1 on port 5173). A bare hostname is treated as `https://<host>`.
 - Responses send `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Vary: Origin` and `Cache-Control: no-store`. On `SIGTERM` the server stops accepting connections and finishes open requests.
