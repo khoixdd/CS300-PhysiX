@@ -1,0 +1,15 @@
+Read-only deployment checks https://physix.physix.workers.dev 2026-12-17T16:38:19.890Z
+SPA asset /assets/index--UCUwbUs.js
+✔ D01 SPA shell and client-side route use the same entry script (3277.5097ms)
+Public release 5e7b6c237388693fcd4478ad0e1572f8566f8d60 storage none
+✔ D02 public health exposes a release and uses non-cacheable JSON (365.5406ms)
+✔ D03 allowed local origin and unrelated origin have distinct CORS responses (700.306ms)
+✔ D04 unknown API route returns JSON 404 rather than the app shell (346.4931ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4698.0332

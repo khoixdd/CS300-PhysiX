@@ -11,7 +11,7 @@
  * entirely instead of being partially restored. The assessment is never
  * stored; the caller recomputes it from the restored records and answers.
  */
-import type { PendulumTrialRecord } from './pendulumAnalysis';
+import { isValidOscillationCount, type PendulumTrialRecord } from './pendulumAnalysis';
 import type { ConclusionAnswers } from './pendulumGuidedSteps';
 import {
     GUIDED_OSCILLATION_COUNT,
@@ -79,7 +79,7 @@ function parseRecord(raw: unknown, index: number): PendulumTrialRecord | null {
             RELEASE_ANGLE_BOUND.min,
             RELEASE_ANGLE_BOUND.max,
         ) &&
-        record.oscillationCount === GUIDED_OSCILLATION_COUNT &&
+        isValidOscillationCount(record.oscillationCount) &&
         record.elapsedS > 0 &&
         record.elapsedS <= MAX_ELAPSED_S;
     return valid ? Object.freeze(record) : null;
@@ -125,7 +125,9 @@ export function parsePendulumSession(raw: unknown): PendulumSessionData | null {
         return null;
     const followsPlan = guidedRecords.every((record, i) => {
         const match = matchesGuidedSetting(record, GUIDED_TRIAL_PLAN[i]);
-        return match.lengthOk && match.massOk;
+        return (
+            match.lengthOk && match.massOk && record.oscillationCount === GUIDED_OSCILLATION_COUNT
+        );
     });
     if (!followsPlan) return null;
     if (stored.submitted && guidedRecords.length !== GUIDED_TRIAL_PLAN.length) return null;

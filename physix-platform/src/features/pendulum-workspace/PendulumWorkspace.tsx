@@ -8,6 +8,7 @@ import {
     FlaskConical,
     Info,
     LockKeyhole,
+    MapPin,
     RotateCcw,
     Settings2,
     Sparkles,
@@ -22,10 +23,8 @@ import Modal from '@/components/lab/Modal';
 import PeriodPlot from '@/components/lab/PeriodPlot';
 import {
     InstructionGuide,
-    LabFooter,
     LabHeader,
     LabWorkspace,
-    ProgressStrip,
     StageBar,
     StageHint,
     StageToolbar,
@@ -40,6 +39,7 @@ import {
     GUIDED_OSCILLATION_COUNT,
     GUIDED_TRIAL_PLAN,
     isMeasurementLocked,
+    isValidOscillationCount,
     kilogramsToGrams,
     type LabMode,
     matchesGuidedSetting,
@@ -51,13 +51,21 @@ import {
 } from '@/experiments/simple-pendulum';
 import AiContextualChatSidebar from '@/features/ai-assistant/AiContextualChatSidebar';
 import TrialDataTable from '@/features/worksheet/TrialDataTable';
-import GuidedLabScene from '@/rendering/scenes/GuidedLabScene';
+import GuidedLabScene, { type PendulumView } from '@/rendering/scenes/GuidedLabScene';
 import type { SceneQuality } from '@/rendering/scenes/labSceneConfig';
 import { useWorksheetStore } from '@/store/useWorksheetStore';
 
 /** Interval between live-reading refreshes during a swing (s). */
 const UI_REFRESH_S = 1 / 15;
 const INITIAL_PARAMETERS: PendulumParameters = { lengthM: 0.8, massKg: 0.1 };
+const INVALID_COUNT = 'Enter a positive whole number of oscillations, such as 5 or 20.';
+const COUNTING_PHASES = [
+    { position: 'center', direction: '→', label: 'Start at 0' },
+    { position: 'right', direction: '', label: 'Rightmost point' },
+    { position: 'center', direction: '←', label: 'Half a cycle' },
+    { position: 'left', direction: '', label: 'Leftmost point' },
+    { position: 'center', direction: '→', label: 'Count 1' },
+];
 const STAGES = [
     'Set conditions',
     'Prepare & release',
@@ -65,6 +73,22 @@ const STAGES = [
     'Observe & stop',
     'Review reading',
 ];
+const ACTION_GUIDE = {
+    armed: ['Drag the bob to {angle} and release.', 'Bob in the 3D view'],
+    released: ['Press T when the bob crosses 0° from left to right.', 'Stopwatch on the right'],
+    timing: ['Count {count} full cycles, then press T.', 'Stopwatch on the right'],
+    provisional: ['Check the reading. Record it or measure again.', 'Action bar below the 3D view'],
+    error: ['Retry this measurement.', 'Action bar below the 3D view'],
+};
+
+function TargetCue({ children }: { children: string }) {
+    return (
+        <span className="pendulum-target-cue" aria-hidden="true">
+            {children}
+            <ArrowRight size={20} strokeWidth={2.5} />
+        </span>
+    );
+}
 
 export default function PendulumWorkspace() {
     const { localize, t } = useLocale();
@@ -83,16 +107,21 @@ export default function PendulumWorkspace() {
     const [snapshot, setSnapshot] = useState(() => sim.getSnapshot());
     const [lengthText, setLengthText] = useState('0.80');
     const [massText, setMassText] = useState('100');
+    const [countText, setCountText] = useState(String(GUIDED_OSCILLATION_COUNT));
+    const oscillationCount = mode === 'guided' ? GUIDED_OSCILLATION_COUNT : Number(countText);
+    const countValid = isValidOscillationCount(oscillationCount);
     const [errors, setErrors] = useState({ length: '', mass: '' });
     const [message, setMessage] = useState('');
     const [labels, setLabels] = useState(true);
     const [timerExpanded, setTimerExpanded] = useState(false);
     const [quality, setQuality] = useState<SceneQuality>('standard');
-    const [resetView, setResetView] = useState(0);
+    const [view, setView] = useState<{ name: PendulumView } | null>(null);
     const [assistant, setAssistant] = useState(false);
     const [dataOpen, setDataOpen] = useState(false);
     const [dialog, setDialog] = useState<'restart' | 'exit' | null>(null);
     const bobControl = useRef<HTMLDivElement>(null);
+    const conditions = useRef<HTMLElement>(null);
+    const stopwatch = useRef<HTMLDivElement>(null);
     const sync = useCallback(() => {
         const next = sim.getSnapshot();
         setSnapshot(next);
@@ -131,19 +160,30 @@ export default function PendulumWorkspace() {
     const lockTitle = locked ? UI.measurementLock : undefined;
     const target = GUIDED_TRIAL_PLAN[Math.min(records.length, 5)];
     const pair = PAIR_TOPICS[Math.min(2, Math.floor(records.length / 2))];
-    const copy = PHASE_COPY[phase];
     const match = matchesGuidedSetting(snapshot.parameters, target);
-    const draftValid =
+    const lengthValid =
         lengthText.trim() !== '' &&
+        Math.abs(Number(lengthText) - snapshot.parameters.lengthM) < 1e-12;
+    const massValid =
         massText.trim() !== '' &&
-        Math.abs(Number(lengthText) - snapshot.parameters.lengthM) < 1e-12 &&
         Math.abs(Number(massText) / 1000 - snapshot.parameters.massKg) < 1e-12;
     const controls = getPendulumControls(phase, {
         settingsMatch: mode === 'open' || (match.lengthOk && match.massOk),
-        draftValid,
+        draftValid: lengthValid && massValid && countValid,
         readingS: snapshot.stopwatch.readingS,
     });
     const canRun = controls.run.enabled;
+    // Moving a cue between fields during a native range drag can break pointer capture.
+    const [draggingLength, setDraggingLength] = useState(false);
+    const nextTarget =
+        phase !== 'setup' || canRun
+            ? null
+            : !lengthValid || (mode === 'guided' && !match.lengthOk)
+              ? 'length'
+              : !massValid || (mode === 'guided' && !match.massOk)
+                ? 'mass'
+                : 'count';
+    const setupTarget = draggingLength && phase === 'setup' ? 'length' : nextTarget;
     const canConfirm = controls.confirm.enabled;
     const step = Math.max(
         0,
@@ -153,7 +193,7 @@ export default function PendulumWorkspace() {
         sim.resetTrial();
         sync();
         setMessage('');
-    }, [sim, sync]);
+    }, [sim, sync, setMessage]);
     useEffect(() => {
         const key = (event: KeyboardEvent) => {
             if (
@@ -182,7 +222,7 @@ export default function PendulumWorkspace() {
             if (
                 event.target instanceof HTMLElement &&
                 event.target.closest(
-                    'button, input, textarea, select, [role="slider"], [contenteditable="true"]',
+                    'button, input, textarea, select, summary, [role="slider"], [contenteditable="true"]',
                 )
             )
                 return;
@@ -213,6 +253,17 @@ export default function PendulumWorkspace() {
     }, [sim, sync, setInteraction]);
     useEffect(() => {
         if (phase === 'armed') bobControl.current?.focus();
+        // Scroll only the desktop panel, including when an expanded guide pushes the
+        // timer down. Leave space beside the bottom bar for the floating cue.
+        const reveal = () => {
+            if (window.innerWidth <= 760) return;
+            if (phase === 'setup') conditions.current?.scrollIntoView({ block: 'start' });
+            if (phase === 'released' || phase === 'timing' || phase === 'provisional')
+                stopwatch.current?.scrollIntoView({ block: 'nearest' });
+        };
+        reveal();
+        window.addEventListener('resize', reveal);
+        return () => window.removeEventListener('resize', reveal);
     }, [phase]);
     const applyParameters = (lengthM: number, massKg: number) => {
         const action = sim.setParameters({ lengthM, massKg });
@@ -271,10 +322,10 @@ export default function PendulumWorkspace() {
                 : 'Hold the bob between 1° and 10° before releasing it. Adjust it and try again.',
         );
         sync();
-    }, [sim, sync]);
+    }, [sim, sync, setMessage]);
     const record = () => {
         try {
-            confirmReading(sim.getSnapshot(), mode);
+            confirmReading(sim.getSnapshot(), mode, oscillationCount);
             sim.resetTrial();
             sync();
             setMessage('');
@@ -302,25 +353,64 @@ export default function PendulumWorkspace() {
         expect: t('Expected result'),
         mistakes: t('Common mistakes'),
     };
-    const instructions =
-        mode === 'open' && phase === 'setup'
-            ? {
-                  steps: [
-                      t('Open Lab: choose any supported length and mass, then select Run.'),
-                      ...PHASE_COPY.armed.guide.steps.map(t),
-                  ],
-                  where: t(PHASE_COPY.setup.guide.where),
-                  expect: t(PHASE_COPY.armed.guide.expect),
-                  mistakes: PHASE_COPY.setup.guide.mistakes.map(t),
-              }
-            : {
-                  steps: guide.steps.map(t),
-                  where: t(guide.where),
-                  expect: t(guide.expect),
-                  mistakes: guide.mistakes.map(t),
-              };
-    const showStopwatch =
-        timerExpanded || phase === 'released' || phase === 'timing' || phase === 'provisional';
+    const openSetup = mode === 'open' && phase === 'setup';
+    const openReview = mode === 'open' && phase === 'provisional';
+    const cycleText = (source: string) => {
+        const text = t(source).replace('{count}', countValid ? String(oscillationCount) : 'N');
+        return oscillationCount === 1 ? text.replace('cycles', 'cycle') : text;
+    };
+    const releaseTarget = mode === 'guided' ? target.releaseAngleDeg + '°' : '1°–10°';
+    const instructions = {
+        steps: (openSetup
+            ? ['Set the length, mass and oscillation count N, then select Run.']
+            : openReview
+              ? [
+                    guide.steps[0],
+                    'Select Record trial to save the reading, or Retry trial to measure again.',
+                ]
+              : guide.steps
+        ).map(cycleText),
+        where: t(guide.where),
+        expect: t(
+            openSetup
+                ? PHASE_COPY.armed.guide.expect
+                : openReview
+                  ? 'The confirmed reading appears under Recorded trials.'
+                  : guide.expect,
+        ),
+        mistakes: guide.mistakes.map(t),
+    };
+    const measuring = phase === 'released' || phase === 'timing';
+    const compactConditions = measuring || phase === 'provisional';
+    const showStopwatch = timerExpanded || compactConditions;
+    const [nextAction, actionLocation] =
+        phase === 'setup'
+            ? canRun
+                ? ['Select Run, then drag and release the bob.', 'Action bar below the 3D view']
+                : openSetup
+                  ? [
+                        'Set the length, mass and oscillation count N.',
+                        'Trial conditions on the right',
+                    ]
+                  : ['Set the length and mass.', 'Trial conditions on the right']
+            : ACTION_GUIDE[phase];
+    const phaseProgress = localize(
+        <ol className="pendulum-phase-progress" aria-label="Trial steps">
+            {STAGES.map((title, index) => (
+                <li
+                    key={title}
+                    className={index < step ? 'done' : index === step ? 'current' : ''}
+                    aria-current={index === step ? 'step' : undefined}
+                    title={title}
+                >
+                    <span className="pendulum-phase-marker" aria-hidden="true">
+                        {index < step ? <Check size={11} /> : index + 1}
+                    </span>
+                    <span className="pendulum-phase-label">{title}</span>
+                </li>
+            ))}
+        </ol>,
+    );
 
     const header = (
         <LabHeader
@@ -345,12 +435,13 @@ export default function PendulumWorkspace() {
                     <button
                         className="button dark small-button"
                         disabled={locked}
-                        title={locked ? UI.measurementLock : ''}
+                        title={locked ? UI.measurementLock : 'Lab assistant'}
+                        aria-label="Lab assistant"
                         aria-expanded={assistant}
                         onClick={() => setAssistant((open) => !open)}
                     >
                         <Sparkles size={16} />
-                        Lab assistant
+                        Assistant
                     </button>
                 </>,
             )}
@@ -359,161 +450,117 @@ export default function PendulumWorkspace() {
 
     const banner =
         mode === 'guided' ? (
-            <ProgressStrip
-                label={t('Guided trial progress')}
-                eyebrow={t('GUIDED INVESTIGATION')}
-                counter={t(`Trial ${records.length + 1}`)}
-                total={6}
-                items={GUIDED_TRIAL_PLAN.map((setting) => ({
-                    key: setting.trial,
-                    marker: setting.trial,
-                    label: t(`Trial ${setting.trial}`),
-                    caption:
-                        setting.trial % 2 === 1
-                            ? t(PAIR_TOPICS[Math.floor((setting.trial - 1) / 2)].title)
-                            : undefined,
-                    state:
-                        setting.trial <= records.length
-                            ? 'done'
-                            : setting.trial === records.length + 1
-                              ? 'current'
-                              : 'todo',
-                }))}
-                aside={localize(
-                    <>
-                        <span className={`pair-symbol pair-${Math.floor(records.length / 2)}`}>
-                            {pair.symbol}
-                        </span>
-                        <div>
-                            <strong>{pair.variable}</strong>
-                            <span>Trials {pair.trials.join(' & ')}</span>
-                        </div>
-                    </>,
-                )}
-            />
+            <div className="lab-progress guided-progress">
+                <strong className="pendulum-trial-counter">
+                    {t(`Trial ${records.length + 1}`)} / {GUIDED_TRIAL_PLAN.length}
+                </strong>
+                <ol className="pendulum-pairs" aria-label={t('Guided trial progress')}>
+                    {PAIR_TOPICS.map((topic) => (
+                        <li
+                            key={topic.id}
+                            aria-current={topic === pair ? 'step' : undefined}
+                            className={records.length >= topic.trials[1] ? 'done' : undefined}
+                        >
+                            {records.length >= topic.trials[1] && (
+                                <Check size={14} aria-hidden="true" />
+                            )}
+                            <b>{topic.trials.join('–')}</b> {t(topic.variable)}
+                        </li>
+                    ))}
+                </ol>
+                <div className="progress-topic">{phaseProgress}</div>
+            </div>
         ) : (
             localize(
                 <div className="open-lab-banner">
                     <span className="mode-badge open-mode">OPEN LAB</span>
-                    <p>Your conditions. Your investigation. Guided records are preserved.</p>
-                    <span className="muted small">{UI.localSession}</span>
+                    {phaseProgress}
                 </div>,
             )
         );
 
     const instructionPanel = localize(
         <>
-            <div className="guidance-stage">
-                <span className="eyebrow">
-                    {mode === 'guided' ? `TRIAL ${records.length + 1} / 6` : 'YOUR INVESTIGATION'}
-                </span>
-                <span className={`phase-dot ${phase === 'timing' ? 'pulsing' : ''}`} />
-                {phase === 'timing'
-                    ? 'Timing'
-                    : phase === 'released'
-                      ? 'Moving'
-                      : phase === 'provisional'
-                        ? 'Frozen'
-                        : phase === 'error'
-                          ? 'Error'
-                          : 'Ready'}
-            </div>
-            <h1 className="guidance-title">
-                {mode === 'open' && phase === 'setup' ? 'Your own investigation' : copy.title}
-            </h1>
-            <p className="guidance-instruction">
-                {mode === 'open' && phase === 'setup'
-                    ? 'Choose supported conditions freely. Run prepares a manual release and stopwatch measurement. There is no required trial plan or conclusion assessment.'
-                    : copy.instruction}
-            </p>
-            {mode === 'guided' && (
-                <div className="target-settings" aria-label="This trial’s targets">
-                    <div>
-                        <span className={`target-check ${match.lengthOk ? 'met' : ''}`}>
-                            {match.lengthOk && <Check size={12} />}
-                        </span>
-                        <span>
-                            Length <b>{target.lengthM.toFixed(2)} m</b>
-                        </span>
-                    </div>
-                    <div>
-                        <span className={`target-check ${match.massOk ? 'met' : ''}`}>
-                            {match.massOk && <Check size={12} />}
-                        </span>
-                        <span>
-                            Bob mass <b>{target.massKg * 1000} g</b>
-                        </span>
-                    </div>
-                    <div>
-                        <span className="target-angle">θ</span>
-                        <span>
-                            Requested release <b>{target.releaseAngleDeg}°</b>
-                        </span>
-                    </div>
+            <div className="pendulum-next-action">
+                <div role="status">
+                    <h1>{cycleText(nextAction).replace('{angle}', releaseTarget)}</h1>
+                    <p>
+                        <MapPin size={15} aria-hidden="true" />
+                        {actionLocation}
+                    </p>
                 </div>
-            )}
-            {phase === 'armed' && (
-                <div
-                    ref={bobControl}
-                    role="slider"
-                    tabIndex={0}
-                    aria-label="Bob release angle"
-                    aria-valuemin={-10}
-                    aria-valuemax={10}
-                    aria-valuenow={Number(radToDeg(snapshot.angleRad).toFixed(1))}
-                    aria-valuetext={`${Math.abs(radToDeg(snapshot.angleRad)).toFixed(1)} degrees`}
-                    className="bob-keyboard-control"
-                    onKeyDown={(event) => {
-                        if (['ArrowLeft', 'ArrowRight', 'Enter'].includes(event.key))
-                            event.preventDefault();
-                        if (event.key === 'ArrowLeft') drag(snapshot.angleRad - degToRad(0.5));
-                        if (event.key === 'ArrowRight') drag(snapshot.angleRad + degToRad(0.5));
-                        if (event.key === 'Enter') release();
-                    }}
-                >
-                    <span>
-                        Bob angle{' '}
-                        <strong>{Math.abs(radToDeg(snapshot.angleRad)).toFixed(1)}°</strong>
-                    </span>
-                    <small>Drag the bob, or use ← / → here and Enter to release.</small>
-                </div>
-            )}
-            <InstructionGuide content={instructions} labels={guideLabels} />
-            <section className="trial-steps" aria-label="Trial steps">
-                <h3 className="instruction-heading">Trial steps</h3>
-                <ol className="step-list">
-                    {STAGES.map((title, index) => (
-                        <li
-                            key={title}
-                            className={index < step ? 'done' : index === step ? 'current' : ''}
-                        >
-                            <span>{index < step ? <Check size={12} /> : index + 1}</span>
-                            {title}
-                        </li>
-                    ))}
-                </ol>
-            </section>
-            <div className="guidance-assumptions">
-                <span className="eyebrow">THE LAB MODEL</span>
-                <span>g = 9.8 m/s² · no damping</span>
-                <span>Small release angles: 1°–10°</span>
+                {mode === 'guided' && (
+                    <div className="target-settings" aria-label="This trial’s targets">
+                        <span>
+                            {match.lengthOk && <Check size={13} />}Length{' '}
+                            <b>{target.lengthM.toFixed(2)} m</b>
+                        </span>
+                        <span>
+                            {match.massOk && <Check size={13} />}Bob mass{' '}
+                            <b>{target.massKg * 1000} g</b>
+                        </span>
+                        {phase !== 'armed' && (
+                            <span>
+                                Requested release <b>{releaseTarget}</b>
+                            </span>
+                        )}
+                    </div>
+                )}
+                {phase === 'armed' && (
+                    <div
+                        ref={bobControl}
+                        role="slider"
+                        tabIndex={0}
+                        aria-label="Bob release angle"
+                        aria-valuemin={-10}
+                        aria-valuemax={10}
+                        aria-valuenow={Number(radToDeg(snapshot.angleRad).toFixed(1))}
+                        aria-valuetext={`${Math.abs(radToDeg(snapshot.angleRad)).toFixed(1)} degrees`}
+                        className="bob-keyboard-control"
+                        onKeyDown={(event) => {
+                            if (['ArrowLeft', 'ArrowRight', 'Enter'].includes(event.key))
+                                event.preventDefault();
+                            if (event.key === 'ArrowLeft') drag(snapshot.angleRad - degToRad(0.5));
+                            if (event.key === 'ArrowRight') drag(snapshot.angleRad + degToRad(0.5));
+                            if (event.key === 'Enter') release();
+                        }}
+                    >
+                        <span>
+                            Current angle{' '}
+                            <strong>
+                                {Number(Math.abs(radToDeg(snapshot.angleRad)).toFixed(1))}°
+                            </strong>
+                        </span>
+                        <small>Use ← / → to adjust the angle and Enter to release.</small>
+                    </div>
+                )}
             </div>
+            <details className="pendulum-instruction-details">
+                <summary>Detailed instructions</summary>
+                <InstructionGuide content={instructions} labels={guideLabels} />
+                <div className="guidance-assumptions">
+                    <span className="eyebrow">THE LAB MODEL</span>
+                    <span>g = 9.8 m/s² · no damping</span>
+                    <span>Small release angles: 1°–10°</span>
+                </div>
+            </details>
         </>,
     );
 
     const controlPanel = localize(
-        <div
-            className="measurement-panel"
-            data-measuring={phase === 'released' || phase === 'timing'}
-        >
-            <section className="lab-card">
+        <div className="measurement-panel" data-compact={compactConditions}>
+            <section
+                ref={conditions}
+                className="lab-card"
+                data-current-action={phase === 'setup' && !canRun}
+            >
                 <div className="lab-card-heading">
                     <h2 className="lab-card-title">
                         <Settings2 size={16} />
                         Trial conditions
                     </h2>
                 </div>
-                {(phase === 'released' || phase === 'timing') && (
+                {compactConditions && (
                     <p className="locked-conditions-summary">
                         l = {snapshot.parameters.lengthM.toFixed(2)} m <span>·</span> m ={' '}
                         {kilogramsToGrams(snapshot.parameters.massKg).toFixed(0)} g
@@ -524,10 +571,20 @@ export default function PendulumWorkspace() {
                         <span>
                             <b>l</b> String length
                         </span>
-                        {mode === 'guided' && <em>→ {target.lengthM.toFixed(2)} m</em>}
                     </label>
+                    {mode === 'guided' && (
+                        <datalist id="guided-length-target">
+                            <option value={target.lengthM} />
+                        </datalist>
+                    )}
                     <input
                         aria-label="Length slider"
+                        list={mode === 'guided' ? 'guided-length-target' : undefined}
+                        onPointerDown={() => setDraggingLength(mode === 'guided')}
+                        onPointerUp={() => setDraggingLength(false)}
+                        onPointerCancel={() => setDraggingLength(false)}
+                        onLostPointerCapture={() => setDraggingLength(false)}
+                        onBlur={() => setDraggingLength(false)}
                         type="range"
                         min="0.2"
                         max="1.5"
@@ -537,7 +594,10 @@ export default function PendulumWorkspace() {
                             applyParameters(Number(event.target.value), snapshot.parameters.massKg)
                         }
                     />
-                    <div className={`precision-input ${errors.length ? 'invalid' : ''}`}>
+                    <div
+                        className={`precision-input ${errors.length ? 'invalid' : ''}`}
+                        data-cue-target={setupTarget === 'length'}
+                    >
                         <input
                             id="length-input"
                             aria-label="Length in metres"
@@ -553,6 +613,16 @@ export default function PendulumWorkspace() {
                         />
                         <span>m</span>
                     </div>
+                    {setupTarget === 'length' && (
+                        <TargetCue>
+                            {mode === 'guided'
+                                ? t('Set length to {value} m').replace(
+                                      '{value}',
+                                      target.lengthM.toFixed(2),
+                                  )
+                                : t('Check the length')}
+                        </TargetCue>
+                    )}
                     {errors.length && (
                         <p className="field-error" id="length-error" role="alert">
                             {errors.length}
@@ -562,7 +632,6 @@ export default function PendulumWorkspace() {
                         <span>
                             <b>m</b> Bob mass
                         </span>
-                        {mode === 'guided' && <em>→ {target.massKg * 1000} g</em>}
                     </label>
                     <input
                         aria-label="Mass slider"
@@ -578,7 +647,10 @@ export default function PendulumWorkspace() {
                             )
                         }
                     />
-                    <div className={`precision-input ${errors.mass ? 'invalid' : ''}`}>
+                    <div
+                        className={`precision-input ${errors.mass ? 'invalid' : ''}`}
+                        data-cue-target={setupTarget === 'mass'}
+                    >
                         <input
                             id="mass-input"
                             aria-label="Mass in grams"
@@ -594,10 +666,48 @@ export default function PendulumWorkspace() {
                         />
                         <span>g</span>
                     </div>
+                    {setupTarget === 'mass' && (
+                        <TargetCue>
+                            {mode === 'guided'
+                                ? t('Set mass to {value} g').replace(
+                                      '{value}',
+                                      String(kilogramsToGrams(target.massKg)),
+                                  )
+                                : t('Check the mass')}
+                        </TargetCue>
+                    )}
                     {errors.mass && (
                         <p className="field-error" id="mass-error" role="alert">
                             {errors.mass}
                         </p>
+                    )}
+                    {mode === 'open' && (
+                        <>
+                            <label className="parameter-label" htmlFor="oscillation-count">
+                                Oscillation count (N)
+                            </label>
+                            <div
+                                className={`precision-input ${countValid ? '' : 'invalid'}`}
+                                data-cue-target={setupTarget === 'count'}
+                            >
+                                <input
+                                    id="oscillation-count"
+                                    inputMode="numeric"
+                                    value={countText}
+                                    aria-invalid={!countValid}
+                                    aria-describedby={countValid ? undefined : 'oscillation-error'}
+                                    onChange={(event) => setCountText(event.target.value)}
+                                />
+                            </div>
+                            {setupTarget === 'count' && (
+                                <TargetCue>{t('Check the oscillation count')}</TargetCue>
+                            )}
+                            {!countValid && (
+                                <p className="field-error" id="oscillation-error" role="alert">
+                                    {INVALID_COUNT}
+                                </p>
+                            )}
+                        </>
                     )}
                 </fieldset>
                 <div className="release-readout">
@@ -613,7 +723,7 @@ export default function PendulumWorkspace() {
                     </b>
                 </div>
             </section>
-            <section className="lab-card">
+            <section className="lab-card" data-current-action={measuring}>
                 <button
                     className="instrument-toggle"
                     aria-expanded={showStopwatch}
@@ -625,8 +735,38 @@ export default function PendulumWorkspace() {
                     <span>Stopwatch</span>
                     {locked ? <LockKeyhole size={13} /> : <ChevronDown size={14} />}
                 </button>
+                <details className="manual-counting-guide">
+                    <summary>How to count one oscillation</summary>
+                    <ol
+                        className="counting-milestones"
+                        aria-label="Manual oscillation counting guide"
+                    >
+                        {COUNTING_PHASES.map(({ position, direction, label }) => (
+                            <li key={label}>
+                                <span
+                                    className="counting-frame"
+                                    data-position={position}
+                                    aria-hidden="true"
+                                >
+                                    <span className="counting-arm" />
+                                    <span className="counting-direction">{direction}</span>
+                                </span>
+                                <span>{label}</span>
+                            </li>
+                        ))}
+                    </ol>
+                    <p>
+                        {cycleText(
+                            'Press T when the bob crosses 0° from left to right. Skip the reverse crossing. Each return in the same direction completes one cycle. Press T again after {count} cycles.',
+                        )}
+                    </p>
+                    <p>
+                        Leftmost point → rightmost point → leftmost point is also one full cycle.
+                        For this measurement, use the centre crossing as your reference.
+                    </p>
+                </details>
                 {showStopwatch && (
-                    <div className="stopwatch-panel">
+                    <div ref={stopwatch} className="stopwatch-panel">
                         <div className="section-heading">
                             <span className="eyebrow">
                                 <Timer size={14} /> YOUR STOPWATCH
@@ -646,18 +786,19 @@ export default function PendulumWorkspace() {
                                 </>
                             ) : phase === 'timing' ? (
                                 <>
-                                    <strong>Press T at the 10th full oscillation.</strong>
+                                    <strong>
+                                        {cycleText('Press T after {count} full cycles.')}
+                                    </strong>
                                     <p>
-                                        Each return through the vertical line from left to right
-                                        counts as 1. Stop on return 10.
+                                        Count each left-to-right return through the vertical line.
                                     </p>
                                 </>
                             ) : (
                                 <>
                                     <strong>When should I press T?</strong>
                                     <p>
-                                        After release, wait for the bob to cross the vertical line
-                                        from left to right. Press T there and count 0.
+                                        Press T as the bob crosses 0° from left to right. Start
+                                        counting from zero.
                                     </p>
                                 </>
                             )}
@@ -671,63 +812,47 @@ export default function PendulumWorkspace() {
                                 {phase === 'provisional'
                                     ? 'Frozen at your stop'
                                     : phase === 'timing'
-                                      ? 'Count 10 complete oscillations'
+                                      ? 'Count complete oscillations'
                                       : 'Manual start and stop'}
                             </span>
-                            <span>N = {GUIDED_OSCILLATION_COUNT}</span>
+                            {countValid && <span>N = {oscillationCount}</span>}
                         </div>
-                        {phase === 'released' || phase === 'timing' ? (
-                            <button
-                                className={`button full-width ${phase === 'timing' ? 'stop-button' : 'primary'}`}
-                                aria-describedby="stopwatch-instructions"
-                                onClick={() => {
-                                    sim.toggleTimer();
-                                    sync();
-                                }}
-                            >
-                                <Timer size={16} />
-                                {phase === 'timing' ? UI.timerStop : UI.timerStart}
-                                <kbd>T</kbd>
-                            </button>
+                        {measuring ? (
+                            <>
+                                <button
+                                    data-cue-target="true"
+                                    className={`button full-width ${phase === 'timing' ? 'stop-button' : 'primary'}`}
+                                    aria-describedby="stopwatch-instructions"
+                                    onClick={() => {
+                                        sim.toggleTimer();
+                                        sync();
+                                    }}
+                                >
+                                    <Timer size={16} />
+                                    {phase === 'timing' ? UI.timerStop : UI.timerStart}
+                                    <kbd>T</kbd>
+                                </button>
+                                <TargetCue>
+                                    {phase === 'timing'
+                                        ? cycleText('Stop after {count} cycles')
+                                        : t('Start at 0° moving right')}
+                                </TargetCue>
+                            </>
                         ) : (
                             <div className="period-reading">
                                 <span>
-                                    Measured period <small>t / 10</small>
+                                    Measured period{' '}
+                                    <small>t / {countValid ? oscillationCount : 'N'}</small>
                                 </span>
                                 <strong>
                                     {canConfirm
                                         ? measuredPeriod(
                                               snapshot.stopwatch.readingS,
-                                              GUIDED_OSCILLATION_COUNT,
+                                              oscillationCount,
                                           ).toFixed(3)
                                         : '—'}{' '}
                                     <small>s</small>
                                 </strong>
-                            </div>
-                        )}
-                        {phase !== 'provisional' && (
-                            <div
-                                className="manual-counting-guide"
-                                aria-label="Manual oscillation counting guide"
-                            >
-                                <div className="counting-milestones">
-                                    <span className={phase !== 'timing' ? 'active' : ''}>
-                                        <b>0</b>
-                                        <span>Start · T</span>
-                                    </span>
-                                    <span>
-                                        <b>1 … 9</b>
-                                        <span>Same direction</span>
-                                    </span>
-                                    <span className={phase === 'timing' ? 'active' : ''}>
-                                        <b>10</b>
-                                        <span>Stop · T</span>
-                                    </span>
-                                </div>
-                                <p>
-                                    The opposite-direction crossing is only half a cycle. You count
-                                    and stop manually; the app does not stop automatically.
-                                </p>
                             </div>
                         )}
                     </div>
@@ -738,6 +863,7 @@ export default function PendulumWorkspace() {
                     <h3>Recorded trials</h3>
                     <span>{records.length} confirmed</span>
                 </div>
+                <small className="pendulum-session-note">{UI.localSession}</small>
                 {records.length > 0 ? (
                     <TrialDataTable records={records.slice(-2)} compact />
                 ) : (
@@ -768,20 +894,41 @@ export default function PendulumWorkspace() {
                         onDrag={drag}
                         onDragEnd={release}
                         labels={labels}
-                        resetView={resetView}
+                        view={view}
                         quality={quality}
+                        bobCue={
+                            phase === 'armed'
+                                ? t('Drag to {angle} and release').replace('{angle}', releaseTarget)
+                                : undefined
+                        }
                     />
                 </div>
                 <StageToolbar
-                    onResetView={() => setResetView((value) => value + 1)}
+                    onResetView={() => setView({ name: 'default' })}
+                    viewPicker={
+                        <label className="stage-tool stage-quality">
+                            <select
+                                aria-label={t('Camera views')}
+                                value=""
+                                onChange={(event) =>
+                                    setView({ name: event.target.value as PendulumView })
+                                }
+                            >
+                                <option disabled value="">
+                                    {t('Camera views')}
+                                </option>
+                                <option value="room">{t('Wide view')}</option>
+                                <option value="bench">{t('Bench view')}</option>
+                                <option value="scale">{t('Protractor close-up')}</option>
+                            </select>
+                        </label>
+                    }
                     labels={labels}
                     onToggleLabels={() => setLabels((value) => !value)}
                     quality={quality}
                     onQuality={setQuality}
                 />
-                <StageHint
-                    extra={phase === 'armed' ? t('Drag the bob to set the angle') : undefined}
-                />
+                {!canRun && !canConfirm && !measuring && <StageHint />}
                 {message &&
                     localize(
                         <div className="stage-overlay">
@@ -804,32 +951,51 @@ export default function PendulumWorkspace() {
             </div>
             {localize(
                 <StageBar
-                    status={t(
-                        phase === 'setup'
-                            ? mode === 'open' || (match.lengthOk && match.massOk)
-                                ? 'Conditions ready. Select Run.'
-                                : 'Match the required length and mass first.'
-                            : phase === 'armed'
-                              ? 'Hold, drag and release the bob.'
-                              : phase === 'provisional'
-                                ? 'Confirm or retry this reading.'
-                                : phase === 'error'
-                                  ? 'Retry to recover.'
-                                  : 'Use the stopwatch in the right-hand panel.',
-                    )}
+                    status={
+                        <>
+                            <button
+                                className="pendulum-restart"
+                                disabled={locked}
+                                title={t(lockTitle ?? UI.restart)}
+                                aria-label={t(UI.restart)}
+                                onClick={() => setDialog('restart')}
+                            >
+                                <RotateCcw size={15} />
+                                <span>{t(UI.restart)}</span>
+                            </button>
+                            {!measuring && (
+                                <span className="pendulum-status-copy">
+                                    {t(
+                                        phase === 'setup'
+                                            ? !countValid
+                                                ? INVALID_COUNT
+                                                : canRun
+                                                  ? 'Conditions ready. Select Run.'
+                                                  : 'Match the required length and mass first.'
+                                            : phase === 'armed'
+                                              ? 'Hold, drag and release the bob.'
+                                              : phase === 'provisional'
+                                                ? 'Confirm or retry this reading.'
+                                                : 'Retry to recover.',
+                                    )}
+                                </span>
+                            )}
+                        </>
+                    }
                 >
                     {phase === 'setup' && (
                         <button
                             className="button primary"
+                            data-action-cue={canRun ? t('Run here') : undefined}
                             disabled={!canRun}
-                            title={controls.run.reason ?? undefined}
+                            title={countValid ? (controls.run.reason ?? undefined) : INVALID_COUNT}
                             onClick={arm}
                         >
                             {UI.run}
                             <ArrowRight size={17} />
                         </button>
                     )}
-                    {(phase === 'released' || phase === 'timing') && (
+                    {measuring && (
                         <span className="locked-interval-note" role="note">
                             <LockKeyhole size={14} />
                             No pause during measurement · Stop, then Retry if you lost count
@@ -851,6 +1017,7 @@ export default function PendulumWorkspace() {
                         <button
                             className="button primary"
                             disabled={!canConfirm}
+                            data-action-cue={canConfirm ? t('Save the reading here') : undefined}
                             title={controls.confirm.reason ?? undefined}
                             onClick={record}
                         >
@@ -909,20 +1076,6 @@ export default function PendulumWorkspace() {
             right={{ title: 'Controls & data', content: controlPanel }}
             stageLabel={t('Simple Pendulum experiment workspace')}
             stage={stage}
-            footer={localize(
-                <LabFooter>
-                    <span>PhysiX · Explore physics through observation</span>
-                    <button
-                        disabled={locked}
-                        title={lockTitle}
-                        onClick={() => setDialog('restart')}
-                    >
-                        <RotateCcw size={13} />
-                        Restart experiment
-                    </button>
-                    <span>{UI.localSession}</span>
-                </LabFooter>,
-            )}
         >
             {assistant && (
                 <AiContextualChatSidebar
@@ -976,7 +1129,7 @@ export default function PendulumWorkspace() {
                         <p>
                             {dialog === 'restart'
                                 ? `This clears the ${records.length} confirmed readings in this ${mode === 'guided' ? 'Guided' : 'Open Lab'} attempt. Retry trial keeps confirmed readings instead.`
-                                : 'Confirmed readings are kept for this browser session. An unconfirmed reading will be discarded. Reloading the page clears this session.'}
+                                : 'Confirmed readings survive a reload in this tab. An unconfirmed reading will be discarded.'}
                         </p>
                         <div className="modal-actions">
                             <button className="button secondary" onClick={() => setDialog(null)}>

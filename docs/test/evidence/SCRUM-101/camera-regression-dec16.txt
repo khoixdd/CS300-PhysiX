@@ -1,0 +1,16 @@
+\e2e\camera-help.spec.ts:14:5 › F37 orbit, pan, zoom and restore on pendulum ─────────────
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 2.5001
+    Received:    2.5003790500933243
+
+      63 |             state.target.forEach((v, i) => {
+      64 |                 expect(v).toBeGreaterThanOrEqual(preset.targetBounds.min[i] - 0.0001);
+    > 65 |                 expect(v).toBeLessThanOrEqual(preset.targetBounds.max[i] + 0.0001);
+         |                           ^
+      66 |             });
+      67 |         }
+      68 |         expect(far.distance).toBeLessThanOrEqual(preset.maxDistance + 0.001);
+        at forEach (physix-platform\tests\e2e\camera-help.spec.ts:65:27)
+        at physix-platform\tests\e2e\camera-help.spec.ts:63:26

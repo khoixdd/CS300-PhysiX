@@ -1,0 +1,47 @@
+[WebServer] (node:13228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:23960) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - `__dirname` (vite.config.ts:10:25). Use `import.meta.dirname` instead
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+[WebServer] [plugin builtin:vite-reporter]
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:17152) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:26904) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - `__dirname` (vite.config.ts:10:25). Use `import.meta.dirname` instead
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 20 tests using 1 worker
+
+(node:3688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\accessibility-rendering.spec.ts:18:1 › Lab assistant is keyboard-operable and opens beside the bench (NFR-U8) (4.4s)
+  ok  2 tests\e2e\accessibility-rendering.spec.ts:103:1 › Ohm’s Law assistant follows the circuit state, beside the bench and by keyboard (3.2s)
+  ok  3 tests\e2e\accessibility-rendering.spec.ts:174:5 › Simple Pendulum: Tab reaches the essential controls and each has a name (1.9s)
+  ok  4 tests\e2e\accessibility-rendering.spec.ts:174:5 › Ohm’s Law: Tab reaches the essential controls and each has a name (1.8s)
+  ok  5 tests\e2e\accessibility-rendering.spec.ts:215:5 › Simple Pendulum explains a missing WebGL 2.0 instead of a blank view (745ms)
+  ok  6 tests\e2e\accessibility-rendering.spec.ts:215:5 › Ohm’s Law explains a missing WebGL 2.0 instead of a blank view (839ms)
+  ok  7 tests\e2e\catalog.spec.ts:20:1 › library covers every experiment in the current UC registry with honest availability (1.7s)
+  ok  8 tests\e2e\locale.spec.ts:8:1 › Vietnamese default, accent-insensitive search and persisted English preference (1.2s)
+  ok  9 tests\e2e\locale.spec.ts:33:1 › language switching preserves prepared parameters and confirmed trial snapshots (2.9s)
+  ok 10 tests\e2e\manual-counting.spec.ts:26:5 › P01 keyboard guide and P02 phase reference (vi) (1.1s)
+  ok 11 tests\e2e\manual-counting.spec.ts:26:5 › P01 keyboard guide and P02 phase reference (en) (1.1s)
+  ok 12 tests\e2e\manual-counting.spec.ts:80:1 › P03 guide leaves manual timing active past 40s and P04 Retry discards provisional data (2.2s)
+  -  13 tests\e2e\mvpDemoWalkthrough.spec.ts:4:10 › MVP Demo Walkthrough › full guided lab walkthrough
+  ok 14 tests\e2e\ohms-law-guided.spec.ts:29:1 › Guided Ohm’s Law: gated steps, both series, results and conclusions (7.3s)
+  ok 15 tests\e2e\pendulum-guided.spec.ts:13:1 › Library, manual six-trial flow, four conclusion rows, PDF and Open Lab (7.7s)
+  ok 16 tests\e2e\pendulum-guided.spec.ts:173:1 › Guided length snaps from both sides without trapping the slider (1.0s)
+  ok 17 tests\e2e\pendulum-guided.spec.ts:201:1 › Vietnamese cues follow the next control without shrinking the 3D view (1.7s)
+  ok 18 tests\e2e\pendulum-guided.spec.ts:263:1 › Open Lab explains manual timing and restores each chosen oscillation count (2.8s)
+  ok 19 tests\e2e\pendulum-guided.spec.ts:317:1 › direct Open Lab access is guarded and catalog availability is honest (1.2s)
+  ok 20 tests\e2e\pendulum-guided.spec.ts:334:1 › direct 3D bob drag releases motion and Retry discards only the provisional reading (4.5s)
+
+  1 skipped
+  19 passed (1.0m)

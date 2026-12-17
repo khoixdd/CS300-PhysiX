@@ -25,7 +25,6 @@ import LanguageSwitcher from '@/components/lab/LanguageSwitcher';
 import Modal from '@/components/lab/Modal';
 import {
     InstructionGuide,
-    LabFooter,
     LabHeader,
     LabWorkspace,
     ProgressStrip,
@@ -49,6 +48,8 @@ import { OhmsLawLabScene } from '@/rendering/scenes/OhmsLawLabScene';
 import { getOhmsLawSimulation, useOhmsLawStore } from '@/store/useOhmsLawStore';
 import { useWorksheetStore } from '@/store/useWorksheetStore';
 
+import OhmsDiagram from './OhmsDiagram';
+import { guidedCue, nextTerminal, remainingConnections } from './ohmsGuidance';
 import OhmsIUPlot from './OhmsIUPlot';
 import { noticeText, problemCopy, requirementText } from './ohmsLawCopy';
 import OhmsSeriesTable from './OhmsSeriesTable';
@@ -88,6 +89,22 @@ export const OhmsLawWorkspace: React.FC = () => {
         const unsubscribe = sim.subscribe((next) => setSnapshot(next));
         return () => unsubscribe();
     }, [sim]);
+
+    const cue = isGuided ? guidedCue(snapshot, isVi) : null;
+    const remaining = cue?.target === 'wire' ? remainingConnections(snapshot) : [];
+    const target = cue?.target;
+    const highlight = (name: string) => target === name || undefined;
+    const cueAnchor = React.useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const field = cueAnchor.current?.querySelector<HTMLElement>('[data-ohms-target]');
+        if (!field) return;
+        const panel = field.closest('.lab-panel-body');
+        if (!panel) return;
+        const bounds = field.getBoundingClientRect(),
+            area = panel.getBoundingClientRect();
+        if (bounds.bottom > area.bottom - 12 || bounds.top < area.top + 12)
+            panel.scrollTop += bounds.top - area.top - area.height / 2 + bounds.height / 2;
+    }, [target, assistant]);
 
     // Protect direct navigation to Open Lab if locked
     if (!isGuided && !isUnlocked) {
@@ -243,11 +260,13 @@ export const OhmsLawWorkspace: React.FC = () => {
                     <LanguageSwitcher />
                     <button
                         className="button dark small-button ohms-assistant-trigger"
+                        aria-label={tr('Lab assistant', 'Trợ lý thí nghiệm')}
+                        title={tr('Lab assistant', 'Trợ lý thí nghiệm')}
                         aria-expanded={assistant}
                         onClick={() => setAssistant((open) => !open)}
                     >
                         <Sparkles size={15} aria-hidden="true" />
-                        <span>{tr('Lab assistant', 'Trợ lý thí nghiệm')}</span>
+                        <span>{tr('Assistant', 'Trợ lý')}</span>
                     </button>
                 </>
             }
@@ -303,34 +322,13 @@ export const OhmsLawWorkspace: React.FC = () => {
         mistakes: tr('Common mistakes', 'Lỗi thường gặp'),
     };
 
-    const circuitCheck = (
-        <section className="lab-card ohms-wiring" aria-label={tr('Circuit check', 'Kiểm tra mạch')}>
-            <div className="lab-card-heading">
-                <h2 className="lab-card-title">
-                    <PlugZap size={16} />
-                    {tr('Wiring & circuit check', 'Nối dây & kiểm tra mạch')}
-                </h2>
-            </div>
-            <ul className="ohms-rules">
-                <li>
-                    {tr(
-                        'Click two terminals to connect a wire; click a wire to remove it.',
-                        'Nhấp lần lượt 2 chốt để nối dây; nhấp vào dây để gỡ.',
-                    )}
-                </li>
-                <li>
-                    {tr(
-                        'Ammeter: in series, current enters at red (+). Voltmeter: across the conductor, red (+) on the source + side.',
-                        'Ampe kế: mắc nối tiếp, dòng điện vào ở chốt + (đỏ). Vôn kế: mắc song song với vật dẫn, chốt + (đỏ) ở phía cực + của nguồn.',
-                    )}
-                </li>
-                <li>
-                    {tr(
-                        'Wires and the conductor can only change while switch K is open.',
-                        'Chỉ nối/tháo dây và đổi vật dẫn khi khóa K đang mở.',
-                    )}
-                </li>
-            </ul>
+    const wiringTip = tr(
+        'Open K before editing. Select two terminals to connect them, or select a wire to remove it.',
+        'Ngắt khóa K để sửa mạch. Bấm hai chốt để nối, bấm dây để gỡ.',
+    );
+    const wiringChecklist = (
+        <details className="lab-instruction-details">
+            <summary>{tr('Wiring checklist', 'Kiểm tra từng kết nối')}</summary>
             <ul className="ohms-checklist" aria-label={tr('Circuit check', 'Kiểm tra mạch')}>
                 {checkItems.map(([ok, text]) => (
                     <li key={text} className={ok ? 'is-ok' : 'is-bad'}>
@@ -339,38 +337,66 @@ export const OhmsLawWorkspace: React.FC = () => {
                     </li>
                 ))}
             </ul>
-            <div className="ohms-button-row">
-                <button
-                    className="button secondary small-button"
-                    disabled={snapshot.switchClosed || pendingLock}
-                    title={lockTitle}
-                    onClick={() => sim.autoWire()}
-                >
-                    {tr('Auto-wire', 'Nối dây mẫu')}
-                </button>
-                <button
-                    className="button secondary small-button"
-                    disabled={snapshot.switchClosed || pendingLock}
-                    title={lockTitle}
-                    onClick={() => sim.clearWires()}
-                >
-                    {tr('Clear Wires', 'Tháo hết dây')}
-                </button>
+        </details>
+    );
+    const firstStep = snapshot.guidedStep === 1;
+    const circuitCheck = (
+        <section className="lab-card ohms-wiring" aria-label={tr('Circuit check', 'Kiểm tra mạch')}>
+            <div className="lab-card-heading">
+                <h2 className="lab-card-title">
+                    <PlugZap size={16} />
+                    {tr('Wiring & circuit check', 'Nối dây & kiểm tra mạch')}
+                </h2>
             </div>
+            <p className="ohms-rules">{wiringTip}</p>
+
+            {wiringChecklist}
         </section>
     );
 
+    const circuitStatus = (
+        <div
+            className={`stage-message tone-${status.tone} ohms-status`}
+            role="status"
+            aria-live="polite"
+        >
+            <StatusIcon size={18} aria-hidden="true" />
+            <div>
+                <strong>{status.title}</strong>
+                <p>{status.text}</p>
+                <p className="ohms-status-hint">
+                    <Lightbulb size={13} aria-hidden="true" />
+                    {status.hint}
+                </p>
+            </div>
+        </div>
+    );
+    const stepTitle = [
+        tr('Wire and check conductor X', 'Nối dây và kiểm tra mạch với vật dẫn X'),
+        tr('Check the circuit', 'Kiểm tra mạch'),
+        tr('Measure conductor X', 'Đo vật dẫn X'),
+        tr('Switch to conductor Y', 'Đổi sang vật dẫn Y'),
+        tr('Measure conductor Y', 'Đo vật dẫn Y'),
+        tr('Finish measuring', 'Kết thúc đo'),
+    ][step.stepIndex - 1];
+    const diagram = <OhmsDiagram snapshot={snapshot} isVi={isVi} />;
     const instructionPanel = isGuided ? (
         <>
             <section className="ohms-step" aria-label={tr('Current step', 'Bước hiện tại')}>
-                <span className="eyebrow">
-                    {tr('Step', 'Bước')} {step.stepIndex} / {GUIDED_STEP_COUNT}
-                </span>
                 <h2>
-                    {tr('Step', 'Bước')} {step.stepIndex}: {isVi ? step.titleVi : step.titleEn}
+                    {tr('Step', 'Bước')} {step.stepIndex}: {stepTitle}
                 </h2>
-                <p>{isVi ? step.instructionVi : step.instructionEn}</p>
+                {firstStep && <p className="ohms-current-action">{wiringTip}</p>}
+                {cue && !(firstStep && target === 'wire' && remaining.length > 0) && (
+                    <p className="ohms-current-action" aria-live="polite">
+                        {target === 'wire' && !remaining.length
+                            ? tr('Check the wiring below.', 'Kiểm tra lỗi nối dây bên dưới.')
+                            : cue.text}
+                    </p>
+                )}
             </section>
+            {target === 'wire' && !remaining.length && circuitStatus}
+            {diagram}
             {snapshot.guidedLocked ? (
                 <div className="ohms-complete">
                     <strong>
@@ -387,12 +413,26 @@ export const OhmsLawWorkspace: React.FC = () => {
                     </Link>
                 </div>
             ) : (
-                <InstructionGuide
-                    content={isVi ? step.guide.vi : step.guide.en}
-                    labels={guideLabels}
-                />
+                <details className="lab-instruction-details">
+                    <summary>{tr('Detailed instructions', 'Hướng dẫn chi tiết')}</summary>
+                    <p>{isVi ? step.instructionVi : step.instructionEn}</p>
+                    <InstructionGuide
+                        content={isVi ? step.guide.vi : step.guide.en}
+                        labels={guideLabels}
+                    />
+                </details>
             )}
-            {circuitCheck}
+            {firstStep ? (
+                wiringChecklist
+            ) : target === 'wire' ? (
+                circuitCheck
+            ) : (
+                <details className="lab-instruction-details">
+                    <summary>{tr('Check wiring', 'Kiểm tra dây nối')}</summary>
+                    {circuitStatus}
+                    {circuitCheck}
+                </details>
+            )}
         </>
     ) : (
         <>
@@ -412,17 +452,19 @@ export const OhmsLawWorkspace: React.FC = () => {
                     </Link>
                 </div>
             </section>
+            {diagram}
+            {circuitStatus}
             {circuitCheck}
         </>
     );
 
     const controlPanel = (
-        <>
+        <div className="ohms-control-stack" ref={cueAnchor}>
             <section className="lab-card">
                 <div className="lab-card-heading">
                     <h2 className="lab-card-title">
                         <Zap size={16} />
-                        {tr('Power & Apparatus Controls', 'Điều khiển nguồn & Dụng cụ')}
+                        {tr('Power & Apparatus Controls', 'Nguồn và dụng cụ')}
                     </h2>
                 </div>
                 <div className="ohms-field-row">
@@ -441,6 +483,7 @@ export const OhmsLawWorkspace: React.FC = () => {
                 )}
                 <div
                     className="ohms-segmented"
+                    data-ohms-target={highlight('voltage')}
                     role="group"
                     aria-label={tr('Voltage presets', 'Mức điện áp')}
                 >
@@ -449,7 +492,11 @@ export const OhmsLawWorkspace: React.FC = () => {
                             key={v}
                             className={[
                                 Math.abs(snapshot.voltageSupplyV - v) < 0.05 ? 'is-active' : '',
-                                snapshot.nextTargetVoltageV === v ? 'is-target' : '',
+                                (target === 'voltage'
+                                    ? (snapshot.nextTargetVoltageV ?? 0)
+                                    : snapshot.nextTargetVoltageV) === v
+                                    ? 'is-target'
+                                    : '',
                             ].join(' ')}
                             aria-pressed={Math.abs(snapshot.voltageSupplyV - v) < 0.05}
                             disabled={pendingLock}
@@ -479,6 +526,7 @@ export const OhmsLawWorkspace: React.FC = () => {
                 <div className="ohms-toggle-grid">
                     <button
                         className={`button ${snapshot.switchClosed ? 'secondary ohms-switch-closed' : 'primary'}`}
+                        data-ohms-target={highlight('switch')}
                         aria-pressed={snapshot.switchClosed}
                         disabled={pendingLock}
                         title={lockTitle}
@@ -491,6 +539,7 @@ export const OhmsLawWorkspace: React.FC = () => {
                     </button>
                     <button
                         className={`button secondary ohms-conductor is-${snapshot.conductor.toLowerCase()}`}
+                        data-ohms-target={highlight('conductor')}
                         onClick={() => sim.setConductor(snapshot.conductor === 'X' ? 'Y' : 'X')}
                         disabled={pendingLock}
                         title={
@@ -566,15 +615,20 @@ export const OhmsLawWorkspace: React.FC = () => {
                 </dl>
                 <button
                     className="button primary full-width"
+                    data-ohms-target={highlight('record')}
                     disabled={!canRecord}
                     onClick={() => sim.recordCurrentPoint()}
                 >
                     <PlusCircle size={16} />
                     {tr('Record trial', 'Ghi số liệu')}
                 </button>
-                {snapshot.recordBlock && !pendingLock && (
-                    <p className="ohms-record-reason">{noticeText(snapshot.recordBlock, isVi)}</p>
-                )}
+                {snapshot.recordBlock &&
+                    !pendingLock &&
+                    snapshot.recordBlock.code !== 'RECORD_NOT_IN_THIS_STEP' && (
+                        <p className="ohms-record-reason">
+                            {noticeText(snapshot.recordBlock, isVi)}
+                        </p>
+                    )}
                 {provisional && (
                     <div className="ohms-provisional" role="status" aria-live="polite">
                         <p>
@@ -589,14 +643,15 @@ export const OhmsLawWorkspace: React.FC = () => {
                             </span>
                             <small>
                                 {tr(
-                                    'Not in the table yet. Confirm to keep it, or measure again to discard only this reading.',
-                                    'Chưa được đưa vào bảng. Bấm "Xác nhận" để giữ, hoặc "Đo lại" để bỏ riêng số liệu này.',
+                                    'Confirm to save or measure again to discard.',
+                                    'Xác nhận để lưu hoặc Đo lại để bỏ số đo này.',
                                 )}
                             </small>
                         </p>
                         <div className="ohms-button-row">
                             <button
                                 className="button primary small-button"
+                                data-ohms-target={highlight('confirm')}
                                 onClick={() => sim.confirmProvisional()}
                             >
                                 <Check size={14} />
@@ -646,7 +701,13 @@ export const OhmsLawWorkspace: React.FC = () => {
                     compact
                 />
             </section>
-        </>
+            {cue &&
+                ['switch', 'voltage', 'record', 'confirm', 'conductor'].includes(cue.target) && (
+                    <span className="ohms-target-cue" aria-hidden="true">
+                        {cue.text}
+                    </span>
+                )}
+        </div>
     );
 
     const barStatus = !isGuided
@@ -663,13 +724,31 @@ export const OhmsLawWorkspace: React.FC = () => {
                       'Đã đo xong. Chuyển sang phần kết quả và kết luận.',
                   )
                 : tr('Step complete. Select Next step.', 'Đã xong bước này. Bấm "Tiếp theo".')
-            : requirementText(snapshot.stepRequirement, isVi);
+            : target === 'wire' && remaining.length
+              ? tr(
+                    'Follow the highlighted terminals or use Auto-wire.',
+                    'Nối theo gợi ý trên bàn hoặc bấm Nối dây mẫu.',
+                )
+              : snapshot.nextTargetVoltageV !== null && target !== 'wire'
+                ? tr(
+                      'Read U in volts and I in milliamps before recording.',
+                      'Đọc U (V) và I (mA) trước khi ghi số liệu.',
+                  )
+                : requirementText(snapshot.stepRequirement, isVi);
 
+    const resetLabel = isGuided
+        ? tr('Restart attempt', 'Làm lại từ đầu')
+        : tr('Reset Bench', 'Đặt lại bàn thí nghiệm');
     const stage = (
         <>
             <div className="lab-stage-view ohms-stage">
                 <div className="scene-container ohms-scene">
                     <OhmsLawLabScene
+                        portHint={
+                            remaining.length
+                                ? (active) => nextTerminal(remaining, active, isVi)
+                                : undefined
+                        }
                         simulation={sim}
                         snapshot={snapshot}
                         labels={labels}
@@ -685,21 +764,6 @@ export const OhmsLawWorkspace: React.FC = () => {
                 />
                 <StageHint />
                 <div className="stage-overlay">
-                    <div
-                        className={`stage-message tone-${status.tone} ohms-status`}
-                        role="status"
-                        aria-live="polite"
-                    >
-                        <StatusIcon size={18} aria-hidden="true" />
-                        <div>
-                            <strong>{status.title}</strong>
-                            <p>{status.text}</p>
-                            <p className="ohms-status-hint">
-                                <Lightbulb size={13} aria-hidden="true" />
-                                {status.hint}
-                            </p>
-                        </div>
-                    </div>
                     {snapshot.notice && (
                         <div className="stage-message tone-warning ohms-notice" role="alert">
                             <AlertCircle size={17} aria-hidden="true" />
@@ -717,9 +781,40 @@ export const OhmsLawWorkspace: React.FC = () => {
             </div>
             <StageBar
                 status={
-                    <span className={`ohms-step-status ${snapshot.stepCompleted ? 'is-ok' : ''}`}>
-                        {barStatus}
-                    </span>
+                    <>
+                        <button
+                            className="ohms-reset"
+                            onClick={() => (hasRecords ? setConfirmReset(true) : doReset())}
+                            aria-label={resetLabel}
+                            title={resetLabel}
+                        >
+                            <RotateCcw size={15} />
+                            <span>{resetLabel}</span>
+                        </button>
+                        <div className="ohms-wire-actions">
+                            <button
+                                className="button secondary small-button"
+                                disabled={snapshot.switchClosed || pendingLock}
+                                title={lockTitle}
+                                onClick={() => sim.autoWire()}
+                            >
+                                {tr('Auto-wire', 'Nối dây mẫu')}
+                            </button>
+                            <button
+                                className="button secondary small-button"
+                                disabled={snapshot.switchClosed || pendingLock}
+                                title={lockTitle}
+                                onClick={() => sim.clearWires()}
+                            >
+                                {tr('Clear Wires', 'Tháo hết dây')}
+                            </button>
+                        </div>
+                        <span
+                            className={`ohms-step-status ${snapshot.stepCompleted ? 'is-ok' : ''}`}
+                        >
+                            {barStatus}
+                        </span>
+                    </>
                 }
             >
                 {isGuided && !snapshot.guidedLocked && lastStep && (
@@ -727,6 +822,7 @@ export const OhmsLawWorkspace: React.FC = () => {
                         className="button primary"
                         disabled={!snapshot.stepCompleted || pendingLock}
                         title={lockTitle}
+                        data-action-cue={target === 'results' ? cue?.text : undefined}
                         onClick={() => navigate(resultsPath)}
                     >
                         <BarChart3 size={15} />
@@ -738,6 +834,7 @@ export const OhmsLawWorkspace: React.FC = () => {
                         className={`button ${snapshot.stepCompleted ? 'primary' : 'secondary'}`}
                         disabled={!snapshot.stepCompleted || pendingLock}
                         title={lockTitle}
+                        data-action-cue={target === 'next' ? cue?.text : undefined}
                         onClick={() => sim.advanceStep()}
                     >
                         {tr('Next step', 'Tiếp theo')}
@@ -773,21 +870,6 @@ export const OhmsLawWorkspace: React.FC = () => {
             }}
             stageLabel={tr("Ohm's Law experiment workspace", 'Bàn thí nghiệm định luật Ohm')}
             stage={stage}
-            footer={
-                <LabFooter>
-                    <span>
-                        PhysiX ·{' '}
-                        {tr('Explore physics through observation', 'Khám phá vật lí qua quan sát')}
-                    </span>
-                    <button onClick={() => (hasRecords ? setConfirmReset(true) : doReset())}>
-                        <RotateCcw size={13} />
-                        {isGuided
-                            ? tr('Restart attempt', 'Làm lại từ đầu')
-                            : tr('Reset Bench', 'Đặt lại bàn thí nghiệm')}
-                    </button>
-                    <span>{tr('This session only', 'Chỉ trong phiên này')}</span>
-                </LabFooter>
-            }
         >
             {confirmReset && (
                 <Modal

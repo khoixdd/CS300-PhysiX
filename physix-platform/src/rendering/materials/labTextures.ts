@@ -505,7 +505,7 @@ function drawProtractorTexture(radius: number, top: number) {
     const px = width / (2 * radius);
     const cx = width / 2;
     const cy = top * px;
-    context.fillStyle = 'rgba(236,244,250,0.22)';
+    context.fillStyle = 'rgba(255,250,235,0.86)';
     context.beginPath();
     context.moveTo(0, 0);
     context.lineTo(width, 0);
@@ -522,15 +522,15 @@ function drawProtractorTexture(radius: number, top: number) {
         const major = degree % 10 === 0;
         const mid = degree % 5 === 0;
         const outer = radius * px - 3;
-        const inner = outer - (major ? 34 : mid ? 22 : 13);
-        context.lineWidth = major ? 2.4 : 1.3;
+        const inner = outer - (major ? 50 : mid ? 33 : 15);
+        context.lineWidth = major ? 6 : mid ? 4 : 1.8;
         context.beginPath();
         context.moveTo(cx + Math.sin(angle) * inner, cy + Math.cos(angle) * inner);
         context.lineTo(cx + Math.sin(angle) * outer, cy + Math.cos(angle) * outer);
         context.stroke();
-        if (major) {
-            const labelRadius = inner - 22;
-            context.font = `600 ${degree === 0 ? 22 : 18}px ${UI_FONT}`;
+        if (major && Math.abs(degree) < 90) {
+            const labelRadius = inner - 29;
+            context.font = `600 ${degree === 0 ? 34 : 29}px ${UI_FONT}`;
             context.fillText(
                 String(Math.abs(degree)),
                 cx + Math.sin(angle) * labelRadius,

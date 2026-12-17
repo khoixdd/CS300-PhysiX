@@ -15,6 +15,8 @@ import { CATALOG, UI } from '@/content/labContent';
 import { useLocale } from '@/content/localize';
 import { useWorksheetStore } from '@/store/useWorksheetStore';
 
+import MeasurementDemo from './MeasurementDemo';
+
 export default function ExperimentIntroduction({
     onStart,
 }: {
@@ -31,6 +33,7 @@ export default function ExperimentIntroduction({
     const assessment = useWorksheetStore((state) => state.assessment);
     if (!experiment || !experiment.introductionAvailable)
         return localize(<Navigate to="/" replace />);
+    const isOhms = experiment.id === 'ohms-law';
     return localize(
         <main className="intro-page page-container">
             <Link className="back-link" to="/">
@@ -38,33 +41,21 @@ export default function ExperimentIntroduction({
                 {UI.back}
             </Link>
             <div className="intro-grid">
-                <div className={`intro-visual art-${experiment.id}`}>
-                    <span className="visual-tag">
-                        <FlaskConical size={15} /> THE EXPERIMENT BENCH
-                    </span>
-                    {experiment.id === 'simple-pendulum' ? (
-                        <div className="intro-pendulum">
-                            <div className="pendulum-illustration" aria-hidden="true">
-                                <span className="art-base" />
-                                <span className="art-stand" />
-                                <span className="art-arm" />
-                                <span className="art-string" />
-                                <span className="art-bob" />
-                                <span className="art-guide" />
-                            </div>
-                            <span className="apparatus-tag tag-stand">Support stand</span>
-                            <span className="apparatus-tag tag-string">String</span>
-                            <span className="apparatus-tag tag-bob">Bob</span>
-                        </div>
-                    ) : (
+                {experiment.id === 'simple-pendulum' || isOhms ? (
+                    <MeasurementDemo key={experiment.id} isOhms={isOhms} />
+                ) : (
+                    <div className={`intro-visual art-${experiment.id}`}>
+                        <span className="visual-tag">
+                            <FlaskConical size={15} /> THE EXPERIMENT BENCH
+                        </span>
                         <div className="intro-formula-art">{experiment.formula}</div>
-                    )}
-                    <p className="visual-caption">
-                        {experiment.available
-                            ? 'Prepared apparatus. Your observations.'
-                            : 'Introduction preview · interactive workspace coming soon'}
-                    </p>
-                </div>
+                        <p className="visual-caption">
+                            {experiment.available
+                                ? 'Prepared apparatus. Your observations.'
+                                : 'Introduction preview · interactive workspace coming soon'}
+                        </p>
+                    </div>
+                )}
                 <section className="intro-content">
                     <div className="intro-tags">
                         <span className="eyebrow">

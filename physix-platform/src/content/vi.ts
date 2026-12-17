@@ -63,6 +63,73 @@ export const VI: Readonly<Record<string, string>> = {
     'Review this reading, then confirm it or retry the trial.':
         'Xem số liệu rồi ghi nhận hoặc đo lại lượt này.',
     'Manual oscillation counting guide': 'Hướng dẫn tự đếm dao động',
+    'How to count one oscillation': 'Cách đếm một dao động',
+    'Start at 0': 'Mốc 0 chu kì',
+    'Rightmost point': 'Biên phải',
+    'Half a cycle': 'Nửa chu kì',
+    'Leftmost point': 'Biên trái',
+    'Count 1': 'Đủ 1 chu kì',
+    'Press T when the bob crosses 0° from left to right. Skip the reverse crossing. Each return in the same direction completes one cycle. Press T again after {count} cycles.':
+        'Nhấn T khi quả nặng qua góc 0° từ trái sang phải. Bỏ qua lượt ngược chiều. Mỗi lần trở lại góc 0° theo chiều ban đầu là một chu kì. Nhấn T lần nữa khi đếm đủ {count} chu kì.',
+    'Leftmost point → rightmost point → leftmost point is also one full cycle. For this measurement, use the centre crossing as your reference.':
+        'Biên trái → biên phải → biên trái cũng là một chu kì. Trong phép đo này, lấy lượt qua vị trí cân bằng làm mốc.',
+    'Oscillation count (N)': 'Số dao động (N)',
+    'Set the length, mass and oscillation count N.': 'Chọn chiều dài, khối lượng và số dao động N.',
+    'Trial conditions on the right': 'Cột phải · Điều kiện thí nghiệm',
+    'Select Run, then drag and release the bob.': 'Bấm Chuẩn bị, sau đó kéo và thả quả nặng.',
+    'Drag the bob to the target angle and let go.': 'Kéo quả nặng đến góc cần đo rồi thả.',
+    'Bob in the 3D view': 'Quả nặng trong khung 3D',
+    'Press T when the bob crosses the centre from left to right.':
+        'Nhấn T khi quả nặng đi qua giữa từ trái sang phải.',
+    'Stopwatch on the right': 'Đồng hồ bấm giờ ở cột phải',
+    'Count the returns in the same direction. Press T at N.':
+        'Đếm lượt qua giữa cùng chiều. Đến N thì nhấn T.',
+    'Check the reading. Record it or measure again.': 'Kiểm tra số đo rồi ghi lại hoặc đo lại.',
+    'Retry this measurement.': 'Đo lại lượt này.',
+    'Action bar below the 3D view': 'Thanh thao tác dưới khung 3D',
+    'Detailed instructions': 'Hướng dẫn chi tiết',
+    'Set length to {value} m': 'Đặt chiều dài {value} m',
+    'Set mass to {value} g': 'Đặt khối lượng {value} g',
+    'Check the length': 'Kiểm tra chiều dài',
+    'Check the mass': 'Kiểm tra khối lượng',
+    'Check the oscillation count': 'Kiểm tra số dao động',
+    'Start at count 0': 'Bắt đầu ở mốc 0',
+    'Stop at count {count}': 'Dừng khi đếm đến {count}',
+    'Drag and release here': 'Kéo và thả quả nặng',
+    'Run here': 'Bấm Chuẩn bị',
+    'Save the reading here': 'Ghi số đo ở đây',
+    'Ohm’s law measurement demonstration': 'Video nối dây và đo định luật Ohm',
+    'Connect six wires and record the first reading at 2 V.':
+        'Nối sáu dây và ghi số đo đầu tiên ở 2 V.',
+    'Watch one measurement': 'Xem thử một lượt đo',
+    'Pendulum measurement demonstration': 'Video minh họa một lượt đo con lắc',
+    'Prepare the trial, drag and release the bob, press T to start and stop, then confirm the reading.':
+        'Bấm Chuẩn bị, kéo rồi thả quả nặng, nhấn T để bắt đầu và dừng, sau đó xác nhận số đo.',
+    'Enter a positive whole number of oscillations, such as 5 or 20.':
+        'Nhập số dao động là số nguyên dương, ví dụ 5 hoặc 20.',
+    'Set the length, mass and oscillation count N, then select Run.':
+        'Chọn chiều dài, khối lượng và số dao động N rồi bấm Chuẩn bị.',
+    'Select Record trial to save the reading, or Retry trial to measure again.':
+        'Chọn Ghi lượt đo để lưu số liệu hoặc chọn Đo lại lượt này.',
+    'The confirmed reading appears under Recorded trials.':
+        'Số liệu đã xác nhận xuất hiện trong mục Lượt đo đã ghi.',
+    'Press T on return {count}.': 'Nhấn T đúng lần đếm thứ {count}.',
+    'Press T or Start timer as the bob crosses the centre from left to right. Count 0 there. Count each return in the same direction, then stop at N shown beside the stopwatch.':
+        'Nhấn T hoặc Bắt đầu đo khi quả nặng qua vị trí cân bằng từ trái sang phải. Đếm 0 tại đó. Đếm mỗi lần trở lại cùng chiều và dừng khi đạt N hiển thị cạnh đồng hồ.',
+    'Count each left-to-right return through the vertical line.':
+        'Đếm mỗi lần quả nặng trở lại qua vị trí cân bằng từ trái sang phải.',
+    'Count complete oscillations': 'Đếm các dao động toàn phần',
+    'The stopwatch runs while you count up to the target N.':
+        'Đồng hồ chạy trong khi bạn đếm đến số dao động N đã chọn.',
+    'Starting in one direction and counting returns in the other adds a half-cycle error.':
+        'Bắt đầu theo một chiều và đếm lượt về theo chiều ngược lại sẽ làm lệch nửa chu kì.',
+    'Count each left-to-right return through the vertical line. Press T on return N.':
+        'Đếm mỗi lần quả nặng trở lại qua vị trí cân bằng từ trái sang phải. Nhấn T khi đếm đến N.',
+    'Press T (or Stop timer) on return N.': 'Nhấn T (hoặc Dừng đo) khi đếm đến N.',
+    'The bob and stopwatch freeze. The measured period is the reading divided by N.':
+        'Quả nặng và đồng hồ dừng lại. Chu kì đo được bằng số chỉ đồng hồ chia cho N.',
+    'Check the stopwatch reading and the measured period T = t / N.':
+        'Kiểm tra số chỉ đồng hồ và chu kì đo được T = t / N.',
     'Start · T': 'Bắt đầu · T',
     'Same direction': 'Cùng chiều',
     'Stop · T': 'Dừng · T',
@@ -79,7 +146,6 @@ export const VI: Readonly<Record<string, string>> = {
     remaining: 'còn lại',
     'Experiment library': 'Thư viện thí nghiệm',
     Library: 'Thư viện',
-    'How it works': 'Cách sử dụng',
     'Grade 11 Physics': 'Vật lí lớp 11',
     'Grade 11': 'Lớp 11',
     Physics: 'Vật lí',
@@ -195,9 +261,30 @@ export const VI: Readonly<Record<string, string>> = {
     Locked: 'Đang khóa',
     Unlocked: 'Đã mở',
     'Enter Open Lab': 'Vào thí nghiệm tự do',
+    'Camera views': 'Góc nhìn',
+    'Wide view': 'Toàn cảnh',
+    'Bench view': 'Thực hành',
+    'Protractor close-up': 'Cận cảnh thước',
     'Default view': 'Góc nhìn mặc định',
     'Apparatus labels': 'Nhãn dụng cụ',
     Fullscreen: 'Toàn màn hình',
+    Assistant: 'Trợ lý',
+    'Set the length and mass.': 'Đặt chiều dài và khối lượng.',
+    'Drag the bob to {angle} and release.': 'Kéo quả nặng đến góc {angle} rồi thả.',
+    'Drag to {angle} and release': 'Kéo đến góc {angle} rồi thả',
+    'Current angle': 'Góc hiện tại',
+    'Use ← / → to adjust the angle and Enter to release.':
+        'Dùng ← / → để chỉnh góc, nhấn Enter để thả.',
+    'Press T when the bob crosses 0° from left to right.':
+        'Nhấn T khi quả nặng qua góc 0° từ trái sang phải.',
+    'Count {count} full cycles, then press T.': 'Đếm đủ {count} chu kì rồi nhấn T.',
+    'Press T after {count} full cycles.': 'Nhấn T khi đếm đủ {count} chu kì.',
+    'Press T (or Stop timer) after {count} full cycles.':
+        'Khi đếm đủ {count} chu kì, nhấn T hoặc bấm Dừng đo.',
+    'Press T as the bob crosses 0° from left to right. Start counting from zero.':
+        'Nhấn T khi quả nặng đi qua vị trí cân bằng (góc 0°) từ trái sang phải. Bắt đầu đếm từ 0 chu kì.',
+    'Stop after {count} cycles': 'Dừng khi đủ {count} chu kì',
+    'Start at 0° moving right': 'Bắt đầu khi qua góc 0° từ trái sang phải',
     'Lab assistant': 'Trợ lý thí nghiệm',
     'Lab guide': 'Hướng dẫn thực hành',
     'Open lab guide': 'Mở hướng dẫn thực hành',
@@ -311,8 +398,8 @@ export const VI: Readonly<Record<string, string>> = {
     'View results': 'Xem kết quả',
     'Restart this experiment?': 'Làm lại toàn bộ thí nghiệm?',
     'Leave this experiment?': 'Rời khỏi thí nghiệm?',
-    'Confirmed readings are kept for this browser session. An unconfirmed reading will be discarded. Reloading the page clears this session.':
-        'Số liệu đã ghi được giữ trong phiên trình duyệt này. Lượt chưa ghi sẽ bị hủy. Tải lại trang sẽ xóa phiên hiện tại.',
+    'Confirmed readings survive a reload in this tab. An unconfirmed reading will be discarded.':
+        'Tải lại tab này vẫn giữ số liệu đã ghi. Lượt chưa ghi sẽ bị hủy.',
     'Stay here': 'Tiếp tục thực hành',
     Cancel: 'Hủy',
     'Leave experiment': 'Rời thí nghiệm',
@@ -511,20 +598,6 @@ export const VI: Readonly<Record<string, string>> = {
         'Khảo sát ảnh hưởng của chiều dài, khối lượng và góc thả nhỏ đến chu kì. g = 9,8 m/s²; không có lực cản; chiều dài tính đến tâm quả nặng.',
     'The PDF includes model assumptions, the selected measurements, a labeled plot, and the recorded Guided assessment when applicable. An assessment refers to the complete attempt, even when a subset of its rows is selected.':
         'PDF gồm giả định mô hình, các lượt đo đã chọn, đồ thị và đánh giá thực hành (nếu có). Đánh giá luôn áp dụng cho toàn bộ lần thực hành, kể cả khi chỉ xuất một phần số liệu.',
-    'A guided path to discovery': 'Khám phá qua từng bước',
-    '01 / Choose an investigation': '01 / Chọn thí nghiệm',
-    'Read its introduction, goals and model assumptions.':
-        'Đọc giới thiệu, mục tiêu và giả định của mô hình.',
-    '02 / Make your own measurements': '02 / Tự thực hiện phép đo',
-    'Follow the six-trial Pendulum plan. Run arms release; dragging and releasing starts motion. You start and stop the stopwatch yourself with T.':
-        'Thực hiện sáu lượt đo con lắc. Chuẩn bị để kéo thả; chuyển động bắt đầu khi thả. Bạn tự bắt đầu và dừng đồng hồ bằng T.',
-    '03 / Compare & conclude': '03 / So sánh và kết luận',
-    'Confirm your observations, compare the three controlled pairs, then answer four conclusion groups.':
-        'Ghi nhận quan sát, so sánh ba cặp rồi trả lời bốn nhóm kết luận.',
-    '04 / Explore further': '04 / Khám phá thêm',
-    'A successful Guided attempt unlocks Pendulum Open Lab for this session. Records live in browser memory and are cleared on reload.':
-        'Hoàn thành đạt yêu cầu để mở thí nghiệm tự do trong phiên này. Số liệu lưu trong bộ nhớ trình duyệt và bị xóa khi tải lại trang.',
-    'Let’s explore': 'Bắt đầu khám phá',
     'Start a new Guided attempt?': 'Bắt đầu lần thực hành mới?',
     'This clears the previous attempt’s measurements and conclusions. An Open Lab unlock earned in this session is preserved.':
         'Thao tác này xóa số liệu và kết luận của lần trước. Quyền vào thí nghiệm tự do đã đạt trong phiên vẫn được giữ.',
@@ -613,7 +686,7 @@ export const VI: Readonly<Record<string, string>> = {
     'Watch the bob cross the vertical equilibrium line.':
         'Quan sát quả nặng đi qua đường thẳng đứng (vị trí cân bằng).',
     'When it crosses from left to right, press T (or Start timer) and count 0.':
-        'Khi quả nặng đi qua từ trái sang phải, nhấn T (hoặc Bắt đầu đo) và đếm 0.',
+        'Khi quả nặng qua góc 0° từ trái sang phải, nhấn T (hoặc Bắt đầu đo). Đây là mốc bắt đầu đếm chu kì.',
     'The T key, or Start timer in the stopwatch card on the right.':
         'Phím T, hoặc nút Bắt đầu đo trong thẻ đồng hồ bên phải.',
     'The stopwatch runs and the panel asks you to count ten full oscillations.':
@@ -621,7 +694,7 @@ export const VI: Readonly<Record<string, string>> = {
     'Starting on a right-to-left crossing: every later count is then half an oscillation off.':
         'Bắt đầu khi quả nặng đi từ phải sang trái: mọi lần đếm sau đều lệch nửa dao động.',
     'Count 1 each time the bob passes equilibrium from left to right again.':
-        'Đếm 1 mỗi lần quả nặng lại đi qua vị trí cân bằng từ trái sang phải.',
+        'Mỗi lần quả nặng trở lại góc 0° từ trái sang phải, đếm thêm một chu kì.',
     'Press T (or Stop timer) exactly on count 10.': 'Nhấn T (hoặc Dừng đo) đúng lần đếm thứ 10.',
     'The T key, or Stop timer in the stopwatch card.':
         'Phím T, hoặc nút Dừng đo trong thẻ đồng hồ.',
@@ -668,8 +741,8 @@ export const VI: Readonly<Record<string, string>> = {
     'Grade 11 Physics · Oscillations': 'Vật lí 11 · Dao động',
     'Confirmed readings appear here.': 'Các lượt đo đã ghi sẽ hiển thị ở đây.',
     'Conditions ready. Select Run.': 'Điều kiện đã sẵn sàng. Bấm Chuẩn bị.',
-    'Match the required length and mass first.': 'Hãy đặt đúng chiều dài và khối lượng trước.',
-    'Hold, drag and release the bob.': 'Giữ, kéo rồi thả quả nặng.',
+    'Match the required length and mass first.': 'Kiểm tra chiều dài và khối lượng.',
+    'Hold, drag and release the bob.': 'Kéo và thả quả nặng.',
     'Confirm or retry this reading.': 'Ghi nhận hoặc đo lại số liệu này.',
     'Retry to recover.': 'Bấm Đo lại để tiếp tục.',
     'Use the stopwatch in the right-hand panel.': 'Dùng đồng hồ bấm giây ở bảng bên phải.',

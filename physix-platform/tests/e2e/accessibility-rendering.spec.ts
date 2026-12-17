@@ -76,7 +76,8 @@ test('Lab assistant is keyboard-operable and opens beside the bench (NFR-U8)', a
         await page.keyboard.press('Tab');
     await expect(timerQuestion).toBeFocused();
     await page.keyboard.press('Enter');
-    await expect(panel.locator('.assistant-answer')).toContainText('start the stopwatch yourself');
+    await expect(panel.locator('.assistant-answer')).toContainText('Press T or Start timer');
+    await expect(panel.locator('.assistant-answer')).toContainText('stop at N');
 
     // Type a question and send it with Enter.
     await panel.getByRole('textbox', { name: 'Ask about this experiment' }).focus();

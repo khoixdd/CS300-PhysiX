@@ -24,11 +24,15 @@ export interface PendulumTrialRecord {
 }
 
 /** Tmeasured = t / N (s). Throws on invalid input instead of fabricating a value. */
+export function isValidOscillationCount(count: number): boolean {
+    return Number.isSafeInteger(count) && count > 0;
+}
+
 export function measuredPeriod(elapsedS: number, oscillationCount: number): number {
     if (!Number.isFinite(elapsedS) || elapsedS <= 0) {
         throw new RangeError(`Elapsed time must be positive and finite, got ${elapsedS}`);
     }
-    if (!Number.isInteger(oscillationCount) || oscillationCount <= 0) {
+    if (!isValidOscillationCount(oscillationCount)) {
         throw new RangeError(
             `Oscillation count must be a positive integer, got ${oscillationCount}`,
         );
