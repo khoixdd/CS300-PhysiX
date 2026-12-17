@@ -99,7 +99,8 @@ export const VI: Readonly<Record<string, string>> = {
     'Run here': 'Bấm Chuẩn bị',
     'Save the reading here': 'Ghi số đo ở đây',
     'Ohm’s law measurement demonstration': 'Video nối dây và đo định luật Ohm',
-    'Connect six wires and record the first reading at 2 V.': 'Nối sáu dây và ghi số đo đầu tiên ở 2 V.',
+    'Connect six wires and record the first reading at 2 V.':
+        'Nối sáu dây và ghi số đo đầu tiên ở 2 V.',
     'Watch one measurement': 'Xem thử một lượt đo',
     'Pendulum measurement demonstration': 'Video minh họa một lượt đo con lắc',
     'Prepare the trial, drag and release the bob, press T to start and stop, then confirm the reading.':
