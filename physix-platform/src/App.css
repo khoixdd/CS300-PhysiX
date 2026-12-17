@@ -1306,15 +1306,6 @@ kbd {
     max-width: 520px;
     margin: 25px auto;
 }
-.guide-steps p {
-    padding-bottom: 15px;
-    border-bottom: 1px solid var(--line);
-}
-.guide-steps b {
-    display: block;
-    color: var(--ink-2);
-    margin-bottom: 5px;
-}
 /* Vision NFR-U8: the assistant opens beside the bench as a non-modal side
    panel. The workspace reserves its width (see .assistant-open), so it never
    covers the apparatus, measurements or controls on desktop. */
@@ -2154,16 +2145,12 @@ kbd {
         flex-wrap: wrap;
     }
 }
-.icon-button.header-help {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: var(--text-sm);
-    font-weight: 600;
-    white-space: nowrap;
+@media (max-width: 560px) {
+    .app-header { height: 94px; }
+    .app-header-inner { flex-wrap: wrap; row-gap: 0; }
+    .app-header nav { order: 3; width: 100%; height: 38px; gap: 24px; }
 }
 @media (max-width: 760px) {
-    .header-help span,
     .app-header .language-switcher > svg {
         display: none;
     }

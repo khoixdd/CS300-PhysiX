@@ -181,7 +181,8 @@
 
 /* Point to the next control or the actual bob without intercepting input. */
 .pendulum-target-cue,
-.pendulum-bob-cue {
+.pendulum-bob-cue,
+.pendulum-workspace [data-action-cue]::before {
     border-radius: 6px;
     background: var(--blue);
     color: #fff;

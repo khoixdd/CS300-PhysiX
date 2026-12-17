@@ -294,7 +294,11 @@ test('Vietnamese cues follow the next control without shrinking the 3D view', as
         if (id === 'length') await expect(cue).toHaveText('Đặt khối lượng 100 g');
     }
     await expect(cue).toHaveCount(0);
-    await bar.getByRole('button', { name: 'Chuẩn bị', exact: true }).click();
+    const run = bar.getByRole('button', { name: 'Chuẩn bị', exact: true });
+    await expect(run).toHaveAttribute('data-action-cue', 'Bấm Chuẩn bị');
+    const bubbleColor = await run.evaluate((el) => getComputedStyle(el, '::before').backgroundColor);
+    expect(bubbleColor).not.toBe('rgba(0, 0, 0, 0)');
+    await run.click();
     await expect(restart).toBeDisabled();
     const bob = page.locator('.bob-keyboard-control');
     for (let i = 0; i < 20; i++) await bob.press('ArrowLeft');
