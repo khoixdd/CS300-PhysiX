@@ -52,14 +52,14 @@ test('language switching preserves prepared parameters and confirmed trial snaps
     await bob.press('Enter');
     await expect(page.getByRole('button', { name: /^Bắt đầu đo/ })).toBeVisible();
     await expect(page.getByLabel('Số chỉ đồng hồ')).toHaveText('0.00s');
-    await expect(page.locator('.stopwatch-cue')).toContainText('Nhấn T lúc đó và đếm 0.');
-    await expect(page.locator('.manual-counting-guide')).toContainText('nửa dao động');
+    await expect(page.locator('.stopwatch-cue')).toContainText('vị trí cân bằng (góc 0°) từ trái sang phải.');
+    await expect(page.locator('.manual-counting-guide')).toContainText('Nửa chu kì');
     await expect(page.locator('.manual-counting-guide')).toBeInViewport();
     await expect(page.getByRole('textbox', { name: 'Chiều dài theo mét' })).toHaveCount(0);
     await page.screenshot({ path: testInfo.outputPath('timing-start-vi.png'), fullPage: true });
     await page.keyboard.press('t');
     await expect(page.getByLabel('Số chỉ đồng hồ')).not.toHaveText('0.00s');
-    await expect(page.locator('.stopwatch-cue')).toContainText('đủ 10 dao động toàn phần');
+    await expect(page.locator('.stopwatch-cue')).toContainText('Nhấn T khi đếm đủ 10 chu kì.');
     await page.screenshot({ path: testInfo.outputPath('timing-stop-vi.png'), fullPage: true });
     await page.keyboard.press('t');
     await expect(page.locator('.stopwatch-cue')).toContainText('Con lắc và đồng hồ đều đã dừng.');

@@ -251,12 +251,14 @@ export function LabWorkspace({
 /** View controls shared by every 3D stage (top-right of the scene). */
 export function StageToolbar({
     onResetView,
+    viewPicker,
     labels,
     onToggleLabels,
     quality,
     onQuality,
 }: {
     onResetView: () => void;
+    viewPicker?: ReactNode;
     labels: boolean;
     onToggleLabels: () => void;
     quality?: 'standard' | 'high';
@@ -271,13 +273,21 @@ export function StageToolbar({
     }, []);
     return (
         <div className="stage-toolbar" role="toolbar" aria-label={t('View controls')}>
-            <button type="button" className="stage-tool" onClick={onResetView}>
+            {viewPicker}
+            <button
+                type="button"
+                className="stage-tool"
+                aria-label={t('Default view')}
+                title={t('Default view')}
+                onClick={onResetView}
+            >
                 <RotateCcw size={15} />
-                <span>{t('Default view')}</span>
+                {!viewPicker && <span>{t('Default view')}</span>}
             </button>
             <button
                 type="button"
                 className="stage-tool"
+                aria-label={t('Apparatus labels')}
                 aria-pressed={labels}
                 onClick={onToggleLabels}
             >
@@ -367,7 +377,7 @@ export function ProgressStrip({
     aside,
     label,
 }: {
-    eyebrow: string;
+    eyebrow?: string;
     counter: ReactNode;
     total: ReactNode;
     items: ProgressItem[];
@@ -377,7 +387,7 @@ export function ProgressStrip({
     return (
         <div className="lab-progress guided-progress" aria-label={label}>
             <div className="trial-progress-label">
-                <span className="eyebrow">{eyebrow}</span>
+                {eyebrow && <span className="eyebrow">{eyebrow}</span>}
                 <strong>
                     {counter} <span>/ {total}</span>
                 </strong>

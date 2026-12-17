@@ -1,6 +1,6 @@
 import { OrbitControls } from '@react-three/drei';
-import { useThree } from '@react-three/fiber';
-import { useEffect } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
 
 import type { CameraPreset } from '@/rendering/scenes/labSceneConfig';
@@ -9,7 +9,7 @@ import { orbitLimitsFor, useSceneDebugModes } from '@/rendering/scenes/sceneDebu
 import AspectCameraFit from './AspectCameraFit';
 import RoomCameraConstraint from './RoomCameraConstraint';
 
-type ControlsLike = THREE.EventDispatcher<{ change: object }> & {
+type ControlsLike = THREE.EventDispatcher<{ change: object; end: object }> & {
     target: THREE.Vector3;
     object: THREE.Camera;
     enabled: boolean;
@@ -24,21 +24,31 @@ type ControlsLike = THREE.EventDispatcher<{ change: object }> & {
  */
 function TargetBounds({ bounds }: { bounds: CameraPreset['targetBounds'] }) {
     const controls = useThree((state) => state.controls) as unknown as ControlsLike | null;
-    useEffect(() => {
-        if (!controls) return;
+    const constrain = useMemo(() => {
         const min = new THREE.Vector3(...bounds.min);
         const max = new THREE.Vector3(...bounds.max);
         const clamped = new THREE.Vector3();
-        const onChange = () => {
+        return () => {
+            if (!controls) return;
             clamped.copy(controls.target).clamp(min, max);
             if (clamped.equals(controls.target)) return;
             const delta = clamped.sub(controls.target);
             controls.target.add(delta);
             controls.object.position.add(delta);
         };
-        controls.addEventListener('change', onChange);
-        return () => controls.removeEventListener('change', onChange);
     }, [controls, bounds]);
+    useEffect(() => {
+        if (!controls) return;
+        controls.addEventListener('change', constrain);
+        // A wheel event at a zoom limit can finish between frames without a change event.
+        controls.addEventListener('end', constrain);
+        return () => {
+            controls.removeEventListener('change', constrain);
+            controls.removeEventListener('end', constrain);
+        };
+    }, [controls, constrain]);
+    // Damping can still move the target below OrbitControls' change-event threshold.
+    useFrame(constrain);
     return null;
 }
 

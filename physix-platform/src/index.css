@@ -4,12 +4,8 @@
  */
 :root {
     /* Type: one system stack, a compact modular scale and a mono for readings. */
-    --font-sans:
-        'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial,
-        sans-serif;
-    --font-display:
-        'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial,
-        sans-serif;
+    --font-display: Cambria, 'Times New Roman', serif;
+    --font-sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
     --font-mono: 'Cascadia Mono', 'SF Mono', Consolas, 'Liberation Mono', monospace;
     --text-2xs: 11px;
     --text-xs: 12px;
@@ -23,21 +19,20 @@
     --leading-tight: 1.25;
     --leading-normal: 1.55;
 
-    /* Colour: ink scale, one brand blue, semantic states, neutral surfaces. */
-    --ink: #1f2d45;
-    --ink-2: #3d4d66;
-    --muted: #5a6880; /* WCAG AA 4.5:1 on all light surfaces (DEF-01) */
-    --subtle: #8e9bb0;
-    --blue: #3462d0; /* was #3f6fe6: 4.05:1 on #edf2fe (DEF-01) */
-    --blue-hover: #325fd3;
-    --blue-soft: #edf2fe;
-    --blue-line: #d9e3fb;
-    --canvas: #f5f7fb;
-    --surface: #ffffff;
-    --surface-2: #f8fafd;
-    --line: #e4e9f2;
-    --line-strong: #d5ddea;
-    --pale: #f0f4fb;
+    --canvas: #f8f5ee;
+    --ink: #302a26;
+    --ink-2: #504841;
+    --muted: #6c6056;
+    --subtle: #887467;
+    --blue: #a54423;
+    --blue-hover: #883419;
+    --blue-soft: #fbe8da;
+    --blue-line: #ebc5aa;
+    --surface: #fffdf8;
+    --surface-2: #f7f3ec;
+    --line: #e7dfd3;
+    --line-strong: #cfc2b4;
+    --pale: #f5ede3;
     --success: #23805f;
     --success-soft: #e8f5ef;
     --warning: #9a6512;
@@ -62,9 +57,9 @@
     --radius-sm: 8px;
     --radius: 12px;
     --radius-lg: 16px;
-    --shadow-sm: 0 1px 2px #1f2d450d;
-    --shadow: 0 6px 20px #1f2d4512;
-    --shadow-lg: 0 12px 32px #1f2d451a;
+    --shadow-sm: 0 1px 2px #3927180d;
+    --shadow: 0 6px 20px #39271812;
+    --shadow-lg: 0 12px 32px #3927181a;
 
     font-family: var(--font-sans);
     font-size: var(--text-base);
@@ -149,7 +144,7 @@ input[type='radio'] {
     cursor: pointer;
 }
 ::selection {
-    background: #dce8ff;
+    background: var(--blue-line);
 }
 .sr-only {
     position: absolute;

@@ -123,7 +123,7 @@ interface WorksheetState {
     pendingReading: boolean;
     isExperimentUnlocked: (experimentId: string) => boolean;
     unlockExperiment: (experimentId: string) => void;
-    confirmReading: (snapshot: PendulumSnapshot, mode: LabMode) => void;
+    confirmReading: (snapshot: PendulumSnapshot, mode: LabMode, oscillationCount?: number) => void;
     answer: (id: string, value: string) => void;
     submit: () => void;
     restart: (mode: LabMode) => void;
@@ -157,13 +157,16 @@ export const useWorksheetStore = create<WorksheetState>((set, get) => ({
         });
     },
 
-    confirmReading: (snapshot, mode) => {
+    confirmReading: (snapshot, mode, oscillationCount) => {
         if (mode === 'guided' && get().assessment)
             throw new Error('This attempt has already been assessed. Restart to begin another.');
         if (mode === 'open' && !get().isExperimentUnlocked('simple-pendulum'))
             throw new Error('Complete Guided successfully to unlock Open Lab.');
         const key = mode === 'guided' ? 'guidedRecords' : 'openRecords';
-        set({ [key]: confirmFrozenTrial(get()[key], snapshot, mode), pendingReading: false });
+        set({
+            [key]: confirmFrozenTrial(get()[key], snapshot, mode, oscillationCount),
+            pendingReading: false,
+        });
     },
 
     answer: (id, value) => {

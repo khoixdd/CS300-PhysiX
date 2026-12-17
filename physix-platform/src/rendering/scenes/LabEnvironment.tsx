@@ -1,8 +1,45 @@
 import { Environment, Lightformer } from '@react-three/drei';
 import { memo } from 'react';
+import { CanvasTexture } from 'three';
+
+import { useDisposable } from '@/rendering/hooks/useDisposable';
 
 import LaboratoryRoom from './LaboratoryRoom';
 import { LAB_BENCH, LAB_ROOM, type SceneQuality, SHADOW_FRUSTUM } from './labSceneConfig';
+
+// Project soft window panes onto the room and bench with one light.
+function WindowSunlight() {
+    const panes = useDisposable(() => {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 512;
+        const context = canvas.getContext('2d')!;
+        context.fillStyle = 'black';
+        context.fillRect(0, 0, 512, 512);
+        context.filter = 'blur(5px)';
+        context.fillStyle = 'white';
+        for (let i = 0; i < 6; i++) {
+            const x = 43 + Math.floor(i / 2) * 148 + (i % 2) * 68;
+            context.fillRect(x, 173, 61, 150);
+        }
+        return new CanvasTexture(canvas);
+    });
+    return (
+        <spotLight
+            map={panes}
+            color="#ffe3b5"
+            intensity={135}
+            position={[6, 3.25, 2.6]}
+            angle={0.52}
+            penumbra={0.32}
+        >
+            <object3D
+                attach="target"
+                position={[0, 0.72, -1.5]}
+                onUpdate={(target) => target.updateMatrixWorld()}
+            />
+        </spotLight>
+    );
+}
 
 /**
  * Shared lighting for every lab. Light sources match the visible set: the
@@ -12,7 +49,13 @@ import { LAB_BENCH, LAB_ROOM, type SceneQuality, SHADOW_FRUSTUM } from './labSce
  *
  * Kept memoised so PMREM capture never re-runs on stopwatch renders.
  */
-const LabEnvironment = memo(function LabEnvironment({ quality }: { quality: SceneQuality }) {
+const LabEnvironment = memo(function LabEnvironment({
+    quality,
+    daylight = false,
+}: {
+    quality: SceneQuality;
+    daylight?: boolean;
+}) {
     const shadowSize = quality === 'high' ? 2048 : 1024;
     const { halfExtent, near, far } = SHADOW_FRUSTUM;
     const benchTarget: [number, number, number] = [
@@ -24,13 +67,13 @@ const LabEnvironment = memo(function LabEnvironment({ quality }: { quality: Scen
     return (
         <>
             <color attach="background" args={['#dfe5e6']} />
-            <hemisphereLight args={['#f6f8f7', '#a39a8c', 0.5]} />
+            <hemisphereLight args={['#f6f8f7', '#a39a8c', daylight ? 0.68 : 0.5]} />
             {/* Key light along the bearing of the nearest ceiling panel
                 (x 1.6, z 0.9), so shadows fall the way the visible fixture implies. */}
             <directionalLight
                 position={[benchTarget[0] + 2.56, benchTarget[1] + 3.84, benchTarget[2] + 1.44]}
-                color="#fffaf0"
-                intensity={2.7}
+                color={daylight ? '#fff0d9' : '#fffaf0'}
+                intensity={daylight ? 2.55 : 2.7}
                 castShadow
                 shadow-mapSize={[shadowSize, shadowSize]}
                 shadow-camera-left={-halfExtent}
@@ -41,7 +84,7 @@ const LabEnvironment = memo(function LabEnvironment({ quality }: { quality: Scen
                 shadow-camera-far={far}
                 shadow-bias={-0.0002}
                 shadow-normalBias={0.006}
-                shadow-radius={3}
+                shadow-radius={daylight ? 4 : 3}
             >
                 {/* Light targets are not scene children, so compute their world matrix once. */}
                 <object3D
@@ -54,7 +97,7 @@ const LabEnvironment = memo(function LabEnvironment({ quality }: { quality: Scen
             <directionalLight
                 position={[LAB_ROOM.maxX + 4, 2.8, -0.4]}
                 color="#e8f1ff"
-                intensity={0.75}
+                intensity={daylight ? 0.7 : 0.75}
             >
                 <object3D
                     attach="target"
@@ -65,7 +108,7 @@ const LabEnvironment = memo(function LabEnvironment({ quality }: { quality: Scen
             <Environment
                 resolution={quality === 'high' ? 256 : 128}
                 frames={1}
-                environmentIntensity={0.62}
+                environmentIntensity={daylight ? 0.85 : 0.62}
             >
                 {/* Room tone between the emitters: polished steel then reflects
                     painted walls instead of a black void. */}
@@ -119,6 +162,7 @@ const LabEnvironment = memo(function LabEnvironment({ quality }: { quality: Scen
                     scale={[8, 7, 1]}
                 />
             </Environment>
+            {daylight && <WindowSunlight />}
             <LaboratoryRoom />
         </>
     );

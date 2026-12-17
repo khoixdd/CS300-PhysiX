@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.800
+Keep switch K open. Set the source to 0 V and select conductor X.
+
+00:00:02.800 --> 00:00:06.600
+Connect the positive source terminal to the left terminal of K.
+
+00:00:06.600 --> 00:00:10.400
+Connect the right terminal of K to the positive ammeter terminal.
+
+00:00:10.400 --> 00:00:14.200
+Connect the negative ammeter terminal to the right end of X.
+
+00:00:14.200 --> 00:00:18.000
+Connect the left end of X to the negative source terminal.
+
+00:00:18.000 --> 00:00:21.800
+Connect the voltmeter in parallel with X. Connect its positive terminal to the right end of X.
+
+00:00:21.800 --> 00:00:25.600
+Connect the negative voltmeter terminal to the left end of X.
+
+00:00:25.600 --> 00:00:27.800
+All six wires are connected. Select Next step.
+
+00:00:27.800 --> 00:00:32.100
+Close switch K, then select Next step.
+
+00:00:32.100 --> 00:00:34.300
+Set the source to 2 V.
+
+00:00:34.300 --> 00:00:37.200
+Read voltage U on the voltmeter and current I on the ammeter.
+
+00:00:37.200 --> 00:00:39.400
+Select Record trial to preview the reading.
+
+00:00:39.400 --> 00:00:43.000
+Review the reading and select Confirm to save it.
+
+00:00:43.000 --> 00:00:46.000
+Repeat at 4 V, 6 V, 8 V and 10 V.

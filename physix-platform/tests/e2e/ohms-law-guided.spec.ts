@@ -44,8 +44,17 @@ test('Guided Ohm’s Law: gated steps, both series, results and conclusions', as
     await page.getByRole('button', { name: 'Đóng khóa K' }).click();
     await expect(notice).toContainText('Chưa đóng được khóa K');
 
+    await expect(page.locator('.ohms-diagram .pending')).toHaveCount(6);
+    const source = page.locator('output.ohms-value');
+    await page.getByRole('button', { name: '2V', exact: true }).click();
+    await expect(source).toHaveText('2.0 V');
+    await expect(page.locator('.ohms-readings .value-amp')).toHaveText('0.0mA');
+    await expect(record(page)).toBeDisabled();
+    await page.getByRole('button', { name: '0V', exact: true }).click();
     // Step 1 → 2 → 3
     await page.getByRole('button', { name: 'Nối dây mẫu' }).click();
+    await expect(page.locator('.ohms-diagram .connected')).toHaveCount(6);
+    await expect(page.locator('.ohms-readings .value-amp')).toHaveText('0.0mA');
     await next.click();
     await expect(page.getByRole('heading', { name: /Bước 2/ })).toBeVisible();
     await page.getByRole('button', { name: 'Đóng khóa K' }).click();
@@ -57,10 +66,35 @@ test('Guided Ohm’s Law: gated steps, both series, results and conclusions', as
     await expect(record(page)).toBeDisabled();
     await expect(page.getByText('Mức điện áp kế tiếp là 2 V')).toBeVisible();
 
+    await expect(source).toHaveText('4.0 V');
+    await expect(page.locator('.ohms-next-target strong')).toHaveText('2 V');
     // Record creates a provisional row: the bench is locked until Confirm or Measure again.
     await page.getByRole('button', { name: '2V', exact: true }).click();
     await record(page).click();
     await expect(page.locator('.ohms-provisional')).toContainText('Số liệu tạm');
+    const voltage = (await page.locator('.ohms-readings .value-volt').textContent())?.replace(
+        'V',
+        ' V',
+    );
+    const current = (await page.locator('.ohms-readings .value-amp').textContent())?.replace(
+        'mA',
+        ' mA',
+    );
+    await expect(page.locator('.ohms-provisional')).toContainText(
+        `U = ${voltage} · I = ${current}`,
+    );
+    const assistant = page.locator('.ohms-assistant-trigger');
+    const answer = page.locator('.assistant-answer');
+    await assistant.click();
+    await expect(answer).toContainText('Số liệu vừa ghi đang ở trạng thái tạm');
+    await expect(page.locator('.assistant-drawer .suggestion-card')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Vì sao số đo không đúng bằng U/R?' }).click();
+    await expect(answer).toContainText('0,05 Ω');
+    await expect(answer).toContainText('10 MΩ');
+    await page.getByRole('button', { name: 'Đồ thị I–U cho biết điều gì?' }).click();
+    await expect(answer).toContainText('Đường dốc hơn ứng với điện trở nhỏ hơn');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.assistant-drawer')).toBeHidden();
     await expect(page.locator('tr.is-provisional')).toHaveCount(1);
     await expect(page.getByRole('button', { name: 'X (0/5)' })).toBeVisible();
     await expect(page.getByRole('button', { name: '4V', exact: true })).toBeDisabled();
@@ -152,5 +186,71 @@ test('Guided Ohm’s Law: gated steps, both series, results and conclusions', as
     });
     await page.getByRole('link', { name: /Vào phòng thí nghiệm mở/ }).click();
     await expect(page.getByText('Phòng thí nghiệm mở (Open Lab)')).toBeVisible();
+    // O01–O05. Open mode after a real pass, without injecting any session data.
+    const supply = page.locator('#ohms-supply');
+    const clear = page.getByRole('button', { name: 'Tháo hết dây' });
+    await expect(supply).toBeVisible();
+    await clear.click();
+    await page.getByRole('button', { name: 'Đóng khóa K' }).click();
+    await expect(record(page)).toBeDisabled();
+    await expect(notice).toContainText('Chưa đóng được khóa K');
+    await page.getByRole('button', { name: 'Nối dây mẫu' }).click();
+    await page.getByRole('button', { name: 'Đóng khóa K' }).click();
+    await expect(clear).toBeDisabled();
+    await supply.press('End');
+    await expect(supply).toHaveValue('12');
+    await expect(source).toHaveText('12.0 V');
+    await supply.press('Home');
+    await expect(supply).toHaveValue('0');
+    await supply.press('ArrowRight');
+    await expect(supply).toHaveValue('0.2');
+    await record(page).click();
+    await expect(supply).toBeDisabled();
+    await expect(page.locator('.ohms-provisional')).toContainText('0.2 V');
+    await page.getByRole('button', { name: 'Đo lại', exact: true }).click();
+    await expect(supply).toBeEnabled();
+    await recordSeries(page, [4, 2]);
+    await expect(page.locator('tbody tr')).toHaveCount(2);
+    await page.screenshot({ path: testInfo.outputPath('ohm-open.png') });
+    await page.reload();
+    await expect(page.locator('tbody tr')).toHaveCount(2);
+    await page.goto('/#/results/ohms-law/guided');
+    await expect(page.getByText('Đã hoàn thành bài thực hành định luật Ohm')).toBeVisible();
     expect(errors).toEqual([]);
+});
+
+test('W01 manual wiring, W02 partial circuit and W03 clear and restore', async ({ page }, info) => {
+    await page.setViewportSize({ width: 1440, height: 810 });
+    await page.goto('/#/lab/ohms-law/guided');
+    const cue = page.locator('.ohms-port-cue');
+    const connected = page.locator('.ohms-diagram .connected');
+    const next = page.getByRole('button', { name: /Tiếp theo/ });
+    await expect(cue).toBeVisible();
+    for (let i = 0; i < 12; i++) {
+        const label = await cue.innerText();
+        // The 3D terminal is below the pointer tip. Let the renderer project its new anchor.
+        await page.evaluate(
+            () =>
+                new Promise<void>((resolve) =>
+                    requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+                ),
+        );
+        const box = await cue.boundingBox();
+        if (!box) throw new Error('Missing terminal cue');
+        await page.mouse.click(box.x + box.width / 2, box.y + box.height + 19);
+        if (i < 11) await expect(cue).not.toHaveText(label);
+        if (i % 2 === 1) await expect(connected).toHaveCount((i + 1) / 2);
+        if (i === 1) {
+            await expect(next).toBeDisabled();
+            await expect(page.locator('.ohms-diagram .pending')).toHaveCount(5);
+        }
+    }
+    await expect(next).toBeEnabled();
+    await page.screenshot({ path: info.outputPath('manual-wiring.png') });
+    await page.getByRole('button', { name: 'Tháo hết dây' }).click();
+    await expect(connected).toHaveCount(0);
+    await expect(next).toBeDisabled();
+    await page.getByRole('button', { name: 'Nối dây mẫu' }).click();
+    await expect(connected).toHaveCount(6);
+    await expect(next).toBeEnabled();
 });

@@ -1,5 +1,5 @@
 import { ArrowUpRight, Check } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { useLocale } from '@/content/localize';
 import {
@@ -65,7 +65,7 @@ export default function AiContextualChatSidebar({
         topic.includes('period')
             ? 'For this small-angle pendulum model, T = 2π√(l/g). Length affects the period; bob mass does not. Compare your own timed readings before drawing a conclusion.'
             : topic.includes('timer')
-              ? 'Run only prepares the bob. After releasing it, start the stopwatch yourself with T or Start timer. Count ten full oscillations, then use T or Stop timer. The system does not count or stop for you.'
+              ? 'Press T or Start timer as the bob crosses the centre from left to right. Count 0 there. Count each return in the same direction, then stop at N shown beside the stopwatch.'
               : phase === 'setup' && mode === 'guided'
                 ? `Prepare trial ${count + 1}: set the length to ${target.lengthM.toFixed(2)} m and mass to ${target.massKg * 1000} g. Then select Run, drag the bob to ${target.releaseAngleDeg}° and release it.`
                 : phase === 'provisional'
@@ -115,6 +115,13 @@ function SettingSuggestion({
     onApply: (lengthM: number, massKg: number) => void;
 }) {
     const [review, setReview] = useState(false);
+    const firstAction = useRef<HTMLButtonElement>(null);
+    const previousReview = useRef(review);
+    // The clicked button unmounts on each transition. Keep Escape inside the panel.
+    useEffect(() => {
+        if (previousReview.current !== review) firstAction.current?.focus();
+        previousReview.current = review;
+    }, [review]);
     return (
         <div className="suggestion-card">
             <span className="eyebrow">OPTIONAL SETTING CHANGE</span>
@@ -129,7 +136,11 @@ function SettingSuggestion({
                         again.
                     </p>
                     <div className="button-row">
-                        <button className="button secondary" onClick={() => setReview(false)}>
+                        <button
+                            ref={firstAction}
+                            className="button secondary"
+                            onClick={() => setReview(false)}
+                        >
                             Ignore
                         </button>
                         <button
@@ -145,7 +156,7 @@ function SettingSuggestion({
                     </div>
                 </>
             ) : (
-                <button className="text-link" onClick={() => setReview(true)}>
+                <button ref={firstAction} className="text-link" onClick={() => setReview(true)}>
                     Review suggestion <ArrowUpRight size={15} />
                 </button>
             )}

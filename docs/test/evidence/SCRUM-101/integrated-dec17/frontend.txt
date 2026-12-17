@@ -1,0 +1,20 @@
+
+> physix-platform@0.0.0 test
+> vitest run --maxWorkers=1
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vite.config" without a file extension (vitest.config.ts:3:24). Add the file extension
+  - `__dirname` (vite.config.ts:10:25). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.5 <repo>/physix-platform
+
+
+ Test Files  20 passed (20)
+      Tests  461 passed (461)
+   Start at  23:38:18
+   Duration  87.88s (environment 93%, import 3%, tests 3%, worker 1%, transform 1%)
+
+Environment  jsdom was created 20 times · 75.89s total, 93% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments

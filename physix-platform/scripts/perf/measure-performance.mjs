@@ -189,13 +189,14 @@ async function measureLibrary(browser) {
         Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, '');
         input.dispatchEvent(new Event('input', { bubbles: true }));
     });
-    const chips = await page.locator('.filter-chip').allTextContents();
+    const grade = (n) => page.getByRole('button', { name: 'Grade ' + n, exact: true });
+    await grade(11).click();
+    await page.locator('.chapter-picker select:enabled').waitFor();
     const filter = [];
     for (let i = 0; i < RUNS; i++) {
-        const label = chips[(i % (chips.length - 1)) + 1] ?? chips[0];
-        filter.push(await interactionLatency(page, () => page.locator('.filter-chip', { hasText: label }).first().click()));
+        filter.push(await interactionLatency(page, () => grade([10, 11, 12][i % 3]).click()));
     }
-    record('library-filter', 'ms', { kind: 'max', value: 1000 }, filter, 'click → results painted');
+    record('library-filter', 'ms', { kind: 'max', value: 1000 }, filter, 'grade click → results painted (index loaded)');
     await context.close();
 }
 
