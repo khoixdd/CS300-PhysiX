@@ -8,28 +8,58 @@ import {
     seriesPoints,
 } from '@/experiments/ohms-law';
 
-import AssistantPanel from './AssistantPanel';
+import {
+    buildOhmsLawContext,
+    describeSuggestion,
+    type OhmsAssistantState,
+    validateOhmsLawSuggestion,
+} from './assistantLiveContext';
+import AssistantPanel, { type LiveAssistantBinding } from './AssistantPanel';
 
 /**
  * Ohm's Law assistant (Level 2 AI requirement for both demos). It reads the
  * authoritative snapshot (Guided step, wiring check, switch, source, conductor,
- * provisional and confirmed rows) and answers from built-in guidance.
+ * provisional and confirmed rows). Suggested topics answer from built-in
+ * guidance; typed questions go with that live context to GPT-4o mini through
+ * the PhysiX server (SCRUM-94).
  *
  * It is advisory only: it never wires, switches, sets the source, records,
  * confirms or deletes readings, completes a step or unlocks Open Lab. Those
  * actions stay with the learner and the experiment's own validation (the AI
- * restrictions of SCRUM-94 and Use-Case Specification v3.0).
+ * restrictions of SCRUM-94 and Use-Case Specification v3.0). The only changes
+ * it may propose are the source voltage and the conductor (Table AI-C); they
+ * are applied through the simulation's own commands after Apply.
  */
 export default function OhmsLawAssistant({
     snapshot,
     guided,
     onClose,
+    onSetVoltage,
+    onSetConductor,
 }: {
     snapshot: OhmsLawSnapshot;
     guided: boolean;
     onClose: () => void;
+    /** The workspace's normal commands; return false when the simulation refuses. */
+    onSetVoltage?: (volts: number) => boolean;
+    onSetConductor?: (conductor: 'X' | 'Y') => boolean;
 }) {
     const { locale } = useLocale();
+    const state: OhmsAssistantState = { snapshot, guided, locale };
+    const context = buildOhmsLawContext(state);
+    const live: LiveAssistantBinding = {
+        context,
+        questionLock: null, // Table AI-B: questions are always allowed in Ohm's Law.
+        validate: (action) => validateOhmsLawSuggestion(action, state, context.contextRevision),
+        apply: (action) =>
+            action.parameterKey === 'sourceVoltageV' && typeof action.value === 'number'
+                ? (onSetVoltage?.(action.value) ?? false)
+                : action.parameterKey === 'conductor' &&
+                    (action.value === 'X' || action.value === 'Y')
+                  ? (onSetConductor?.(action.value) ?? false)
+                  : false,
+        describe: (action) => describeSuggestion(action, context.settings, locale),
+    };
     const vi = locale === 'vi';
     const tr = (en: string, viText: string) => (vi ? viText : en);
 
@@ -101,6 +131,7 @@ export default function OhmsLawAssistant({
             topics={[topicNext, topicMeters, topicReading, topicGraph]}
             answerFor={answerFor}
             onClose={onClose}
+            live={live}
         />
     );
 }

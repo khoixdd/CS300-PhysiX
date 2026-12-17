@@ -9,6 +9,8 @@
  * 2. Serves it with `vite preview` on 127.0.0.1:4174.
  * 3. Runs the automated system tests (Playwright, tests/e2e) against it with
  *    PHYSIX_SYSTEM_COVERAGE=1, so each test records browser V8 coverage.
+ *    Then runs the live-AI scenarios (SCRUM-94) against an AI-enabled build,
+ *    the PhysiX server and a stub provider (scripts/e2e-ai/run.mjs --coverage).
  * 4. Maps the coverage back to src/ through the source maps and writes
  *    reports/system/coverage/ (HTML, coverage-summary.json, console summary).
  *
@@ -37,6 +39,9 @@ function run(args, env = {}) {
     return spawnSync(node, args, { cwd: platform, stdio: 'inherit', env: { ...process.env, ...env } }).status ?? 1;
 }
 
+const playwrightArgs = process.argv.slice(2).filter((arg) => arg !== '--no-ai');
+const withAi = !process.argv.includes('--no-ai') && playwrightArgs.every((arg) => arg.startsWith('-'));
+
 await MCR(systemCoverageOptions).cleanCache();
 rmSync(path.join(platform, 'dist-coverage'), { recursive: true, force: true });
 
@@ -59,12 +64,20 @@ try {
         }
         await new Promise((resolve) => setTimeout(resolve, 500));
     }
-    testStatus = run([bin('@playwright/test/cli.js'), 'test', ...process.argv.slice(2)], {
+    testStatus = run([bin('@playwright/test/cli.js'), 'test', ...playwrightArgs], {
         PHYSIX_E2E_BASE_URL: baseUrl,
         PHYSIX_SYSTEM_COVERAGE: '1',
     });
 } finally {
     preview.kill();
+}
+
+// SCRUM-94: the live-AI scenarios need an AI-enabled build plus the PhysiX
+// server; scripts/e2e-ai/run.mjs starts that stack and records into the same
+// coverage cache. Skip with --no-ai, or when only some specs were selected.
+if (withAi) {
+    const aiStatus = run([path.join(platform, 'scripts/e2e-ai/run.mjs'), '--coverage']);
+    if (aiStatus !== 0) testStatus = aiStatus;
 }
 
 const results = await MCR(systemCoverageOptions).generate();

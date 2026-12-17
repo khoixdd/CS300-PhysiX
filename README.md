@@ -150,7 +150,8 @@ After `npm ci`, run these commands from **`physix-platform/`**:
 | `npm run test:scientific` | Scientific reference tests only. |
 | `npm run test:unit` | Generate, run and report unit tests for both application packages, including unit coverage. |
 | `npm run test:e2e` | Playwright browser workflows; starts a local production preview unless a deployment URL is configured. |
-| `npm run coverage:system` | Run Playwright against a source-mapped build and collect frontend system coverage separately from unit coverage. |
+| `npm run test:e2e:ai` | Live AI assistant system scenarios (SCRUM-94): builds with a backend URL, starts `physix-server` and a stub OpenAI endpoint, then runs `tests/e2e/ai-assistant-live.spec.ts`. No key needed. |
+| `npm run coverage:system` | Run Playwright against a source-mapped build and collect frontend system coverage separately from unit coverage. Includes the live AI scenarios; add `-- --no-ai` to skip them. |
 | `npm run perf` | Measure performance after `npm run build`; record the environment when interpreting results. |
 | `npm run smoke:deploy -- --app https://physix.physix.workers.dev` | Check the deployed site and its same-origin API. |
 
@@ -172,7 +173,7 @@ npm run coverage:system
 
 Use `msedge` for installed Microsoft Edge. Set `PHYSIX_E2E_BASE_URL` to run `test:e2e` against a deployment. `coverage:system` runs its own local instrumented build.
 
-Run the backend's direct tests from **`physix-server/`** with `npm test`. For the separate Cypress exercise, follow [its install/run guide](labs/cypress-physix/README.md).
+Run the backend's direct tests from **`physix-server/`** with `npm test`. To check the real GPT-4o mini through a running server (deployed or local with the key in your shell only), run `node scripts/ai-live-smoke.mjs <base URL>` from `physix-server/`; it writes a JSON evidence file. For the separate Cypress exercise, follow [its install/run guide](labs/cypress-physix/README.md).
 
 **Generated reports:** `test:unit` writes `physix-platform/reports/unit/` and regenerates the tracked frontend/backend unit cases. `coverage:system` writes `physix-platform/reports/system/`. Read the [unit-agent guide](physix-platform/scripts/test-agents/README.md) and [coverage scope](docs/test/PhysiX_Code_Coverage_Scope.md) before interpreting the results.
 
