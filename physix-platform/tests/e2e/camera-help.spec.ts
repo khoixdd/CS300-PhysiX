@@ -131,6 +131,17 @@ test('F40 bilingual Help describes both labs and keeps the selected filters', as
                 await expect(article.locator('video')).toBeVisible();
                 await expect(article.locator('video track')).toHaveCount(2);
             }
+            if (slug === 'help') {
+                const question = article.locator('li strong').first();
+                const answer = article.locator('li p').first();
+                await expect(article.locator('li strong')).toHaveCount(4);
+                await expect(article.locator('li p')).toHaveCount(4);
+                await expect(question).toHaveText(vi ? 'Nút bị mờ?' : 'Button disabled?');
+                await expect(answer).toContainText(
+                    vi ? 'Kiểm tra chiều dài' : 'Check the target length',
+                );
+                await page.screenshot({ path: info.outputPath(vi ? 'faq-vi.png' : 'faq-en.png') });
+            }
         }
         await page.locator('.guide-audiences a').last().click();
         await page.locator('.guide-index a[href="#/guide/teacher/pendulum"]').click();
