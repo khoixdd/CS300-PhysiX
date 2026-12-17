@@ -1,0 +1,53 @@
+
+> physix-platform@0.0.0 test:e2e:ai
+> node scripts/e2e-ai/run.mjs --reporter=list --output reports/scrum-101-integrated/ai
+
+[e2e:ai] build dist-ai with VITE_PHYSIX_API_URL=http://127.0.0.1:8788
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:10:25). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 2578 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-ai/index.html                                 0.64 kB │ gzip:   0.36 kB
+dist-ai/assets/GuidePage-D0beW4AF.css              3.46 kB │ gzip:   1.12 kB
+dist-ai/assets/OhmsSeriesTable-OZUKabCM.css       14.01 kB │ gzip:   3.20 kB
+dist-ai/assets/PendulumWorkspace-QTU7c5Xg.css     14.45 kB │ gzip:   3.27 kB
+dist-ai/assets/SceneDebug-D94ympsV.css            14.75 kB │ gzip:   3.34 kB
+dist-ai/assets/index-Bp2LssbG.css                 37.11 kB │ gzip:   8.13 kB
+dist-ai/assets/chevron-right-CjehLiwM.js           0.16 kB │ gzip:   0.16 kB
+dist-ai/assets/LanguageSwitcher-BeGVk8i2.js        5.34 kB │ gzip:   2.38 kB
+dist-ai/assets/OhmsLawResults-DGvb7Rcm.js         10.90 kB │ gzip:   4.00 kB
+dist-ai/assets/GuidePage-Cj8JZvMm.js              21.27 kB │ gzip:   8.48 kB
+dist-ai/assets/OhmsSeriesTable-BMQ3e6VQ.js        22.59 kB │ gzip:   7.83 kB
+dist-ai/assets/ohms-law-BpGn0MpA.js               37.39 kB │ gzip:  12.08 kB
+dist-ai/assets/PendulumWorkspace-DN1aq8g6.js      49.27 kB │ gzip:  16.60 kB
+dist-ai/assets/OhmsLawWorkspace-B0Rnxs0f.js       49.50 kB │ gzip:  17.05 kB
+dist-ai/assets/pendulumModel-Dx8z8pKH.js         108.50 kB │ gzip:  37.30 kB
+dist-ai/assets/index-4GAz54pJ.js                 280.50 kB │ gzip:  88.15 kB
+dist-ai/assets/SceneDebug-ACHwmueI.js          1,071.59 kB │ gzip: 295.98 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.02s
+[e2e:ai] stub provider http://127.0.0.1:8790/v1/chat/completions
+Stub OpenAI provider listening at http://127.0.0.1:8790/v1/chat/completions
+PhysiX API listening on port 8788 (AI: provider, origins: http://127.0.0.1:4175)
+[e2e:ai] health {"status":"ok","service":"physix-api","storage":"json-files","ai":"provider","aiModel":"gpt-4o-mini"}
+
+Running 5 tests using 1 worker
+
+(node:12016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\ai-assistant-live.spec.ts:55:1 › AI-S1 Pendulum Guided: a grounded live answer, fast loading state, no key in the browser (3.3s)
+  ok 2 tests\e2e\ai-assistant-live.spec.ts:111:1 › AI-S2 Pendulum suggestions apply only after confirmation and validation (1.6s)
+  ok 3 tests\e2e\ai-assistant-live.spec.ts:154:1 › AI-S3 provider failure and timeout keep the lab usable; Try again recovers (7.9s)
+  ok 4 tests\e2e\ai-assistant-live.spec.ts:190:1 › AI-S4 Ohm’s Law Guided: step context and a stale answer after a bench change (6.2s)
+  ok 5 tests\e2e\ai-assistant-live.spec.ts:217:1 › AI-S5 Ohm’s Law in Vietnamese: localized panel, live answer, step-gated voltage suggestion (3.2s)
+
+  5 passed (24.4s)

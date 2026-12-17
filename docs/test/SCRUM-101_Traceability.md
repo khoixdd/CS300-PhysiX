@@ -1,18 +1,18 @@
 # SCRUM-101 system test traceability
 
-16 December 2026. Owner Huy. Review by Võ Quốc Linh pending. Read with the [execution notes](SCRUM-101_System_Testing.md) and [PA5 scope matrix](../../Project%20Assignments/PA5/PhysiX_PA5_Scope_and_Acceptance_Matrix.md).
+17 December 2026. Owner Huy. Review by Võ Quốc Linh pending. Read with the [execution notes](SCRUM-101_System_Testing.md) and [PA5 scope matrix](../../Project%20Assignments/PA5/PhysiX_PA5_Scope_and_Acceptance_Matrix.md).
 
 ## Results
 
-The executed groups touch 42 of 43 features. Excluding F29 (local explanations only) yields a working estimate of **41/43 = 95.35%**. F28 requires live provider evidence. Only the existing production release was used for F43. All new UI checks ran against a local production bundle. This is feature exercise coverage, with no claim of exhaustive branch coverage or reviewer approval.
+The working estimate remains **41/43 = 95.35%**. F28 and F29 still require evidence from the real provider. F43 was verified against the existing public release. The updated F02/F03 and F40 checks ran against the integrated local production bundle. This measures feature exercise coverage and is pending reviewer approval.
 
-The 104 rows describe observable behaviors across multiple scripts. Language variants, repeated voltages and N values count once per behavior. 25 of 25 units have at least five linked groups before reviewer validation. References indicate related cases, including partial coverage. They do not assign a pass to a whole workbook row. UC09 covers the API only. P01 and P02 extend the stopwatch cases with SCRUM-95 guidance. The same direct-entry check is counted once as I06 (also called P10 in the first run).
+The rows describe observable behaviors across multiple scripts. Language variants, repeated voltages and N values count once per behavior. 25 of 25 units have at least five linked groups before reviewer validation. References indicate related cases, including partial coverage. They do not assign a pass to a whole workbook row. UC09 covers the API only. P01 and P02 extend the stopwatch cases with SCRUM-95 guidance. The same direct-entry check is counted once as I06 (also called P10 in the first run).
 
 ## Use cases
 
 | Unit | Groups | Remaining to five | Scenario IDs |
 |---|---:|---:|---|
-| UC02 | 10 | 0 | C01, C02, C03, C05, L01, L02, L03, L04, I04, H01 |
+| UC02 | 11 | 0 | C01, C02, C03, C05, L01, L02, L03, L04, I04, H01, H02 |
 | UC02-EXT1 | 5 | 0 | G01, G02, G03, G04, G05 |
 | UC02-EXT2 | 6 | 0 | C04, L01, L02, L03, L04, L05 |
 | UC03.1.1 | 7 | 0 | I01, I02, I03, I04, I05, I06, I07 |
@@ -69,7 +69,7 @@ The 104 rows describe observable behaviors across multiple scripts. Language var
 | F25 | Ohm conductor/mode-labelled table, I–U plot and compatible series comparison | O16 | Yes |
 | F26 | Resistance/5% assessment, conclusions and incomplete/fail/pass outcomes | O01, O16, O17, O18 | Yes |
 | F27 | AI panel context identity, open/close/focus/keyboard operation beside both benches | A01, A07, A08, A09 | Yes |
-| F28 | Actual frontend–backend–provider request/reply in both demos and modes | No evidence | No |
+| F28 | Actual frontend–backend–provider request/reply in both demos and modes | Real provider evidence pending | No |
 | F29 | Live context, provisional/confirmed/unmeasured distinctions and grounded explanations | A10, A11, A12 | No |
 | F30 | Allowed suggestion, Apply/Ignore, confirmation, state/step/lock/staleness revalidation | P17, A04, A05, A06, A10, A13 | Yes |
 | F31 | AI validation/loading/timeout/offline/rate-limit/failure recovery without corrupting lab state | A02, A03, A14 | Yes |
@@ -81,7 +81,7 @@ The 104 rows describe observable behaviors across multiple scripts. Language var
 | F37 | Camera default view/orbit/bounded pan/zoom and isolation from apparatus drag | V01, P16 | Yes |
 | F38 | Shared instruction/control panels, phase instructions, toolbar/actions and remembered panel preference | P01 | Yes |
 | F39 | Loading/render/WebGL failure recovery with readable fallback and retained valid records | R01 | Yes |
-| F40 | In-app Help/navigation instructions accurately describe current controls, timing and retention | H01 | Yes |
+| F40 | In-app Help/navigation instructions accurately describe current controls, timing and retention | H01, H02 | Yes |
 | F41 | AI backend contract, payload validation/limits, sanitization, failure/rate limiting and server-side credentials | B07 | Yes |
 | F42 | Existing feedback API configured/no-store/invalid/not-found behavior, without claiming reporting UI/email | B01, B02, B03, B04, B05 | Yes |
 | F43 | Public SPA/API routing, health/release metadata and intended origin/security/error responses | B06, D01, D02, D03, D04 | Yes |
@@ -89,7 +89,7 @@ The 104 rows describe observable behaviors across multiple scripts. Language var
 
 ## Assertions and related test cases
 
-Evidence comes from the [browser suite](evidence/SCRUM-101/browser-dec16.txt), [public deployment checks](evidence/SCRUM-101/deployment-dec16.txt) and [local backend tests](evidence/SCRUM-101/backend-dec16.txt). The December 16 suite supersedes the earlier UI runs. The previous topic and availability controls in TC-UC02-08 were removed by request. The file links locate the executable steps and data.
+See the [17 December integrated run](SCRUM-101_System_Testing.md#17-december-2026-integrated-run) for the current UI evidence and the proposed replacement steps for TC-UC02-08. Earlier logs remain available in the execution notes. The links below locate the executable steps and data.
 
 | ID | Script | Related case IDs | Features | Verified outcome |
 |---|---|---|---|---|
@@ -187,12 +187,13 @@ Evidence comes from the [browser suite](evidence/SCRUM-101/browser-dec16.txt), [
 | O20 | [ohms-law-guided](../../physix-platform/tests/e2e/ohms-law-guided.spec.ts) | TC-UC03.2.2-INC2-04, TC-UC03.2.2-07 | F20 | 4.0 V output remains distinct from required 2 V target |
 | O21 | [ohms-law-guided](../../physix-platform/tests/e2e/ohms-law-guided.spec.ts) | TC-UC03.2.2-INC2-03, TC-UC03.2.3-02 | F24 | Shared source control displays upper bound 12.0 V in Open mode |
 | G01 | [curriculum](../../physix-platform/tests/e2e/curriculum.spec.ts) | TC-UC02-EXT1-01 | F02 | All 17 cards occur once across Grades 10–12 in textbook chapter order |
-| G02 | [curriculum](../../physix-platform/tests/e2e/curriculum.spec.ts) | TC-UC02-EXT1-02 | F02 | Chapter IV includes Lesson 23 and respects text, language, grade changes and reset |
+| G02 | [curriculum](../../physix-platform/tests/e2e/curriculum.spec.ts) | TC-UC02-EXT1-02, proposed TC-UC02-08 revision | F02, F03 | Grade 11 / Chapter IV shows two cards including Lesson 23. Search narrows the list, language switching retains the chapter and changing grade resets the chapter |
 | G03 | [curriculum](../../physix-platform/tests/e2e/curriculum.spec.ts) | TC-UC02-EXT1-03 | F02 | Reload keeps Grade 10 and invalid stored grades fall back to all |
 | G04 | [curriculum](../../physix-platform/tests/e2e/curriculum.spec.ts) | TC-UC02-EXT1-04 | F02 | Grade 6 shows an unavailable state with no launch links and an exit to Grade 11 |
 | G05 | [curriculum](../../physix-platform/tests/e2e/curriculum.spec.ts) | TC-UC02-EXT1-05 | F02 | Aborted curriculum request offers a successful retry with query and grade intact |
 | V01 | [camera-help](../../physix-platform/tests/e2e/camera-help.spec.ts) | UC03.1.2, UC03.2.2 | F37 | Both 3D views rotate, pan within bounds, zoom and return to the initial view |
-| H01 | [camera-help](../../physix-platform/tests/e2e/camera-help.spec.ts) | UC02, SCRUM-35 | F40 | VI and EN instructions cover the camera, both labs and session retention. Closing keeps filters |
+| H01 | [camera-help](../../physix-platform/tests/e2e/camera-help.spec.ts) | UC02, SCRUM-35 | F40 | Student and teacher guides in VI and EN cover both labs. FAQ items use bold questions and separate answer paragraphs. Returning to Library retains the selected chapter and search |
+| H02 | [camera-help](../../physix-platform/tests/e2e/camera-help.spec.ts) | UC02, SCRUM-35 | F40 | The direct Teacher Guide link works at 390 px, survives a language switch and reload, and keeps the Ohm demo and the six-trial table reachable without horizontal overflow |
 | D01 | [deployment](../../physix-server/scripts/check-deployment.mjs) | API | F43 | SPA and deep link load the same immutable script |
 | D02 | [deployment](../../physix-server/scripts/check-deployment.mjs) | API | F43 | Public health returns release metadata and JSON with no-store |
 | D03 | [deployment](../../physix-server/scripts/check-deployment.mjs) | API | F43 | Allowed origin receives CORS permission and an unrelated origin does not |

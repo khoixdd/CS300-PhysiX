@@ -1,5 +1,26 @@
 # SCRUM-101 system and UI tests
 
+## 17 December 2026 integrated run
+
+Tested `ac8b09300079ed4a575e6910b98c482b591b7dfa` on `feat/scrum-101-system-tests` after merging PR #18 and `main` at `5e7b6c2`. Environment: Windows, Node 24.11.1, Playwright 1.64.1, headless Edge 159.0.4402.55 and a local production preview. The public GET checks used the separate deployed build `5e7b6c2`.
+
+| Run | Command | Result |
+|---|---|---|
+| Build and lint | `npm run build`, `npm run lint` in `physix-platform` | Passed |
+| Frontend | `npm test -- --maxWorkers=1` in `physix-platform` | [461 passed](evidence/SCRUM-101/integrated-dec17/frontend.txt). The first run at default concurrency had 460 passes and one failure: T-AI-01 recorded 220.86 ms against the 200 ms loading threshold. The one-worker rerun passed all tests. |
+| Backend | `node --test tests/*.test.js tests/generated/*.js` in `physix-server` | [96 passed](evidence/SCRUM-101/integrated-dec17/backend.txt) |
+| System/UI | `npm run test:e2e -- --reporter=list` with `PHYSIX_E2E_CHANNEL=msedge` and `PHYSIX_E2E_BASE_URL` pointing to the local preview | [41 passed, 1 skipped](evidence/SCRUM-101/integrated-dec17/browser.txt). The skipped placeholder walkthrough duplicates existing Guided coverage. |
+| AI integration | `npm run test:e2e:ai -- --reporter=list` with `PHYSIX_E2E_CHANNEL=msedge` | [5 passed](evidence/SCRUM-101/integrated-dec17/ai.txt) through the real browser and PhysiX backend with a local provider stub. Checks covered both labs, suggestions, provider failure, timeout and stale replies. |
+| Public read-only checks | `node scripts/check-deployment.mjs` in `physix-server` | [4 passed](evidence/SCRUM-101/integrated-dec17/deployment.txt) for the SPA route, health, CORS and API 404. |
+
+**F40 · H01/H02.** The Help page opens from the header and provides Student and Teacher guides. The bilingual browser check covers both experiments, timing, circuit controls, the six-trial table, captions and FAQ layout. Returning to Library keeps the chapter and search. The Teacher Guide deep link survives an English-language reload at 390 × 844 without horizontal overflow. Screenshots: [Vietnamese guide](evidence/SCRUM-101/integrated-dec17/help-vi.png), [English guide](evidence/SCRUM-101/integrated-dec17/help-en.png), [Vietnamese FAQ](evidence/SCRUM-101/integrated-dec17/faq-vi.png), [English FAQ](evidence/SCRUM-101/integrated-dec17/faq-en.png), [mobile Teacher Guide](evidence/SCRUM-101/integrated-dec17/teacher-mobile.png).
+
+**F02/F03 · G01–G05, L02–L04.** Grades 10–12 group all 17 catalogue cards once in curriculum order. Grade 11 / Chapter IV shows two cards, including Lesson 23 (Ohm’s Law). Searching for Lesson 23 narrows the results to one. Switching language retains Chapter IV, switching to Grade 10 resets the chapter, and clearing restores all 17 cards. Reload, an unavailable grade, an interrupted curriculum request and an empty search result were also exercised. Screenshots: [Grade 11 / Chapter IV](evidence/SCRUM-101/integrated-dec17/grade-11.png), [no matches](evidence/SCRUM-101/integrated-dec17/no-match.png).
+
+**Proposed workbook revision · TC-UC02-08.** Replace the topic and availability controls in the old case with Grade 11 → Chapter IV → search Lesson 23 → change grade → clear filters. Expected results are two matching cards, one matching card after search, a reset chapter on grade change and all 17 cards after clearing. Keep the availability badges covered by the catalogue test. This records the executable replacement and observed results. The team workbook still needs the corresponding edit.
+
+Functional coverage remains **41/43 (95.35%)** in the [traceability matrix](SCRUM-101_Traceability.md). F28/F29 still need real-provider execution. Linh’s review of the mapping and evidence remains pending.
+
 ## 16 December 2026 update
 
 Local work on feat/scrum-101-system-tests at 87f44f6 plus uncommitted changes. The [current matrix](SCRUM-101_Traceability.md) credits 41/43 features (95.35%) across 104 behavior groups. F28 and F29 remain outside the numerator. This estimate combines the local UI and HTTP tests with read-only checks against the existing public release. Linh's review is pending.
