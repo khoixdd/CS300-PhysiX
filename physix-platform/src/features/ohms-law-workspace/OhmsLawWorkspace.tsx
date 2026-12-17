@@ -906,6 +906,8 @@ export const OhmsLawWorkspace: React.FC = () => {
                     snapshot={snapshot}
                     guided={isGuided}
                     onClose={() => setAssistant(false)}
+                    onSetVoltage={(volts) => sim.setVoltageSupply(volts).ok}
+                    onSetConductor={(conductor) => sim.setConductor(conductor).ok}
                 />
             )}
         </LabWorkspace>

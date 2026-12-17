@@ -125,6 +125,12 @@
 <td style="text-align: left;">Updated release/main metadata and the current Test Plan reference; retained the 7 December architecture and historical execution baselines. Current UI implementation is described in the PA5 UI v1.5 draft. Agent/coverage evidence at 89b2e61 remains separate from main 317e533 and pending reviewer acceptance. No new architecture decision, measurement or customer approval is asserted.</td>
 <td style="text-align: left;">AI-assisted preparation for Khôi; technical review remains with the responsible owners</td>
 </tr>
+<tr>
+<td style="text-align: center;">13/Dec/2026</td>
+<td style="text-align: left;">2.7.1 source-tree correction</td>
+<td style="text-align: left;">Section 6.2 source tree: removed the two empty reserved placeholders, <code>src/simulation-core/error-models/</code> (instrument-uncertainty models, never scoped) and <code>tests/performance/</code> (performance is measured by <code>npm run perf</code>, see the SCRUM-33 report), which were deleted from the repository. No architecture or behaviour change.</td>
+<td style="text-align: left;">Trần Thiên Phúc</td>
+</tr>
 </tbody>
 </table>
 
@@ -2603,8 +2609,7 @@ CS300-PhysiX/
 │   │   │   ├── solvers/ode/rk4Solver.ts; ode/verletSolver.ts (scaffold)
 │   │   │   ├── solvers/electrical/ohmsLawSolver.ts, circuitDiagnosis.ts
 │   │   │   ├── solvers/analytical/kinematicsSolver.ts, optics/snellsLawRaytracer.ts (scaffold)
-│   │   │   ├── validation/parameterBounds.ts; compatibilityMatrix.ts, guidedStepEvaluator.ts (scaffold)
-│   │   │   └── error-models/                                           # (.gitkeep)
+│   │   │   └── validation/parameterBounds.ts; compatibilityMatrix.ts, guidedStepEvaluator.ts (scaffold)
 │   │   ├── store/ useWorksheetStore, useOhmsLawStore, useLocaleStore;
 │   │   │          useAiAssistantStore, useLabModeStore, useSimulationStore, useTelemetryStore (scaffold)
 │   │   └── utils/plotPoints.ts; performanceLogger.ts, unitsFormatter.ts (scaffold)
@@ -2615,9 +2620,8 @@ CS300-PhysiX/
 │       │               circuitDiagnosis
 │       ├── integration/ guidedModeFlow, openLabAssembly, labSceneLayout, pendulumControls,
 │       │                aiAssistantService
-│       ├── e2e/ catalog, locale, pendulum-guided, ohms-law-guided, accessibility-rendering,
-│       │        mvpDemoWalkthrough (skipped placeholder); support/{frameThrottle,bobControl}.ts
-│       └── performance/                                                # (.gitkeep)
+│       └── e2e/ catalog, locale, pendulum-guided, ohms-law-guided, accessibility-rendering,
+│                mvpDemoWalkthrough (skipped placeholder); support/{frameThrottle,bobControl}.ts
 └── physix-server/                      # Node 22 / Workers ESM, zero runtime dependencies
     ├── Dockerfile / .dockerignore / .env.example / package.json / README.md
     ├── src/

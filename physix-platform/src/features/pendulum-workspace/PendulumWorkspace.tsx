@@ -1081,6 +1081,8 @@ export default function PendulumWorkspace() {
                 <AiContextualChatSidebar
                     mode={mode}
                     phase={phase}
+                    snapshot={snapshot}
+                    records={records}
                     onClose={() => setAssistant(false)}
                     onApply={applyParameters}
                 />

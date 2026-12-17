@@ -1,27 +1,66 @@
 import { ArrowUpRight, Check } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
-import { GUIDED_TRIAL_PLAN, type LabMode } from '@/experiments/simple-pendulum';
+import { useLocale } from '@/content/localize';
+import {
+    GUIDED_TRIAL_PLAN,
+    isMeasurementLocked,
+    type LabMode,
+    type PendulumSnapshot,
+    type PendulumTrialRecord,
+    type TrialPhase,
+} from '@/experiments/simple-pendulum';
 import { useWorksheetStore } from '@/store/useWorksheetStore';
 
-import AssistantPanel from './AssistantPanel';
+import {
+    buildPendulumContext,
+    describeSuggestion,
+    type PendulumAssistantState,
+    validatePendulumSuggestion,
+} from './assistantLiveContext';
+import AssistantPanel, { type LiveAssistantBinding } from './AssistantPanel';
 
 const TOPICS = ['What should I do next?', 'How does the timer work?', 'What affects the period?'];
 
-/** Simple Pendulum assistant: built-in guidance plus a confirm-before-apply setting suggestion. */
+/**
+ * Simple Pendulum assistant: built-in topics, live GPT-4o mini answers grounded
+ * in the current trial (SCRUM-94) and confirm-before-apply setting changes.
+ */
 export default function AiContextualChatSidebar({
     mode,
     phase,
+    snapshot,
+    records,
     onClose,
     onApply,
 }: {
     mode: LabMode;
-    phase: string;
+    phase: TrialPhase;
+    snapshot: PendulumSnapshot;
+    /** Confirmed rows of the current mode. */
+    records: readonly PendulumTrialRecord[];
     onClose: () => void;
     onApply: (lengthM: number, massKg: number) => boolean;
 }) {
+    const { locale } = useLocale();
     const count = useWorksheetStore((state) => state.guidedRecords.length);
+    const submitted = useWorksheetStore((state) => state.assessment !== null);
     const target = GUIDED_TRIAL_PLAN[Math.min(count, 5)];
+    const state: PendulumAssistantState = { mode, snapshot, phase, records, submitted, locale };
+    const context = buildPendulumContext(state);
+    const live: LiveAssistantBinding = {
+        context,
+        questionLock: isMeasurementLocked(phase)
+            ? 'Measurement in progress. The assistant is available again after you stop the stopwatch.'
+            : null,
+        validate: (action) => validatePendulumSuggestion(action, state, context.contextRevision),
+        apply: (action) =>
+            typeof action.value === 'number' &&
+            (action.parameterKey === 'lengthM'
+                ? onApply(action.value, snapshot.parameters.massKg)
+                : onApply(snapshot.parameters.lengthM, action.value)),
+        describe: (action) => describeSuggestion(action, context.settings, locale),
+    };
     const answerFor = (topic: string) =>
         topic.includes('period')
             ? 'For this small-angle pendulum model, T = 2π√(l/g). Length affects the period; bob mass does not. Compare your own timed readings before drawing a conclusion.'
@@ -43,6 +82,7 @@ export default function AiContextualChatSidebar({
             topics={TOPICS}
             answerFor={answerFor}
             onClose={onClose}
+            live={live}
             renderExtras={(setFeedback) =>
                 phase === 'setup' &&
                 mode === 'guided' &&

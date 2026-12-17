@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-17T01:11:24.089Z",
+  "commit": "08d87e0a0d47196a933742734099f4a8057b8909",
+  "node": "v22.23.5",
+  "browserChannel": "chrome",
+  "playwrightExitStatus": 0,
+  "metrics": {
+    "statements": {
+      "covered": 1507,
+      "total": 1816,
+      "pct": 82.98
+    },
+    "branches": {
+      "covered": 1909,
+      "total": 2717,
+      "pct": 70.26
+    },
+    "functions": {
+      "covered": 738,
+      "total": 899,
+      "pct": 82.09
+    },
+    "lines": {
+      "covered": 13992,
+      "total": 16073,
+      "pct": 87.05
+    }
+  }
+}

@@ -75,9 +75,10 @@ async function readJson(request) {
  * @param {{ read, append, find } | null} deps.store  content-error storage, or null when the deployment has none
  * @param {{ allows(key: string): boolean | Promise<boolean> }} deps.limiter  per browser tab within one IP
  * @param {{ allows(key: string): boolean | Promise<boolean> }} [deps.ipLimiter]  ceiling per IP address
+ * @param {typeof fetch} [deps.fetchImpl]  outbound fetch to the AI provider (replaced by a stub in tests)
  * @returns {(request: Request, context?: { clientIp?: string }) => Promise<Response>}
  */
-export function createApiHandler({ config, store, limiter, ipLimiter }) {
+export function createApiHandler({ config, store, limiter, ipLimiter, fetchImpl = (...args) => fetch(...args) }) {
     return async function handle(request, { clientIp = 'unknown' } = {}) {
         const url = new URL(request.url);
         const cors = corsHeaders(config, request.headers.get('origin'));
@@ -114,12 +115,21 @@ export function createApiHandler({ config, store, limiter, ipLimiter }) {
                     (ipLimiter && !(await ipLimiter.allows(clientIp))) ||
                     !(await limiter.allows(rateLimitKey(clientIp, request)))
                 )
-                    return json(429, { error: 'Too many assistant requests. Try again shortly.' }, cors);
+                    return json(
+                        429,
+                        { error: 'Too many assistant requests. Try again shortly.', code: 'RATE_LIMITED' },
+                        cors,
+                    );
                 const parsed = validateAssistantBody(await readJson(request));
-                if (!parsed.ok) return json(400, { error: parsed.error }, cors);
+                if (!parsed.ok) return json(400, { error: parsed.error, code: 'INVALID_REQUEST' }, cors);
                 const context = { ...parsed.value, question: scrubPii(parsed.value.question) };
-                const result = await requestAi(context, config);
-                return json(200, { ...result, suggestedActions: [] }, cors);
+                const result = await requestAi(context, config, fetchImpl);
+                // suggestedActions (list) is the Build 2 field; suggestedAction is the SAD v2.7.1 one.
+                return json(
+                    200,
+                    { ...result, suggestedActions: result.suggestedAction ? [result.suggestedAction] : [] },
+                    cors,
+                );
             }
 
             if (request.method === 'POST' && url.pathname === '/api/feedback') {
