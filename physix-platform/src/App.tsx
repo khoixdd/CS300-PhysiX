@@ -1,6 +1,6 @@
 import './App.css';
 
-import { ArrowRight, Atom, CircleHelp, FlaskConical } from 'lucide-react';
+import { Atom, FlaskConical } from 'lucide-react';
 import { lazy, Suspense, useState } from 'react';
 import {
     HashRouter,
@@ -22,6 +22,7 @@ import PendulumResults from '@/features/worksheet/PendulumResults';
 import SessionSummaryExport from '@/features/worksheet/SessionSummaryExport';
 import { useWorksheetStore } from '@/store/useWorksheetStore';
 
+const GuidePage = lazy(() => import('@/features/guide/GuidePage'));
 const PendulumWorkspace = lazy(() => import('@/features/pendulum-workspace/PendulumWorkspace'));
 const OhmsLawWorkspace = lazy(() => import('@/features/ohms-law-workspace/OhmsLawWorkspace'));
 const OhmsLawResults = lazy(() => import('@/features/worksheet/OhmsLawResults'));
@@ -32,7 +33,9 @@ function LaboratoryApp() {
     const location = useLocation();
     const navigate = useNavigate();
     const workspace = location.pathname.startsWith('/lab/');
-    const [help, setHelp] = useState(false);
+    const query = useState('');
+    const chapter = useState('');
+    const inGuide = location.pathname.startsWith('/guide');
     const [restart, setRestart] = useState(false);
     const start = (experimentId?: string) => {
         if (experimentId === 'ohms-law') {
@@ -54,6 +57,13 @@ function LaboratoryApp() {
                             PhysiX
                         </Link>
                         <nav aria-label="Main navigation">
+                            <Link
+                                className={inGuide ? 'active' : ''}
+                                aria-current={inGuide ? 'page' : undefined}
+                                to="/guide/student"
+                            >
+                                Instructions
+                            </Link>
                             <Link className={location.pathname === '/' ? 'active' : ''} to="/">
                                 {UI.library}
                             </Link>
@@ -64,15 +74,6 @@ function LaboratoryApp() {
                                 <FlaskConical size={15} />
                                 Physics laboratory
                             </span>
-                            <button
-                                className="icon-button header-help"
-                                aria-label="How it works"
-                                aria-haspopup="dialog"
-                                onClick={() => setHelp(true)}
-                            >
-                                <CircleHelp size={18} aria-hidden="true" />
-                                <span>How it works</span>
-                            </button>
                         </div>
                     </div>
                 </header>
@@ -85,7 +86,11 @@ function LaboratoryApp() {
                 }
             >
                 <Routes>
-                    <Route path="/" element={<ExperimentGrid />} />
+                    <Route path="/guide/:audience?/:topic?" element={<GuidePage />} />
+                    <Route
+                        path="/"
+                        element={<ExperimentGrid queryState={query} chapterState={chapter} />}
+                    />
                     <Route
                         path="/experiments/:experimentId"
                         element={<ExperimentIntroduction onStart={start} />}
@@ -117,45 +122,6 @@ function LaboratoryApp() {
                     <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
             </Suspense>
-            {help && (
-                <Modal title="A guided path to discovery" onClose={() => setHelp(false)}>
-                    <div className="guide-steps">
-                        <p>
-                            <b>01 / Choose an experiment</b>
-                            Choose a grade and chapter or search by name. Open the introduction,
-                            then start Guided Lab.
-                        </p>
-                        <p>
-                            <b>02 / Move the camera</b>
-                            Drag on empty space to rotate, right-drag to pan and scroll to zoom.
-                            Select Default view to reset the camera.
-                        </p>
-                        <p>
-                            <b>03 / Simple Pendulum</b>
-                            Select Run, then drag and release the bob. Press T at the first
-                            left-to-right crossing of 0°. Count from zero. Count only crossings in
-                            the same direction. Press T again after 10 full cycles in Guided Lab or
-                            the chosen N in Open Lab.
-                        </p>
-                        <p>
-                            <b>04 / Ohm’s Law</b>
-                            Open switch K before wiring. Select two terminals or use Auto-wire.
-                            Close K, set the voltage, then select Record trial and Confirm. Use
-                            Measure again to discard the provisional reading.
-                        </p>
-                        <p>
-                            <b>05 / Keep your readings</b>
-                            Pass Guided Lab to unlock Open Lab for that experiment. Reloading this
-                            tab keeps confirmed readings only. Closing the tab ends the session.
-                        </p>
-                    </div>
-                    <div className="modal-actions">
-                        <button className="button primary" onClick={() => setHelp(false)}>
-                            Let’s explore <ArrowRight size={16} />
-                        </button>
-                    </div>
-                </Modal>
-            )}
             {restart && (
                 <Modal title="Start a new Guided attempt?" onClose={() => setRestart(false)}>
                     <p>
