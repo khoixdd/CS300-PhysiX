@@ -200,17 +200,41 @@ export const student: Topic[] = [
         id: 'help',
         vi: [
             'Câu hỏi thường gặp',
-            'Nút bị mờ? Kiểm tra chiều dài và khối lượng của lượt đo, hoặc trạng thái khóa K và mức điện áp kế tiếp.',
-            'Bấm nhầm? Đo lại chỉ bỏ dòng tạm. Xác nhận làm lại toàn bài sẽ xóa số liệu và kết luận lần này nhưng giữ quyền đã mở.',
-            'Tải lại trang? Cùng tab giữ số liệu đã xác nhận và bỏ dòng tạm. Đóng tab kết thúc phiên.',
-            'AI chưa kết nối? Trợ lý có thể hiện gợi ý có sẵn. Kiểm tra giá trị trước khi áp dụng và tự rút ra kết luận.',
+            [
+                'Nút bị mờ?',
+                'Kiểm tra chiều dài và khối lượng của lượt đo, hoặc trạng thái khóa K và mức điện áp kế tiếp.',
+            ],
+            [
+                'Bấm nhầm?',
+                'Đo lại chỉ bỏ dòng tạm. Xác nhận làm lại toàn bài sẽ xóa số liệu và kết luận lần này nhưng giữ quyền đã mở.',
+            ],
+            [
+                'Tải lại trang?',
+                'Cùng tab giữ số liệu đã xác nhận và bỏ dòng tạm. Đóng tab kết thúc phiên.',
+            ],
+            [
+                'AI chưa kết nối?',
+                'Trợ lý có thể hiện gợi ý có sẵn. Kiểm tra giá trị trước khi áp dụng và tự rút ra kết luận.',
+            ],
         ],
         en: [
             'Common questions',
-            'Button disabled? Check the target length and mass or the switch and next voltage setting.',
-            'Mistimed a trial? Retry trial or Measure again discards only the provisional row. Confirming Restart clears this attempt’s readings and conclusions but keeps earned access.',
-            'Reloading? The same tab keeps confirmed rows and drops provisional readings. Closing the tab ends the session.',
-            'AI offline? The assistant can show built-in hints. Check suggested values before applying them and draw your own conclusions.',
+            [
+                'Button disabled?',
+                'Check the target length and mass or the switch and next voltage setting.',
+            ],
+            [
+                'Mistimed a trial?',
+                'Retry trial or Measure again discards only the provisional row. Confirming Restart clears this attempt’s readings and conclusions but keeps earned access.',
+            ],
+            [
+                'Reloading?',
+                'The same tab keeps confirmed rows and drops provisional readings. Closing the tab ends the session.',
+            ],
+            [
+                'AI offline?',
+                'The assistant can show built-in hints. Check suggested values before applying them and draw your own conclusions.',
+            ],
         ],
     },
 ];
