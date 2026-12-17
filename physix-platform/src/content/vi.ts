@@ -458,6 +458,38 @@ export const VI: Readonly<Record<string, string>> = {
         'Dựa vào hướng dẫn và các quan sát đã ghi. Trong chế độ tự do, bạn tự chọn thông số trong giới hạn cho phép; số liệu đã ghi vẫn được giữ nguyên.',
     'Live AI is unavailable. The response above is built-in guidance, not a generated answer.':
         'Chưa có AI trực tuyến. Phản hồi trên là hướng dẫn có sẵn, không phải câu trả lời do AI tạo.',
+    'Live AI is not configured on the PhysiX server. The response above is built-in guidance, not a generated answer.':
+        'Máy chủ PhysiX chưa bật AI trực tuyến. Phản hồi trên là hướng dẫn có sẵn, không phải câu trả lời do AI tạo.',
+    'You are offline': 'Bạn đang ngoại tuyến',
+    'Type a question to ask the live AI about your current experiment.':
+        'Nhập câu hỏi để hỏi AI trực tuyến về thí nghiệm hiện tại của bạn.',
+    'AI LAB ASSISTANT': 'TRỢ LÝ AI',
+    'Thinking about your experiment… The lab keeps running.':
+        'Trợ lý đang xem thí nghiệm của bạn… Thí nghiệm vẫn tiếp tục.',
+    'Asking the AI lab assistant…': 'Đang hỏi trợ lý AI…',
+    'AI ANSWER': 'TRẢ LỜI CỦA AI',
+    'This answer refers to an earlier state of the experiment.':
+        'Câu trả lời này dựa trên trạng thái trước đó của thí nghiệm.',
+    'AI answers can be wrong. Check with your textbook or teacher.':
+        'Câu trả lời của AI có thể sai. Hãy đối chiếu với sách giáo khoa hoặc giáo viên.',
+    'The AI lab assistant is not available right now. Your experiment is not affected.':
+        'Trợ lý AI hiện không hoạt động. Thí nghiệm của bạn không bị ảnh hưởng.',
+    'You are offline.': 'Bạn đang ngoại tuyến.',
+    'The AI service did not answer in time.': 'Dịch vụ AI không trả lời kịp thời gian cho phép.',
+    'The AI service did not answer.': 'Dịch vụ AI không phản hồi.',
+    'Too many questions in a short time. Wait a minute, then try again.':
+        'Bạn đã hỏi quá nhiều trong thời gian ngắn. Hãy chờ một phút rồi thử lại.',
+    'The question could not be sent. Shorten it and try again.':
+        'Không gửi được câu hỏi. Hãy rút gọn rồi thử lại.',
+    'Try again': 'Thử lại',
+    'SUGGESTED CHANGE': 'GỢI Ý THAY ĐỔI',
+    'Nothing changes until you select Apply. The current state and limits are checked again first.':
+        'Không có gì thay đổi cho đến khi bạn chọn Áp dụng. Hệ thống sẽ kiểm tra lại trạng thái và giới hạn trước.',
+    Apply: 'Áp dụng',
+    'Change applied.': 'Đã áp dụng thay đổi.',
+    'Suggestion ignored. Nothing was changed.': 'Đã bỏ qua gợi ý. Không có gì thay đổi.',
+    'Measurement in progress. The assistant is available again after you stop the stopwatch.':
+        'Đang đo. Trợ lý dùng lại được sau khi bạn dừng đồng hồ.',
     'Back to results': 'Về kết quả',
     'TAKE YOUR DISCOVERY WITH YOU': 'LƯU LẠI KHÁM PHÁ CỦA BẠN',
     'Your lab report': 'Báo cáo thí nghiệm',

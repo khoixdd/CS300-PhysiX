@@ -15,6 +15,7 @@
     "test": "vitest run",
     "test:scientific": "vitest run tests/scientific",
     "test:e2e": "playwright test",
+    "test:e2e:ai": "node scripts/e2e-ai/run.mjs",
     "perf": "node scripts/perf/measure-performance.mjs",
     "smoke:deploy": "node scripts/smoke/deployment-smoke.mjs",
     "test:unit": "node scripts/test-agents/run.mjs",

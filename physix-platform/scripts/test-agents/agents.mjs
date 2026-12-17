@@ -446,7 +446,7 @@ const aiAdapterAgent = {
     id: 'ai-adapter-agent',
     level: 'frontend',
     component: 'src/services/aiAssistantService.ts',
-    oracle: 'SAD v2.7 §5.4 and the approved AI decisions: question ≤ 500 characters, context ≤ 16 KB UTF-8 JSON, 2000-character answer cap, anonymous X-PhysiX-Client header, built-in guidance whenever the backend is missing, slow, failing or malformed. The network is replaced by a mock (no external dependency).',
+    oracle: 'SAD v2.7 §5.4 and the approved AI decisions: question ≤ 500 characters, context ≤ 16 KB UTF-8 JSON, 2000-character answer cap, anonymous X-PhysiX-Client header, built-in guidance whenever the backend is missing, slow, failing or malformed. SAD v2.7.1 §4.4.5 live contract (SCRUM-94): error codes RATE_LIMITED / INVALID_REQUEST / PROVIDER_ERROR / NOT_CONFIGURED, suggestion allow-list per experiment, no suggestion on degraded answers, revision fingerprint. The network is replaced by a mock (no external dependency).',
     generate() {
         const replies = [
             { kind: 'normal', name: 'a provider answer is passed through', reply: { status: 200, body: { answer: 'Use T = 2π√(l/g).', source: 'provider', degraded: false } }, expected: { source: 'provider', degraded: false, answer: 'Use T = 2π√(l/g).' } },
@@ -470,6 +470,25 @@ const aiAdapterAgent = {
             { kind: 'error', name: 'a refused report returns null', reply: { status: 503, body: {} }, expected: null },
             { kind: 'error', name: 'a network failure returns null', reply: { reject: true }, expected: null },
         ];
+        // SCRUM-94 live contract (SAD v2.7.1 §4.4.5): error codes, suggestion allow-list, revision.
+        const suggest = (parameterKey, value) => ({ actionType: 'SET_PARAMETER', parameterKey, value, unit: '', reason: 'r' });
+        const live = [
+            { kind: 'normal', name: 'live: a provider answer keeps an allowed suggestion', reply: { status: 200, body: { answer: 'Set 50 g.', source: 'provider', degraded: false, suggestedAction: suggest('massKg', 0.05), contextRevision: 41 } }, expected: { source: 'provider', error: null, suggestion: 'massKg', revision: 41 } },
+            { kind: 'normal', name: 'live: a server built-in answer is returned without suggestion', reply: { status: 200, body: { answer: 'Built-in.', source: 'built-in', degraded: false } }, expected: { source: 'built-in', error: null, suggestion: null, revision: 7 } },
+            { kind: 'boundary', name: 'live: a suggestion key of the other experiment is dropped', reply: { status: 200, body: { answer: 'x', source: 'provider', suggestedAction: suggest('conductor', 'Y') } }, expected: { source: 'provider', error: null, suggestion: null, revision: 7 } },
+            { kind: 'boundary', name: 'live: a non-numeric suggested value is dropped', reply: { status: 200, body: { answer: 'x', source: 'provider', suggestedAction: suggest('lengthM', 'long') } }, expected: { source: 'provider', error: null, suggestion: null, revision: 7 } },
+            { kind: 'boundary', name: 'live: a degraded answer never carries a suggestion', reply: { status: 200, body: { answer: 'x', source: 'built-in', degraded: true, error: 'TIMEOUT', suggestedAction: suggest('lengthM', 0.8) } }, expected: { source: 'built-in', error: 'TIMEOUT', suggestion: null, revision: 7 } },
+            { kind: 'error', name: 'live: HTTP 429 is RATE_LIMITED', reply: { status: 429, body: {} }, expected: { source: 'unavailable', error: 'RATE_LIMITED', suggestion: null, revision: 7 } },
+            { kind: 'error', name: 'live: HTTP 400 is INVALID_REQUEST', reply: { status: 400, body: {} }, expected: { source: 'unavailable', error: 'INVALID_REQUEST', suggestion: null, revision: 7 } },
+            { kind: 'error', name: 'live: HTTP 503 is PROVIDER_ERROR', reply: { status: 503, body: {} }, expected: { source: 'unavailable', error: 'PROVIDER_ERROR', suggestion: null, revision: 7 } },
+            { kind: 'error', name: 'live: malformed JSON is PROVIDER_ERROR', reply: { status: 200, malformed: true }, expected: { source: 'unavailable', error: 'PROVIDER_ERROR', suggestion: null, revision: 7 } },
+            { kind: 'error', name: 'live: a network failure is PROVIDER_ERROR', reply: { reject: true }, expected: { source: 'unavailable', error: 'PROVIDER_ERROR', suggestion: null, revision: 7 } },
+        ];
+        const liveLimits = [
+            { kind: 'boundary', name: 'live: a 500-character question is sent', question: 500, sent: true },
+            { kind: 'boundary', name: 'live: a 501-character question stays local as INVALID_REQUEST', question: 501, sent: false },
+            { kind: 'error', name: 'live: a blank question stays local as INVALID_REQUEST', question: 0, sent: false },
+        ];
         return `${header(this)}
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -477,6 +496,23 @@ type Reply = { status?: number; body?: unknown; malformed?: boolean; reject?: bo
 const replyCases = ${json(replies)};
 const limitCases = ${json(limits)};
 const feedbackCases = ${json(feedback)};
+const liveCases = ${json(live)};
+const liveLimitCases = ${json(liveLimits)};
+
+/** Minimal live context (Table AI-A) of a Guided Pendulum, revision 7. */
+const liveContext = {
+    experimentId: 'simple-pendulum' as const,
+    experimentVersion: 'simple-pendulum@1.1',
+    labMode: 'guided' as const,
+    guidedStep: { index: 1, title: 'Trial 1 of 6' },
+    settings: { lengthM: 0.5, massG: 100 },
+    readings: {},
+    pendingReading: null,
+    confirmedTrials: [],
+    interactionState: { phase: 'setup', locked: false },
+    locale: 'en' as const,
+    contextRevision: 7,
+};
 
 const fetchMock = vi.fn();
 function respond(reply: Reply) {
@@ -532,6 +568,54 @@ describe('${this.id}: ${this.component}', () => {
         respond(c.reply as Reply);
         const { submitContentError } = await service();
         expect(await submitContentError({ experimentId: 'ohms-law', message: 'Typo in step 2' })).toEqual(c.expected);
+    });
+
+    for (const c of liveCases) it(\`[\${c.kind}] \${c.name}\`, async () => {
+        respond(c.reply as Reply);
+        const { askLiveAssistant } = await service();
+        const reply = await askLiveAssistant(liveContext, 'Why?');
+        expect(reply.source).toBe(c.expected.source);
+        expect(reply.error).toBe(c.expected.error);
+        expect(reply.suggestion?.parameterKey ?? null).toBe(c.expected.suggestion);
+        expect(reply.contextRevision).toBe(c.expected.revision);
+        const [url, init] = fetchMock.mock.calls[0];
+        expect(url).toBe('https://api.physix.test/api/ai/assist');
+        expect(JSON.parse((init as RequestInit).body as string)).toMatchObject({ labMode: 'guided', contextRevision: 7, question: 'Why?' });
+    });
+
+    for (const c of liveLimitCases) it(\`[\${c.kind}] \${c.name}\`, async () => {
+        respond({ status: 200, body: { answer: 'ok', source: 'provider' } });
+        const { askLiveAssistant } = await service();
+        const reply = await askLiveAssistant(liveContext, 'q'.repeat(c.question));
+        expect(fetchMock).toHaveBeenCalledTimes(c.sent ? 1 : 0);
+        expect(reply.error).toBe(c.sent ? null : 'INVALID_REQUEST');
+    });
+
+    it('[normal] live: without a configured backend the client reports NOT_CONFIGURED', async () => {
+        vi.resetModules();
+        vi.stubEnv('VITE_PHYSIX_API_URL', '');
+        const { askLiveAssistant, isLiveAssistantConfigured } = await import('@/services/aiAssistantService');
+        expect(isLiveAssistantConfigured()).toBe(false);
+        expect((await askLiveAssistant(liveContext, 'Why?')).error).toBe('NOT_CONFIGURED');
+        expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('[boundary] live: the revision fingerprint is stable for equal state and changes with it', async () => {
+        const { contextRevisionOf, withRevision } = await service();
+        const { contextRevision: _ignored, ...rest } = liveContext;
+        void _ignored;
+        const reordered = { ...rest, settings: { massG: 100, lengthM: 0.5 } };
+        expect(contextRevisionOf(rest)).toBe(contextRevisionOf(reordered));
+        expect(contextRevisionOf({ ...rest, settings: { lengthM: 0.51, massG: 100 } })).not.toBe(contextRevisionOf(rest));
+        expect(withRevision(rest).contextRevision).toBe(contextRevisionOf(rest));
+    });
+
+    it('[error] live: readSuggestion rejects non-objects, other actions and unknown conductors', async () => {
+        const { readSuggestion } = await service();
+        for (const raw of [null, [], 'x', { actionType: 'RECORD', parameterKey: 'lengthM', value: 1 }])
+            expect(readSuggestion(raw, 'simple-pendulum', 1)).toBeNull();
+        expect(readSuggestion({ actionType: 'SET_PARAMETER', parameterKey: 'conductor', value: 'Z' }, 'ohms-law', 1)).toBeNull();
+        expect(readSuggestion({ actionType: 'SET_PARAMETER', parameterKey: 'conductor', value: 'Y', reason: 7 }, 'ohms-law', 3)).toMatchObject({ value: 'Y', reason: '', contextRevision: 3 });
     });
 });
 `;
