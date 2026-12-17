@@ -2,26 +2,28 @@
 
 **PhysiX — Phy6 / Group 04**\
 **Owner:** Võ Quốc Linh, SCRUM-103; Khôi reviews\
-**Version / status:** 0.3 synchronization draft, 08/12/2026; supplied outputs remain pending Linh's review\
-**Inspected baseline:** `317e53306cac92de8bacf4031b06fb0ad35fa45f`; published agent/coverage execution remains `89b2e61`
+**Version / status:** 0.4 draft, 15/12/2026. Linh reviews the measured scope and final run.\
+**Inspected baseline:** main `f50d5ea`. Phúc ran the suites on 13 December at `ff6fa00` with a reporting-only change. The earlier 7 December measurement remains historical.
 
 This document prepares the single report required by [PA5 Section (c)](PA5.pdf). It contains the current evidence, a component inventory and the tables the assigned owners must complete. It is not a completed automation submission: SCRUM-100 and SCRUM-102 outputs are now supplied (In Review, pending Linh's review), SCRUM-101 and SCRUM-103 remain open, and final review has not occurred.
+
+**Jira review, 15 December.** In the [Sprint 5 review](PA5_Jira_Review_2026-12-15.md), Phúc confirms 100 and 102 remain In Review pending Linh’s decisions. Huy’s 101 and Linh’s 103 are In Progress. The earlier To Do comments predate the status changes. Neither change proves a measured functional coverage percentage.
 
 ## 1. Requirements, ownership and evidence gates
 
 | Requirement | Required evidence | Owner / Jira | Current evidence |
 | --- | --- | --- | --- |
-| Unit-testing agents | Main components; generation → execution → reporting; assertions for normal, boundary and error cases; one documented command | Phúc, Bảo supports — [SCRUM-100](https://physix.atlassian.net/browse/SCRUM-100) | Supplied, review pending: ten agents and `npm run test:unit` (generate → execute → report); 377 cases passed (265 generated: 81 normal, 105 boundary, 79 error). See the [SCRUM-100 report](../../docs/test/SCRUM-100_Unit_Testing_Agents_Report.md) |
+| Unit-testing agents | Main components; generation → execution → reporting; assertions for normal, boundary and error cases; one documented command | Phúc, Bảo supports — [SCRUM-100](https://physix.atlassian.net/browse/SCRUM-100) | Supplied, review pending: ten agents and `npm run test:unit` (generate → execute → report); 401 cases passed on 13 December (265 generated: 81 normal, 105 boundary, 79 error). See the [SCRUM-100 report](../../docs/test/SCRUM-100_Unit_Testing_Agents_Report.md) |
 | System/UI automation | At least five scenarios per implemented UC; scripts, data and results | Huy; Linh reviews — [SCRUM-101](https://physix.atlassian.net/browse/SCRUM-101) | Playwright flows and the Cypress classroom suite are reusable; per-UC scenario counts are not reconciled |
-| Functional coverage | Complete feature inventory, scenario mapping, tested/total counts and ≥80% | Huy; Linh reviews — SCRUM-101 | No approved denominator or resulting percentage supplied |
-| Code coverage | Separate unit/system statement/line, function/method and branch reports; statement ≥80% for each level | Phúc — [SCRUM-102](https://physix.atlassian.net/browse/SCRUM-102) | Supplied, review pending: unit 88.77 % statements (1629/1835), system 82.56 % (1221/1479), measured separately. See [PhysiX_Code_Coverage_Scope.md](../../docs/test/PhysiX_Code_Coverage_Scope.md) |
+| Functional coverage | Complete feature inventory, scenario mapping, tested/total counts and ≥80% | Huy; Linh reviews — SCRUM-101 | Initial 43-feature inventory. At least 35 unique covered features required if unchanged. Mapping and measured percentage still open. |
+| Code coverage | Separate unit/system statement/line, function/method and branch reports; statement ≥80% for each level | Phúc — [SCRUM-102](https://physix.atlassian.net/browse/SCRUM-102) | Supplied, review pending: unit 89.38% statements (1751/1959), frontend system 81.17% (1358/1673) on 13 December, measured separately. See [PhysiX_Code_Coverage_Scope.md](../../docs/test/PhysiX_Code_Coverage_Scope.md) |
 | Consolidated report | Agent/component/case/script/result records, mapping and coverage screenshots or exports | Linh; Khôi reviews — [SCRUM-103](https://physix.atlassian.net/browse/SCRUM-103) | This preparation draft |
 
 SCRUM-100/101/102 block final completion of 103; 103 blocks final completion of SCRUM-32; 32 feeds final acceptance under SCRUM-99. Preparation may proceed in parallel. These are recorded Jira links, not claims that the dependent work has finished.
 
 ## 2. Main-component and testing-agent inventory
 
-The rows map source groups to the ten supplied agents and existing suites. Case counts refer to the recorded 89b2e61 run. The new circuit-diagnosis module and workspace/camera changes were added later and require current-baseline regression/coverage reconciliation.
+The original inventory below describes the ten agents and existing suites at `89b2e61`. The 13 December run also maps 24 cases from [circuitDiagnosis.test.ts](../../physix-platform/tests/scientific/circuitDiagnosis.test.ts) to circuit diagnosis and wiring feedback. No suite was left unmapped. See the [complete case list and results](../../docs/test/evidence/SCRUM-100-102-rerun-2026-12-13/unit-test-report.md).
 
 | Component / source | Existing relevant tests | Agent/script and generated-case evidence | Responsible contributors |
 | --- | --- | --- | --- |
@@ -34,6 +36,18 @@ The rows map source groups to the ten supplied agents and existing suites. Case 
 
 The default frontend Vitest suite combines scientific and integration tests. Its total must not be labelled as a pure unit-test count without classification. The supplied [per-case result index](../../docs/test/evidence/SCRUM-100/unit-test-report.md) and [JSON](../../docs/test/evidence/SCRUM-100/unit-test-report.json) list agent, component, name, kind and verdict for all 377 cases. Preserve them as evidence/appendices in the final consolidated submission; they do not replace a current-baseline run.
 
+### 13 December execution record
+
+Phúc’s [13 December run](../../docs/test/evidence/SCRUM-100-102-rerun-2026-12-13/README.md) used `ff6fa00` plus a documented report-mapping edit. All 401 unit cases passed. Playwright recorded 13 passes and one intentional skip. Unit statement coverage reached 89.38% and frontend system statement coverage reached 81.17%. These figures exclude [Huy’s branch](https://github.com/khoixdd/CS300-PhysiX/compare/a293860...87f44f6). Linh’s review and a run on the integrated candidate remain open.
+
+The [machine-readable report](../../docs/test/evidence/SCRUM-100-102-rerun-2026-12-13/unit-test-report.json) contains 334 frontend and 67 backend cases. The 265 generated cases comprise 81 normal, 105 boundary and 79 error cases. The remaining 136 hand-written cases are unclassified by kind. No unit case failed or was skipped. The [Playwright log](../../docs/test/evidence/SCRUM-100-102-rerun-2026-12-13/coverage-system-run.log) records one skipped placeholder. Neither suite establishes the number of distinct scenarios per UC.
+
+The runner recorded a dirty tree. The [patch](../../docs/test/evidence/SCRUM-100-102-rerun-2026-12-13/working-tree-diff.patch) adds suite ownership and an unmapped-suite warning. It did not change application behavior. The later commit `e5e1b4c` includes this change. No suite was rerun during this document review.
+
+### Separate UI branch run
+
+Huy’s [SCRUM-95](https://physix.atlassian.net/browse/SCRUM-95) note reports 417 Vitest passes, 16 Playwright passes and one skipped duplicate walkthrough at `1171734` on Windows, headless Edge 159.0.4402.55. This is a different suite from Phúc’s 401 unit cases and 13 Playwright passes. Do not combine the totals or attribute them to `87f44f6`. For SCRUM-101, map UC03.1.2 and UC03.1.2-INC3 to manual timing, guide discovery, keyboard and VI/EN checks. Map UC03.1.3 to valid and invalid N, record preservation and restoration. A learner observation remains separate from browser automation.
+
 ## 3. Existing execution evidence and commands
 
 | Evidence / environment | Recorded result | Interpretation and remaining action |
@@ -45,7 +59,7 @@ The default frontend Vitest suite combines scientific and integration tests. Its
 
 Additional supplied evidence: the unit pipeline at **89b2e61** records **377 passed / 0 failed**, including 265 generated cases and 112 hand-written cases. The same-commit system coverage run records Playwright **13 passed / 1 skipped**. See [agent report](../../docs/test/SCRUM-100_Unit_Testing_Agents_Report.md) and [coverage scope](../../docs/test/PhysiX_Code_Coverage_Scope.md).
 
-The [8 December checkpoint](../../docs/test/evidence/2026-12-08-document-sync/checkpoint.json) records seven successful workflows and the deployed release **317e533**. This is current workflow metadata; it does not update the 89b2e61 coverage percentages. No application tests were rerun during documentation synchronization.
+The [8 December checkpoint](../../docs/test/evidence/2026-12-08-document-sync/checkpoint.json) records seven successful workflows and the deployed release **317e533**. This is historical workflow metadata; it does not update the 89b2e61 coverage percentages. No application tests were rerun during documentation synchronization.
 
 Current commands, executed from the respective package directories:
 
@@ -75,7 +89,7 @@ Complete the full case/result inventory from the final reviewed unit-agent and s
 
 ## 4. Draft UC / feature / scenario mapping
 
-This is an initial list from the current-cycle Test Plan. It is not an approved functional-coverage denominator. Linh and Khôi must confirm the inventory granularity, including implemented included/extending use cases, and keep future-release requirements explicitly separate. Feature splitting must remain consistent before and after execution.
+Use the 43-feature matrix for mapping. The table below is a candidate list from the Test Plan. It is not an approved functional-coverage denominator. Linh and Khôi must confirm the inventory granularity, including implemented included/extending use cases, and keep future-release requirements explicitly separate. Feature splitting must remain consistent before and after execution.
 
 | Draft feature / UC | Design cases in supplied workbook for this main UC | Existing browser evidence to reconcile | Required next output / owner |
 | --- | --- | --- | --- |
@@ -96,13 +110,24 @@ The main-UC design counts are not executed case counts. A long walkthrough is no
 
 | Functional coverage input | Current value |
 | --- | --- |
-| Total application features in agreed inventory | Not yet approved |
+| Initial feature inventory | [43 features, F01–F43](PhysiX_PA5_Scope_and_Acceptance_Matrix.md#5-functional-feature-inventory). Khôi reviews scope changes |
 | Features exercised by automated system tests | Not yet reconciled to that inventory |
 | Functional coverage = tested / total × 100% | Not calculated; threshold ≥80% |
 
 No percentage is inferred from the five classroom features, the candidate rows above or a passing test count.
 
 ## 5. Separate code-coverage results
+
+### 13 December · measured counts from Istanbul exports
+
+| Level | Statements | Lines | Functions | Branches |
+| --- | --- | --- | --- | --- |
+| Unit, frontend logic plus backend | 89.38% (1751/1959) | 91.72% (1617/1763) | 92.21% (284/308) | 86.28% (1025/1188) |
+| System, frontend source only | 81.17% (1358/1673) | 83.58% (1334/1596) | 81.14% (697/859) | 66.17% (1590/2403) |
+
+Unit totals sum covered and eligible counts from the [frontend](../../docs/test/evidence/SCRUM-100-102-rerun-2026-12-13/unit-frontend-coverage-summary.json) and [backend](../../docs/test/evidence/SCRUM-100-102-rerun-2026-12-13/unit-backend-coverage-summary.json) exports. The [system export](../../docs/test/evidence/SCRUM-100-102-rerun-2026-12-13/system-coverage-summary.json) uses different line accounting from the [native summary](../../docs/test/evidence/SCRUM-100-102-rerun-2026-12-13/system-run.json) of 13,077/15,090 lines (86.66%). Both statement figures meet 80% in their recorded scopes. System coverage has 1.17 percentage points of headroom. Prioritize F18 wiring errors and F24 Ohm Open Lab, then remeasure after UI integration.
+
+### 7 December · historical comparison
 
 | Test level | Measured source scope | Statement/line | Function/method | Branch | Evidence / action |
 | --- | --- | --- | --- | --- | --- |
@@ -119,9 +144,9 @@ Unit and system exports/screenshots are supplied under [SCRUM-102 evidence](../.
 
 | Finding | Action / owner | Exit evidence |
 | --- | --- | --- |
-| Agent pipeline supplied; current-baseline rerun and review open | SCRUM-100 — Phúc with Bảo | Supplied 07/12 (`npm run test:unit`); Linh's review pending |
+| Agent pipeline supplied; integrated-candidate rerun and review open | SCRUM-100 — Phúc with Bảo | Rerun supplied 13/12 (`npm run test:unit`); Linh's review pending |
 | Per-UC counts and functional denominator not reconciled | SCRUM-101 — Huy; Linh reviews | Named scenarios, accepted inventory and ≥80% calculation |
-| Separate measured coverage supplied at the earlier commit; scope/reconciliation/rerun open | SCRUM-102 — Phúc | Supplied 07/12: both statement thresholds met, with function/branch results and exports; Linh's scope review pending |
+| Separate measured coverage supplied at the earlier commit; scope/reconciliation/rerun open | SCRUM-102 — Phúc | Rerun supplied 13/12: both statement thresholds met, with function/branch results and exports; Linh's scope review pending |
 | Live provider AI and Open Lab selected N incomplete at source checkpoint | SCRUM-94 — Linh; SCRUM-95 — Huy | Accepted behavior and actual system-test execution |
 | OBS-97-01 differs between recorded Edge and current CI environments | Huy/Phúc triage; Linh records disposition | Reproduction/fix or reviewed disposition, with both environments retained |
 | Report remains a preparation draft | SCRUM-103 — Linh; Khôi reviews | Complete evidence index, reconciled totals and recorded review |
@@ -132,15 +157,16 @@ No due date is assigned here to SCRUM-100–103 because estimates have not been 
 
 | Review | Status |
 | --- | --- |
-| Component/agent pipeline — Linh | Outputs supplied; reproducibility/oracle review and current-baseline evidence still required |
+| Component/agent pipeline — Linh | Outputs supplied; reproducibility/oracle review and integrated-candidate evidence still required |
 | Scenario mapping/functional coverage — Linh | Awaiting complete mapping and executions |
 | Coverage scope/results — Linh | Exports supplied; metric reconciliation, frontend system boundary and final-run review open |
 | Final report — Khôi | Preparation draft; no approval recorded |
 
-Sources: [PA5 brief](PA5.pdf), [PA4 current register](../PA4/README.md), [current Jira snapshot](../../docs/test/evidence/2026-12-08-document-sync/jira-sprint5.json), [current CI/health checkpoint](../../docs/test/evidence/2026-12-08-document-sync/checkpoint.json), [System Test Report](PhysiX_System_Test_Report.md), [SCRUM-97](../../docs/test/SCRUM-97_Final_Scientific_Validation_Report.md) and [Cypress report](../../labs/cypress-physix/docs/UI_Test_Automation_Report.md).
+Sources: [PA5 brief](PA5.pdf), [PA4 current register](../PA4/README.md), [8 December Jira snapshot](../../docs/test/evidence/2026-12-08-document-sync/jira-sprint5.json), [current CI/health checkpoint](../../docs/test/evidence/2026-12-08-document-sync/checkpoint.json), [System Test Report](PhysiX_System_Test_Report.md), [SCRUM-97](../../docs/test/SCRUM-97_Final_Scientific_Validation_Report.md) and [Cypress report](../../labs/cypress-physix/docs/UI_Test_Automation_Report.md).
 
 | Date | Version | Change |
 | --- | --- | --- |
 | 07/12/2026 | 0.1 draft | Prepared PA5(c) structure, component inventory, candidate UC/scenario mapping and honest evidence/coverage gaps using current Jira and repository sources. |
 | 07/12/2026 | 0.2 draft | Phúc supplied agent/component mappings and unit/system coverage evidence; review remained open. |
 | 08/12/2026 | 0.3 draft | Synchronized In Review statuses, command availability, case index and 317e533 metadata; corrected function count from exports and disclosed measured-commit/source-scope/line-representation differences. |
+| 15/12/2026 | 0.4 draft | Reconciled 401 cases and eight metrics with the original exports. Kept the earlier run separate. |

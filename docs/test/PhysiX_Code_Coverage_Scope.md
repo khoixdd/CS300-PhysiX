@@ -19,6 +19,26 @@ The execution below remains at **89b2e61**, not the newer inspected main **317e5
 
 [Reconciliation record](evidence/2026-12-08-document-sync/coverage-reconciliation.json) preserves the values and source hashes. It does not grant reviewer approval.
 
+## Re-run on current main — 13 December 2026
+
+Both commands were run again on `main` at **ff6fa00** in Edge 158.0.4370.61 with Playwright 1.64.1. Playwright passed 13 specs, with 1 placeholder skipped. Raw logs and exports are in [evidence/SCRUM-100-102-rerun-2026-12-13/](evidence/SCRUM-100-102-rerun-2026-12-13/README.md).
+
+| Level | Statements | Branches | Functions | Lines (Istanbul) |
+| --- | --- | --- | --- | --- |
+| Unit | **89.38 % (1751/1959)** | 86.28 % (1025/1188) | 92.21 % (284/308) | 91.72 % (1617/1763) |
+| System (frontend `src/`) | **81.17 % (1358/1673)** | 66.17 % (1590/2403) | 81.14 % (697/859) | 83.58 % (1334/1596) |
+
+- **Thresholds:** both levels still meet the 80 % statement threshold.
+- **System coverage is lower:** it fell from 82.56 % at 89b2e61, because the 7 December UX update added frontend code that the E2E suite does not reach. The largest gaps are:
+  - `OhmsLawExperiment.ts` (Open Lab);
+  - the wiring-fault messages in `ohmsLawCopy.ts`;
+  - `GuidedLabScene.tsx`;
+  - `ohmsLawGuidedSteps.ts`.
+- **Native line counts:** `system-run.json` records 13077/15090 (86.66 %), kept separate from the Istanbul figure as in the 8 December reconciliation.
+- **Scope:** unchanged; backend system coverage is still not part of this frontend measure.
+
+Linh's review is still pending.
+
 ## 1. Results
 
 Unit and system coverage are collected by different runs and reported separately; neither reuses the other's data.
@@ -97,3 +117,4 @@ npm run coverage:system
 | --- | --- | --- |
 | 07/12/2026 | 1.0 | Phúc supplied measured scope, exports and results at 89b2e61; review pending. |
 | 08/12/2026 | 1.1 documentation update | AI-assisted reconciliation for Khôi: corrected function count from raw exports, distinguished line representations/frontend system boundary, and retained the measured commit and rerun/review gates. |
+| 13/12/2026 | 1.2 | Phúc: re-ran unit and system coverage on main ff6fa00 (unit 89.38 %, system 81.17 % statements; raw logs and exports saved). Review pending. |

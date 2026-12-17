@@ -2,10 +2,10 @@
 
 | Field | Baseline |
 | --- | --- |
-| Version / date | 1.0, 10 December 2026 |
+| Version / date | 1.1, 15 December 2026 |
 | Product Owner | Khôi; prepared with AI assistance under his instruction to settle the PA5 execution scope and defer user accounts |
 | Purpose | Common implementation, case-selection and functional-coverage baseline for PA5 |
-| Inspected source | `aaaf9af5a014e8ebf15d07acb23a00d193b3760d`; application source matches `317e533` |
+| Inspected source | Main `f50d5ea` and unmerged SCRUM-95 `87f44f6`, assessed separately |
 | Evidence status | Scope and acceptance targets; no new test execution, completion percentage or reviewer approval is asserted |
 
 ## Revision history
@@ -13,6 +13,7 @@
 | Date | Version | Change |
 | --- | --- | --- |
 | 10/Dec/2026 | 1.0 | Defined two-lab guest MVP, main and supporting UC test boundaries, existing PDF/API regression slices, 43-feature mapping denominator, owners and remaining decision gates. User/account work remains deferred. |
+| 15/12/2026 | 1.1 | Updated implementation evidence only. Same two labs, ten main UCs, supporting IDs and 43 features. |
 
 ## 1. Product boundary
 
@@ -35,6 +36,12 @@ Confirmed records retained in the current browser tab are **in scope**. They are
 
 Newer explicit approved decisions override older wording. In particular, use the 3 December AI payload/rate-limit decisions rather than UC05's older 30-questions/hour wording. A source/specification conflict is an acceptance gap, not permission to silently weaken a requirement. Section 7 records conflicts requiring a decision or clarification.
 
+### Evidence boundary on 15 December
+
+[Huy’s branch](https://github.com/khoixdd/CS300-PhysiX/compare/a293860...87f44f6) adds selectable positive integer N in Open Lab, session checks, timing aids and wiring guidance. Verify F07–08, F11–12 and F18 after integration. The video count illustrates manual measurement. No new automatic timing requirement follows. F28–31 still require actual provider and fallback evidence on main. See [UI review](PhysiX_UI_Design_v1.5.md) and [automated results](PhysiX_Automated_Testing_Report.md).
+
+The [Sprint 5 review](PA5_Jira_Review_2026-12-15.md) confirms SCRUM-95 is Done. Huy’s local evidence for `1171734` covers N=5 and 20, invalid values, restoration and the plot. Keep release checks open until integration, the scientific decision, observed learner comprehension and Edge disposition. SCRUM-101 and 103 are In Progress. The 43-feature denominator is unchanged.
+
 ## 3. Main UC implementation and test boundary
 
 Owners below are delivery owners from existing tasks. Linh coordinates QA, Huy owns SCRUM-101 automation/mapping, Phúc owns SCRUM-100/102, and Khôi grants product acceptance. Bảo reviews scientific values and the affected workflows. The entries are acceptance targets, not claims of completed tests.
@@ -44,7 +51,7 @@ Owners below are delivery owners from existing tasks. Linh coordinates QA, Huy o
 | UC02 Library | Honest Available/Coming soon states; locate the two demos; approved curriculum organization; search/filter/no-match/recovery and correct navigation. Grade 11 is the committed curriculum baseline; other previews do not add executable demos. | Huy, SCRUM-98 | Search/category filtering and availability exist; Grade–Chapter–Lesson organization and full acceptance evidence remain open. |
 | UC03.1.1 Pendulum Introduction | Objectives, apparatus, model/units/ranges and manual timing instructions; Back/Start Guided; visible Open Lab gate; direct-entry protection. | Huy, SCRUM-95/98 | Introduction exists; verify content, both languages and unavailable/error states against the accepted build. |
 | UC03.1.2 Pendulum Guided | Six prescribed trials; Run prepares; drag/release starts motion; user starts/stops timing for N=10; provisional reading; Retry versus confirmation; state/parameter guards. No automatic stop or fabricated timing. | Huy, SCRUM-95; Bảo reviews | Flow exists. Retest original Edge bob-drag observation and affected camera/measurement interactions. |
-| UC03.1.3 Pendulum Open Lab | Same-experiment unlock; supported length/mass/angle bounds; selectable positive integer N, including 5/20; manually measured t and T=t/N; immutable mode-labelled records. No Guided checklist/scoring in Open Lab. | Huy, SCRUM-95; Bảo reviews | Open Lab exists, but current workspace/session validation fixes N=10. Selected-N implementation and regression are required. |
+| UC03.1.3 Pendulum Open Lab | Same-experiment unlock; supported length/mass/angle bounds; selectable positive integer N, including 5/20; manually measured t and T=t/N; immutable mode-labelled records. No Guided checklist/scoring in Open Lab. | Huy, SCRUM-95; Bảo reviews | Main retains fixed N=10. Branch 87f44f6 supports selectable N. Verify 5, 20, invalid input and reload after merge. |
 | UC03.1.4 Pendulum Results | Labelled raw-record table/plots and compatible comparison; six individual and three pair checks within the specified 5% limits; four conclusion groups; pass/fail and correct unlock/restart outcomes. | Huy, SCRUM-95; Bảo, SCRUM-97 | Results/assessment exist; verify current-SHA calculations, boundaries and preservation. Do not average incompatible periods. |
 | UC03.2.1 Ohm Introduction | Objectives, X/Y conductors, apparatus/polarity/meter assumptions, measurement plan and range; Back/Guided/Open Lab gate. | Huy, SCRUM-98; Phúc supports | Introduction exists; verify content, both languages and gating. |
 | UC03.2.2 Ohm Guided | Valid circuit from the shared diagnosis authority; six step gates; X=20 Ω and Y=100 Ω, each at 2/4/6/8/10 V with ±0.05 V matching; live readings; Record provisional, Confirm commits, Measure Again discards only provisional; pending-row locks. | Phúc, SCRUM-96; Bảo, SCRUM-97 | Implemented and SCRUM-96 Done; new diagnosis/solver changes still require final regression and reviewed evidence. |
@@ -145,7 +152,7 @@ System tests for API features must exercise an actual running backend. Unit mock
 
 PA5 permits accurately recorded unresolved defects. It does not require every bug fixed. The two demo workflows, their mandatory AI behavior, correct scientific data and absence of silent record loss remain product-acceptance gates. Distinguish failure, blocked, skipped and not run; do not fabricate results, effort, customer sessions or signatures.
 
-Historical 377-case and coverage exports at `89b2e61` retain that commit. They are not results for current source or a future accepted build. Scope freeze is separate from final code freeze: mapping, case design, report drafts and slides can start immediately while features are completed.
+The 401-case rerun on 13 December excludes SCRUM-95. Historical 377-case and coverage exports at `89b2e61` retain that commit. They are not results for current source or a future accepted build. Scope freeze is separate from final code freeze: mapping, case design, report drafts and slides can start immediately while features are completed.
 
 ## 7. Decisions and conflicts that remain visible
 

@@ -2,15 +2,25 @@
 
 | Thông tin | Nội dung |
 | --- | --- |
-| Version / ngày | 1.0 — 10/12/2026 |
+| Version / ngày | 1.1 — 15/12/2026 |
 | Mục đích | Từng người giải thích độc lập việc mình thực sự làm và cách phần đó nối với công việc của cả nhóm |
 | Người điều phối | Khôi; mỗi thành viên chịu trách nhiệm chuẩn bị và sửa phần còn yếu của mình |
-| Nguồn | [Đề PA5](PA5.pdf), lời nhắc của thầy được Khôi chuyển lại, [Jira hiện tại](../../docs/test/evidence/2026-12-10-pa5-checklist/jira-sprint5.json), [roles trong Week 10](Week10_Report.md), Git history tại `aaaf9af` và các file/report được dẫn dưới đây |
+| Nguồn | [Đề PA5](PA5.pdf), lời nhắc của thầy được Khôi chuyển lại, [Rà soát Jira ngày 15/12](PA5_Jira_Review_2026-12-15.md), [mốc cũ 10/12](../../docs/test/evidence/2026-12-10-pa5-checklist/jira-sprint5.json), [roles trong Week 10](Week10_Report.md), Git main tại `f50d5ea` và nhánh Huy `87f44f6` và các file/report được dẫn dưới đây |
 | Hiện trạng | Kế hoạch chuẩn bị, **chưa thực hiện mock interview**; không có điểm đánh giá hay xác nhận sẵn sàng được bịa ra |
 
 Thầy có thể hỏi requirements, design decisions, source code và test results, kể cả phần do teammate làm. Mỗi người cần nêu rõ: **tôi được giao gì → tôi thực sự làm gì → vì sao làm như vậy → bằng chứng/test nào → còn thiếu gì → phần tôi nối với teammate ở đâu**. Không chỉ đọc chức danh hoặc kể lại ticket title.
 
 Đây là tài liệu luyện tập nội bộ bằng tiếng Việt, không phải bài trả lời mẫu đã được chứng nhận. Khi báo cáo đóng góp, phân biệt người thiết kế, người viết code, người review và người chạy test. AI hỗ trợ hoặc teammate sửa module phải được mô tả đúng; không nhận toàn bộ module chỉ vì mình là assignee.
+
+## Đầu ra nhóm cần phân biệt khi trình bày ngày 29/12
+
+| Thành viên | Bằng chứng và giới hạn tại 15/12 |
+| --- | --- |
+| Khôi | `a293860` chốt phạm vi, `ff6fa00` cập nhật README. [Phân vai](PA5_Presentation_Plan.md) mới là đề xuất. |
+| Phúc | [Đợt đo ngày 13/12](../../docs/test/evidence/SCRUM-100-102-rerun-2026-12-13/README.md), `e5e1b4c` và `f50d5ea`. Có 401 ca unit đạt, coverage statement unit 89,38% và system frontend 81,17%. Chưa đo trên bản tích hợp nhánh Huy. |
+| Huy | [SCRUM-95](https://github.com/khoixdd/CS300-PhysiX/compare/a293860...87f44f6) có N tùy chọn, hướng dẫn nối mạch, video VI/EN và bộ đếm minh họa. Huy báo 417 Vitest đạt, Playwright 16 đạt và 1 bỏ qua trên 1171734. Jira Done, chưa merge, chưa xác nhận bản 87f44f6. |
+| Bảo | [SCRUM-97](../../docs/test/SCRUM-97_Final_Scientific_Validation_Report.md) có 33 kiểm tra sau sửa độ chính xác. Cần phân biệt kiểm thử số với quan sát kéo vật trên Edge. |
+| Linh | Chịu trách nhiệm AI và tổng hợp QA. Báo cáo nháp, adapter và phản hồi có sẵn chưa xác nhận tích hợp live hoặc review cuối. |
 
 ## 1. Hồ sơ mỗi người phải tự hoàn thiện
 
@@ -40,7 +50,7 @@ Chưa có PR không đồng nghĩa không đóng góp; tài liệu, quyết đ�
 
 1. Người dùng, vấn đề sản phẩm và vì sao final demos chỉ gồm Pendulum/Ohm; vì sao user/cloud History đang hoãn.
 2. UC, feature, acceptance criteria và test khác nhau thế nào; ai sở hữu và ai review từng phần.
-3. Vì sao 95/99 được trả về In Progress; dependencies 100/101/102 → 103 → 32 → 99 và phần có thể làm song song.
+3. Vì sao 95/99 được trả về In Progress ngày 10/12 và 95 hiện Done dù còn việc nghiệm thu; dependencies 100/101/102 → 103 → 32 → 99 và phần có thể làm song song.
 4. Kế hoạch từ checkpoint 11/13 December đến presentation 29/12 và submission 31/12; cách xử lý thiếu estimate/overdue.
 5. Final acceptance dựa vào bằng chứng nào; defect còn mở và unverified evidence được báo cáo ra sao.
 
@@ -61,7 +71,7 @@ Chưa có PR không đồng nghĩa không đóng góp; tài liệu, quyết đ�
 5. Unit/system/functional coverage khác nhau; denominator/exclusions; vì sao metric cũ không đại diện source mới, system scope hiện chưa chứng minh backend system coverage.
 6. CI → build → deploy → smoke; cách xác định code được deploy và known limitations.
 
-**Còn phải hoàn thiện:** accepted-baseline runs/review, README chính và final deployment evidence. Không nói toàn bộ AI end-to-end đã xong chỉ vì backend đã có.
+**Còn phải hoàn thiện:** accepted-baseline runs/review, kiểm tra hướng dẫn README trên bản sạch và final deployment evidence. Không nói toàn bộ AI end-to-end đã xong chỉ vì backend đã có.
 
 ### Huy — UI/UX Designer / Frontend Developer
 
@@ -77,7 +87,7 @@ Chưa có PR không đồng nghĩa không đóng góp; tài liệu, quyết đ�
 4. Timing hướng dẫn count 0, cùng vị trí/cùng chiều mới tăng một, nửa chu kỳ và manual stop; tính dễ thấy của instruction panel và phản hồi Bảo.
 5. VI/EN/state preservation, keyboard/focus, error condition/correction; một scenario tự động cụ thể và mapping vào UC/feature.
 
-**Còn phải hoàn thiện:** Open Lab selected N, counting aid theo task, original-Edge regression, guides/current screenshots, scenario mapping và các usability decisions. Không coi copy/visual tồn tại là bằng chứng người mới hiểu hoặc mọi workflow đã pass.
+**Còn phải hoàn thiện:** kiểm tra lại N và bộ đếm sau merge, original-Edge regression, guides/current screenshots, scenario mapping và các usability decisions. Không coi copy/visual tồn tại là bằng chứng người mới hiểu hoặc mọi workflow đã pass.
 
 ### Bảo — Physics Developer / Tester
 
@@ -165,3 +175,5 @@ Một câu trả lời thuyết phục cần dẫn việc thật: **“Tôi ch�
 | Ngày | Version | Thay đổi |
 | --- | --- | --- |
 | 10/12/2026 | 1.0 | Chuẩn bị role/evidence/question matrix cho cả năm người; thêm hiểu biết cross-team, contribution template và mock-interview record chưa đánh giá. |
+
+| 15/12/2026 | 1.1 | Đối chiếu đóng góp và giới hạn của từng mốc kiểm thử với Git và phản hồi Jira ngày 15/12. |

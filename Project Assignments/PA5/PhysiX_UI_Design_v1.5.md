@@ -2,14 +2,31 @@
 
 | Field | Record |
 | --- | --- |
-| Version / date | **1.5 draft**, 08/Dec/2026 |
+| Version / date | **1.5.1 draft**, 15/Dec/2026 |
 | Owner / reviewer | Huy, SCRUM-35/95/98; Khôi reviews product acceptance |
 | Preparation | AI-assisted synchronization for Khôi; Huy's review not yet recorded |
 | Previous design | [PA4 UI Design v1.4](../PA4/PA4-Group04/PhysiX_UI_Design.docx) |
-| Inspected implementation | `317e53306cac92de8bacf4031b06fb0ad35fa45f` |
+| Inspected implementation | Main `f50d5ea` and separate SCRUM-95 branch `87f44f6` |
 | Architecture / sources | [SAD v2.7.1](04_Rup_Sad/PhysiX_SAD_v2.7.md), [engineering design system](../../physix-platform/docs/ui/design-system.md), [scene/camera notes](../../physix-platform/docs/rendering/lab-scene-layout.md) |
 
 This working revision documents the implemented workspace and camera changes since UI v1.4. It supplements the prior Library/Introduction/Results descriptions and records the current behavior of both laboratories. It is not a new participant study, approved usability checklist or formatted Word submission. The team prepares the Word revision separately; no blue-revision formatting is claimed here.
+
+## Branch review · 15 December
+
+Sections 1–7 describe the main layout. The following changes exist on [Huy’s branch](https://github.com/khoixdd/CS300-PhysiX/compare/a293860...87f44f6) only. The [three design options](https://github.com/khoixdd/CS300-PhysiX/tree/3c94a94/docs/analysis-and-design/SCRUM-95-ui) are proposals. No PO selection or usability approval is inferred.
+
+| Screen | Learner action and visible response | Review before acceptance |
+| --- | --- | --- |
+| Library and Introduction | Browse the 17 illustrated entries. Choose one of two runnable labs. Watch a VI/EN walkthrough before starting. | Check language changes, caption timing and the distinction between planned entries and executable lessons. |
+| Guided Pendulum | Set the prompted length, release the bob and start at a left-to-right center crossing. Count zero, ignore the opposite crossing, then increment on each same-direction return. Stop manually at ten. | The 0–10 counter follows video timestamps only. Check seeking, replay, slider keyboard steps and an unprompted learner run. |
+| Pendulum Open Lab | Choose N before measuring. The count locks during the trial. Confirmed rows retain their count and period after refresh. | Validate 5 and 20, invalid counts, Retry and restored records. Recheck direct dragging in the original Edge environment. |
+| Ohm and shared controls | Consult the circuit diagram and wiring cues. Use the consolidated help control and consistent wiring actions. | Capture a wrong connection, successful recovery and keyboard access at laptop width in VI and EN. |
+
+Huy supplies screenshots on the integrated build. Bảo checks the physical explanation and Khôi records the learner outcome. The [early report](https://github.com/khoixdd/CS300-PhysiX/blob/297604f/docs/test/SCRUM-95_Pendulum_Workflow_Validation.md) predates both later UI commits.
+
+**15 December Jira review.** Huy’s [SCRUM-95](https://physix.atlassian.net/browse/SCRUM-95) update reports a 38-second teaching video and a local drag pass on `1171734`. The later 0–10 counter is outside that test record. On the integrated version, observe whether a learner can find the guide with the panel collapsed, identify zero, ignore the reverse crossing and stop at N unaided. Record tester, date, SHA, viewport and browser.
+
+Under [SCRUM-35](https://physix.atlassian.net/browse/SCRUM-35), keep the same instructions in Help and both guides. Under [SCRUM-98](https://physix.atlassian.net/browse/SCRUM-98), record the object, phase, expected action, actual message and recovery for any interaction complaint. Check both languages. Khôi must resolve NFR-U7 before changing the language-switch rule.
 
 ## 1. Scope and design continuity
 
@@ -94,3 +111,5 @@ Final acceptance also needs the supported browser/reference-hardware checks alre
 | --- | --- | --- |
 | 29/Nov/2026 | 1.4, PA4 | Prior selected designs and walkthrough/usability records retained in the supplied PA4 document |
 | 08/Dec/2026 | 1.5 draft | Source-derived synchronization of the 7 December shared shell, instruction/diagnosis content and camera behavior; explicit screenshot, review and remaining requirement gaps |
+
+| 15/Dec/2026 | 1.5.1 draft | Documented unmerged walkthrough, wiring and timing changes separately from main. |
