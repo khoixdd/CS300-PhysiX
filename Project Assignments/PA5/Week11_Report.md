@@ -5,8 +5,8 @@
 **Group ID:** 04 (Phy6)\
 **Project Name:** PhysiX – 3D Virtual Physics Laboratory\
 **Prepared by:** AI-assisted draft for Đặng Trần Tuấn Khôi, Project Manager / Product Owner\
-**Reporting cut-off:** 15/12/2026, partial week. Jira reviewed 15 December.\
-**Version:** 0.1 draft, reconciled 15/12. Member effort, completion estimates and PM approval remain open.
+**Reporting cut-off:** 18/12/2026. Partial week. Jira snapshot from 17 December.\
+**Version:** 0.3 draft. The reporting week ends on 20 December. Owner estimates and PM review remain open.
 
 ## Team members
 
@@ -20,51 +20,68 @@
 
 ## Achievements since last week
 
+By Friday, both lab workspaces, the bilingual guides and the assistant integration were on the same deployed revision, [3d77aef](https://github.com/khoixdd/CS300-PhysiX/commit/3d77aef). The public service still returned built-in guidance. The team needs real AI responses and a final test record before accepting the release.
+
 | STT | Description | Due Date | Responsibility | %Complete |
 | --- | --- | --- | --- | --- |
-| 1 | Added a bilingual 0–10 counter to the recorded Pendulum demonstration, consolidated Help and aligned Ohm wiring buttons in [87f44f6](https://github.com/khoixdd/CS300-PhysiX/commit/87f44f6). The learner still times the real trial manually. | 14/12 recorded, branch only | Huy | TBC |
-| 2 | Reconciled main `f50d5ea`, the SCRUM-95 branch, [testing evidence](../../docs/test/evidence/SCRUM-100-102-rerun-2026-12-13/README.md) and all 29 comments on the 15 issues in the [issue register](Project_Execution_and_Tracking.md). Prepared the continuation and presentation outline. | 15/12 draft | Khôi, AI-assisted | TBC |
+| 1 | Added the 0–10 counter to the Pendulum demonstration and aligned the Ohm wiring controls in [87f44f6](https://github.com/khoixdd/CS300-PhysiX/commit/87f44f6). Students still time their own trials. | 05/12 · SCRUM-95 | Huy | 100% |
+| 2 | Published the [PA5 documentation update](https://github.com/khoixdd/CS300-PhysiX/commit/08d87e0) on 15 December and created [SCRUM-104](https://physix.atlassian.net/browse/SCRUM-104) to track release verification. | 28/12 · SCRUM-99 | Khôi | TBC |
+| 3 | Merged the bilingual [Student](../../docs/guides/Student.md) and [Teacher](../../docs/guides/Teacher.md) guides, six-trial table and Help FAQ in [PR #18](https://github.com/khoixdd/CS300-PhysiX/pull/18). | 09/12 · SCRUM-35 | Huy | 100% |
+| 4 | Connected both labs to the backend in [5e7b6c2](https://github.com/khoixdd/CS300-PhysiX/commit/5e7b6c2). The [AI tests](../../docs/test/SCRUM-94_AI_Integration_Report.md) exercised context, confirmation and failure recovery with a simulated provider. | 04/12 · SCRUM-94 | Linh | TBC |
+| 5 | Delivered the [scenario matrix](../../docs/test/SCRUM-101_Traceability.md) and [integrated test run](../../docs/test/SCRUM-101_System_Testing.md) in [PR #19](https://github.com/khoixdd/CS300-PhysiX/pull/19). All 25 mapped UC units have at least five linked scenario groups. Linh’s review is pending. | Unassigned · SCRUM-101 | Huy | TBC |
+| 6 | Reviewed 30 Jira comments across the 16-task backlog on 17 December. On 18 December, checked the deployment, tested both local assistant panels and reconciled the [tracking](Project_Execution_and_Tracking.md), [system](PhysiX_System_Test_Report.md) and [automation](PhysiX_Automated_Testing_Report.md) drafts. | 28/12 · SCRUM-99 | Khôi, AI-assisted | TBC |
 
-TBC means the owner has yet to confirm the percentage. Work assigned below does not count as completed output.
+Due dates come from the [17 December issue register](Project_Execution_and_Tracking.md#4-sprint-5-issue-register). The two 100% entries reflect Jira Done for those tasks only. TBC means the owner has not supplied a completion estimate. Hours remain unconfirmed.
 
-The [Sprint 5 review](PA5_Jira_Review_2026-12-15.md) shows 4 Done, 4 In Review and 7 In Progress. SCRUM-101 and 103 are underway. SCRUM-95 is Done in Jira. Its author reported a local pass on 13 December, before this week’s video changes. The observed learner check, scientific review and Edge disposition still need records.
+**Work carried forward from Week 10**
+
+| Owner | Evidence reviewed this week | Remaining decision |
+| --- | --- | --- |
+| Phúc | SCRUM-100 and SCRUM-102 were Done in the 17 December snapshot. The [13 December results](../../docs/test/evidence/SCRUM-100-102-rerun-2026-12-13/README.md) cover the earlier build. | Repeat unit and system coverage on the same release candidate under SCRUM-104. |
+| Bảo | SCRUM-97 was Done. The [scientific report](../../docs/test/SCRUM-97_Final_Scientific_Validation_Report.md) records the original Edge drag failure. Huy’s [17 December Edge results](../../docs/test/evidence/SCRUM-101/integrated-dec17/browser.txt) show passes for direct drag and selected cycle counts. | Compare the original and retest conditions with Huy. Record the scientific decision separately from the browser result. |
+
+**Test results.** On `ac8b093`, Huy recorded 96 backend passes, 41 browser passes, one skipped placeholder and five AI passes with a simulated provider. The frontend suite passed all 461 tests with one worker after a loading-time failure in the parallel run. The proposed feature coverage is 41/43 (95.35%). F28 and F29 still require real-provider evidence.
 
 ## Issues and impacts
 
 | Issue | Impact | Action and owner |
 | --- | --- | --- |
-| Different builds for tests and UI | The UI demo could differ from the measured build. | Phúc records the integrated SHA and repeats both measurements. Huy links scenarios and results. |
-| Manual timing and drag | A student may count half cycles or fail to release the bob. | Bảo reviews the counting rule. Huy and Phúc compare the passing retest with the original Edge setup and CI. |
-| Live assistance | The panels on main use built-in answers. | Linh demonstrates experiment and step changes, failure recovery and safe confirmation with Phúc. |
-| Incomplete review records | Ticket counts cannot establish decisions or effort. | Linh records decisions on 97, 100 and 102. Khôi confirms estimates and dates for 100–103. |
+| Production reported built-in AI on 18 December. | F28 and F29 still lack real answers. | Phúc checks backend configuration. Linh verifies a response in each lab and records its context. |
+| The test run used `ac8b093` and deployment uses `3d77aef`. | The existing evidence cannot certify the final build. | Phúc records the selected revision and repeats unit and system coverage separately. |
+| The library filters changed. | TC-UC02-08 still describes removed controls. | Huy supplies the revised steps. Linh updates the workbook and records the run. |
+| T-AI-01 took 220.86 ms against a 200 ms target in the parallel run. | The single-worker pass leaves performance under load uncertain. | Linh repeats the check with normal concurrency and records the environment. |
+| Edge drag and cycle counting | Automated checks passed. Learner understanding is still unknown. | Bảo checks the counting rule. Huy and Khôi record the [first-use observation](../../docs/guides/Walkthrough.md). |
 
 ## Current-week assignments
 
-Proposed checkpoints for 14–20 December. Owners have yet to confirm dates.
+The dates for 19–20 December are proposed follow-ups. They fall after this report’s cut-off.
 
-| Output | Checkpoint | Responsibility |
-| --- | --- | --- |
-| Review unmerged UI, video timing, direct drag and invalid inputs. Record observed learner behavior. | 16/12 | Huy and Bảo, Khôi reviews |
-| Show a live contextual exchange and provider failure in both labs. | 17/12 | Linh and Phúc |
-| Map each implemented UC to cases and scenarios, including Ohm Open Lab and invalid wiring. | 18/12 | Huy and Linh |
-| Choose candidate, rerun regression and report unit and system coverage separately. | 19/12 if integrated | Phúc, Linh reviews |
-| Review evidence, obtain member estimates and assign presentation segments. | 20/12 | Khôi with all owners |
+| Output / issue | Owner | Recorded checkpoint | Next evidence needed |
+| --- | --- | --- | --- |
+| Functional test record, SCRUM-32 | Linh | 18/12 Jira target | Actual result, verdict, tester and date for each selected case. Reconcile the five summary totals. |
+| Release check, SCRUM-104 | Phúc | 19/12 proposed | Name the candidate SHA and URL. Check provider configuration and record both coverage commands. |
+| Scientific review, SCRUM-97 follow-up | Bảo with Huy | 19/12 proposed | Explain counting from zero and same-direction crossings. Record the Edge retest decision for OBS-97-01. |
+| UI and test mapping, SCRUM-35 and 101 | Huy with Linh | 20/12 proposed | Check the bilingual FAQ, video timing, revised library filters and scenario IDs against the selected build. |
+| Weekly close and presentation, SCRUM-99 and 36 | Khôi with all members | 20/12 proposed | Confirm contributions and remaining effort. Assign the five speaking parts and hand over open items to [Week 12](Week12_Report.md). |
 
 ## Next week's goals
 
-**21/12/2026 – 27/12/2026** · Proposed dates
+**21/12/2026 – 27/12/2026** · Proposed dates unless marked as Jira targets
 
 | STT | Description | Due Date | Responsibility |
 | --- | --- | --- | --- |
-| 1 | Reconcile executed cases, defect dispositions, automation exports and scientific sign-off against the same revision. | 23/12 | Linh, Phúc and Bảo |
-| 2 | Verify instructions, screenshots, both languages and the live demo path. | 24/12 | Huy and Khôi |
-| 3 | Rehearse all five speaking parts, record questions and test the backup demo. | 27/12 | Khôi and all members |
-| 4 | Prepare Week 12 and check the document inventory before the 29 December presentation. | 27/12 | Khôi |
+| 1 | Verify the integrated build, AI responses, test exports and deployment URL under SCRUM-104. | 21/12 Jira target | Phúc with the team |
+| 2 | Reconcile executed cases, defect dispositions, automation exports and scientific sign-off against the same revision. | 23/12 | Linh, Phúc and Bảo |
+| 3 | Verify instructions, screenshots, both languages and the live demo path. | 24/12 | Huy and Khôi |
+| 4 | Rehearse all five speaking parts, record questions and test the backup demo. | 25/12 Jira target | Khôi and all members |
+| 5 | Close the Week 12 report and check the document inventory before the 29 December presentation. | 27/12 | Khôi |
 
 ## Revision history and sources
 
 | Date | Version | Change |
 | --- | --- | --- |
 | 15/12/2026 | 0.1 draft | Opened Week 11 using the [Week 10](Week10_Report.md) template fields. Future work remains planned. |
+| 18/12/2026 | 0.2 draft | Added integration evidence through Friday and separated outstanding work from recorded results. |
+| 18/12/2026 | 0.3 draft | Added task-level dates, owner follow-ups, the integrated test results and the Week 12 handover. |
 
 [Assignment](PA5.pdf) · [Presentation plan](PA5_Presentation_Plan.md) · [Jira snapshot, 10 December](../../docs/test/evidence/2026-12-10-pa5-checklist/jira-sprint5.json)
