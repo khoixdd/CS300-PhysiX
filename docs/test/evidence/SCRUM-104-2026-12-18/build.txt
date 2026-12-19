@@ -1,0 +1,36 @@
+
+> physix-platform@0.0.0 build
+> tsc -b && vite build
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:10:25). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 2578 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                 0.64 kB │ gzip:   0.36 kB
+dist/assets/GuidePage-D0beW4AF.css              3.46 kB │ gzip:   1.12 kB
+dist/assets/OhmsSeriesTable-OZUKabCM.css       14.01 kB │ gzip:   3.20 kB
+dist/assets/PendulumWorkspace-QTU7c5Xg.css     14.45 kB │ gzip:   3.27 kB
+dist/assets/SceneDebug-D94ympsV.css            14.75 kB │ gzip:   3.34 kB
+dist/assets/index-Bp2LssbG.css                 37.11 kB │ gzip:   8.13 kB
+dist/assets/chevron-right-CjehLiwM.js           0.16 kB │ gzip:   0.16 kB
+dist/assets/LanguageSwitcher-BeGVk8i2.js        5.34 kB │ gzip:   2.38 kB
+dist/assets/OhmsLawResults-pSrCYtpC.js         10.90 kB │ gzip:   3.99 kB
+dist/assets/GuidePage-BF5AvHqI.js              21.27 kB │ gzip:   8.48 kB
+dist/assets/OhmsSeriesTable-V4salmqz.js        22.59 kB │ gzip:   7.83 kB
+dist/assets/ohms-law-BpGn0MpA.js               37.39 kB │ gzip:  12.08 kB
+dist/assets/PendulumWorkspace-CK_eiJqm.js      49.27 kB │ gzip:  16.60 kB
+dist/assets/OhmsLawWorkspace-BIQXY2Wx.js       49.50 kB │ gzip:  17.05 kB
+dist/assets/pendulumModel-Dx8z8pKH.js         108.50 kB │ gzip:  37.30 kB
+dist/assets/index-CtL07Y9h.js                 280.50 kB │ gzip:  88.15 kB
+dist/assets/SceneDebug-CuErXKbR.js          1,071.57 kB │ gzip: 295.98 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.14s

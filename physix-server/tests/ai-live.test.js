@@ -514,6 +514,73 @@ describe('proxy to the provider', () => {
     });
 });
 
+describe('Gemini Helium provider', () => {
+    const config = loadConfig({
+        PHYSIX_AI_PROVIDER: 'gemini',
+        PHYSIX_AI_API_KEY: 'gemini-test-key',
+    });
+    const context = validateAssistantBody(pendulumBody()).value;
+
+    test('sends Gemini JSON with current lab context and validates the suggestion', async () => {
+        let outbound;
+        const reply = await requestAi(context, config, async (url, options) => {
+            outbound = { url, headers: options.headers, body: JSON.parse(options.body), redirect: options.redirect };
+            return Response.json({
+                candidates: [
+                    {
+                        finishReason: 'STOP',
+                        content: {
+                            parts: [
+                                { thought: true, text: 'Internal reasoning' },
+                                {
+                                    text: JSON.stringify({
+                                        answer: 'Compare the recorded periods for the two lengths.',
+                                        suggestedAction: {
+                                            actionType: 'SET_PARAMETER',
+                                            parameterKey: 'massKg',
+                                            value: 0.05,
+                                            reason: 'Trial 3 uses 50 g.',
+                                        },
+                                    }),
+                                },
+                            ],
+                        },
+                    },
+                ],
+            });
+        });
+        assert.equal(outbound.url, 'https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:generateContent');
+        assert.equal(outbound.headers['x-goog-api-key'], 'gemini-test-key');
+        assert.equal(outbound.headers.authorization, undefined);
+        assert.equal(outbound.redirect, 'manual');
+        assert.equal(outbound.body.systemInstruction.parts[0].text, buildSystemPrompt(context));
+        assert.equal(outbound.body.contents[0].parts[0].text, buildUserPrompt(context));
+        assert.equal(outbound.body.generationConfig.responseMimeType, 'application/json');
+        assert.equal(reply.source, 'provider');
+        assert.equal(reply.answer, 'Compare the recorded periods for the two lengths.');
+        assert.equal(reply.suggestedAction.parameterKey, 'massKg');
+        assert.equal(reply.suggestedAction.value, 0.05);
+        assert.equal(reply.suggestedAction.unit, 'kg');
+        assert.equal(reply.contextRevision, context.contextRevision);
+    });
+
+    test('quota failures preserve the built-in guidance', async () => {
+        const reply = await requestAi(context, config, async () => new Response(null, { status: 429 }));
+        assert.equal(reply.source, 'built-in');
+        assert.equal(reply.degraded, true);
+        assert.equal(reply.error, 'PROVIDER_ERROR');
+    });
+
+    test('provider redirects are rejected without forwarding the credential', async () => {
+        const reply = await requestAi(context, config, async () =>
+            Response.redirect('https://example.invalid/redirect', 307),
+        );
+        assert.equal(reply.source, 'built-in');
+        assert.equal(reply.degraded, true);
+        assert.equal(reply.error, 'PROVIDER_ERROR');
+    });
+});
+
 describe('requestAi without a provider', () => {
     test('[normal] no key: deterministic built-in guidance, not degraded, per language and mode', async () => {
         const config = loadConfig({});
