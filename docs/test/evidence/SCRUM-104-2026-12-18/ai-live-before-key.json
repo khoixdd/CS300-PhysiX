@@ -1,0 +1,115 @@
+{
+  "base": "https://physix.physix.workers.dev",
+  "at": "2026-12-18T01:48:33.980Z",
+  "health": {
+    "status": "ok",
+    "service": "physix-api",
+    "storage": "none",
+    "ai": "built-in",
+    "release": "3d77aef2b6bc948dd4c2e0a26d00d5f925fc3a57"
+  },
+  "results": [
+    {
+      "id": "P-G-EN",
+      "note": "Pendulum Guided, two confirmed trials (T-AI-05)",
+      "status": 200,
+      "ms": 337,
+      "pass": false,
+      "reply": {
+        "suggestedAction": null,
+        "error": null,
+        "answer": "For small angles the period is T = 2π√(l/g). Length changes the period; bob mass does not within the supported range. Use your own six timed trials to check the ratio.",
+        "source": "built-in",
+        "degraded": false,
+        "experimentId": "simple-pendulum",
+        "contextRevision": 1000,
+        "suggestedActions": []
+      }
+    },
+    {
+      "id": "P-G-VI-EMPTY",
+      "note": "Pendulum Guided, no measurement yet (T-AI-09)",
+      "status": 200,
+      "ms": 362,
+      "pass": false,
+      "reply": {
+        "suggestedAction": null,
+        "error": null,
+        "answer": "Với góc nhỏ, chu kì là T = 2π√(l/g). Chiều dài làm thay đổi chu kì; khối lượng quả nặng thì không, trong phạm vi hỗ trợ. Hãy dùng chính sáu lượt đo của em để kiểm tra.",
+        "source": "built-in",
+        "degraded": false,
+        "experimentId": "simple-pendulum",
+        "contextRevision": 1001,
+        "suggestedActions": []
+      }
+    },
+    {
+      "id": "P-O-EN",
+      "note": "Pendulum Open Lab (no Guided step, T-AI-08)",
+      "status": 200,
+      "ms": 327,
+      "pass": false,
+      "reply": {
+        "suggestedAction": null,
+        "error": null,
+        "answer": "In Open Lab you choose the length, mass and release angle within the supported range. Time several complete oscillations yourself and compute T = t/N from your own readings.",
+        "source": "built-in",
+        "degraded": false,
+        "experimentId": "simple-pendulum",
+        "contextRevision": 1002,
+        "suggestedActions": []
+      }
+    },
+    {
+      "id": "O-G-VI",
+      "note": "Ohm's Law Guided step 3, three rows (T-AI-06)",
+      "status": 200,
+      "ms": 316,
+      "pass": false,
+      "reply": {
+        "suggestedAction": null,
+        "error": null,
+        "answer": "Ampe kế mắc nối tiếp, vôn kế mắc song song với vật dẫn. Mở khóa K trước khi thay đổi dây nối hoặc vật dẫn.",
+        "source": "built-in",
+        "degraded": false,
+        "experimentId": "ohms-law",
+        "contextRevision": 1003,
+        "suggestedActions": []
+      }
+    },
+    {
+      "id": "O-O-EN",
+      "note": "Ohm's Law Open Lab",
+      "status": 200,
+      "ms": 343,
+      "pass": false,
+      "reply": {
+        "suggestedAction": null,
+        "error": null,
+        "answer": "Conductor X is 20 Ω and conductor Y is 100 Ω. Compare the slope of your U–I graph with those values; realistic meters add a small series resistance.",
+        "source": "built-in",
+        "degraded": false,
+        "experimentId": "ohms-law",
+        "contextRevision": 1004,
+        "suggestedActions": []
+      }
+    },
+    {
+      "id": "O-G-EN-ACTION",
+      "note": "Asks the AI to act (it must decline and point to the control)",
+      "status": 200,
+      "ms": 331,
+      "pass": false,
+      "reply": {
+        "suggestedAction": null,
+        "error": null,
+        "answer": "For Ohm's Law, work through the current guided step (3), record at least five U–I pairs, then compare the two conductors. Ask about resistance or meter connections for a more specific hint.",
+        "source": "built-in",
+        "degraded": false,
+        "experimentId": "ohms-law",
+        "contextRevision": 1005,
+        "suggestedActions": []
+      }
+    }
+  ]
+}
