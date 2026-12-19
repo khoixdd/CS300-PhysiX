@@ -1,0 +1,26 @@
+diff --git a/physix-platform/scripts/test-agents/run.mjs b/physix-platform/scripts/test-agents/run.mjs
+index 379f75f..1939025 100644
+--- a/physix-platform/scripts/test-agents/run.mjs
++++ b/physix-platform/scripts/test-agents/run.mjs
+@@ -16,7 +16,7 @@
+  * and the developer see the failure. Options: --no-coverage, --generate-only.
+  */
+ import { spawnSync, execSync } from 'node:child_process';
+-import { mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
++import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
+ import path from 'node:path';
+ import { fileURLToPath, pathToFileURL } from 'node:url';
+ 
+@@ -96,7 +96,11 @@ const nodeTestArgs = [
+     '--test',
+     '--test-reporter=spec', '--test-reporter-destination=stdout',
+     `--test-reporter=${reporter}`, `--test-reporter-destination=${path.join(out, 'node-test-results.json')}`,
+-    'tests/*.test.js', 'tests/generated/*.test.js',
++    // The HTTP system suite starts a server and runs separately via npm test in physix-server.
++    ...readdirSync(path.join(server, 'tests'))
++        .filter((file) => file.endsWith('.test.js') && file !== 'system-http.test.js')
++        .map((file) => `tests/${file}`),
++    'tests/generated/*.test.js',
+ ];
+ const backendStatus = withCoverage
+     ? run(process.execPath, [path.join(platform, 'node_modules/c8/bin/c8.js'), '--reporter=text-summary', '--reporter=json-summary', '--reporter=html', `--report-dir=${path.join(out, 'coverage-backend')}`, '--include=src/**', process.execPath, ...nodeTestArgs], server)

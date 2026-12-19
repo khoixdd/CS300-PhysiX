@@ -27,6 +27,8 @@ function isEnabled(value) {
 
 export function loadConfig(env = process.env) {
     const port = Number(env.PORT ?? 8787);
+    const provider = env.PHYSIX_AI_PROVIDER === 'gemini' ? 'gemini' : 'chat-completions';
+    const model = env.PHYSIX_AI_MODEL || (provider === 'gemini' ? 'gemini-helium' : 'gpt-4o-mini');
     return {
         port: Number.isInteger(port) && port > 0 ? port : 8787,
         allowedOrigins: splitList(
@@ -44,9 +46,13 @@ export function loadConfig(env = process.env) {
         // Node only: resolved against the working directory by src/index.js.
         dataDir: env.PHYSIX_DATA_DIR ?? 'data',
         ai: {
-            providerUrl: env.PHYSIX_AI_PROVIDER_URL ?? '',
+            provider,
+            providerUrl:
+                provider === 'gemini'
+                    ? `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`
+                    : (env.PHYSIX_AI_PROVIDER_URL ?? ''),
             apiKey: env.PHYSIX_AI_API_KEY ?? '',
-            model: env.PHYSIX_AI_MODEL ?? 'gpt-4o-mini',
+            model,
             timeoutMs: Number(env.PHYSIX_AI_TIMEOUT_MS ?? 15000),
         },
         rateLimit: {

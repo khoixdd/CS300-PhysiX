@@ -1,0 +1,319 @@
+
+> physix-server@0.0.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: live context contract
+    # Subtest: [normal] a Guided Pendulum context is accepted with its step and trials (T-AI-05)
+    ok 1 - [normal] a Guided Pendulum context is accepted with its step and trials (T-AI-05)
+      ---
+      duration_ms: 4.2651
+      type: 'test'
+      ...
+    # Subtest: [normal] an Open Lab context without guidedStep is accepted for both experiments
+    ok 2 - [normal] an Open Lab context without guidedStep is accepted for both experiments
+      ---
+      duration_ms: 2.8368
+      type: 'test'
+      ...
+    # Subtest: [error] an Open Lab request that carries a Guided step is INVALID_REQUEST (T-AI-08)
+    ok 3 - [error] an Open Lab request that carries a Guided step is INVALID_REQUEST (T-AI-08)
+      ---
+      duration_ms: 1.1061
+      type: 'test'
+      ...
+    # Subtest: [error] a Guided request without its step, an unknown mode or locale is refused
+    ok 4 - [error] a Guided request without its step, an unknown mode or locale is refused
+      ---
+      duration_ms: 1.1693
+      type: 'test'
+      ...
+    # Subtest: [boundary] question 500 accepted, 501 refused; context above 16 KB refused
+    ok 5 - [boundary] question 500 accepted, 501 refused; context above 16 KB refused
+      ---
+      duration_ms: 2.1342
+      type: 'test'
+      ...
+    # Subtest: [boundary] at most 60 confirmed rows are forwarded
+    ok 6 - [boundary] at most 60 confirmed rows are forwarded
+      ---
+      duration_ms: 0.972
+      type: 'test'
+      ...
+    1..6
+ok 1 - live context contract
+  ---
+  duration_ms: 99.0513
+  type: 'suite'
+  ...
+# Subtest: prompt assembly
+    # Subtest: [normal] the system prompt names the experiment, mode, language and allow-list
+    ok 1 - [normal] the system prompt names the experiment, mode, language and allow-list
+      ---
+      duration_ms: 1.7582
+      type: 'test'
+      ...
+    # Subtest: [normal] the user prompt carries the context exactly and flags an empty measurement set (T-AI-09)
+    ok 2 - [normal] the user prompt carries the context exactly and flags an empty measurement set (T-AI-09)
+      ---
+      duration_ms: 3.4393
+      type: 'test'
+      ...
+    # Subtest: [error] personal data in the question or context is scrubbed before it leaves the server
+    ok 3 - [error] personal data in the question or context is scrubbed before it leaves the server
+      ---
+      duration_ms: 15.8014
+      type: 'test'
+      ...
+    1..3
+ok 2 - prompt assembly
+  ---
+  duration_ms: 22.9193
+  type: 'suite'
+  ...
+# Subtest: suggestion allow-list
+    # Subtest: [normal] allowed keys are kept with their SI unit
+    ok 1 - [normal] allowed keys are kept with their SI unit
+      ---
+      duration_ms: 4.4428
+      type: 'test'
+      ...
+    # Subtest: [boundary] an out-of-range value of an allowed key is kept for the browser to reject (T-AI-02b)
+    ok 2 - [boundary] an out-of-range value of an allowed key is kept for the browser to reject (T-AI-02b)
+      ---
+      duration_ms: 1.8982
+      type: 'test'
+      ...
+    # Subtest: [error] other actions, keys of the other experiment and malformed values are removed (T-AI-12b)
+    ok 3 - [error] other actions, keys of the other experiment and malformed values are removed (T-AI-12b)
+      ---
+      duration_ms: 0.6406
+      type: 'test'
+      ...
+    # Subtest: [normal] JSON output, fenced JSON and plain text are all read; empty output is rejected
+    ok 4 - [normal] JSON output, fenced JSON and plain text are all read; empty output is rejected
+      ---
+      duration_ms: 1.3569
+      type: 'test'
+      ...
+    1..4
+ok 3 - suggestion allow-list
+  ---
+  duration_ms: 9.4481
+  type: 'suite'
+  ...
+# Subtest: proxy to the provider
+    # Subtest: [normal] a real provider answer with a suggestion returns through the proxy; the key stays server-side (T-AI-01, T-AI-02)
+    ok 1 - [normal] a real provider answer with a suggestion returns through the proxy; the key stays server-side (T-AI-01, T-AI-02)
+      ---
+      duration_ms: 273.8684
+      type: 'test'
+      ...
+    # Subtest: [normal] an Ohm’s Law Guided question goes out in Vietnamese with exactly the three rows (T-AI-06)
+    ok 2 - [normal] an Ohm’s Law Guided question goes out in Vietnamese with exactly the three rows (T-AI-06)
+      ---
+      duration_ms: 79.2558
+      type: 'test'
+      ...
+    # Subtest: [error] a suggestion outside the allow-list is dropped but the answer is kept (T-AI-12b)
+    ok 3 - [error] a suggestion outside the allow-list is dropped but the answer is kept (T-AI-12b)
+      ---
+      duration_ms: 64.7289
+      type: 'test'
+      ...
+    # Subtest: [error] provider HTTP 500 falls back to built-in guidance in the learner’s language (T-AI-13)
+    ok 4 - [error] provider HTTP 500 falls back to built-in guidance in the learner’s language (T-AI-13)
+      ---
+      duration_ms: 52.1799
+      type: 'test'
+      ...
+    # Subtest: [error] a provider slower than the timeout returns TIMEOUT with built-in guidance (T-AI-03)
+    ok 5 - [error] a provider slower than the timeout returns TIMEOUT with built-in guidance (T-AI-03)
+      ---
+      duration_ms: 349.3693
+      type: 'test'
+      ...
+    # Subtest: [error] an Open Lab request with a Guided step is answered 400 INVALID_REQUEST without calling the provider
+    ok 6 - [error] an Open Lab request with a Guided step is answered 400 INVALID_REQUEST without calling the provider
+      ---
+      duration_ms: 32.5902
+      type: 'test'
+      ...
+    # Subtest: [boundary] the rate limit answers 429 RATE_LIMITED after the allowance
+    ok 7 - [boundary] the rate limit answers 429 RATE_LIMITED after the allowance
+      ---
+      duration_ms: 116.5454
+      type: 'test'
+      ...
+    # Subtest: [normal] health reports provider mode and the model, never the key
+    ok 8 - [normal] health reports provider mode and the model, never the key
+      ---
+      duration_ms: 55.5547
+      type: 'test'
+      ...
+    1..8
+ok 4 - proxy to the provider
+  ---
+  duration_ms: 1026.2167
+  type: 'suite'
+  ...
+# Subtest: requestAi without a provider
+    # Subtest: [normal] no key: deterministic built-in guidance, not degraded, per language and mode
+    ok 1 - [normal] no key: deterministic built-in guidance, not degraded, per language and mode
+      ---
+      duration_ms: 1.2859
+      type: 'test'
+      ...
+    1..1
+ok 5 - requestAi without a provider
+  ---
+  duration_ms: 1.5726
+  type: 'suite'
+  ...
+# Subtest: health endpoint reports the custom backend and JSON storage
+ok 6 - health endpoint reports the custom backend and JSON storage
+  ---
+  duration_ms: 195.2321
+  type: 'test'
+  ...
+# Subtest: health reports provider mode, model and release without exposing the key
+ok 7 - health reports provider mode, model and release without exposing the key
+  ---
+  duration_ms: 59.3716
+  type: 'test'
+  ...
+# Subtest: allowed origins accept bare hostnames as HTTPS origins
+ok 8 - allowed origins accept bare hostnames as HTTPS origins
+  ---
+  duration_ms: 80.7436
+  type: 'test'
+  ...
+# Subtest: behind a trusted proxy the rate limit is per forwarded client, not per proxy
+ok 9 - behind a trusted proxy the rate limit is per forwarded client, not per proxy
+  ---
+  duration_ms: 137.7668
+  type: 'test'
+  ...
+# Subtest: AI assist returns deterministic guidance with no state mutations
+ok 10 - AI assist returns deterministic guidance with no state mutations
+  ---
+  duration_ms: 19.1441
+  type: 'test'
+  ...
+# Subtest: AI assist validates its contract and rate-limits per client
+ok 11 - AI assist validates its contract and rate-limits per client
+  ---
+  duration_ms: 71.4245
+  type: 'test'
+  ...
+# Subtest: PII scrubbing removes emails and phone numbers
+ok 12 - PII scrubbing removes emails and phone numbers
+  ---
+  duration_ms: 1.1515
+  type: 'test'
+  ...
+# Subtest: content error reports persist atomically with an R-2026 id
+ok 13 - content error reports persist atomically with an R-2026 id
+  ---
+  duration_ms: 87.6233
+  type: 'test'
+  ...
+# Subtest: JsonStore returns an empty list for a missing collection
+ok 14 - JsonStore returns an empty list for a missing collection
+  ---
+  duration_ms: 9.6563
+  type: 'test'
+  ...
+# Subtest: students behind one IP get separate allowances, bounded by a per-IP ceiling
+ok 15 - students behind one IP get separate allowances, bounded by a per-IP ceiling
+  ---
+  duration_ms: 72.9712
+  type: 'test'
+  ...
+# Subtest: CORS preflight allows the anonymous client header
+ok 16 - CORS preflight allows the anonymous client header
+  ---
+  duration_ms: 14.2601
+  type: 'test'
+  ...
+# Subtest: B01 create and retrieve the submitted feedback
+ok 17 - B01 create and retrieve the submitted feedback
+  ---
+  duration_ms: 345.2966
+  type: 'test'
+  ...
+# Subtest: B02 redact private contact details before retrieval
+ok 18 - B02 redact private contact details before retrieval
+  ---
+  duration_ms: 108.7172
+  type: 'test'
+  ...
+# Subtest: B03 invalid reports consume no IDs and valid boundary recovers
+ok 19 - B03 invalid reports consume no IDs and valid boundary recovers
+  ---
+  duration_ms: 139.3515
+  type: 'test'
+  ...
+# Subtest: B04 unknown record returns an explicit missing result
+ok 20 - B04 unknown record returns an explicit missing result
+  ---
+  duration_ms: 34.3025
+  type: 'test'
+  ...
+# Subtest: B05 unavailable storage rejects both reads and writes
+ok 21 - B05 unavailable storage rejects both reads and writes
+  ---
+  duration_ms: 60.5543
+  type: 'test'
+  ...
+# Subtest: B06 health identifies the local build and API errors are non-cacheable
+ok 22 - B06 health identifies the local build and API errors are non-cacheable
+  ---
+  duration_ms: 25.6312
+  type: 'test'
+  ...
+# Subtest: B07 AI rejects blank questions, returns local guidance and enforces its quota
+ok 23 - B07 AI rejects blank questions, returns local guidance and enforces its quota
+  ---
+  duration_ms: 40.9812
+  type: 'test'
+  ...
+# Subtest: only /api paths reach the handler; everything else is a static asset
+ok 24 - only /api paths reach the handler; everything else is a static asset
+  ---
+  duration_ms: 124.7943
+  type: 'test'
+  ...
+# Subtest: health reports provider mode, KV storage and release without the key
+ok 25 - health reports provider mode, KV storage and release without the key
+  ---
+  duration_ms: 11.2811
+  type: 'test'
+  ...
+# Subtest: assistant answers with built-in guidance and rate-limits per CF-Connecting-IP
+ok 26 - assistant answers with built-in guidance and rate-limits per CF-Connecting-IP
+  ---
+  duration_ms: 14.3657
+  type: 'test'
+  ...
+# Subtest: content-error reports use KV when bound and report 503 when not
+ok 27 - content-error reports use KV when bound and report 503 when not
+  ---
+  duration_ms: 13.851
+  type: 'test'
+  ...
+# Subtest: oversized and malformed bodies are rejected
+ok 28 - oversized and malformed bodies are rejected
+  ---
+  duration_ms: 11.5027
+  type: 'test'
+  ...
+1..28
+# tests 45
+# suites 5
+# pass 45
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2813.4758

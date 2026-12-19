@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-19T04:53:55.796Z",
+  "browser": "159.0.4402.55",
+  "model": "gemini-helium",
+  "experiment": "ohms-law",
+  "step": {
+    "index": 1,
+    "title": "Wire the circuit with conductor X",
+    "detail": "Step 1 of 6. Confirmed points: X 0/5, Y 0/5."
+  },
+  "question": "What is my current step, and what should I do first to prepare this circuit?",
+  "http": 200,
+  "loadingMs": 6.5999999940395355,
+  "source": "provider",
+  "degraded": false,
+  "answer": "You are on Step 1 of 6: \"Wire the circuit with conductor X.\" Right now, your wiring is incomplete, switch K is open, and the source voltage is 0 V. No measurements have been made yet.\n\nFirst, use the lab wiring controls to connect conductor X, the ammeter, the voltmeter, the power source, and switch K into a complete circuit. Keep switch K open while you finish wiring, then adjust the source voltage before taking your first reading.",
+  "suggestion": null,
+  "blockedApi": "Built-in guidance displayed and lab control enabled"
+}

@@ -86,7 +86,7 @@ export function createServer({
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     const config = loadConfig();
     const server = createServer({ config });
-    server.listen(config.port, () => {
+    server.listen(config.port, process.env.PHYSIX_HOST || undefined, () => {
         console.log(
             `PhysiX API listening on port ${config.port} (AI: ${aiMode(config)}, origins: ${config.allowedOrigins.join(' ')})`,
         );
