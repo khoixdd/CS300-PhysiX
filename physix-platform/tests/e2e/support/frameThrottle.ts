@@ -15,3 +15,18 @@ export async function installFrameThrottle(page: Page): Promise<void> {
         window.cancelAnimationFrame = (handle: number) => window.clearTimeout(handle);
     });
 }
+
+/** Exercise workspace controls with the app's real WebGL fallback. */
+export async function disableWebGL2(page: Page): Promise<void> {
+    await page.addInitScript(() => {
+        const original = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (
+            this: HTMLCanvasElement,
+            type: string,
+            ...rest: unknown[]
+        ) {
+            if (type === 'webgl2') return null;
+            return (original as (...args: unknown[]) => unknown).call(this, type, ...rest);
+        } as typeof HTMLCanvasElement.prototype.getContext;
+    });
+}

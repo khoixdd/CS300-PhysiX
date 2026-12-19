@@ -1,5 +1,5 @@
 import { expect, type Page, test } from './support/coverage';
-import { installFrameThrottle } from './support/frameThrottle';
+import { disableWebGL2, installFrameThrottle } from './support/frameThrottle';
 
 /**
  * Guided Ohm's Law (UC03.2.2 → UC03.2.4) in the default Vietnamese UI:
@@ -29,12 +29,12 @@ async function recordSeries(page: Page, settings = SETTINGS) {
 test('Guided Ohm’s Law: gated steps, both series, results and conclusions', async ({
     page,
 }, testInfo) => {
-    // Two reloads re-initialise WebGL on software rendering; keep the same budget as other long specs.
-    test.setTimeout(600_000);
+    // This walkthrough drives the control panel. W01 and F37 exercise the real 3D bench.
+    await disableWebGL2(page);
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     const next = page.getByRole('button', { name: /Tiếp theo/ });
-    const notice = page.getByRole('alert');
+    const notice = page.getByRole('alert').and(page.locator('.ohms-notice'));
 
     await page.goto('/#/lab/ohms-law/guided');
     await expect(page.getByRole('heading', { name: /Bước 1/ })).toBeVisible({ timeout: 60_000 });

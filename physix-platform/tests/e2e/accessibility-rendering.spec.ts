@@ -1,5 +1,5 @@
 import { expect, test } from './support/coverage';
-import { installFrameThrottle } from './support/frameThrottle';
+import { disableWebGL2, installFrameThrottle } from './support/frameThrottle';
 
 /**
  * SCRUM-33 accessibility and rendering-compatibility checks:
@@ -215,18 +215,7 @@ for (const lab of [
     test(`${lab.name} explains a missing WebGL 2.0 instead of a blank view`, async ({
         page,
     }, testInfo) => {
-        await page.addInitScript(() => {
-            const original = HTMLCanvasElement.prototype.getContext;
-            // Simulate a browser or GPU without WebGL 2.0; 2D canvases still work.
-            HTMLCanvasElement.prototype.getContext = function (
-                this: HTMLCanvasElement,
-                type: string,
-                ...rest: unknown[]
-            ) {
-                if (type === 'webgl2') return null;
-                return (original as (...args: unknown[]) => unknown).call(this, type, ...rest);
-            } as typeof HTMLCanvasElement.prototype.getContext;
-        });
+        await disableWebGL2(page);
         const errors: string[] = [];
         page.on('pageerror', (error) => errors.push(error.message));
         await page.goto(lab.path);
