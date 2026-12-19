@@ -4,6 +4,8 @@ Bản thử nghiệm / Candidate build [9249d00](https://github.com/khoixdd/CS30
 
 ## Tiếng Việt
 
+**Đổi ngôn ngữ khi làm thí nghiệm con lắc đơn.** Ở cả chế độ có hướng dẫn và tự do, hãy chọn ngôn ngữ trước khi bấm **Chuẩn bị**. Nút VI/EN tạm khóa từ lúc đó đến khi dừng đồng hồ. Bạn có thể đổi lại ngay sau khi dừng, kể cả trước khi ghi nhận. Kết quả đang xem và các lượt đã ghi được giữ nguyên.
+
 Chọn ngôn ngữ ở đầu trang. Trong [Thư viện](../test/evidence/SCRUM-101/grade-11-dec16.png), chọn lớp rồi chương hoặc tìm tên bài. Nếu không thấy bài, xóa từ khóa và trở về tất cả các lớp. Mở phần giới thiệu của bài có thể thực hiện, xem minh họa rồi chọn **Bắt đầu có hướng dẫn**.
 
 Kéo vùng trống để xoay, kéo chuột phải để dịch và cuộn để thu phóng. Nếu mất dấu dụng cụ, chọn **Góc nhìn mặc định**.
@@ -36,6 +38,8 @@ Kéo vùng trống để xoay, kéo chuột phải để dịch và cuộn để
 
 ## English
 
+**Changing language in Simple Pendulum.** In both Guided and Open Lab, choose a language before selecting **Run**. The VI/EN selector stays locked until you stop the timer. You can switch immediately after stopping, even before recording the trial. The current reading and previous records are preserved.
+
 Choose a language at the top. In the [library](../test/evidence/SCRUM-101/grade-11-dec16.png), choose a grade and chapter or search by name. Clear the search and reset the grade if the list is empty. Open an available experiment, watch the introduction and select **Start Guided**.
 
 Drag empty space to rotate, right-drag to pan and scroll to zoom. Select **Default view** to find the equipment again.
@@ -65,3 +69,7 @@ Drag empty space to rotate, right-drag to pan and scroll to zoom. Select **Defau
 - **Retry trial** and **Measure again** discard only the provisional reading. Confirming **Restart** clears the current attempt’s readings and conclusions while keeping earned access. Cancel to continue.
 - Reloading the same tab keeps confirmed readings and drops the provisional row. Closing the tab ends the session. Save your report first if needed.
 - When live AI is disconnected, the assistant can show built-in hints. Review suggested values before applying them. Take your own measurements and submit your own conclusions.
+
+---
+
+20/12/2026 · [NFR-U7](<../../Project Assignments/PA5/PhysiX_PA5_Scope_and_Acceptance_Matrix.md>) · Cập nhật hướng dẫn đổi ngôn ngữ khi đo con lắc / Updated Pendulum language instructions.

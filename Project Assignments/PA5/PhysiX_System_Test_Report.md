@@ -3,11 +3,32 @@
 ## Test summary report
 
 **Tester:** AI-assisted checkpoint reviewer, requested by Khôi; existing browser/release runs attributed to their original evidence\
-**Date:** 18/12/2026 (evidence review, original execution dates retained)
+**Date:** 20/12/2026 (evidence review, original execution dates retained)
 
 **Project:** PhysiX, Phy6 (Group 04)\
 **Report owner:** Võ Quốc Linh, SCRUM-32\
-**Version / status:** 0.9 draft. Linh still needs to reconcile the PA5 functional execution record.
+**Version / status:** 0.10 draft. Linh still needs to reconcile the PA5 functional execution record.
+
+### 20 December release review
+
+All seven GitHub workflows succeeded on [10a89ee](https://github.com/khoixdd/CS300-PhysiX/commit/10a89ee), including [Cloudflare deployment](https://github.com/khoixdd/CS300-PhysiX/actions/runs/50508194785) and [Playwright](https://github.com/khoixdd/CS300-PhysiX/actions/runs/50508194717). In [SCRUM-104](https://physix.atlassian.net/browse/SCRUM-104), Phúc reported 41 browser passes, one intentional skip and a working assistant after signing in to the protected site. Linh still needs to review both labs on this release.
+
+| Evidence | Result | Remaining check |
+| --- | --- | --- |
+| [18 December run](../../docs/test/evidence/SCRUM-104-2026-12-18/README.md) on 3d77aef | All six hosted requests used built-in guidance. Edge direct drag passed at 1600 × 1000. | Bảo and Linh compare OBS-97-01 with the original environment. |
+| [Language check](../../docs/test/evidence/SCRUM-104-2026-12-18/locale-live.json) | VI → EN → VI worked at setup. The selector locked while timing. Switching after confirmation retained the row. | Khôi approved the lock on 20 December. Huy checks Help and Linh verifies the remaining F34 states. |
+| 19 December [local Gemini Helium checks](../../docs/test/evidence/SCRUM-104-2026-12-19/README.md) on 3d77aef plus adapter changes | Both Guided requests returned HTTP 200, provider source, matching revision and no degradation. Pendulum stayed at 0.80 m until Apply changed it to 0.50 m. Ohm identified X, incomplete wiring, an open switch and 0 V. | Blocking the endpoint triggered fallback in both labs and controls stayed available. Repeat on the selected deployment with approved adult access. |
+
+The production result above is Phúc’s account. No independent authenticated run was performed for this update. Record test IDs, actual answers, verdicts, tester and date before counting cases in PA5(b).
+
+#### F34 regression checks
+
+Run the following checks in both Pendulum modes on the selected release. Record SHA, browser, tester, date, actual results and verdict for each mode. These are expected results. The earlier Guided observation covers only part of the sequence.
+
+1. Set a valid length and mass. Switch VI → EN → VI and verify the same values and existing records.
+2. Select **Chuẩn bị / Run**. Check that the selector is disabled and the reason is available before release, after release and while timing. Attempting a change must leave the locale and measurement unchanged.
+3. Stop the timer. Before recording, switch languages and compare elapsed time, cycle count and period. Confirm the trial, switch back and verify the same row and values without duplication.
+4. Check that the new Pendulum exception has not changed language selection in Ohm’s Law.
 
 ### 18 December system checkpoint
 
@@ -147,11 +168,11 @@ This section preserves all nine columns of the supplied Excel template. Its comm
 
 | Defect ID | Defect Title | Defect Description | Function ID | Severity | Reported By | Date Reported | Status | Comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| W9-01 | Live provider response unavailable | Both panels reach the proxy. Public health and local replies still indicate built-in guidance. | UC05 | High | AI-assisted checkpoint reviewer | 03/12/2026 | Open | Linh and Phúc verify real answers, confirmation and recovery on the same release. |
+| W9-01 | Live provider response unavailable | Six built-in responses on 18 December. Local live checks passed on 19 December. Phúc subsequently reported production success. | UC05 | High | AI-assisted checkpoint reviewer | 03/12/2026 | Open | Linh and Phúc verify real answers, confirmation and recovery on the same release. |
 | DEF-01 | Secondary text contrast | Classroom axe checks identified low contrast; PR #15 changes the colors and the author records passing local regression checks. | UC02 / UC03.1.2 / NFR-U8 | Medium | Cypress classroom report (Phúc/team) | 04/12/2026 | Closed | Source: [Cypress report](../../labs/cypress-physix/docs/UI_Test_Automation_Report.md). Closure reflects its recorded fix/local retest; no new cross-browser or current live contrast scan performed here. |
 | SCI-97-01 | Ohm readings rounded before recording | Solver rounded U/I/mA/power before immutable storage. | UC03.2.2 / UC03.2.4 | Medium | SCRUM-97 report (Bảo owns) | 06/12/2026 | Closed | PR #16 retains raw numeric outputs; recorded before-fix 11 failed/22 passed, after-fix 33 passed. Independent scientific approval remains separate. |
 | SCI-97-02 | Ideal voltmeter approximation loads the circuit | Ideal mode used finite 1e12 ohm voltage-meter resistance rather than an unloaded ideal branch. | UC03.2.2 / UC03.2.4 | Medium | SCRUM-97 report (Bảo owns) | 06/12/2026 | Closed | PR #16 uses the ideal parallel resistance directly; all ideal reference rows covered in the recorded checks. |
-| OBS-97-01 | Edge direct bob drag does not reach Start timer | Recorded Edge direct-drag case leaves the bob at zero release angle; it also reproduces on the baseline solver. | UC03.1.2 | Medium | SCRUM-97 report (Bảo owns) | 06/12/2026 | Open | [Original observation](../../docs/test/SCRUM-97_Final_Scientific_Validation_Report.md). Huy reported a local pass on 1171734. Edge test 42 passed on ac8b093. Compare the original environment and CI before disposition. Root cause remains unconfirmed. |
+| OBS-97-01 | Edge direct bob drag does not reach Start timer | Recorded Edge direct-drag case leaves the bob at zero release angle; it also reproduces on the baseline solver. | UC03.1.2 | Medium | SCRUM-97 report (Bảo owns) | 06/12/2026 | Open | Edge passed on ac8b093 and again on 3d77aef. Bảo and Linh compare the original environment before closure. |
 | W10-01 | Pendulum Open Lab does not expose selected N | UC03.1.3 and TC-UC03.1.3-02 require chosen positive integer N, including 5/20; the original workspace used N=10 for display/calculation. | UC03.1.3 | High | AI-assisted source reviewer | 07/12/2026 | Open | SCRUM-95 is Done in Jira. Selected N passed locally according to Huy on 1171734. Merged. Edge test 40 passed on ac8b093. Linh should reconcile TC-UC03.1.3-02 and record the closure decision. No workbook result inferred. |
 | DEF-02 | Empty unwired bench reported as a working circuit with K closed | Solver previously returned no fault and U/R current with no wires; the UI already blocked this state. | UC03.2.2 / circuit solver | Medium | SCRUM-100 report (Phúc owns) | 07/12/2026 | Closed | PR #17 fixes the validation. Two generated cases fail when the old condition is restored and pass after the fix, according to the supplied report. Later circuit-diagnosis changes require final regression evidence. |
 
@@ -170,6 +191,7 @@ Missing hardware/browser tests, missing customer sign-off and the skipped placeh
 | 08/12/2026 | 0.7 draft | Recorded merged agents/coverage, current Jira/CI baseline, DEF-02 and UI/circuit changes; retained historical results and final rerun/review requirements. |
 | 15/12/2026 | 0.8 draft | Added dated rerun, branch observations and integration checks without closing defects. |
 | 18/12/2026 | 0.9 draft | Recorded release health, local fallback and the integrated Edge retests. Preserved the open defect decisions. |
+| 20/12/2026 | 0.10 draft | Added the local provider walkthrough, protected deployment report and Edge follow-up. Added F34 regression criteria for the approved NFR-U7 exception. |
 
 Template source: `APCS/template/test-report template-v1.1.xlsx`. This template is **Excel, not Word**. Its sample people, 2018 dates and example login defects are not PhysiX evidence and have been replaced. Supplementary summary tables supply the build, environment and execution details absent from the otherwise minimal template. This Markdown file is the repository representation; it is not an Excel export.
 

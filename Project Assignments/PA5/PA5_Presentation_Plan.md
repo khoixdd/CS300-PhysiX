@@ -1,6 +1,6 @@
 # PhysiX · PA5 presentation and release plan
 
-**Group 04 · 15 December 2026 · v0.1 proposed by the PM for team review**
+**Group 04 · 20 December 2026 · v0.2 proposed by the PM for team review**
 
 [PA5](PA5.pdf) schedules the presentation for **29 December at 13:00**. Allow 15 minutes for the team and up to 10 minutes for individual questions. This is a working outline. No rehearsal, delivery or release approval is recorded.
 
@@ -19,10 +19,12 @@
 
 ## Live demo and rehearsal
 
+Before the clock starts, Phúc and Khôi verify Cloudflare Access for approved adult reviewers on the [protected demo](https://physix.physix.workers.dev). Check the deployed version against [10a89ee](https://github.com/khoixdd/CS300-PhysiX/commit/10a89ee). Rehearse sign-in and prepare a labelled recording in case access fails. Explain that the demo uses Gemini Helium and that the 18 December coverage numbers belong to 3d77aef.
+
 1. Huy opens Guided Pendulum in a fresh tab on the chosen build. Use the first trial at 0.50 m, 100 g and 10°. Show the difference between release and starting the timer.
 2. Count zero at the first left-to-right center crossing. The reverse crossing is half a cycle. Stop manually at the tenth return in the starting direction. Confirm the measurement and show the recorded row.
 3. Bảo compares the measured period with elapsed time divided by ten. Explain operator error. Use a clearly labelled prepared session to show six-trial results if needed.
-4. Linh checks a contextual response and the current step. If live integration is unavailable, identify built-in guidance explicitly. Preserve the lab state and disclose the missing live acceptance.
+4. Linh asks what remains to be wired in Ohm and checks the answer against the actual switch and voltage. In Pendulum, show that the suggested length changes only after Apply. If the provider fails, identify built-in guidance and keep the lab running.
 5. Khôi logs the SHA, browser, actual time for each speaker, demo outcome, question gaps and follow-up owners. Each speaker should answer independently about another teammate’s work. Retain a labelled backup recording of the same build.
 
 ## Proposed checkpoints
@@ -40,3 +42,4 @@
 | Date | Version | Change |
 | --- | --- | --- |
 | 15/12/2026 | 0.1 | Drafted the talk, demo and handover schedule for team confirmation. |
+| 20/12/2026 | 0.2 | Added the access check, assistant walkthrough and backup plan. |

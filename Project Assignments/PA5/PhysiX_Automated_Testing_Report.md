@@ -2,11 +2,11 @@
 
 **PhysiX — Phy6 / Group 04**\
 **Owner:** Võ Quốc Linh, SCRUM-103; Khôi reviews\
-**Version / status:** 0.5 draft, 18/12/2026. Linh reviews the scenario mapping and coverage scope. Khôi reviews the consolidated report.
+**Version / status:** 0.6 draft, 20/12/2026. Linh reviews the scenario mapping and coverage scope. Khôi reviews the consolidated report.
 
-**PA5(c) finding.** Huy mapped at least five scenario groups to each of 25 UC units. The [scenario matrix](../../docs/test/SCRUM-101_Traceability.md) covers **41/43 features (95.35%)** against an 80% target. F28 and F29 still need real AI responses. UC09 has API evidence only. Linh must verify that the groups represent distinct behaviors and that the feature inventory matches the approved scope.
+**PA5(c) finding.** Huy mapped at least five scenario groups to each of 25 UC units. The [scenario matrix](../../docs/test/SCRUM-101_Traceability.md) covers **41/43 features (95.35%)** against an 80% target. F28 and F29 have partial Guided evidence pending review across modes. UC09 has API evidence only. Linh must verify that the groups represent distinct behaviors and that the feature inventory matches the approved scope.
 
-The latest public build is [3d77aef](https://github.com/khoixdd/CS300-PhysiX/commit/3d77aef). The [integrated run](../../docs/test/SCRUM-101_System_Testing.md) used `ac8b093` before the final Ohm translation formatting change. The coverage exports in Section 5 belong to earlier runs. Phúc should repeat both measurements on one identified release candidate and retain the raw exports for SCRUM-104.
+All seven GitHub workflows succeeded on [10a89ee](https://github.com/khoixdd/CS300-PhysiX/commit/10a89ee), including [Cloudflare deployment](https://github.com/khoixdd/CS300-PhysiX/actions/runs/50508194785) and [Playwright](https://github.com/khoixdd/CS300-PhysiX/actions/runs/50508194717). In [SCRUM-104](https://physix.atlassian.net/browse/SCRUM-104), Phúc reported 41 browser passes, one intentional skip and a working assistant after signing in to the protected site. Linh still needs to review both labs on this release. The [local Gemini Helium checks](../../docs/test/evidence/SCRUM-104-2026-12-19/README.md) were run before the final deployment. Section 5 preserves the separate coverage baselines.
 
 **Jira review, 15 December.** In the [Sprint 5 review](PA5_Jira_Review_2026-12-15.md), Phúc confirms 100 and 102 remain In Review pending Linh’s decisions. Huy’s 101 and Linh’s 103 are In Progress. The earlier To Do comments predate the status changes. Neither change proves a measured functional coverage percentage.
 
@@ -169,13 +169,13 @@ The [scenario matrix](../../docs/test/SCRUM-101_Traceability.md) provides scenar
 | F25 | Ohm conductor/mode-labelled table, I–U plot and compatible series comparison | O16 | Yes |
 | F26 | Resistance/5% assessment, conclusions and incomplete/fail/pass outcomes | O01, O16, O17, O18 | Yes |
 | F27 | AI panel context identity, open/close/focus/keyboard operation beside both benches | A01, A07, A08, A09 | Yes |
-| F28 | Actual frontend–backend–provider request/reply in both demos and modes | Real provider evidence pending | No |
-| F29 | Live context, provisional/confirmed/unmeasured distinctions and grounded explanations | A10, A11, A12 | No |
+| F28 | Actual frontend–backend–provider request/reply in both demos and modes | Live Guided checks in both labs. Other modes pending. | No |
+| F29 | Live context, provisional/confirmed/unmeasured distinctions and grounded explanations | A10, A11, A12 and local Guided examples. Full state review pending. | No |
 | F30 | Allowed suggestion, Apply/Ignore, confirmation, state/step/lock/staleness revalidation | P17, A04, A05, A06, A10, A13 | Yes |
 | F31 | AI validation/loading/timeout/offline/rate-limit/failure recovery without corrupting lab state | A02, A03, A14 | Yes |
 | F32 | Existing Pendulum PDF record selection/preview from unchanged confirmed snapshots | E01, E02 | Yes |
 | F33 | Existing Pendulum PDF download, empty selection, generation failure and return navigation | E02, E03, E04, E05 | Yes |
-| F34 | Default VI, remembered VI/EN switch, translated UI/instructions and preserved lab state | C04, I03, P02, P21, I09, I10 | Yes |
+| F34 | Default VI, remembered VI/EN switch, translated UI/instructions and preserved lab state | C04, I03, P02, P21, I09, I10 | Yes, provisional. [Both-mode lock checks](PhysiX_System_Test_Report.md#f34-regression-checks) still require verification. |
 | F35 | Both labs restore valid confirmed records/progress/conclusions in the same tab; reject corrupt/provisional restore | P07, P21, O05, O12 | Yes |
 | F36 | Restart/Cancel/confirm and exit preserve or clear only intended mode/attempt data and earned unlocks | O13 | Yes |
 | F37 | Camera default view/orbit/bounded pan/zoom and isolation from apparatus drag | V01, P16 | Yes |
@@ -219,6 +219,19 @@ No percentage is inferred from the five classroom features, the candidate rows a
 
 ## 5. Separate code-coverage results
 
+### 18 December · 3d77aef before Gemini
+
+Phúc’s [18 December run](../../docs/test/evidence/SCRUM-104-2026-12-18/README.md) used Node 22.15.0 and Edge. Percentages use covered counts divided by eligible counts. The two statement results exceed 80% for the measured scopes only.
+
+| Suite | Statements | Lines | Functions | Branches |
+| --- | --- | --- | --- | --- |
+| [Unit, both packages](../../docs/test/evidence/SCRUM-104-2026-12-18/unit-clean.txt) | 2146/2331 (92.06%) | 2003/2121 (94.44%) | 310/336 (92.26%) | 1235/1414 (87.34%) |
+| [System, frontend](../../docs/test/evidence/SCRUM-104-2026-12-18/system-repeat.json) | 1643/1937 (84.82%) | 15150/17091 (88.64%) | 835/961 (86.89%) | 2320/3104 (74.74%) |
+
+- The [441 passing cases](../../docs/test/evidence/SCRUM-104-2026-12-18/unit-test-report.txt) used a [local patch](../../docs/test/evidence/SCRUM-104-2026-12-18/unit-scope.patch) excluding HTTP system tests. The separate 45 backend passes overlap the unit run.
+- The first system run timed out on Ohm assistant focus. The repeat passed 41 browser cases and five provider-stub cases with one placeholder skipped. Stub tests cannot establish live service behavior.
+- On 19 December the local adapter build recorded 461/461 frontend passes. The 9.4 ms and 6.6 ms observations measure the appearance of the sending indicator only. Phúc should export both coverage runs for the selected release and Linh should review exclusions.
+
 ### 17 December · AI branch measurements
 
 Linh’s [AI integration report](../../docs/test/SCRUM-94_AI_Integration_Report.md) records 439 unit passes and statement coverage of 89.38% for frontend units and 95.99% for backend units. These percentages use different denominators.
@@ -258,7 +271,7 @@ Unit and system exports/screenshots are supplied under [SCRUM-102 evidence](../.
 | Agent pipeline supplied; integrated-candidate rerun and review open | SCRUM-100 — Phúc with Bảo | Rerun supplied 13/12 (`npm run test:unit`); Linh's review pending |
 | Scenario mapping supplied, review pending | SCRUM-101 — Huy; Linh reviews | Named scenarios, accepted inventory and ≥80% calculation |
 | Separate measured coverage supplied at the earlier commit; scope/reconciliation/rerun open | SCRUM-102 — Phúc | Rerun supplied 13/12: both statement thresholds met, with function/branch results and exports; Linh's scope review pending |
-| Live AI outstanding. Selected N passed the integrated browser check | SCRUM-94 — Linh; SCRUM-95 — Huy | Accepted behavior and actual system-test execution |
+| Live AI acceptance outstanding. Selected N passed the integrated browser check | SCRUM-94 — Linh; SCRUM-95 — Huy | Accepted behavior and actual system-test execution |
 | OBS-97-01 differs between recorded Edge and current CI environments | Huy/Phúc triage; Linh records disposition | Reproduction/fix or reviewed disposition, with both environments retained |
 | Report remains a preparation draft | SCRUM-103 — Linh; Khôi reviews | Complete evidence index, reconciled totals and recorded review |
 
@@ -282,3 +295,4 @@ Sources: [PA5 brief](PA5.pdf), [PA4 current register](../PA4/README.md), [8 Dece
 | 08/12/2026 | 0.3 draft | Synchronized In Review statuses, command availability, case index and 317e533 metadata; corrected function count from exports and disclosed measured-commit/source-scope/line-representation differences. |
 | 15/12/2026 | 0.4 draft | Reconciled 401 cases and eight metrics with the original exports. Kept the earlier run separate. |
 | 18/12/2026 | 0.5 draft | Linked the integrated run and UC mapping. Recorded the timing failure, exclusions and separate coverage provenance. |
+| 20/12/2026 | 0.6 draft | Added 18 December metrics and separated the local provider checks from release CI. Linked the F34 lock checks without changing the coverage count. |
