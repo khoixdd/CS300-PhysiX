@@ -3,11 +3,24 @@
 ## Test summary report
 
 **Tester:** AI-assisted checkpoint reviewer, requested by Khôi; existing browser/release runs attributed to their original evidence\
-**Date:** 15/12/2026 (evidence review, original execution dates retained)
+**Date:** 18/12/2026 (evidence review, original execution dates retained)
 
 **Project:** PhysiX, Phy6 (Group 04)\
 **Report owner:** Võ Quốc Linh, SCRUM-32\
-**Version / status:** 0.8 draft. Linh still needs to reconcile the PA5 functional execution record.
+**Version / status:** 0.9 draft. Linh still needs to reconcile the PA5 functional execution record.
+
+### 18 December system checkpoint
+
+Main and [public health](https://physix.physix.workers.dev/api/health) identified [3d77aef](https://github.com/khoixdd/CS300-PhysiX/commit/3d77aef). The service returned `status: ok`, `storage: none` and `ai: built-in`. Both labs reached the local backend. Live provider acceptance remains open.
+
+| Check | Observed result | Scope and next decision |
+| --- | --- | --- |
+| Local browser, Linux / Chromium, 18 December | The library showed 17 cards. Both help pages opened. | Verify final screenshots and record the [first-use observation](../../docs/guides/Walkthrough.md). |
+| Local Guided Pendulum and Ohm, 18 December | Each assistant received “Bước này em cần làm gì?” and returned HTTP 200 with built-in guidance via `/api/ai/assist`. | Fallback worked. Linh captures real responses from both experiments and checks context and language. |
+| [Integrated browser run](../../docs/test/evidence/SCRUM-101/integrated-dec17/browser.txt), 17 December | 41 passed, one duplicate placeholder skipped on `ac8b093`. Tests 40 and 42 cover selected N and direct drag. | Huy and Bảo reconcile the original Edge observation with the retest. |
+| [Frontend rerun](../../docs/test/evidence/SCRUM-101/integrated-dec17/frontend.txt) | 461 passed with one worker. The first parallel run exceeded the T-AI-01 loading threshold by 20.86 ms. | Linh repeats the timing check under normal load before deciding whether to file a defect. |
+
+**Workbook action.** For TC-UC02-08, Huy proposed Grade 11 → Chapter IV → search Lesson 23 → switch grade → clear filters. Expected results are two cards, one matching card, a reset chapter and all 17 cards after clearing. Linh should record the accepted steps, actual outcome, tester and date in the case workbook. The [automation report](PhysiX_Automated_Testing_Report.md) records scenario counts separately from the five required functional totals below.
 
 ### 15 December review of main and branch evidence
 
@@ -57,7 +70,7 @@ Main at `d4ea71a` includes PRs #15 and #16. The original rerun and defect snapsh
 
 These runs are attributed to the linked reports and were not repeated for this publication. Do not add them to the 3 December totals, translate them into workbook execution counts or close SCRUM-32 on their basis. The linked reports document DEF-01, SCI-97-01/02 and OBS-97-01; The Bug report below now indexes these alongside the earlier W9-01 and later W10-01/DEF-02. Linh must reconcile their case IDs, defects and retests into the final execution report.
 
-### Tested build and environments
+### Historical build and environments, 3 December
 
 | Field | Recorded value |
 | --- | --- |
@@ -70,7 +83,7 @@ These runs are attributed to the linked reports and were not repeated for this p
 | Existing deployed E2E evidence | MVP 1.1 release notes, Microsoft Edge 158 / Playwright 1.64.1; not rerun for this report. |
 | Existing performance evidence | SCRUM-33, Windows 11, i7-10610U, 16 GB RAM, CPU/network throttling, Chromium/Edge. The reference i3 computer is not yet measured. |
 
-### Test results
+### Historical test results
 
 | Execution source | Test / check | Passed | Failed | Skipped | Actual result and evidence |
 | --- | --- | --- | --- | --- | --- |
@@ -101,7 +114,7 @@ Section (b) requires at least **3 cases per implemented UC** and execution of al
 
 ### PA5 Section (c) separate automation evidence
 
-The [automated report](PhysiX_Automated_Testing_Report.md) separates the 7 and 13 December runs. SCRUM-101 still needs per-UC reconciliation and measured functional coverage. Do not count automated passes as completed workbook rows.
+The [automated report](PhysiX_Automated_Testing_Report.md) separates the 7 and 13 December runs. SCRUM-101 now reports 41/43 features exercised, pending review. Do not count automated passes as completed workbook rows.
 
 The dedicated automated-testing report required by (c.4) must contain: the agents and main components tested; case names, scripts and Passed/Failed results; at least **5 automated system/UI scenarios per UC**; an application feature inventory and scenario mapping showing **functional coverage ≥80%**; and **separate unit and system** statement/line, function and branch coverage reports. **Statement coverage must reach ≥80% for each test level.** System coverage must be collected from an instrumented application during the system test run. No function/branch percentage threshold is specified in the brief, but both metrics must be measured and reported.
 
@@ -124,7 +137,7 @@ Linh should coordinate those outputs with component developers and document the 
 - [Observed public health response](../../docs/test/evidence/2026-12-03-checkpoint/health.json)
 - [MVP 1.1 release results](../../docs/release/mvp-1.1-release-notes.md), [SCRUM-33](../../docs/test/SCRUM-33_Performance_Accessibility_Report.md), [SCRUM-96](../../docs/test/SCRUM-96_Ohms_Law_Validation_Report.md)
 
-**Interim conclusion:** the repeated automated checks pass, but final system acceptance remains open. Live AI is incomplete, and the missing environments and usability acceptance have not been established. Linh must consolidate the actual manual case execution record and defect retests before closing SCRUM-32.
+**Interim conclusion:** the repeated automated checks pass, but final system acceptance remains open. Live provider validation is incomplete, and the missing environments and usability acceptance have not been established. Linh must consolidate the actual manual case execution record and defect retests before closing SCRUM-32.
 
 Add current-session screenshots before final review: (1) Ohm provisional reading and Confirm/Measure again; (2) confirmed-data/progress restoration after reload; (3) assistant behavior clearly distinguishing fallback from a real provider answer after integration. Record date, environment and SHA for each image. Historical Build 1 screenshots are not current execution evidence.
 
@@ -134,12 +147,12 @@ This section preserves all nine columns of the supplied Excel template. Its comm
 
 | Defect ID | Defect Title | Defect Description | Function ID | Severity | Reported By | Date Reported | Status | Comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| W9-01 | Live AI is not connected to the lab panels | UI uses built-in answers and the public health checkpoint reports built-in AI; actual provider conversation is unavailable through the inspected panel flow. | UC05 | High | AI-assisted checkpoint reviewer | 03/12/2026 | Open | Existing SCRUM-94, Linh owns; retest both labs/context/confirmations/fallback after integration. Current 08/12 health corroborates built-in mode. |
+| W9-01 | Live provider response unavailable | Both panels reach the proxy. Public health and local replies still indicate built-in guidance. | UC05 | High | AI-assisted checkpoint reviewer | 03/12/2026 | Open | Linh and Phúc verify real answers, confirmation and recovery on the same release. |
 | DEF-01 | Secondary text contrast | Classroom axe checks identified low contrast; PR #15 changes the colors and the author records passing local regression checks. | UC02 / UC03.1.2 / NFR-U8 | Medium | Cypress classroom report (Phúc/team) | 04/12/2026 | Closed | Source: [Cypress report](../../labs/cypress-physix/docs/UI_Test_Automation_Report.md). Closure reflects its recorded fix/local retest; no new cross-browser or current live contrast scan performed here. |
 | SCI-97-01 | Ohm readings rounded before recording | Solver rounded U/I/mA/power before immutable storage. | UC03.2.2 / UC03.2.4 | Medium | SCRUM-97 report (Bảo owns) | 06/12/2026 | Closed | PR #16 retains raw numeric outputs; recorded before-fix 11 failed/22 passed, after-fix 33 passed. Independent scientific approval remains separate. |
 | SCI-97-02 | Ideal voltmeter approximation loads the circuit | Ideal mode used finite 1e12 ohm voltage-meter resistance rather than an unloaded ideal branch. | UC03.2.2 / UC03.2.4 | Medium | SCRUM-97 report (Bảo owns) | 06/12/2026 | Closed | PR #16 uses the ideal parallel resistance directly; all ideal reference rows covered in the recorded checks. |
-| OBS-97-01 | Edge direct bob drag does not reach Start timer | Recorded Edge direct-drag case leaves the bob at zero release angle; it also reproduces on the baseline solver. | UC03.1.2 | Medium | SCRUM-97 report (Bảo owns) | 06/12/2026 | Open | [Original observation](../../docs/test/SCRUM-97_Final_Scientific_Validation_Report.md). Huy reported a local pass on 1171734. Compare the original environment and CI before disposition. Root cause remains unconfirmed. |
-| W10-01 | Pendulum Open Lab does not expose selected N | UC03.1.3 and TC-UC03.1.3-02 require chosen positive integer N, including 5/20; inspected workspace uses N=10 for display/calculation. | UC03.1.3 | High | AI-assisted source reviewer | 07/12/2026 | Open | SCRUM-95 is Done in Jira. Selected N passed locally according to Huy on 1171734. Main still needs integration and verification of confirmed rows, plots and restoration. No workbook result inferred. |
+| OBS-97-01 | Edge direct bob drag does not reach Start timer | Recorded Edge direct-drag case leaves the bob at zero release angle; it also reproduces on the baseline solver. | UC03.1.2 | Medium | SCRUM-97 report (Bảo owns) | 06/12/2026 | Open | [Original observation](../../docs/test/SCRUM-97_Final_Scientific_Validation_Report.md). Huy reported a local pass on 1171734. Edge test 42 passed on ac8b093. Compare the original environment and CI before disposition. Root cause remains unconfirmed. |
+| W10-01 | Pendulum Open Lab does not expose selected N | UC03.1.3 and TC-UC03.1.3-02 require chosen positive integer N, including 5/20; the original workspace used N=10 for display/calculation. | UC03.1.3 | High | AI-assisted source reviewer | 07/12/2026 | Open | SCRUM-95 is Done in Jira. Selected N passed locally according to Huy on 1171734. Merged. Edge test 40 passed on ac8b093. Linh should reconcile TC-UC03.1.3-02 and record the closure decision. No workbook result inferred. |
 | DEF-02 | Empty unwired bench reported as a working circuit with K closed | Solver previously returned no fault and U/R current with no wires; the UI already blocked this state. | UC03.2.2 / circuit solver | Medium | SCRUM-100 report (Phúc owns) | 07/12/2026 | Closed | PR #17 fixes the validation. Two generated cases fail when the old condition is restored and pass after the fix, according to the supplied report. Later circuit-diagnosis changes require final regression evidence. |
 
 Missing hardware/browser tests, missing customer sign-off and the skipped placeholder are **test/acceptance gaps**, listed in the summary, rather than invented software defects. Optional KV storage is a documented release limitation: `storage: none` does not by itself establish a core-demo defect. No claim of zero total product defects is made.
@@ -156,6 +169,7 @@ Missing hardware/browser tests, missing customer sign-off and the skipped placeh
 | 07/12/2026 | 0.6 draft | Added live Jira/CI/health provenance, linked the automated-testing draft and indexed six sourced defect/observation entries without inventing workbook execution or coverage. |
 | 08/12/2026 | 0.7 draft | Recorded merged agents/coverage, current Jira/CI baseline, DEF-02 and UI/circuit changes; retained historical results and final rerun/review requirements. |
 | 15/12/2026 | 0.8 draft | Added dated rerun, branch observations and integration checks without closing defects. |
+| 18/12/2026 | 0.9 draft | Recorded release health, local fallback and the integrated Edge retests. Preserved the open defect decisions. |
 
 Template source: `APCS/template/test-report template-v1.1.xlsx`. This template is **Excel, not Word**. Its sample people, 2018 dates and example login defects are not PhysiX evidence and have been replaced. Supplementary summary tables supply the build, environment and execution details absent from the otherwise minimal template. This Markdown file is the repository representation; it is not an Excel export.
 

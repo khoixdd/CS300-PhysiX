@@ -2,10 +2,11 @@
 
 **PhysiX — Phy6 / Group 04**\
 **Owner:** Võ Quốc Linh, SCRUM-103; Khôi reviews\
-**Version / status:** 0.4 draft, 15/12/2026. Linh reviews the measured scope and final run.\
-**Inspected baseline:** main `f50d5ea`. Phúc ran the suites on 13 December at `ff6fa00` with a reporting-only change. The earlier 7 December measurement remains historical.
+**Version / status:** 0.5 draft, 18/12/2026. Linh reviews the scenario mapping and coverage scope. Khôi reviews the consolidated report.
 
-This document prepares the single report required by [PA5 Section (c)](PA5.pdf). It contains the current evidence, a component inventory and the tables the assigned owners must complete. It is not a completed automation submission: SCRUM-100 and SCRUM-102 outputs are now supplied (In Review, pending Linh's review), SCRUM-101 and SCRUM-103 remain open, and final review has not occurred.
+**PA5(c) finding.** Huy mapped at least five scenario groups to each of 25 UC units. The [scenario matrix](../../docs/test/SCRUM-101_Traceability.md) covers **41/43 features (95.35%)** against an 80% target. F28 and F29 still need real AI responses. UC09 has API evidence only. Linh must verify that the groups represent distinct behaviors and that the feature inventory matches the approved scope.
+
+The latest public build is [3d77aef](https://github.com/khoixdd/CS300-PhysiX/commit/3d77aef). The [integrated run](../../docs/test/SCRUM-101_System_Testing.md) used `ac8b093` before the final Ohm translation formatting change. The coverage exports in Section 5 belong to earlier runs. Phúc should repeat both measurements on one identified release candidate and retain the raw exports for SCRUM-104.
 
 **Jira review, 15 December.** In the [Sprint 5 review](PA5_Jira_Review_2026-12-15.md), Phúc confirms 100 and 102 remain In Review pending Linh’s decisions. Huy’s 101 and Linh’s 103 are In Progress. The earlier To Do comments predate the status changes. Neither change proves a measured functional coverage percentage.
 
@@ -14,8 +15,8 @@ This document prepares the single report required by [PA5 Section (c)](PA5.pdf).
 | Requirement | Required evidence | Owner / Jira | Current evidence |
 | --- | --- | --- | --- |
 | Unit-testing agents | Main components; generation → execution → reporting; assertions for normal, boundary and error cases; one documented command | Phúc, Bảo supports — [SCRUM-100](https://physix.atlassian.net/browse/SCRUM-100) | Supplied, review pending: ten agents and `npm run test:unit` (generate → execute → report); 401 cases passed on 13 December (265 generated: 81 normal, 105 boundary, 79 error). See the [SCRUM-100 report](../../docs/test/SCRUM-100_Unit_Testing_Agents_Report.md) |
-| System/UI automation | At least five scenarios per implemented UC; scripts, data and results | Huy; Linh reviews — [SCRUM-101](https://physix.atlassian.net/browse/SCRUM-101) | Playwright flows and the Cypress classroom suite are reusable; per-UC scenario counts are not reconciled |
-| Functional coverage | Complete feature inventory, scenario mapping, tested/total counts and ≥80% | Huy; Linh reviews — SCRUM-101 | Initial 43-feature inventory. At least 35 unique covered features required if unchanged. Mapping and measured percentage still open. |
+| System/UI automation | At least five scenarios per implemented UC; scripts, data and results | Huy; Linh reviews — [SCRUM-101](https://physix.atlassian.net/browse/SCRUM-101) | 25/25 UC units mapped to at least five groups each. Linh reviews distinctness and exclusions. |
+| Functional coverage | Complete feature inventory, scenario mapping, tested/total counts and ≥80% | Huy; Linh reviews — SCRUM-101 | 41 of 43 mapped. F28 and F29 excluded from the numerator pending real AI validation. |
 | Code coverage | Separate unit/system statement/line, function/method and branch reports; statement ≥80% for each level | Phúc — [SCRUM-102](https://physix.atlassian.net/browse/SCRUM-102) | Supplied, review pending: unit 89.38% statements (1751/1959), frontend system 81.17% (1358/1673) on 13 December, measured separately. See [PhysiX_Code_Coverage_Scope.md](../../docs/test/PhysiX_Code_Coverage_Scope.md) |
 | Consolidated report | Agent/component/case/script/result records, mapping and coverage screenshots or exports | Linh; Khôi reviews — [SCRUM-103](https://physix.atlassian.net/browse/SCRUM-103) | This preparation draft |
 
@@ -49,6 +50,22 @@ The runner recorded a dirty tree. The [patch](../../docs/test/evidence/SCRUM-100
 Huy’s [SCRUM-95](https://physix.atlassian.net/browse/SCRUM-95) note reports 417 Vitest passes, 16 Playwright passes and one skipped duplicate walkthrough at `1171734` on Windows, headless Edge 159.0.4402.55. This is a different suite from Phúc’s 401 unit cases and 13 Playwright passes. Do not combine the totals or attribute them to `87f44f6`. For SCRUM-101, map UC03.1.2 and UC03.1.2-INC3 to manual timing, guide discovery, keyboard and VI/EN checks. Map UC03.1.3 to valid and invalid N, record preservation and restoration. A learner observation remains separate from browser automation.
 
 ## 3. Existing execution evidence and commands
+
+### 17 December integrated run
+
+Huy used Windows, Node 24.11.1, Playwright 1.64.1 and headless Edge 159.0.4402.55 on a local production preview. Build and lint passed. The rows overlap in scope and should be read separately.
+
+| Check | Evidence | Interpretation |
+| --- | --- | --- |
+| Frontend | [461 passed](../../docs/test/evidence/SCRUM-101/integrated-dec17/frontend.txt) with one worker | The first parallel run had 460 passes and one failure. T-AI-01 took 220.86 ms against 200 ms. Retest at normal concurrency. |
+| Backend | [96 passed](../../docs/test/evidence/SCRUM-101/integrated-dec17/backend.txt) | Node direct and generated tests |
+| System/UI | [41 passed, 1 skipped](../../docs/test/evidence/SCRUM-101/integrated-dec17/browser.txt) | The duplicate walkthrough placeholder was skipped. A learner observation remains separate. |
+| AI integration | [5 passed](../../docs/test/evidence/SCRUM-101/integrated-dec17/ai.txt) | Browser and backend used a local provider stub. Real answer quality remains open. |
+| Public GET checks | [4 passed](../../docs/test/evidence/SCRUM-101/integrated-dec17/deployment.txt) | Public revision `5e7b6c2` at test time |
+
+The [integrated run](../../docs/test/SCRUM-101_System_Testing.md) gives reproduction commands. See the [Vietnamese FAQ](../../docs/test/evidence/SCRUM-101/integrated-dec17/faq-vi.png), [English FAQ](../../docs/test/evidence/SCRUM-101/integrated-dec17/faq-en.png) and [mobile teacher guide](../../docs/test/evidence/SCRUM-101/integrated-dec17/teacher-mobile.png) for the tested UI. From `physix-platform`, run `npm run test:unit`, `npm run test:e2e`, `npm run test:e2e:ai` and `npm run coverage:system` separately. Keep the tested SHA and environment with each output.
+
+### Earlier runs and commands
 
 | Evidence / environment | Recorded result | Interpretation and remaining action |
 | --- | --- | --- |
@@ -87,9 +104,93 @@ The following names and verdicts are read from the existing [33-check result exp
 
 Complete the full case/result inventory from the final reviewed unit-agent and system-test runs; keep workbook IDs and test levels explicit.
 
-## 4. Draft UC / feature / scenario mapping
+## 4. UC, feature and scenario mapping
 
-Use the 43-feature matrix for mapping. The table below is a candidate list from the Test Plan. It is not an approved functional-coverage denominator. Linh and Khôi must confirm the inventory granularity, including implemented included/extending use cases, and keep future-release requirements explicitly separate. Feature splitting must remain consistent before and after execution.
+The [scenario matrix](../../docs/test/SCRUM-101_Traceability.md) provides scenario IDs by UC. The tables below reproduce the 17 December mapping for review. A group can support several UC units. Use the matrix for the latest counts. Update TC-UC02-08 for grade, chapter, lesson search and filter reset. Linh must confirm the changed case before crediting a workbook result.
+
+### 4.1 Scenario groups by UC unit
+
+| Unit | Groups | Remaining to five | Scenario IDs |
+|---|---:|---:|---|
+| UC02 | 11 | 0 | C01, C02, C03, C05, L01, L02, L03, L04, I04, H01, H02 |
+| UC02-EXT1 | 5 | 0 | G01, G02, G03, G04, G05 |
+| UC02-EXT2 | 6 | 0 | C04, L01, L02, L03, L04, L05 |
+| UC03.1.1 | 7 | 0 | I01, I02, I03, I04, I05, I06, I07 |
+| UC03.1.2 | 10 | 0 | P03, P04, P06, P07, P11, P12, P13, P17, R01, V01 |
+| UC03.1.2-INC1 | 5 | 0 | P06, P11, P12, P14, P15 |
+| UC03.1.2-INC2 | 5 | 0 | P06, P13, P16, P17, P18 |
+| UC03.1.2-INC3 | 6 | 0 | P01, P02, P03, P04, P06, P07 |
+| UC03.1.3 | 6 | 0 | I06, P05, P08, P09, P20, P22 |
+| UC03.1.4 | 5 | 0 | P08, P19, P20, P21, P23 |
+| UC03.2.1 | 7 | 0 | I01, I02, I03, I04, I05, I06, I07 |
+| UC03.2.2 | 13 | 0 | O06, O08, O09, O10, O11, O12, O13, O14, O15, W02, O19, O20, V01 |
+| UC03.2.2-INC1 | 6 | 0 | O02, O06, O07, W01, W02, W03 |
+| UC03.2.2-INC2 | 5 | 0 | O07, O09, O19, O20, O21 |
+| UC03.2.2-INC3 | 7 | 0 | O04, O08, O09, O10, O11, O12, O15 |
+| UC03.2.3 | 7 | 0 | I06, O01, O02, O03, O04, O05, O21 |
+| UC03.2.4 | 5 | 0 | O01, O05, O16, O17, O18 |
+| UC03.x.1-INC1 | 5 | 0 | I01, I05, I08, I09, I10 |
+| UC03.x.1-INC2 | 6 | 0 | I02, I03, I07, I08, I09, I10 |
+| UC05 | 10 | 0 | P17, A01, A03, A06, A07, A08, A09, B07, A10, A13 |
+| UC05-EXT1 | 6 | 0 | A01, A03, A08, A09, A10, A14 |
+| UC05-EXT2 | 5 | 0 | A02, A03, A11, A12, A14 |
+| UC05-EXT3 | 5 | 0 | A04, A05, A06, A10, A13 |
+| UC08 | 5 | 0 | E01, E02, E03, E04, E05 |
+| UC09 | 5 | 0 | B01, B02, B03, B04, B05 |
+
+### 4.2 Feature inventory and coverage decisions
+
+| ID | PA5 feature | Executed groups | Counted |
+|---|---|---|---|
+| F01 | Catalogue availability, only two executable demos and safe planned-preview navigation | C01, C02, C03 | Yes |
+| F02 | Grade 11 curriculum organization and applicable grade/chapter/lesson filtering | G01, G02, G03, G04, G05 | Yes |
+| F03 | Search by supported name/apparatus/keyword, filter combination, no-match and clear/recovery | C04, C05, L01, L02, L03, L04, L05 | Yes |
+| F04 | Pendulum objectives, apparatus, theory, SI/display units and supported limits | I01, I02, I07, I08, I10 | Yes |
+| F05 | Pendulum Introduction Back/Start and visible/guarded Open Lab entry | I04, I05 | Yes |
+| F06 | Six prescribed Pendulum setups, state progression and invalid/out-of-order parameter guards | P06, P11, P12, P14, P15, P17 | Yes |
+| F07 | Valid bob drag/release, angle constraints and separation of motion from stopwatch | P03, P06, P13, P16, P18 | Yes |
+| F08 | Manual N=10 timing, keyboard shortcut and no automatic theoretical stop | P02, P03, P06 | Yes |
+| F09 | Pendulum provisional reading, Retry versus confirmation and immutable recorded rows | P04, P07 | Yes |
+| F10 | Pendulum same-session unlock and direct-URL bypass prevention | I06, P05, P20 | Yes |
+| F11 | Pendulum Open Lab supported l/m/angle/N inputs, N=5/20 and invalid-N rejection | P08, P09, P22 | Yes |
+| F12 | Open Lab manual t/N recording, mode separation and no Guided assessment side effect | P05, P08 | Yes |
+| F13 | Pendulum labelled table/plot and comparison of compatible snapshots | P08, P23 | Yes |
+| F14 | Pendulum individual and controlled-pair calculations with exact specified tolerances | P23 | Yes |
+| F15 | Four conclusion groups, incomplete/fail/pass outcomes and correct completion/unlock | P19, P20 | Yes |
+| F16 | Ohm objectives, apparatus/polarity, conductor/meter model and units | I01, I02, I07, I08, I10 | Yes |
+| F17 | Ohm Introduction Back/Start and visible/guarded Open Lab entry | I04, I05 | Yes |
+| F18 | Valid wiring plus actionable fault diagnosis, polarity and accepted series topology | O02, O06, O07, W01, W02, W03 | Yes |
+| F19 | Ohm six-step guards and safe switch/conductor transitions | O06, O14 | Yes |
+| F20 | X/Y five-voltage sequence, ±0.05 V match, duplicate/out-of-order rejection | O08, O15, O20 | Yes |
+| F21 | Live U/I, meter assumptions, raw-value precision, units and valid recording gate | O07, O09, O19 | Yes |
+| F22 | Ohm provisional/Confirm/Measure Again and pending-row control locks | O09, O10, O11, O12, O15 | Yes |
+| F23 | Ohm same-session unlock, guarded direct entry and mode separation | I06, O01, O05 | Yes |
+| F24 | Ohm Open Lab supported free settings/wiring, validation and multi-point recording | O02, O03, O04, O05, O21 | Yes |
+| F25 | Ohm conductor/mode-labelled table, I–U plot and compatible series comparison | O16 | Yes |
+| F26 | Resistance/5% assessment, conclusions and incomplete/fail/pass outcomes | O01, O16, O17, O18 | Yes |
+| F27 | AI panel context identity, open/close/focus/keyboard operation beside both benches | A01, A07, A08, A09 | Yes |
+| F28 | Actual frontend–backend–provider request/reply in both demos and modes | Real provider evidence pending | No |
+| F29 | Live context, provisional/confirmed/unmeasured distinctions and grounded explanations | A10, A11, A12 | No |
+| F30 | Allowed suggestion, Apply/Ignore, confirmation, state/step/lock/staleness revalidation | P17, A04, A05, A06, A10, A13 | Yes |
+| F31 | AI validation/loading/timeout/offline/rate-limit/failure recovery without corrupting lab state | A02, A03, A14 | Yes |
+| F32 | Existing Pendulum PDF record selection/preview from unchanged confirmed snapshots | E01, E02 | Yes |
+| F33 | Existing Pendulum PDF download, empty selection, generation failure and return navigation | E02, E03, E04, E05 | Yes |
+| F34 | Default VI, remembered VI/EN switch, translated UI/instructions and preserved lab state | C04, I03, P02, P21, I09, I10 | Yes |
+| F35 | Both labs restore valid confirmed records/progress/conclusions in the same tab; reject corrupt/provisional restore | P07, P21, O05, O12 | Yes |
+| F36 | Restart/Cancel/confirm and exit preserve or clear only intended mode/attempt data and earned unlocks | O13 | Yes |
+| F37 | Camera default view/orbit/bounded pan/zoom and isolation from apparatus drag | V01, P16 | Yes |
+| F38 | Shared instruction/control panels, phase instructions, toolbar/actions and remembered panel preference | P01 | Yes |
+| F39 | Loading/render/WebGL failure recovery with readable fallback and retained valid records | R01 | Yes |
+| F40 | In-app Help/navigation instructions accurately describe current controls, timing and retention | H01, H02 | Yes |
+| F41 | AI backend contract, payload validation/limits, sanitization, failure/rate limiting and server-side credentials | B07 | Yes |
+| F42 | Existing feedback API configured/no-store/invalid/not-found behavior, without claiming reporting UI/email | B01, B02, B03, B04, B05 | Yes |
+| F43 | Public SPA/API routing, health/release metadata and intended origin/security/error responses | B06, D01, D02, D03, D04 | Yes |
+
+[Assertions, scripts and related case IDs](../../docs/test/SCRUM-101_Traceability.md#assertions-and-related-test-cases) identify the evidence for each group.
+
+### 4.3 Historical workbook design crosswalk, 15 December
+
+The following planning rows predate the integrated run. Sections 4.1 and 4.2 supersede their scenario estimates.
 
 | Draft feature / UC | Design cases in supplied workbook for this main UC | Existing browser evidence to reconcile | Required next output / owner |
 | --- | --- | --- | --- |
@@ -111,12 +212,22 @@ The main-UC design counts are not executed case counts. A long walkthrough is no
 | Functional coverage input | Current value |
 | --- | --- |
 | Initial feature inventory | [43 features, F01–F43](PhysiX_PA5_Scope_and_Acceptance_Matrix.md#5-functional-feature-inventory). Khôi reviews scope changes |
-| Features exercised by automated system tests | Not yet reconciled to that inventory |
-| Functional coverage = tested / total × 100% | Not calculated; threshold ≥80% |
+| Features exercised by automated system tests | 41 features provisionally covered, excluding F28 and F29 |
+| Functional coverage = tested / total × 100% | 41 / 43 × 100 = 95.35%, pending review. Target ≥80%. |
 
 No percentage is inferred from the five classroom features, the candidate rows above or a passing test count.
 
 ## 5. Separate code-coverage results
+
+### 17 December · AI branch measurements
+
+Linh’s [AI integration report](../../docs/test/SCRUM-94_AI_Integration_Report.md) records 439 unit passes and statement coverage of 89.38% for frontend units and 95.99% for backend units. These percentages use different denominators.
+
+| Level | Statements | Lines | Functions | Branches |
+| --- | --- | --- | --- | --- |
+| System, [export](../../docs/test/evidence/SCRUM-94/system-coverage-summary.json) | 82.98% (1507/1816) | 87.05% (13992/16073) | 82.09% (738/899) | 70.26% (1909/2717) |
+
+The export identifies `08d87e0` while the report describes a pre-merge branch run. Preserve that distinction until a clean release-candidate run supplies matching metadata. No combined unit percentage or current production coverage is inferred.
 
 ### 13 December · measured counts from Istanbul exports
 
@@ -145,9 +256,9 @@ Unit and system exports/screenshots are supplied under [SCRUM-102 evidence](../.
 | Finding | Action / owner | Exit evidence |
 | --- | --- | --- |
 | Agent pipeline supplied; integrated-candidate rerun and review open | SCRUM-100 — Phúc with Bảo | Rerun supplied 13/12 (`npm run test:unit`); Linh's review pending |
-| Per-UC counts and functional denominator not reconciled | SCRUM-101 — Huy; Linh reviews | Named scenarios, accepted inventory and ≥80% calculation |
+| Scenario mapping supplied, review pending | SCRUM-101 — Huy; Linh reviews | Named scenarios, accepted inventory and ≥80% calculation |
 | Separate measured coverage supplied at the earlier commit; scope/reconciliation/rerun open | SCRUM-102 — Phúc | Rerun supplied 13/12: both statement thresholds met, with function/branch results and exports; Linh's scope review pending |
-| Live provider AI and Open Lab selected N incomplete at source checkpoint | SCRUM-94 — Linh; SCRUM-95 — Huy | Accepted behavior and actual system-test execution |
+| Live AI outstanding. Selected N passed the integrated browser check | SCRUM-94 — Linh; SCRUM-95 — Huy | Accepted behavior and actual system-test execution |
 | OBS-97-01 differs between recorded Edge and current CI environments | Huy/Phúc triage; Linh records disposition | Reproduction/fix or reviewed disposition, with both environments retained |
 | Report remains a preparation draft | SCRUM-103 — Linh; Khôi reviews | Complete evidence index, reconciled totals and recorded review |
 
@@ -158,7 +269,7 @@ No due date is assigned here to SCRUM-100–103 because estimates have not been 
 | Review | Status |
 | --- | --- |
 | Component/agent pipeline — Linh | Outputs supplied; reproducibility/oracle review and integrated-candidate evidence still required |
-| Scenario mapping/functional coverage — Linh | Awaiting complete mapping and executions |
+| Scenario mapping/functional coverage — Linh | Mapping supplied. Review and live AI evidence pending. |
 | Coverage scope/results — Linh | Exports supplied; metric reconciliation, frontend system boundary and final-run review open |
 | Final report — Khôi | Preparation draft; no approval recorded |
 
@@ -170,3 +281,4 @@ Sources: [PA5 brief](PA5.pdf), [PA4 current register](../PA4/README.md), [8 Dece
 | 07/12/2026 | 0.2 draft | Phúc supplied agent/component mappings and unit/system coverage evidence; review remained open. |
 | 08/12/2026 | 0.3 draft | Synchronized In Review statuses, command availability, case index and 317e533 metadata; corrected function count from exports and disclosed measured-commit/source-scope/line-representation differences. |
 | 15/12/2026 | 0.4 draft | Reconciled 401 cases and eight metrics with the original exports. Kept the earlier run separate. |
+| 18/12/2026 | 0.5 draft | Linked the integrated run and UC mapping. Recorded the timing failure, exclusions and separate coverage provenance. |
