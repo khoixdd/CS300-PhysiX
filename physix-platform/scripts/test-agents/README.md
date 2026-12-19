@@ -21,7 +21,7 @@ npm run test:unit
    - backend: `physix-server/tests/generated/<agent>.generated.test.js`.
 
    Generation is deterministic: it uses fixed seeds and never reads the clock.
-2. **Execute.** Vitest runs the frontend unit tests (`tests/scientific` and `tests/unit`) with V8 coverage. `node:test` runs the backend unit tests (`physix-server/tests/*.test.js` and `tests/generated`) under `c8`.
+2. **Execute.** Vitest runs the frontend unit tests (`tests/scientific` and `tests/unit`) with V8 coverage. `node:test` runs the backend unit tests (`physix-server/tests/*.test.js` and `tests/generated`) under `c8`. The unit runner excludes `system-http.test.js` because it starts the HTTP server. Run `npm test` in `physix-server/` to include that suite in backend regression checks.
 3. **Report.** The command writes `reports/unit/unit-test-report.md` and `.json`. They list every case with its agent, component, kind, result and source commit, plus the unit coverage of both packages. Coverage HTML is written to `reports/unit/coverage-frontend/` and `coverage-backend/`.
 
 The command exits with status 1 when any test fails or a runner errors, and the report names the failing agent, component and case. Options:

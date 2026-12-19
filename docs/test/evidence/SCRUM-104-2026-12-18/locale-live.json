@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-18T01:50:19.212Z",
+  "url": "https://physix.physix.workers.dev/#/lab/pendulum/guided",
+  "release": "3d77aef2b6bc948dd4c2e0a26d00d5f925fc3a57",
+  "edge": "159.0.4402.55",
+  "language": "vi",
+  "timer": "0.15s",
+  "disabledDuringTiming": true,
+  "title": "Đang đo. Chỉ có thể thao tác với đồng hồ cho đến khi dừng.",
+  "afterConfirmation": "en",
+  "records": "Recorded trials\n1 confirmed"
+}

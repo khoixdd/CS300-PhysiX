@@ -51,7 +51,21 @@ The proxy sends a grounded system prompt (answer only from the context, "not mea
 - 20 requests/minute per browser tab, identified by the client IP plus the anonymous `X-PhysiX-Client` header (a random UUID the browser keeps in `sessionStorage`; no personal data);
 - at most 120 requests/minute per IP (`PHYSIX_AI_RATE_MAX`, `PHYSIX_AI_IP_RATE_MAX`).
 
-Behind a hosting proxy, set `PHYSIX_TRUST_PROXY=true` so that the first `X-Forwarded-For` hop is used as the client IP; otherwise the header is ignored. The endpoint calls an OpenAI-compatible provider only when `PHYSIX_AI_PROVIDER_URL` and `PHYSIX_AI_API_KEY` are set. Otherwise it returns deterministic built-in guidance with `source: "built-in"`. Provider failure degrades to the same guidance; the laboratory never depends on network availability.
+Behind a hosting proxy, set `PHYSIX_TRUST_PROXY=true` so that the first `X-Forwarded-For` hop is used as the client IP. The default Chat Completions adapter requires `PHYSIX_AI_PROVIDER_URL` and `PHYSIX_AI_API_KEY`. The Gemini adapter constructs its own endpoint. Without provider credentials or if the provider fails, the API returns built-in guidance and the lab remains usable.
+
+## Gemini Helium for a private adult-only demo
+
+Add these settings to the git-ignored `physix-server/.env` and put the Google AI Studio API key in `PHYSIX_AI_API_KEY` in that same file.
+
+```dotenv
+PHYSIX_HOST=127.0.0.1
+PHYSIX_AI_PROVIDER=gemini
+PHYSIX_AI_MODEL=gemini-helium
+```
+
+Run `npm start` in `physix-server/`. Set `VITE_PHYSIX_API_URL=http://127.0.0.1:8787` in the frontend's `.env.local` and run `npm run dev` in `physix-platform/`. Check `http://127.0.0.1:8787/api/health` for `ai: "provider"` and `aiModel: "gemini-helium"`. Then ask one contextual question in each lab and check that a proposed change requires confirmation. The health endpoint reports configuration. A successful assistant response verifies that the key works.
+
+Use the project’s [AI Studio rate-limit dashboard](https://aistudio.google.com/rate-limit) to budget the demo. The full live smoke script makes six requests in quick succession. For a small quota, run the two browser checks individually and use the local stub for automated checks. Keep the demo local to an adult audience under the [Gemini API terms](https://aistudio.google.com/docs/terms).
 
 ## Testing the AI without a key
 

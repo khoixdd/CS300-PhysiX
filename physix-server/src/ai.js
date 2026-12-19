@@ -225,30 +225,52 @@ export async function requestAi(request, config, fetchImpl = fetch) {
         });
 
     try {
+        const systemPrompt = buildSystemPrompt(request);
+        const userPrompt = buildUserPrompt(request);
+        const isGemini = config.ai.provider === 'gemini';
         const response = await fetchImpl(providerUrl, {
             method: 'POST',
             headers: {
                 'content-type': 'application/json',
-                authorization: `Bearer ${apiKey}`,
+                ...(isGemini ? { 'x-goog-api-key': apiKey } : { authorization: `Bearer ${apiKey}` }),
             },
-            body: JSON.stringify({
-                model,
-                temperature: 0.2,
-                max_tokens: 400,
-                response_format: { type: 'json_object' },
-                messages: [
-                    { role: 'system', content: buildSystemPrompt(request) },
-                    { role: 'user', content: buildUserPrompt(request) },
-                ],
-            }),
+            ...(isGemini ? { redirect: 'error' } : {}),
+            body: JSON.stringify(
+                isGemini
+                    ? {
+                          systemInstruction: { parts: [{ text: systemPrompt }] },
+                          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+                          generationConfig: {
+                              maxOutputTokens: 512,
+                              responseMimeType: 'application/json',
+                              thinkingConfig: { thinkingLevel: 'MINIMAL' },
+                          },
+                      }
+                    : {
+                          model,
+                          temperature: 0.2,
+                          max_tokens: 400,
+                          response_format: { type: 'json_object' },
+                          messages: [
+                              { role: 'system', content: systemPrompt },
+                              { role: 'user', content: userPrompt },
+                          ],
+                      },
+            ),
             signal: timeoutSignal(timeoutMs),
         });
         if (!response.ok) throw new Error(`provider status ${response.status}`);
         const payload = await response.json();
-        const parsed = parseProviderContent(
-            payload?.choices?.[0]?.message?.content,
-            request.experimentId,
-        );
+        let content = payload?.choices?.[0]?.message?.content;
+        if (isGemini) {
+            const candidate = payload?.candidates?.[0];
+            if (candidate?.finishReason !== 'STOP') throw new Error('Gemini did not complete');
+            content = candidate.content?.parts
+                ?.filter((part) => !part.thought)
+                .map((part) => part.text)
+                .join('');
+        }
+        const parsed = parseProviderContent(content, request.experimentId);
         if (!parsed) throw new Error('provider returned no content');
         return result(request, { ...parsed, source: 'provider', degraded: false });
     } catch (error) {

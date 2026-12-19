@@ -1,0 +1,28 @@
+
+> physix-platform@0.0.0 smoke:deploy
+> node scripts/smoke/deployment-smoke.mjs --app https://physix.physix.workers.dev --api https://physix.physix.workers.dev
+
+PASS  api-https                          https://physix.physix.workers.dev
+PASS  api-health                         2030 ms · ai=built-in · model=— · release=3d77aef2b6bc948dd4c2e0a26d00d5f925fc3a57 · storage=none · cf-placement=remote-IAD
+SKIP  api-ai-mode                        reported ai=built-in (no --expect-ai)
+SKIP  api-cors-app-origin                page and API share one origin; CORS is not used
+PASS  api-cors-other-origin              foreign origin → no CORS header
+PASS  api-ai-assist                      200 in 531 ms · source=built-in · degraded=false
+PASS  api-ai-validation                  invalid request → 400
+PASS  api-no-secret-in-responses         none found
+PASS  app-https                          http:// → 200 (no redirect) · .dev is HSTS-preloaded: browsers always use HTTPS · HSTS header: max-age=31536000
+PASS  app-index                          200 · Cache-Control: no-cache · nosniff=nosniff
+PASS  app-asset-caching                  /assets/index-BVVQlkgL.js · Cache-Control: public, max-age=31536000, immutable
+PASS  library-search                     "pendulum" → 1 card(s)
+PASS  launch-guided:simple-pendulum      first 3D frame after 21215 ms · Run gated
+PASS  open-lab-guard:simple-pendulum     locked Open Lab → #/experiments/simple-pendulum
+PASS  open-lab-unlocked:simple-pendulum  scene ready · out-of-range length refused with a message
+PASS  launch-guided:ohms-law             first 3D frame after 15440 ms · Auto-wire passes the circuit check
+PASS  open-lab-guard:ohms-law            locked Open Lab → #/experiments/ohms-law
+PASS  open-lab-unlocked:ohms-law         scene ready
+PASS  lab-usable-without-ai-service      API blocked → built-in guidance shown, controls respond
+PASS  bundle-no-secrets                  9 bundles scanned · no credentials, key variable or direct provider endpoint
+PASS  no-page-errors                     none
+PASS  https-only-requests                no http:// requests
+
+20 passed, 0 failed, 2 skipped
