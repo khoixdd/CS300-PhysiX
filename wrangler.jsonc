@@ -9,7 +9,7 @@
 // Workers run in isolates: there is no cold start for the page or the API.
 // Deploy from your own machine (no Git integration or repository owner needed):
 //   wrangler login
-//   wrangler secret put PHYSIX_AI_API_KEY      # the OpenAI key; never in this file
+//   wrangler secret put PHYSIX_AI_API_KEY      # Google AI Studio key
 //   wrangler deploy --var PHYSIX_RELEASE:<git commit>
 // See docs/release/PhysiX_Deployment_Guide.md.
 {
@@ -33,15 +33,13 @@
         "not_found_handling": "single-page-application"
     },
 
-    // Run the API Worker near the OpenAI API (US East) instead of the visitor's
-    // location: OpenAI rejects traffic from unsupported regions (for example
-    // Hong Kong). Static assets are unaffected and stay at the nearest edge.
+    // Place API requests in US East. Static assets stay at the nearest edge.
     "placement": { "region": "aws:us-east-1" },
 
     // Public, non-secret configuration. PHYSIX_AI_API_KEY is a secret.
     "vars": {
-        "PHYSIX_AI_PROVIDER_URL": "https://api.openai.com/v1/chat/completions",
-        "PHYSIX_AI_MODEL": "gpt-4o-mini",
+        "PHYSIX_AI_PROVIDER": "gemini",
+        "PHYSIX_AI_MODEL": "gemini-helium",
         "PHYSIX_AI_TIMEOUT_MS": "15000",
         "PHYSIX_AI_RATE_MAX": "20",
         "PHYSIX_AI_IP_RATE_MAX": "120",

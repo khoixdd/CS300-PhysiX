@@ -144,6 +144,10 @@ API responses set their own headers: `nosniff`, `no-referrer`, `Cache-Control: n
 
 ## 5. Verify the deployment (smoke test)
 
+**Access-protected adult demo, 19 December 2026.** The production Worker uses Gemini Helium with the Google AI Studio key stored as `PHYSIX_AI_API_KEY`. Keep Cloudflare Access enabled for the approved adult reviewers. The OpenAI deployment details above describe the earlier setup.
+
+CI checks the Access login redirects before and after deployment and verifies the active release and provider bindings through Wrangler. To check the redirects locally from the repository root, run `node physix-server/scripts/verify-worker-access.mjs https://physix.physix.workers.dev fragrant-sun-df65.cloudflareaccess.com`. For a live AI check, sign in with an approved reviewer account, check `/api/health` for `aiModel: "gemini-helium"`, and submit one question in each Guided lab. Reserve the anonymous smoke command below for deployments that allow anonymous access.
+
 Run the smoke test from `physix-platform/` on any computer with the repository installed (`npm ci`):
 
 ```powershell
