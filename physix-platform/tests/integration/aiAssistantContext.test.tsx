@@ -629,10 +629,14 @@ function renderPanel(live: LiveAssistantBinding, ask: Ask) {
     };
 }
 
-function typeAndSend(text: string) {
+function typeQuestion(text: string) {
     const input = document.getElementById('assistant-question') as HTMLInputElement;
     fireEvent.change(input, { target: { value: text } });
-    fireEvent.submit(input.closest('form')!);
+    return input.closest('form')!;
+}
+
+function typeAndSend(text: string) {
+    fireEvent.submit(typeQuestion(text));
 }
 
 const providerReply = (
@@ -653,12 +657,16 @@ describe('AssistantPanel with live AI', () => {
         const context = buildPendulumContext(pendulumState());
         const { ask, calls, resolve } = deferredAsk();
         renderPanel(binding(context), ask);
+        const form = typeQuestion('When should I press Start timer?');
+        // Measure Send through the synchronous DOM update. Role queries in jsdom
+        // can spend substantial time computing accessibility styles.
         const started = performance.now();
-        typeAndSend('When should I press Start timer?');
-        // Loading state rendered synchronously with Send (NFR: within 200 ms).
+        fireEvent.submit(form);
+        const loading = document.querySelector('[data-state="sending"]');
+        const loadingMs = performance.now() - started;
+        expect(loading).not.toBeNull();
+        expect(loadingMs).toBeLessThan(200);
         expect(screen.getByRole('status')).toHaveTextContent('Asking the AI lab assistant…');
-        expect(document.querySelector('[data-state="sending"]')).not.toBeNull();
-        expect(performance.now() - started).toBeLessThan(200);
         // Input and Send are disabled while the request is pending.
         expect(screen.getByRole('textbox', { name: 'Ask about this experiment' })).toBeDisabled();
         typeAndSend('Again?');
