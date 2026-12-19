@@ -5,8 +5,8 @@
 **Group ID:** 04 (Phy6)\
 **Project Name:** PhysiX – 3D Virtual Physics Laboratory\
 **Prepared by:** AI-assisted draft for Đặng Trần Tuấn Khôi, Project Manager / Product Owner\
-**Planning baseline:** 18/12/2026. The reporting period begins on 21 December.\
-**Version:** 0.1 planning draft. Review actual results and member estimates on 27 December.
+**Planning baseline:** 20/12/2026. The reporting period begins on 21 December.\
+**Version:** 0.2 planning draft. Review actual results and member estimates on 27 December.
 
 ## Team members
 
@@ -24,8 +24,8 @@ The [Week 11 handover](Week11_Report.md) identifies the work below. These rows d
 
 | STT | Description | Due Date | Responsibility | %Complete |
 | --- | --- | --- | --- | --- |
-| 1 | SCRUM-104 · Record the candidate commit, public URL and deployment health. Check that both labs use the same revision. | 21/12 | Phúc | TBC |
-| 2 | SCRUM-94 · Verify a real response in each lab. Check the experiment, Guided step, language, measurement status and confirmation before applying a suggestion. | 21/12 | Linh with Phúc | TBC |
+| 1 | SCRUM-104 · Verify approved adult reviewer access to the protected site and confirm the deployed revision against 10a89ee before rehearsal. | 21/12 | Phúc | TBC |
+| 2 | SCRUM-94 · Review answers in both labs after sign-in. Record step, language, measurements, confirmation, invalid actions and fallback for each supported mode. | 21/12 | Linh with Phúc | TBC |
 | 3 | SCRUM-104 · Run unit and system coverage separately on the candidate. Attach statement, line, function and branch results for each run. | 21/12 | Phúc | TBC |
 | 4 | SCRUM-101 · Link the scenarios and results to the revised library case TC-UC02-08. Identify the tested release and exclusions for F28 and F29. | 22/12 | Huy | TBC |
 | 5 | SCRUM-97 follow-up · Verify manual timing, recorded periods and the Ohm readings against the reference data. Document the outcome of OBS-97-01 with the original and retest environments. | 23/12 | Bảo with Huy | TBC |
@@ -41,8 +41,8 @@ The [issue register](Project_Execution_and_Tracking.md#4-sprint-5-issue-register
 
 | Issue carried from Week 11 | Impact | Action and owner |
 | --- | --- | --- |
-| Production used built-in guidance on 18 December. | Five automated AI passes used a simulated provider. F28 and F29 remain unverified. | Phúc checks service configuration. Linh records real answers and confirms the fallback remains usable. |
-| The integrated test and deployment used different revisions. | Earlier coverage cannot certify the release candidate. | Phúc records the SHA and environment on both exports. Linh checks that each statement result reaches 80%. |
+| Phúc reported live AI after sign-in. | Anonymous access redirects to login. | Khôi checks reviewer access and the backup recording. Linh records F28/F29 evidence. |
+| Coverage predates Gemini. | Earlier exports cannot certify 10a89ee. | Phúc reruns coverage and Linh reviews the HTTP exclusion and frontend scope. |
 | The [feature matrix](../../docs/test/SCRUM-101_Traceability.md) and the functional workbook count different things. | Reporting 41/43 as a case pass rate would distort the results. | Huy documents the exercise of each feature. Linh calculates workbook totals from actual execution records. |
 | A passing drag test does not establish that a learner can time a cycle. | Learners may stop after half a cycle or start at one. | Bảo verifies the rule. Huy and Khôi use the [observation form](../../docs/guides/Walkthrough.md) and record assistance given. |
 
@@ -53,7 +53,7 @@ The [issue register](Project_Execution_and_Tracking.md#4-sprint-5-issue-register
 | Release candidate, SCRUM-104 | Phúc | 21/12 | One commit, deployment URL, build and lint results, separate coverage exports and a list of outstanding defects with owners. |
 | Scientific checks | Bảo | 23/12 proposed | Reference, tolerance, actual result and conclusion for each experiment. Include reviewed findings in the [system report](PhysiX_System_Test_Report.md). |
 | QA consolidation, SCRUM-32 and 103 | Linh | 23/12 proposed | At least three executed cases per implemented UC, five distinct automated scenarios per UC and a reviewed feature ratio. Link the [automated report](PhysiX_Automated_Testing_Report.md). |
-| Guides, library and usability | Huy | 24/12 proposed | Build-labelled screenshots, corrected help text, test mapping and a completed observation record. |
+| Guides, library and usability | Huy | 24/12 proposed | Align VI/EN Help with the approved Pendulum lock. With Linh, verify switching before Run and after Stop in both modes, including preservation of results. |
 | Demo and handover, SCRUM-36 and 99 | Khôi | 25–27/12 | Follow the [speaking plan](PA5_Presentation_Plan.md). Check that all five members speak for at least two minutes and can explain a teammate’s contribution. |
 
 ## Next week's goals
@@ -72,5 +72,6 @@ The [issue register](Project_Execution_and_Tracking.md#4-sprint-5-issue-register
 | Date | Version | Change |
 | --- | --- | --- |
 | 18/12/2026 | 0.1 draft | Prepared the Week 12 plan from Week 11 findings and the 17 December Jira snapshot. Execution results await the reporting period. |
+| 20/12/2026 | 0.2 draft | Updated planned checks after SCRUM-104 entered review. No future execution claimed. Replaced the pending NFR-U7 decision with verification tasks. |
 
 [PA5 brief](PA5.pdf) · [Week 11](Week11_Report.md) · [Test run](../../docs/test/SCRUM-101_System_Testing.md) · [AI integration](../../docs/test/SCRUM-94_AI_Integration_Report.md)

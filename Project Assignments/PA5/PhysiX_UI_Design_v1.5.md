@@ -2,7 +2,7 @@
 
 | Field | Record |
 | --- | --- |
-| Version / date | **1.5.1 draft**, 15/Dec/2026 |
+| Version / date | **1.5.2 draft**, 20/Dec/2026 |
 | Owner / reviewer | Huy, SCRUM-35/95/98; Khôi reviews product acceptance |
 | Preparation | AI-assisted synchronization for Khôi; Huy's review not yet recorded |
 | Previous design | [PA4 UI Design v1.4](../PA4/PA4-Group04/PhysiX_UI_Design.docx) |
@@ -10,6 +10,12 @@
 | Architecture / sources | [SAD v2.7.1](04_Rup_Sad/PhysiX_SAD_v2.7.md), [engineering design system](../../physix-platform/docs/ui/design-system.md), [scene/camera notes](../../physix-platform/docs/rendering/lab-scene-layout.md) |
 
 This working revision documents the implemented workspace and camera changes since UI v1.4. It supplements the prior Library/Introduction/Results descriptions and records the current behavior of both laboratories. It is not a new participant study, approved usability checklist or formatted Word submission. The team prepares the Word revision separately; no blue-revision formatting is claimed here.
+
+## Language selection during Pendulum measurement · 20 December
+
+Khôi approved the [NFR-U7 exception](PhysiX_PA5_Scope_and_Acceptance_Matrix.md) for both Pendulum modes. Choose VI/EN before **Chuẩn bị / Run**. From that click, the selector stays disabled while positioning the bob, after release and while timing. Explain the lock in the selected language. Restore the selector when timing stops, before the user records the result. Keep the measured value, trial settings and confirmed rows intact when the language changes.
+
+The [workspace](../../physix-platform/src/features/pendulum-workspace/PendulumWorkspace.tsx) uses the [measurement lock](../../physix-platform/src/experiments/simple-pendulum/pendulumControls.ts) for `armed`, `released` and `timing` in 10a89ee. This exception does not extend to Ohm’s Law.
 
 ## Branch review · 15 December
 
@@ -26,7 +32,7 @@ Huy supplies screenshots on the integrated build. Bảo checks the physical expl
 
 **15 December Jira review.** Huy’s [SCRUM-95](https://physix.atlassian.net/browse/SCRUM-95) update reports a 38-second teaching video and a local drag pass on `1171734`. The later 0–10 counter is outside that test record. On the integrated version, observe whether a learner can find the guide with the panel collapsed, identify zero, ignore the reverse crossing and stop at N unaided. Record tester, date, SHA, viewport and browser.
 
-Under [SCRUM-35](https://physix.atlassian.net/browse/SCRUM-35), keep the same instructions in Help and both guides. Under [SCRUM-98](https://physix.atlassian.net/browse/SCRUM-98), record the object, phase, expected action, actual message and recovery for any interaction complaint. Check both languages. Khôi must resolve NFR-U7 before changing the language-switch rule.
+Under [SCRUM-35](https://physix.atlassian.net/browse/SCRUM-35), keep the same instructions in Help and both guides. Under [SCRUM-98](https://physix.atlassian.net/browse/SCRUM-98), record the object, phase, expected action, actual message and recovery for any interaction complaint. Check both languages. Use the approved exception above for the PA5 walkthrough.
 
 ## 1. Scope and design continuity
 
@@ -99,7 +105,7 @@ No layout or camera change permits a second physics calculation in the UI or mod
 | Assistant beside each bench and keyboard focus/close/return behavior | Huy/Phúc; Linh supports AI | Repeat against the new layout; do not reuse old screenshots as current evidence |
 | Ohm fault explanation and recoverable correction | Huy/Phúc; Bảo checks physics | Source implementation recorded; final screenshot/scenario mapping required |
 | Default view, pan/orbit bounds and bob drag in original Edge environment | Phúc/Huy | Source changes recorded; OBS-97-01 disposition still needed |
-| VI/EN and preservation, including the NFR-U7 measurement-time restriction conflict | Huy; Khôi decides | PO decision and matched documentation/tests still required |
+| VI/EN and state preservation under NFR-U7 | Huy and Linh | PO decision recorded. Check in-app Help and verify both modes on the candidate |
 | Participant/usability follow-ups from PA4 Sections 8.2–8.3 | Huy; Khôi reviews actual acceptance | Prior records retain their provenance; no new sessions, retests or signatures invented |
 | User/Teacher Guides and final UI Word copy | Huy | Reconcile instructions/images with this build before submission |
 
@@ -113,3 +119,4 @@ Final acceptance also needs the supported browser/reference-hardware checks alre
 | 08/Dec/2026 | 1.5 draft | Source-derived synchronization of the 7 December shared shell, instruction/diagnosis content and camera behavior; explicit screenshot, review and remaining requirement gaps |
 
 | 15/Dec/2026 | 1.5.1 draft | Documented unmerged walkthrough, wiring and timing changes separately from main. |
+| 20/Dec/2026 | 1.5.2 draft | Documented the approved selector lock and recovery boundaries. |

@@ -4,6 +4,8 @@
 
 ## Tiếng Việt
 
+**Đổi ngôn ngữ khi làm thí nghiệm con lắc đơn.** Ở cả chế độ có hướng dẫn và tự do, hãy chọn ngôn ngữ trước khi bấm **Chuẩn bị**. Nút VI/EN tạm khóa từ lúc đó đến khi dừng đồng hồ. Bạn có thể đổi lại ngay sau khi dừng, kể cả trước khi ghi nhận. Kết quả đang xem và các lượt đã ghi được giữ nguyên.
+
 **Trước giờ học.** Dùng bản thử 9249d00. Chọn tiếng Việt, mở Thư viện và thử tìm từng bài. Chuẩn bị một tab riêng cho mỗi nhóm. Giữ nguyên tab cho đến khi nộp kết luận. Trong lớp, một em điều khiển, một em đếm hoặc đọc đồng hồ và một em ghi nhận sai lệch. Đổi vai ở lượt sau.
 
 ### Khi nào được đếm một chu kì?
@@ -23,6 +25,8 @@
 
 ## English
 
+**Changing language in Simple Pendulum.** In both Guided and Open Lab, choose a language before selecting **Run**. The VI/EN selector stays locked until you stop the timer. You can switch immediately after stopping, even before recording the trial. The current reading and previous records are preserved.
+
 **Before class.** Use candidate 9249d00. Switch to English and locate both experiments in the library. Keep one tab per group open through submission. Assign an operator, a counter or meter reader and an observer. Rotate roles after each trial.
 
 ### What counts as one cycle?
@@ -39,3 +43,7 @@
 3. Repeat with Y, open K and display the plot. Compare currents at 6 V. Ask which conductor has the higher resistance and why. Convert mA to A before applying R = U/I in ohms. Submit conclusions and revisit any failed group.
 
 **Assessment.** Ask each group to present one confirmed row and explain a measurement decision. When live AI is offline, use built-in hints as discussion prompts. Retry a provisional reading to preserve prior rows. Restart clears the attempt. Reload retains confirmed readings only and closing the tab ends the session. Save any required report first.
+
+---
+
+20/12/2026 · [NFR-U7](<../../Project Assignments/PA5/PhysiX_PA5_Scope_and_Acceptance_Matrix.md>) · Cập nhật hướng dẫn đổi ngôn ngữ khi đo con lắc / Updated Pendulum language instructions.

@@ -2,10 +2,10 @@
 
 | Field | Baseline |
 | --- | --- |
-| Version / date | 1.1, 15 December 2026 |
+| Version / date | 1.3, 20 December 2026 |
 | Product Owner | Khôi; prepared with AI assistance under his instruction to settle the PA5 execution scope and defer user accounts |
 | Purpose | Common implementation, case-selection and functional-coverage baseline for PA5 |
-| Inspected source | Main `f50d5ea` and unmerged SCRUM-95 `87f44f6`, assessed separately |
+| Inspected source | 15 December review of `f50d5ea` and `87f44f6`. Provider update only on 20 December against [10a89ee](../../wrangler.jsonc) |
 | Evidence status | Scope and acceptance targets; no new test execution, completion percentage or reviewer approval is asserted |
 
 ## Revision history
@@ -14,6 +14,8 @@
 | --- | --- | --- |
 | 10/Dec/2026 | 1.0 | Defined two-lab guest MVP, main and supporting UC test boundaries, existing PDF/API regression slices, 43-feature mapping denominator, owners and remaining decision gates. User/account work remains deferred. |
 | 15/12/2026 | 1.1 | Updated implementation evidence only. Same two labs, ten main UCs, supporting IDs and 43 features. |
+| 20/12/2026 | 1.2 | Khôi approved Google Gemini Helium in place of OpenAI GPT-4o mini for the PA5 demo to align UC05 with the deployed candidate. Linh reviews F28–F31 with Phúc. All 43 features and Level 2 acceptance criteria remain in scope. |
+| 20/12/2026 | 1.3 | Khôi approved a Pendulum exception to NFR-U7 to avoid interrupting a measurement. Huy and Linh verify F34 in Guided and Open Lab. The feature count stays at 43. |
 
 ## 1. Product boundary
 
@@ -57,7 +59,7 @@ Owners below are delivery owners from existing tasks. Linh coordinates QA, Huy o
 | UC03.2.2 Ohm Guided | Valid circuit from the shared diagnosis authority; six step gates; X=20 Ω and Y=100 Ω, each at 2/4/6/8/10 V with ±0.05 V matching; live readings; Record provisional, Confirm commits, Measure Again discards only provisional; pending-row locks. | Phúc, SCRUM-96; Bảo, SCRUM-97 | Implemented and SCRUM-96 Done; new diagnosis/solver changes still require final regression and reviewed evidence. |
 | UC03.2.3 Ohm Open Lab | Same-experiment unlock; supported source/conductor/wiring exploration with physical guards; record/confirm/retry; separate Guided/Open Lab data and no new Guided pass. | Phúc, SCRUM-96; Huy supports | Implemented; final system scenarios must exercise Open Lab and invalid wiring, not only Guided. |
 | UC03.2.4 Ohm Results | Mode/conductor-labelled U–I table and graph; resistance from recorded data with units/model assumptions; prescribed 5% checks and conclusions; valid pass/unlock and failed/incomplete outcomes. | Phúc, SCRUM-96; Bảo, SCRUM-97 | Implemented; retain raw precision fixes and verify graph/assessment/rounding independently. |
-| UC05 Contextual AI | Real provider replies through frontend → custom backend → OpenAI for both experiments and both modes; live context and no invented measurements; approved suggestions only after confirmation/revalidation; lock/stale/error/fallback behavior; keyboard-accessible panel and VI/EN. | Linh, SCRUM-94; Phúc supports backend/deploy; Huy supports UI | Backend and adapter exist; panel still uses built-in responses. Live integration and complete context/suggestion/safety evidence remain required. A configured health flag is insufficient. |
+| UC05 Contextual AI | Real provider replies through frontend → custom backend → Google Gemini Helium (`gemini-helium`) for both experiments and both modes; live context and no invented measurements; approved suggestions only after confirmation/revalidation; lock/stale/error/fallback behavior; keyboard-accessible panel and VI/EN. | Linh, SCRUM-94; Phúc supports backend/deploy; Huy supports UI | [Local Guided checks](../../docs/test/evidence/SCRUM-104-2026-12-19/README.md) exercised both labs. Phúc reported a signed-in production check. Linh still needs to review both modes on the protected candidate. Provider approval covers neither general student access nor release acceptance. |
 | UC08 implemented slice: Pendulum PDF | Existing Guided/Open Lab export selection, preview and download from confirmed snapshots; empty-selection/error/cancel guards; preserve data, assessment and unlock. | Huy, SCRUM-35; Phúc supports existing service | Existing export is Pendulum-only and the PDF body is English. Test what is exposed; do not claim full multilingual/all-experiment UC08. Adding Ohm PDF or cloud export is not a PA5 implementation commitment here. |
 | UC09 implemented slice: feedback API | Regression of existing POST /api/feedback and GET /api/feedback/:id, including configured storage, invalid data/not-found and unavailable-storage behavior. | Phúc supplies API/config evidence; Linh, SCRUM-32; Huy maps under SCRUM-101 | No complete reporting UI/account/email workflow is delivered. Production storage is not established by source. In a no-store configuration expect the documented 503, not a false success. No new login/report/email UI is required. |
 
@@ -120,7 +122,7 @@ Feature IDs below are **new traceability labels**, not existing code modules or 
 | F31 | AI validation/loading/timeout/offline/rate-limit/failure recovery without corrupting lab state | UC05 | Linh; Phúc supports |
 | F32 | Existing Pendulum PDF record selection/preview from unchanged confirmed snapshots | UC08 implemented slice | Huy |
 | F33 | Existing Pendulum PDF download, empty selection, generation failure and return navigation | UC08 implemented slice | Huy; Phúc supports |
-| F34 | Default VI, remembered VI/EN switch, translated UI/instructions and preserved lab state | UC02, both labs, UC05; NFR-U7 | Huy; Linh owns AI copy |
+| F34 | Default VI, remembered VI/EN switch, translated UI/instructions and preserved lab state, with the Pendulum measurement lock below | UC02, both labs, UC05; NFR-U7 | Huy; Linh owns AI copy |
 | F35 | Both labs restore valid confirmed records/progress/conclusions in the same tab; reject corrupt/provisional restore | Both lab flows/results | Huy/Phúc |
 | F36 | Restart/Cancel/confirm and exit preserve or clear only intended mode/attempt data and earned unlocks | Both lab flows/results | Huy/Phúc |
 | F37 | Camera default view/orbit/bounded pan/zoom and isolation from apparatus drag | Both workspaces | Phúc; Huy supports |
@@ -160,7 +162,7 @@ The 401-case rerun on 13 December excludes SCRUM-95. Historical 377-case and cov
 | --- | --- | --- |
 | User/accounts | Khôi explicitly defers user work; guest access and browser-session data remain current scope. | No account issue or implementation is created by this matrix. |
 | Curriculum breadth | Older Vision/UC02 text describes Grades 6–12; approved repository direction commits verified Grade 11 documentation and only two executable demos. | Keep Grade 11 organization and honest previews in scope; revise working-document breadth/claims rather than invent verified textbooks or additional demos. |
-| NFR-U7 | Vision permits switching at any time; Pendulum disables the switch during measurement. F34 stays in the denominator. | Khôi records whether to retain the Vision rule or approve a state-specific restriction; Huy/Linh align source/spec/tests. This matrix does not silently choose a new restriction. |
+| NFR-U7 | On 20 December Khôi approved one PA5 exception to Vision v2.6. In Simple Pendulum Guided and Open Lab, disable VI/EN from Run through release and timing. Re-enable it when the timer stops, before confirmation. Ohm’s Law is unchanged. | Huy checks the lock explanation and bilingual Help. Linh verifies that switching before Run and after Stop preserves parameters, results and confirmed rows. See the [F34 checks](PhysiX_System_Test_Report.md#f34-regression-checks). |
 | Camera during measurement | UC03.1.2 alternative flow 3 locks camera panning during active timing; SAD v2.7.1/source describe shared camera freedom except apparatus dragging. | Khôi settles intended interaction with Huy/Phúc; record the decision and expected tests before accepting F37/affected Guided cases. |
 | AI contract | UC05 requires context/validated suggestions; existing panel is built-in and the backend currently returns no actionable suggestions. | Complete SCRUM-94 against the approved contract; retain confirmation/lock/measurement protections. Architecture choices remain with the responsible developers. |
 | AI limits | UC05's older 30/hour rule conflicts with the explicit 3 December decision. | Apply 20 requests/minute per browser tab plus 120/minute per IP and approved payload limits; revise the old working spec reference with history. |
