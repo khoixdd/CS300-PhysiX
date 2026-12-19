@@ -2,6 +2,7 @@ import { LAB_CAMERA } from '../../src/rendering/scenes/labSceneConfig';
 import { OHMS_CAMERA } from '../../src/rendering/scenes/ohmsLawLabConfig';
 import { cameraState } from './support/camera';
 import { expect, test } from './support/coverage';
+import { installFrameThrottle } from './support/frameThrottle';
 
 function gap(a: readonly number[], b: readonly number[]) {
     return Math.hypot(...a.map((v, i) => v - b[i]));
@@ -14,8 +15,8 @@ for (const [id, preset] of [
     test(`F37 orbit, pan, zoom and restore on ${id}`, async ({ page }, info) => {
         await page.addInitScript(() => {
             localStorage.setItem('physix.locale', 'en');
-            localStorage.setItem('physix.render', 'light');
         });
+        await installFrameThrottle(page);
         await page.goto('/?sceneDebug=inspect#/lab/' + id + '/guided');
         await expect
             .poll(async () => (await cameraState(page))?.enabled, { timeout: 60000 })
@@ -50,11 +51,25 @@ for (const [id, preset] of [
             expect(value).toBeLessThanOrEqual(preset.targetBounds.max[i] + 0.0001);
         });
         await page.mouse.move(x, y);
-        for (let i = 0; i < 32; i++) await page.mouse.wheel(0, -800);
+        await page.mouse.wheel(0, -800);
         await expect.poll(async () => (await read()).distance).toBeLessThan(panned.distance - 0.01);
+        // The input path above uses real browser input. Exercise the zoom limits
+        // in batches so software rendering needn't paint between wheel events.
+        const wheelToLimit = (deltaY: number, count: number) =>
+            canvas.evaluate(
+                (element, { deltaY, count }) => {
+                    for (let i = 0; i < count; i++) {
+                        element.dispatchEvent(
+                            new WheelEvent('wheel', { deltaY, bubbles: true, cancelable: true }),
+                        );
+                    }
+                },
+                { deltaY, count },
+            );
+        await wheelToLimit(-800, 31);
+        await expect.poll(async () => (await read()).distance).toBeCloseTo(preset.minDistance, 3);
         const near = await read();
-        expect(near.distance).toBeCloseTo(preset.minDistance, 3);
-        for (let i = 0; i < 55; i++) await page.mouse.wheel(0, 800);
+        await wheelToLimit(800, 55);
         await expect
             .poll(async () => (await read()).distance)
             .toBeGreaterThan(near.distance + 0.01);
