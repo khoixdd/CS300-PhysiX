@@ -234,7 +234,9 @@ export async function requestAi(request, config, fetchImpl = fetch) {
                 'content-type': 'application/json',
                 ...(isGemini ? { 'x-goog-api-key': apiKey } : { authorization: `Bearer ${apiKey}` }),
             },
-            ...(isGemini ? { redirect: 'error' } : {}),
+            // Workers supports manual redirects. A 3xx falls through to the
+            // failure path below without forwarding the Gemini credential.
+            ...(isGemini ? { redirect: 'manual' } : {}),
             body: JSON.stringify(
                 isGemini
                     ? {
@@ -259,12 +261,33 @@ export async function requestAi(request, config, fetchImpl = fetch) {
             ),
             signal: timeoutSignal(timeoutMs),
         });
-        if (!response.ok) throw new Error(`provider status ${response.status}`);
+        if (!response.ok) {
+            if (isGemini) {
+                const { error } = await response.json().catch(() => ({}));
+                console.warn('Gemini upstream HTTP failure', {
+                    status: response.status,
+                    googleStatus: error?.status,
+                    reason: Array.isArray(error?.details)
+                        ? error.details.find((detail) => detail?.reason)?.reason
+                        : undefined,
+                    message: typeof error?.message === 'string'
+                        ? error.message.replaceAll(apiKey, '[redacted]').slice(0, 300)
+                        : undefined,
+                });
+            }
+            throw new Error(`provider status ${response.status}`);
+        }
         const payload = await response.json();
         let content = payload?.choices?.[0]?.message?.content;
         if (isGemini) {
             const candidate = payload?.candidates?.[0];
-            if (candidate?.finishReason !== 'STOP') throw new Error('Gemini did not complete');
+            if (candidate?.finishReason !== 'STOP') {
+                console.warn('Gemini response did not complete', {
+                    finishReason: candidate?.finishReason,
+                    blockReason: payload?.promptFeedback?.blockReason,
+                });
+                throw new Error('Gemini did not complete');
+            }
             content = candidate.content?.parts
                 ?.filter((part) => !part.thought)
                 .map((part) => part.text)
@@ -274,6 +297,11 @@ export async function requestAi(request, config, fetchImpl = fetch) {
         if (!parsed) throw new Error('provider returned no content');
         return result(request, { ...parsed, source: 'provider', degraded: false });
     } catch (error) {
+        if (config.ai.provider === 'gemini')
+            console.warn('Gemini request failed', {
+                name: error?.name,
+                message: String(error?.message ?? '').replaceAll(apiKey, '[redacted]').slice(0, 300),
+            });
         // Provider failure must never block the experiment (UC05 alternative flow 4).
         const timedOut = error?.name === 'TimeoutError' || error?.name === 'AbortError';
         return result(request, {
