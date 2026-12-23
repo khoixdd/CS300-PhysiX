@@ -2,7 +2,7 @@
 
 | Thông tin | Nội dung |
 | --- | --- |
-| Phiên bản / ngày kiểm tra | 1.3 — 20/12/2026 |
+| Phiên bản / ngày kiểm tra | 1.4 — 23/12/2026 |
 | Người điều phối | Khôi — PM / PO / BA; AI hỗ trợ tổng hợp |
 | Thuyết trình | **13:00, 29/12/2026**; 15 phút trình bày, tối đa 10 phút Q&A |
 | Hạn nộp | **31/12/2026** |
@@ -15,6 +15,10 @@
 Nguồn: [đề PA5](PA5.pdf), [phạm vi UC/feature](PhysiX_PA5_Scope_and_Acceptance_Matrix.md), [snapshot Jira 10/12](../../docs/test/evidence/2026-12-10-pa5-checklist/jira-sprint5.json), [chỉ mục PA4](../PA4/README.md), [chỉ mục PA5](README.md) và lịch sử Git. Bản Word/Excel trên Drive, slides hoặc sản phẩm chưa chia sẻ chưa được kiểm tra. Không chạy lại application tests trong lượt lập checklist này.
 
 **Đối chiếu Jira.** [SCRUM-104](https://physix.atlassian.net/browse/SCRUM-104) đã chuyển sang In Review. Phúc xác nhận AI hoạt động sau đăng nhập. Khôi đã duyệt khóa VI/EN từ lúc bấm Chuẩn bị đến khi dừng đồng hồ ở cả hai chế độ Con lắc đơn. Quyết định nghiệm thu bản phát hành vẫn thuộc SCRUM-99.
+
+## Đồng bộ 23/12/2026
+
+Jira có 11 Done, 4 In Progress, 1 In Review. SCRUM-32 và 94 đã Done, cần bổ sung link bằng chứng bàn giao. [Slide và bài nói chung](presentation/README.md) đã có bản tập luyện, chưa ghi nhận rehearsal. Phần việc còn lại theo [Tracking](Project_Execution_and_Tracking.md).
 
 ## 1. Bộ hồ sơ và bằng chứng PA5
 
@@ -29,7 +33,7 @@ Nguồn: [đề PA5](PA5.pdf), [phạm vi UC/feature](PhysiX_PA5_Scope_and_Accep
 | S07 | System code coverage — PA5(c.3) | [System 84,82%](../../docs/test/evidence/SCRUM-104-2026-12-18/system-repeat.json) trên frontend 3d77aef. | Đo sau merge, rà phạm vi backend, giữ riêng số dòng native và Istanbul. | Phúc; Linh — SCRUM-102 |
 | S08 | Một Automated Testing Report tổng hợp — PA5(c.4) | [v0.6 draft](PhysiX_Automated_Testing_Report.md) | Đủ agents/components, từng case/script/result, feature mapping/functional coverage, unit/system metrics và ảnh/export. Khớp reports gốc và tập thực thi cuối | Linh; Khôi — SCRUM-103, In Progress |
 | S09 | Source code và README | [README gốc](../../README.md) tại ff6fa00 có hướng dẫn cài đặt, chạy và kiểm thử | Chạy thử trên checkout sạch và kiểm tra lại hướng dẫn khi chốt bản demo. | Phúc chủ trì setup/backend; Huy rà UI instructions; Khôi kiểm tra gói — SCRUM-34/99 |
-| S10 | Execution & Tracking — PA5(d) | [Tracking v0.10](Project_Execution_and_Tracking.md) có 16 task, cập nhật 20/12. | Xác minh bình luận, giờ làm, phần trăm và quyết định review mới. | Khôi; mọi owner cung cấp thực tế — SCRUM-99 |
+| S10 | Execution & Tracking — PA5(d) | [Tracking v0.11](Project_Execution_and_Tracking.md) có 16 task, cập nhật 20/12. | Xác minh bình luận, giờ làm, phần trăm và quyết định review mới. | Khôi; mọi owner cung cấp thực tế — SCRUM-99 |
 | S11 | Weekly reports — PA5(e) | [Week 9](Week09_Report.md), [Week 10](Week10_Report.md), [Week 11 v0.4](Week11_Report.md), [Week 12 v0.2](Week12_Report.md) dự kiến. | Xác nhận công việc và tỷ lệ từng tuần. Chốt Week 11 ngày 20/12, tiếp tục Week 12 và các ngày dẫn tới 29/12. | Khôi tổng hợp; từng thành viên xác nhận — SCRUM-99 |
 
 PA5 yêu cầu unit và system statement coverage ≥80% **riêng từng mức**. Function/branch phải báo cáo nhưng không có ngưỡng 80% bổ sung trong đề. Functional coverage là tỷ lệ feature được automated system tests exercise, không phải code coverage hoặc tỷ lệ test pass.
@@ -41,7 +45,7 @@ Các mục này phục vụ working software, tài liệu hiện hành và các 
 | ID | Hạng mục | Hiện đã có | Còn thiếu / điều kiện hoàn tất | Owner; reviewer / Jira |
 | --- | --- | --- | --- | --- |
 | P01 | Scope và quyết định sản phẩm | [Scope Matrix v1.3](PhysiX_PA5_Scope_and_Acceptance_Matrix.md); hai demo, Guest, user hoãn | Review mapping/test accounting với Linh/Huy; kiểm tra F34 theo NFR-U7 đã duyệt và chốt camera lúc đo; duy trì link chung theo đúng revision | Khôi; Phúc/Huy/Linh góp ý — SCRUM-99 |
-| P02 | AI Level 2 thật | [Gemini chạy thật trên hai Guided lab ở local](../../docs/test/evidence/SCRUM-104-2026-12-19/README.md). Phúc báo đã thử thành công sau đăng nhập trên production. | Linh kiểm tra từng mode, ngữ cảnh, xác nhận, phản hồi trễ và fallback. Khôi đã duyệt Gemini Helium ngày 20/12. Khôi và Phúc kiểm tra quyền truy cập của giảng viên trước buổi tập. | Linh; Phúc review/hỗ trợ backend/deploy, Huy hỗ trợ UI — SCRUM-94, Testing |
+| P02 | AI Level 2 thật | [Gemini chạy thật trên hai Guided lab ở local](../../docs/test/evidence/SCRUM-104-2026-12-19/README.md). Phúc báo đã thử thành công sau đăng nhập trên production. | Linh kiểm tra từng mode, ngữ cảnh, xác nhận, phản hồi trễ và fallback. Khôi đã duyệt Gemini Helium ngày 20/12. Khôi và Phúc kiểm tra quyền truy cập của giảng viên trước buổi tập. | Linh; Phúc review/hỗ trợ backend/deploy, Huy hỗ trợ UI — SCRUM-94, Done trên Jira, chờ link bàn giao |
 | P03 | Pendulum Open Lab và tương tác | Huy báo test 1171734 trên Edge đạt 16, bỏ qua 1. Nhánh có N tùy chọn và video hiển thị mốc 0–10. Guided vẫn bấm giờ thủ công. | Sau merge, kiểm tra N=5/20, khôi phục, kéo trên Edge, Bảo rà vật lý và Khôi quan sát người học. | Huy; Bảo review vật lý, Phúc hỗ trợ camera — SCRUM-95, Done trên Jira |
 | P04 | Ohm workflow và data integrity | [SCRUM-96 report](../../docs/test/SCRUM-96_Ohms_Law_Validation_Report.md), Jira Done; diagnosis mới đã có | Regression code mới: wiring faults, six-step plan, X/Y sequence, provisional/Confirm/Measure Again, session và Restart. Giữ rõ baseline report cũ và review cuối | Phúc; Bảo review — SCRUM-96/97; Linh tổng hợp 32 |
 | P05 | Scientific validation | [SCRUM-97 report](../../docs/test/SCRUM-97_Final_Scientific_Validation_Report.md), independent fixtures, 33 recorded checks và precision fixes | Review ảnh hưởng diagnosis mới, assumption/tolerance, hướng dẫn chu kỳ; scientific approval thực và integration vào final test report; OBS-97-01 chưa tự đóng | Bảo; Linh — SCRUM-97, Done |
@@ -55,7 +59,7 @@ Các mục này phục vụ working software, tài liệu hiện hành và các 
 
 | ID | Cần chuẩn bị | Hiện trạng đã xác minh | Việc còn làm | Owner |
 | --- | --- | --- | --- | --- |
-| O01 | Slides | [Đề cương 16 slide](PA5_Presentation_Plan.md), chưa có bản trình chiếu cuối trong repo | Hoàn thiện nội dung, hình ảnh đúng bản chạy và số liệu đã kiểm chứng. | Khôi tổng hợp; mỗi người viết phần mình — SCRUM-36 |
+| O01 | Slides | [18 slide chính + 2 slide phụ](presentation/PhysiX_PA5_Presentation.pdf), có [bài nói](presentation/talk-scripts/PhysiX_PA5_Full_Team_Script.md); bản tập luyện | Hoàn thiện nội dung, hình ảnh đúng bản chạy và số liệu đã kiểm chứng. | Khôi tổng hợp; mỗi người viết phần mình — SCRUM-36 |
 | O02 | Phân vai và thời lượng | Đã đề xuất phân vai cho 5 người trong 15 phút | Xác nhận lịch, đo thời lượng thật và bảo đảm mỗi người nói ít nhất 2 phút. | Khôi và cả nhóm |
 | O03 | Demo script | Đã có kịch bản demo con lắc trong đề cương | Chạy thử đúng build, kiểm tra tương tác, đồng hồ và dữ liệu xác nhận. | Khôi điều phối; Huy/Phúc/Linh/Bảo chuẩn bị phần mình |
 | O04 | Backup demo | Chưa thấy bản backup được dẫn link | Recording/screenshots của đúng build và phương án khi mạng/provider lỗi; đây là chuẩn bị thêm của nhóm | Khôi; Phúc/Huy hỗ trợ |
@@ -98,3 +102,5 @@ Các ô dưới đây là điều kiện đóng gói, chưa được đánh dấ
 | 15/12/2026 | 1.1 | Đối chiếu 29 bình luận Jira và cập nhật bằng chứng ngày 13/12, nhánh Huy, README, báo cáo và đề cương trình bày. |
 | 20/12/2026 | 1.2 | Cập nhật Jira, kiểm thử, tài liệu hướng dẫn và bản demo có kiểm soát truy cập. |
 | 20/12/2026 | 1.3 | Ghi nhận quyết định đổi provider cho UC05. Linh tiếp tục nghiệm thu SCRUM-94. Đã duyệt ngoại lệ NFR-U7 cho con lắc. |
+
+| 23/12/2026 | 1.4 | Đồng bộ trạng thái Jira và thêm slide, bài nói, runbook. Rehearsal và bằng chứng nghiệm thu vẫn cần hoàn thiện. |
