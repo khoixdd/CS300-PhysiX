@@ -5,8 +5,8 @@
 **Group ID:** 04 (Phy6)\
 **Project Name:** PhysiX – 3D Virtual Physics Laboratory\
 **Prepared by:** AI-assisted draft for Đặng Trần Tuấn Khôi, Project Manager / Product Owner\
-**Planning baseline:** 20/12/2026. The reporting period begins on 21 December.\
-**Version:** 0.2 planning draft. Review actual results and member estimates on 27 December.
+**Reporting cut-off:** 23/12/2026. Partial week, ending on 27 December.\
+**Version:** 0.3 partial-week draft. Review actual results and member estimates on 27 December.
 
 ## Team members
 
@@ -18,9 +18,20 @@
 | 24125057 | Trần Đặng Lê Huy | UI/UX Designer / Frontend Developer |
 | 24125053 | Nguyễn Văn Lê Bảo | Physics Developer / Tester |
 
-## Achievements since last week
+## Recorded progress through 23 December
 
-The [Week 11 handover](Week11_Report.md) identifies the work below. These rows describe expected outputs. No Week 12 execution or approval has been recorded. Replace each planned output with its observed result and evidence at the weekly review.
+| Output | Owner | Evidence / remaining work |
+| --- | --- | --- |
+| Shared presentation and scripts | Khôi | [18 main slides and two Q&A references](presentation/README.md), 15-minute speaking plan and individual scripts. Rehearsal and team review pending. |
+| Jira status changes | Linh owns SCRUM-32 / 94 | Both show Done. New closure evidence is not visible in the comments. Khôi reviews linked final deliverables. |
+| Product decisions synchronized | Khôi | Approved Gemini and Pendulum language lock recorded in documents and Jira. Verification remains separate. |
+| Release and testing review | Phúc / Linh / Huy / Bảo | SCRUM-104 In Review, 101 and 103 In Progress. Candidate coverage and recorded reviews remain open. |
+
+Actual hours and member completion estimates have not been supplied. These rows do not assign new percentages or claim a new test run.
+
+## Planned outputs for this week
+
+The [Week 11 handover](Week11_Report.md) identifies the work below. The following rows retain the plan. No new test execution or approval has been recorded. Replace each planned output with its observed result and evidence at the weekly review.
 
 | STT | Description | Due Date | Responsibility | %Complete |
 | --- | --- | --- | --- | --- |
@@ -75,3 +86,5 @@ The [issue register](Project_Execution_and_Tracking.md#4-sprint-5-issue-register
 | 20/12/2026 | 0.2 draft | Updated planned checks after SCRUM-104 entered review. No future execution claimed. Replaced the pending NFR-U7 decision with verification tasks. |
 
 [PA5 brief](PA5.pdf) · [Week 11](Week11_Report.md) · [Test run](../../docs/test/SCRUM-101_System_Testing.md) · [AI integration](../../docs/test/SCRUM-94_AI_Integration_Report.md)
+
+| 23/12/2026 | 0.3 draft | Added actual presentation preparation and Jira status observations; kept planned work separate. |

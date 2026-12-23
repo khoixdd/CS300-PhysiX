@@ -1,5 +1,9 @@
 # System Test Report
 
+## 23 December coordination update
+
+SCRUM-32 and SCRUM-94 now show Done. Their visible comments do not include a new closure handover. SCRUM-101 and SCRUM-103 remain In Progress. This synchronization adds no new execution results and does not close defect entries or change historical coverage. Linh links the completed reports, execution record and review decisions for Khôi’s acceptance.
+
 ## Test summary report
 
 **Tester:** AI-assisted checkpoint reviewer, requested by Khôi; existing browser/release runs attributed to their original evidence\
@@ -196,3 +200,5 @@ Missing hardware/browser tests, missing customer sign-off and the skipped placeh
 Template source: `APCS/template/test-report template-v1.1.xlsx`. This template is **Excel, not Word**. Its sample people, 2018 dates and example login defects are not PhysiX evidence and have been replaced. Supplementary summary tables supply the build, environment and execution details absent from the otherwise minimal template. This Markdown file is the repository representation; it is not an Excel export.
 
 Requirements: [Official PA5 brief](PA5.pdf), [Master Test Plan](../PA4/PA4-Group04/PhysiX_Test_Plan.docx), [functional case workbook](../PA4/PA4-Group04/PhysiX_Test_Cases.xlsx), [SAD v2.7.1](04_Rup_Sad/PhysiX_SAD_v2.7.md). See the [PA5 register](README.md) and [Week 9 report](Week09_Report.md). The SDP's **11/12 freeze and 13/12 handover** are earlier internal targets; the official **presentation is 29/12/2026 at 13:00 and submission is 31/12/2026**. Testers must record all defects, but the brief does not require every defect to be fixed before presentation. No final approval is recorded by this draft.
+
+| 23/12/2026 | Coordination addendum | Recorded the Jira status discrepancy without changing test verdicts or measured results. |

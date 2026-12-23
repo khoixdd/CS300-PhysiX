@@ -6,7 +6,11 @@ The PA0–PA4 directories retain earlier coursework. The following register comb
 
 <a id="current-documentation-register--8-december-2026"></a>
 
-## PA5 report summary — 20 December 2026
+## PA5 report summary — 23 December 2026
+
+The board now has **11 Done, four In Progress and one In Review**. SCRUM-32 and SCRUM-94 show Done, but new closure evidence is not visible in their comment threads. Refer to [Tracking](Project_Execution_and_Tracking.md) for the remaining review.
+
+[Presentation PDF, source and speaking scripts](presentation/README.md) are published for rehearsal. Each person has at least two minutes in the 15-minute plan.
 
 **Release candidate in review.** All seven GitHub workflows succeeded on [10a89ee](https://github.com/khoixdd/CS300-PhysiX/commit/10a89ee), including [Cloudflare deployment](https://github.com/khoixdd/CS300-PhysiX/actions/runs/50508194785) and [Playwright](https://github.com/khoixdd/CS300-PhysiX/actions/runs/50508194717). In [SCRUM-104](https://physix.atlassian.net/browse/SCRUM-104), Phúc reported 41 browser passes, one intentional skip and a working assistant after signing in to the protected site. Linh still needs to review both labs on this release.
 
@@ -18,7 +22,7 @@ The [demo](https://physix.physix.workers.dev) uses Cloudflare Access for approve
 | --- | --- | --- |
 | [Week 11](Week11_Report.md) v0.4 | Closing draft for 14–20 December. | Confirm member estimates and effort. |
 | [Week 12](Week12_Report.md) v0.2 | Plan for 21–27 December. | Verify access and rehearse the backup. |
-| [Execution and tracking](Project_Execution_and_Tracking.md) v0.10 | 16 tasks · 9 Done, 5 In Progress, 1 Testing, 1 In Review, 0 To Do. | Khôi records readiness under SCRUM-99. |
+| [Execution and tracking](Project_Execution_and_Tracking.md) v0.11 | 16 tasks · 11 Done, 4 In Progress, 1 In Review. | Khôi records readiness under SCRUM-99. |
 | [System test report](PhysiX_System_Test_Report.md) v0.10 | Live Guided checks on a local build. Production success reported by Phúc. | Linh reconciles cases and defects on the candidate. |
 | [Automated testing](PhysiX_Automated_Testing_Report.md) v0.6 | [18 December run](../../docs/test/evidence/SCRUM-104-2026-12-18/README.md) on 3d77aef. Unit statements 92.06%, frontend system statements 84.82%. | Phúc and Linh verify scope and repeat on the chosen build. |
 
@@ -88,7 +92,7 @@ The publication baseline is `d4ea71a` (PRs [#15](https://github.com/khoixdd/CS30
 | (c.4) Automated-testing report — 30 points for all of (c) | One document listing agents/components, case names/scripts/results, feature/scenario mapping and coverage, plus screenshots or exported unit/system coverage reports. | [Preparation draft](PhysiX_Automated_Testing_Report.md) now available; agent outputs and measured coverage are supplied; review/rerun, scenario reconciliation and final consolidation remain open. This document is additional to the template-based test/defect report in (b). | Linh coordinates; developers supply code and generated reports. |
 | (d) Execution and tracking — 20 points | Evidence of collaboration, progress, reporting and teamwork. | [Tracking draft](Project_Execution_and_Tracking.md) contains the 20 December 16-issue review and dependencies; actual effort and reviewer decisions still need owner evidence. | Khôi and all owners. |
 | (e) Weekly reports — 5 points | Use the template, report the last project weeks leading to the presentation, and divide tasks finely with responsibilities. | Weeks 9–10 have closing drafts and Week 11 covers work through 20 December. Week 12 is a planning draft with a handover through presentation and submission. | Khôi, with member updates. |
-| (f) Presentation and individual oral exam — 100 points | **15-minute** presentation, up to **10-minute Q&A**; each member speaks **at least 2 minutes** unless permitted otherwise. About **15–20 slides** advised. Each student answers independently about the whole project. | Final slides, timed roles, rehearsal and individual preparation are not verified in the repository. Individual answers account for **40/100**; content, delivery, teamwork and demo are 15 each. Absence receives zero for this section. | Khôi coordinates; all members prepare. |
+| (f) Presentation and individual oral exam — 100 points | **15-minute** presentation, up to **10-minute Q&A**; each member speaks **at least 2 minutes** unless permitted otherwise. About **15–20 slides** advised. Each student answers independently about the whole project. | [Slides and scripts](presentation/README.md) provide timed roles. Rehearsal and final evidence review remain open. Individual answers account for **40/100**; content, delivery, teamwork and demo are 15 each. Absence receives zero for this section. | Khôi coordinates; all members prepare. |
 
 The brief explicitly says testers are **not required to fix every discovered defect** before presentation and the team is not judged by the number left open. Record defects and their status accurately; do not invent passes or conceal known failures. This does not waive the implementation or runnable-demo requirements.
 
@@ -113,9 +117,9 @@ The brief explicitly says testers are **not required to fix every discovered def
 | Consolidated automated-testing report | Linh ([SCRUM-103](https://physix.atlassian.net/browse/SCRUM-103)) | [Preparation draft](PhysiX_Automated_Testing_Report.md) | Version 0.6 draft. Candidate coverage and feature mapping pending review. |
 | Final scientific validation | Bảo ([SCRUM-97](https://physix.atlassian.net/browse/SCRUM-97)); Linh reviews | [Scientific validation report](../../docs/test/SCRUM-97_Final_Scientific_Validation_Report.md) | Merged in PR #16. Recorded numeric checks pass after precision fixes; OBS-97-01 and human scientific approval remain open |
 | UI Design implementation update | Huy; Khôi reviews | [UI v1.5.2 draft](PhysiX_UI_Design_v1.5.md) | New shared shell, instructions, camera and diagnosis documented; original PA4 v1.4 retained; final screenshots and acceptance still open |
-| Contextual assistant | Linh ([SCRUM-94](https://physix.atlassian.net/browse/SCRUM-94)) | [AI integration report](../../docs/test/SCRUM-94_AI_Integration_Report.md) | Testing. Gemini Helium on the protected demo. Original Jira title refers to GPT-4o mini. |
+| Contextual assistant | Linh ([SCRUM-94](https://physix.atlassian.net/browse/SCRUM-94)) | [AI integration report](../../docs/test/SCRUM-94_AI_Integration_Report.md) | Jira Done on 23 December. Gemini Helium on the protected demo. New closure handover is not visible in the comment thread. |
 | User guide, teacher guide and final documentation | Huy ([SCRUM-35](https://physix.atlassian.net/browse/SCRUM-35)) | [Student](../../docs/guides/Student.md) and [Teacher](../../docs/guides/Teacher.md) guides | Merged. First-use observation pending. |
-| Final presentation and live demonstration | Khôi ([SCRUM-36](https://physix.atlassian.net/browse/SCRUM-36)) | [Outline](PA5_Presentation_Plan.md) | Proposed timing and demo path. Final slides and rehearsal are unverified. |
+| Final presentation and live demonstration | Khôi ([SCRUM-36](https://physix.atlassian.net/browse/SCRUM-36)) | [Outline](PA5_Presentation_Plan.md) | Updated timing and demo path. [Slides and team scripts](presentation/README.md) are available. Content review and rehearsal remain open. |
 | Usability/customer checklist (SDP and Vision NFR-U1–U8) | Team | — | Not in the repository yet. Never record a signature that was not given |
 | Weekly reports and Sprint 5 execution/tracking | Khôi | [Week 9](Week09_Report.md) · [Week 10](Week10_Report.md) · [Week 11](Week11_Report.md) · [Week 12](Week12_Report.md) · [Tracking](Project_Execution_and_Tracking.md) | Versions listed in the current documentation register. Weekly reports follow the course Word template content; Tracking follows the team's PA4 structure. Owner hours/estimates and final review remain open; continue weekly reports through presentation |
 

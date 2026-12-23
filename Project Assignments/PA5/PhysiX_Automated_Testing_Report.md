@@ -10,6 +10,10 @@ All seven GitHub workflows succeeded on [10a89ee](https://github.com/khoixdd/CS3
 
 **Jira review, 15 December.** In the [Sprint 5 review](PA5_Jira_Review_2026-12-15.md), Phúc confirms 100 and 102 remain In Review pending Linh’s decisions. Huy’s 101 and Linh’s 103 are In Progress. The earlier To Do comments predate the status changes. Neither change proves a measured functional coverage percentage.
 
+## 23 December coordination update
+
+SCRUM-32 and SCRUM-94 now show Done. Their visible comments do not include a new closure handover. SCRUM-101 and SCRUM-103 remain In Progress. This synchronization adds no new execution results and does not close defect entries or change historical coverage. Linh links the completed reports, execution record and review decisions for Khôi’s acceptance.
+
 ## 1. Requirements, ownership and evidence gates
 
 | Requirement | Required evidence | Owner / Jira | Current evidence |
@@ -296,3 +300,5 @@ Sources: [PA5 brief](PA5.pdf), [PA4 current register](../PA4/README.md), [8 Dece
 | 15/12/2026 | 0.4 draft | Reconciled 401 cases and eight metrics with the original exports. Kept the earlier run separate. |
 | 18/12/2026 | 0.5 draft | Linked the integrated run and UC mapping. Recorded the timing failure, exclusions and separate coverage provenance. |
 | 20/12/2026 | 0.6 draft | Added 18 December metrics and separated the local provider checks from release CI. Linked the F34 lock checks without changing the coverage count. |
+
+| 23/12/2026 | Coordination addendum | Recorded the Jira status discrepancy without changing test verdicts or measured results. |
