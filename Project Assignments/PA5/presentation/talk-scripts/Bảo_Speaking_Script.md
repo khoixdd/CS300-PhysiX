@@ -44,4 +44,3 @@ Our checks follow the full path from the equation to the solver, instruments, re
 This connects testing theory with our project. Verification checks the implementation against expected results. Scientific validation examines whether the model and assumptions are suitable for the experiment. We record tolerances so the checks can be repeated.
 
 Linh will explain our AI and automated testing.
-

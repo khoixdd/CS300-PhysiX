@@ -50,4 +50,3 @@ Third, confirming a trial saves a snapshot. That recorded value must stay unchan
 This design gives us clear responsibilities and makes errors easier to investigate. We can ask whether a problem comes from calculation, display or recording. It also keeps AI suggestions subject to the same validation rules.
 
 Huy will now show these ideas in the app.
-

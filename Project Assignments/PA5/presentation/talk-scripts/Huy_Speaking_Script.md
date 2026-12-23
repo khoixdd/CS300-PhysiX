@@ -50,4 +50,3 @@ Recording creates a temporary reading. I can select Measure Again to repeat it, 
 This prepared session shows the later comparison between conductors X and Y. The table and graph help users explain the relationship between voltage and current.
 
 We designed both labs around a complete learning task, while keeping their apparatus and procedures different. Bảo will now explain how the measurements work.
-
