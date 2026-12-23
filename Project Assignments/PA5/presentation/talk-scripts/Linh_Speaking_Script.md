@@ -72,4 +72,3 @@ Unit coverage includes selected app logic and backend code. System coverage here
 These figures apply to the version identified on the slide, before Gemini. The final version needs its own measurement. Coverage shows what ran, while assertions check whether the result was correct.
 
 Khôi will close with our quality requirements and lessons.
-

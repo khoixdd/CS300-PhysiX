@@ -124,4 +124,3 @@ We also learned to connect the stages of software engineering. A requirement sho
 Our main lesson is to integrate and review complete workflows early.
 
 Thank you. We welcome your questions about the app and our work.
-
