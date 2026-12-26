@@ -1,0 +1,2 @@
+Vitest Numerical & Integration Suite	Run scientific and integration tests	2026-12-23T15:33:55.4516043Z  Test Files  20 passed (20)
+Vitest Numerical & Integration Suite	Run scientific and integration tests	2026-12-23T15:33:55.4517614Z       Tests  461 passed (461)

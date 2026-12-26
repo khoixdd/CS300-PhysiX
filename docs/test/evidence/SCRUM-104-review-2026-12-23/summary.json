@@ -1,0 +1,22 @@
+{
+  "science": [
+    "Vitest Numerical & Integration Suite\tRun scientific and integration tests\t2026-12-23T15:33:55.4516043Z  Test Files  20 passed (20)",
+    "Vitest Numerical & Integration Suite\tRun scientific and integration tests\t2026-12-23T15:33:55.4517614Z       Tests  461 passed (461)"
+  ],
+  "e2e": [
+    "Browser E2E Walkthroughs\tRun Playwright end-to-end tests\t2026-12-23T15:39:03.0657247Z   1 skipped",
+    "Browser E2E Walkthroughs\tRun Playwright end-to-end tests\t2026-12-23T15:39:03.0675043Z   41 passed (5.1m)"
+  ],
+  "deploy": [
+    "Deploy Worker\tVerify Access before publishing Gemini\t2026-12-23T15:39:05.4476451Z GET / requires Cloudflare Access sign-in",
+    "Deploy Worker\tVerify Access before publishing Gemini\t2026-12-23T15:39:05.5356938Z GET /api/health requires Cloudflare Access sign-in",
+    "Deploy Worker\tVerify Access before publishing Gemini\t2026-12-23T15:39:05.5901730Z POST /api/ai/assist requires Cloudflare Access sign-in",
+    "Deploy Worker\tVerify the active Worker version\t2026-12-23T15:39:39.8978192Z Active Worker version 4880b69f-a624-44a3-81fe-97dc4e1d53af for 6295c7b839f82cbb2a99a61265b497b8d672987d with Gemini Helium",
+    "Deploy Worker\tVerify Access after deployment\t2026-12-23T15:39:40.0902627Z GET / requires Cloudflare Access sign-in",
+    "Deploy Worker\tVerify Access after deployment\t2026-12-23T15:39:40.1916300Z GET /api/health requires Cloudflare Access sign-in",
+    "Deploy Worker\tVerify Access after deployment\t2026-12-23T15:39:40.3595239Z POST /api/ai/assist requires Cloudflare Access sign-in"
+  ],
+  "reviewedHead": "6295c7b839f82cbb2a99a61265b497b8d672987d",
+  "applicationDiffFrom10a89ee": [],
+  "method": "Read current Jira criteria/comments and source. Retrieved existing GitHub CI logs. No fresh test suite execution or authenticated production AI request."
+}
