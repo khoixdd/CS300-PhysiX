@@ -156,6 +156,27 @@ describe('useWorksheetStore session persistence', () => {
         );
     });
 
+    it.each([false, true])('P24 rejects repeated 10° after reload, prior unlock: %s', (earned) => {
+        if (earned) {
+            useWorksheetStore.setState({ guidedRecords: plan, answers: correctAnswers });
+            useWorksheetStore.getState().submit();
+            expect(useWorksheetStore.getState().assessment?.passed).toBe(true);
+            useWorksheetStore.getState().restart('guided');
+        }
+        const repeated = plan.map((row) =>
+            row.trial === 6 ? { ...row, releaseAngleRad: degToRad(10) } : row,
+        );
+        useWorksheetStore.setState({ guidedRecords: repeated, answers: correctAnswers });
+        useWorksheetStore.getState().submit();
+        expect(useWorksheetStore.getState().assessment?.passed).toBe(false);
+        expect(useWorksheetStore.getState().openLabUnlocked).toBe(earned);
+        expect(reloadPendulumSessionForTest()).toBe(true);
+        const restored = useWorksheetStore.getState();
+        expect(restored.assessment?.passed).toBe(false);
+        expect(restored.guidedRecords).toEqual(repeated);
+        expect(restored.isExperimentUnlocked('simple-pendulum')).toBe(earned);
+    });
+
     it('recomputes a submitted assessment instead of trusting it', () => {
         window.sessionStorage.setItem(
             'physix_unlocked_experiments',

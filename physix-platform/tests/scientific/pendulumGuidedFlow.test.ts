@@ -47,6 +47,28 @@ describe('Pendulum Guided attempt and immutable worksheet', () => {
         expect(() => assessGuidedAttempt(records, {})).toThrow('conclusion');
         expect(assessGuidedAttempt(records, answers).passed).toBe(true);
     });
+    it.each([
+        [1, 5, false],
+        [5, 5, false],
+        [6, 10, false],
+        [6, -10, false],
+        [6, -5, true],
+        [6, 4.75, true],
+        [6, 5.25, true],
+        [6, 5.26, false],
+        [6, 4.74, false],
+    ] as const)(
+        'checks trial %i at %f degrees independently of period accuracy',
+        (trial, angle, ok) => {
+            const attempt = records.map((row) =>
+                row.trial === trial ? { ...row, releaseAngleRad: degToRad(angle) } : row,
+            );
+            const result = assessGuidedAttempt(attempt, answers);
+            expect(result.measurements.pairs.every((pair) => pair.passed)).toBe(true);
+            expect(result.measurements.trials[trial - 1].angleOk).toBe(ok);
+            expect(result.passed).toBe(ok);
+        },
+    );
     it('checks each pair independently even when every individual deviation passes', () => {
         const inconsistent = records.map((record, i) => ({
             ...record,

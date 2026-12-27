@@ -6,7 +6,10 @@
  * is a display concern and must not change stored values (Vision NFR).
  */
 
-import { GUIDED_TRIAL_PLAN, smallAnglePeriod } from './pendulumModel';
+import { GUIDED_TRIAL_PLAN, radToDeg, smallAnglePeriod } from './pendulumModel';
+
+/** Allow pointer placement within half of one 0.5° keyboard step, on either side. */
+export const GUIDED_ANGLE_TOLERANCE_DEG = 0.25;
 
 /** Acceptance threshold for individual and pair deviations in Guided mode (%). */
 export const GUIDED_DEVIATION_LIMIT_PERCENT = 5;
@@ -101,7 +104,7 @@ export function evaluatePair(
 }
 
 export interface GuidedMeasurementAssessment {
-    readonly trials: readonly TrialResult[];
+    readonly trials: readonly (TrialResult & { readonly angleOk: boolean })[];
     readonly pairs: readonly PairResult[];
     /** All six individual checks and all three pair checks pass. Conclusions are assessed separately. */
     readonly measurementsPassed: boolean;
@@ -120,7 +123,14 @@ export function assessGuidedMeasurements(
         );
     }
     const ordered = [...records].sort((a, b) => a.trial - b.trial);
-    const trials = ordered.map(evaluateTrial);
+    // Period alone cannot distinguish the two small-angle comparison trials.
+    const trials = ordered.map((record, index) => {
+        const result = evaluateTrial(record);
+        const target = GUIDED_TRIAL_PLAN[index].releaseAngleDeg;
+        const angle = Math.abs(radToDeg(record.releaseAngleRad));
+        const angleOk = Math.abs(angle - target) <= GUIDED_ANGLE_TOLERANCE_DEG + 1e-9;
+        return { ...result, angleOk, passed: result.passed && angleOk };
+    });
     const pairs: PairResult[] = [];
     for (let i = 0; i < ordered.length; i += 2) {
         pairs.push(

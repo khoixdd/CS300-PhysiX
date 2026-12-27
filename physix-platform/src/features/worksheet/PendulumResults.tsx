@@ -21,6 +21,7 @@ import { useLocale } from '@/content/localize';
 import {
     assessGuidedMeasurements,
     CONCLUSION_GROUPS,
+    GUIDED_ANGLE_TOLERANCE_DEG,
     GUIDED_TRIAL_PLAN,
     kilogramsToGrams,
     type LabMode,
@@ -72,7 +73,7 @@ function PairReadings({
 }
 
 export default function PendulumResults() {
-    const { localize } = useLocale();
+    const { localize, locale } = useLocale();
 
     const { mode: routeMode } = useParams();
     const mode: LabMode = routeMode === 'open' ? 'open' : 'guided';
@@ -167,6 +168,20 @@ export default function PendulumResults() {
                                 ? 'All six measurements, three pair checks and four conclusion groups passed. Pendulum Open Lab is unlocked for this session.'
                                 : 'Review the checks below. To try again, restart the complete experiment; individual trials or answers cannot be repaired in this assessed attempt.'}
                         </p>
+                        {assessment.measurements.trials.map((result, index) => {
+                            if (result.angleOk) return null;
+                            const target = GUIDED_TRIAL_PLAN[index].releaseAngleDeg;
+                            const actual = Math.abs(
+                                radToDeg(records[index].releaseAngleRad),
+                            ).toFixed(2);
+                            return (
+                                <p key={result.trial}>
+                                    {locale === 'vi'
+                                        ? `Lượt ${result.trial}: góc thả ${actual}°. Cần thả ở ${target}° ± ${GUIDED_ANGLE_TOLERANCE_DEG}°.`
+                                        : `Trial ${result.trial}: released at ${actual}°. Aim for ${target}° ± ${GUIDED_ANGLE_TOLERANCE_DEG}°.`}
+                                </p>
+                            );
+                        })}
                         <div className="assessment-totals">
                             <span>
                                 Measurements:{' '}
