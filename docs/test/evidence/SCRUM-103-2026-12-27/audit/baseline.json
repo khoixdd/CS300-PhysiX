@@ -1,0 +1,21 @@
+{
+  "sha": "4bc5508e3cf4e35979b41ce1dcc536c81c4f57d9",
+  "tree": [
+    "040000 tree 345945603a6056576fdf38a7dcbe5109120584ad\tphysix-platform",
+    "040000 tree 79c8e328684b8cbb382ca60f96e1ba18c033ee7c\tphysix-server"
+  ],
+  "PA4WorkbookSha256": "09531574372127c4161f07c6e5ff4ab042e73bdca2ea45591c052000cf011703",
+  "PA4Cases": 693,
+  "templateSha256": "499c35db2fbcde040d079ea5cb329515175e5e4d923cf957a3a316e7b0e4cb8b",
+  "briefSha256": "8293b1c632a50fbbb030d59a5a285333034a44709013c18f69400033ae558b5b",
+  "scopeUnits": 25,
+  "UCgroupLinks": 178,
+  "workbookMatches": 129,
+  "featuresExercised": 40,
+  "totalFeatures": 43,
+  "signedOff": false,
+  "node": "22.15.0",
+  "OS": "Debian 13 x64",
+  "chromium": "158.0.8127.0",
+  "browserPackage": "158.0.1"
+}

@@ -1,0 +1,474 @@
+{
+  "F01": {
+    "name": "Catalogue availability, only two executable demos and safe planned-preview navigation",
+    "links": [
+      "C01",
+      "C02",
+      "C03"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F02": {
+    "name": "Grade 11 curriculum organization and applicable grade/chapter/lesson filtering",
+    "links": [
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F03": {
+    "name": "Search by supported name/apparatus/keyword, filter combination, no-match and clear/recovery",
+    "links": [
+      "C04",
+      "C05",
+      "L01",
+      "L02",
+      "L03",
+      "L04",
+      "L05",
+      "G02"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F04": {
+    "name": "Pendulum objectives, apparatus, theory, SI/display units and supported limits",
+    "links": [
+      "I01",
+      "I02",
+      "I07",
+      "I08",
+      "I10"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F05": {
+    "name": "Pendulum Introduction Back/Start and visible/guarded Open Lab entry",
+    "links": [
+      "I04",
+      "I05"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F06": {
+    "name": "Six prescribed Pendulum setups, state progression and invalid/out-of-order parameter guards",
+    "links": [
+      "P06",
+      "P11",
+      "P12",
+      "P14",
+      "P15",
+      "P17",
+      "P24"
+    ],
+    "counted": true,
+    "currentFailed": [
+      "P24"
+    ]
+  },
+  "F07": {
+    "name": "Valid bob drag/release, angle constraints and separation of motion from stopwatch",
+    "links": [
+      "P03",
+      "P06",
+      "P13",
+      "P16",
+      "P24",
+      "P25"
+    ],
+    "counted": true,
+    "currentFailed": [
+      "P24"
+    ]
+  },
+  "F08": {
+    "name": "Manual N=10 timing, keyboard shortcut and no automatic theoretical stop",
+    "links": [
+      "P02",
+      "P03",
+      "P06"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F09": {
+    "name": "Pendulum provisional reading, Retry versus confirmation and immutable recorded rows",
+    "links": [
+      "P04",
+      "P07"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F10": {
+    "name": "Pendulum same-session unlock and direct-URL bypass prevention",
+    "links": [
+      "I06",
+      "P05",
+      "P20",
+      "P24"
+    ],
+    "counted": true,
+    "currentFailed": [
+      "P24"
+    ]
+  },
+  "F11": {
+    "name": "Pendulum Open Lab supported l/m/angle/N inputs, N=5/20 and invalid-N rejection",
+    "links": [
+      "P08",
+      "P09",
+      "P22"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F12": {
+    "name": "Open Lab manual t/N recording, mode separation and no Guided assessment side effect",
+    "links": [
+      "P05",
+      "P08"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F13": {
+    "name": "Pendulum labelled table/plot and comparison of compatible snapshots",
+    "links": [
+      "P08",
+      "P23"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F14": {
+    "name": "Pendulum individual and controlled-pair calculations with exact specified tolerances",
+    "links": [
+      "P23",
+      "P24"
+    ],
+    "counted": true,
+    "currentFailed": [
+      "P24"
+    ]
+  },
+  "F15": {
+    "name": "Four conclusion groups, incomplete/fail/pass outcomes and correct completion/unlock",
+    "links": [
+      "P19",
+      "P20",
+      "P24"
+    ],
+    "counted": true,
+    "currentFailed": [
+      "P24"
+    ]
+  },
+  "F16": {
+    "name": "Ohm objectives, apparatus/polarity, conductor/meter model and units",
+    "links": [
+      "I01",
+      "I02",
+      "I07",
+      "I08",
+      "I10"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F17": {
+    "name": "Ohm Introduction Back/Start and visible/guarded Open Lab entry",
+    "links": [
+      "I04",
+      "I05"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F18": {
+    "name": "Valid wiring plus actionable fault diagnosis, polarity and accepted series topology",
+    "links": [
+      "O02",
+      "O06",
+      "O07",
+      "W01",
+      "W02",
+      "W03"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F19": {
+    "name": "Ohm six-step guards and safe switch/conductor transitions",
+    "links": [
+      "O06",
+      "O14",
+      "O23"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F20": {
+    "name": "X/Y five-voltage sequence, ±0.05 V match, duplicate/out-of-order rejection",
+    "links": [
+      "O08",
+      "O15",
+      "O20",
+      "O22"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F21": {
+    "name": "Live U/I, meter assumptions, raw-value precision, units and valid recording gate",
+    "links": [
+      "O07",
+      "O09",
+      "O19",
+      "O23"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F22": {
+    "name": "Ohm provisional/Confirm/Measure Again and pending-row control locks",
+    "links": [
+      "O09",
+      "O10",
+      "O11",
+      "O12",
+      "O15",
+      "O22"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F23": {
+    "name": "Ohm same-session unlock, guarded direct entry and mode separation",
+    "links": [
+      "I06",
+      "O01",
+      "O05"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F24": {
+    "name": "Ohm Open Lab supported free settings/wiring, validation and multi-point recording",
+    "links": [
+      "O02",
+      "O03",
+      "O04",
+      "O05"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F25": {
+    "name": "Ohm conductor/mode-labelled table, I–U plot and compatible series comparison",
+    "links": [
+      "O16"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F26": {
+    "name": "Resistance/5% assessment, conclusions and incomplete/fail/pass outcomes",
+    "links": [
+      "O01",
+      "O16",
+      "O17",
+      "O18"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F27": {
+    "name": "AI panel context identity, open/close/focus/keyboard operation beside both benches",
+    "links": [
+      "A01",
+      "A07",
+      "A08",
+      "A09",
+      "S01"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F28": {
+    "name": "Actual frontend–backend–provider request/reply in both demos and modes",
+    "links": [],
+    "counted": false,
+    "currentFailed": []
+  },
+  "F29": {
+    "name": "Live context, provisional/confirmed/unmeasured distinctions and grounded explanations",
+    "links": [
+      "A10",
+      "A11",
+      "A12",
+      "S01",
+      "S04"
+    ],
+    "counted": false,
+    "currentFailed": []
+  },
+  "F30": {
+    "name": "Allowed suggestion, Apply/Ignore, confirmation, state/step/lock/staleness revalidation",
+    "links": [
+      "P17",
+      "A04",
+      "A05",
+      "A06",
+      "A10",
+      "A13",
+      "S02",
+      "S04",
+      "S05"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F31": {
+    "name": "AI validation/loading/timeout/offline/rate-limit/failure recovery without corrupting lab state",
+    "links": [
+      "A02",
+      "A03",
+      "A14",
+      "S01",
+      "S03"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F32": {
+    "name": "Existing Pendulum PDF record selection/preview from unchanged confirmed snapshots",
+    "links": [
+      "E01",
+      "E02"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F33": {
+    "name": "Existing Pendulum PDF download, empty selection, generation failure and return navigation",
+    "links": [
+      "E02",
+      "E03",
+      "E04",
+      "E05"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F34": {
+    "name": "VI default and saved language, state preservation and Pendulum Run-to-Stop lock",
+    "links": [
+      "C04",
+      "I03",
+      "P02",
+      "P21",
+      "I09",
+      "I10",
+      "L06",
+      "S05"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F35": {
+    "name": "Both labs restore valid confirmed records/progress/conclusions in the same tab; reject corrupt/provisional restore",
+    "links": [
+      "P07",
+      "P21",
+      "O05",
+      "O12",
+      "O24",
+      "L06"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F36": {
+    "name": "Restart/Cancel/confirm and exit preserve or clear only intended mode/attempt data and earned unlocks",
+    "links": [
+      "O13",
+      "O24"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F37": {
+    "name": "Camera default view/orbit/bounded pan/zoom and isolation from apparatus drag",
+    "links": [
+      "P16",
+      "V01"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F38": {
+    "name": "Shared instruction/control panels, phase instructions, toolbar/actions and remembered panel preference",
+    "links": [
+      "P01"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F39": {
+    "name": "Loading/render/WebGL failure recovery with readable fallback and retained valid records",
+    "links": [
+      "R01"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F40": {
+    "name": "In-app Help/navigation instructions accurately describe current controls, timing and retention",
+    "links": [
+      "H01",
+      "H02"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F41": {
+    "name": "AI backend contract, payload validation/limits, sanitization, failure/rate limiting and server-side credentials",
+    "links": [
+      "B07"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F42": {
+    "name": "Existing feedback API configured/no-store/invalid/not-found behavior, without claiming reporting UI/email",
+    "links": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05"
+    ],
+    "counted": true,
+    "currentFailed": []
+  },
+  "F43": {
+    "name": "Public SPA/API routing, health/release metadata and intended origin/security/error responses",
+    "links": [
+      "B06",
+      "D01",
+      "D02",
+      "D03",
+      "D04"
+    ],
+    "counted": false,
+    "currentFailed": []
+  }
+}

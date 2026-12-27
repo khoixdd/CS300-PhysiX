@@ -2,6 +2,55 @@
 
 **PhysiX — Phy6 / Group 04**\
 **Owner:** Võ Quốc Linh, SCRUM-103; Khôi reviews\
+**Version 0.8 · 27 December 2026 · Internal review pending**
+
+The [27 December evidence index](../../docs/test/evidence/SCRUM-103-2026-12-27/README.md) accompanies the Word report on the team Drive. [SCRUM-103](https://physix.atlassian.net/browse/SCRUM-103) is the review location for the DOCX and the complete evidence ZIP. This report covers PA5(c.4). The [system and defect report](PhysiX_System_Test_Report.md) and PA5(b) workbook have separate execution and review requirements.
+
+## Review decision requested
+
+**Keep final acceptance open.** The new [P24 negative test](../../docs/test/evidence/SCRUM-103-2026-12-27/extra/check-guards.mjs) reached Guided completion and unlocked Pendulum Open Lab when both comparison trials used 10°. Trial 6 requires 5°. The [saved session](../../docs/test/evidence/SCRUM-103-2026-12-27/extra/observations/P24.json) contains the six recorded settings, submitted answers and unlock. Huy and Bảo should review the required correction and verify both successful and rejected attempts, including reload and retention of a previously earned unlock.
+
+The source under test was [4bc5508](https://github.com/khoixdd/CS300-PhysiX/commit/4bc5508e3cf4e35979b41ce1dcc536c81c4f57d9). Local runs used Debian 13 x64, Node 22.15.0, Playwright 1.64.1, Chromium 158.0.8127.0 and software rendering. The run used local production bundles. The [build record](../../docs/test/evidence/SCRUM-103-2026-12-27/audit/baseline.json) identifies both package trees and the original workbook digest. A later evidence commit does not change the identity of the tested build.
+
+## Current results
+
+| Test activity | Observed outcome | Interpretation |
+| --- | --- | --- |
+| Build and lint | Both passed | Vite reported configuration and bundle size warnings. |
+| Unit agents and existing suites | 444 passed, no failures or skips | 281 executions in ten generated suites and 163 in nine existing suites. |
+| Frontend mixed run | 461 passed | Includes 352 client units already counted above and 109 integration cases. |
+| Backend package | 48 passed | Includes 41 existing server unit cases and seven HTTP checks, B01–B07. |
+| Regular Playwright | 41 passed and T34 skipped on both runs | The unimplemented duplicate walkthrough is explicitly skipped. |
+| Local AI provider stub | 4 passed and AI-S5 failed initially. All five passed on the full repeat. | The first sample-wiring click timed out before any provider request. Root cause remains unconfirmed. |
+| Supplemental scripts | 6 passed and P24 failed | Two language checks and five workflow checks. These are separate from the coverage runs. |
+
+The [unit export](../../docs/test/evidence/SCRUM-103-2026-12-27/unit.json) preserves every agent, component, oracle, case title, test source path and verdict. The single command is `npm run test:unit` from `physix-platform`. The original agent summary counts 278 typed data rows. Three additional literal AI-adapter tests account for 281 actual generated executions. The original model agent lacks a named error case. The proposed agent patch on Drive has a separate 445-case run and remains outside this commit.
+
+## Functional coverage
+
+The [scope matrix](PhysiX_PA5_Scope_and_Acceptance_Matrix.md) defines 43 features. **40/43 = 93.02%** were exercised under the proposed mapping. A failed assertion remains a failure and demonstrates that the behavior was reached. This figure measures exercise, not the pass rate. The previous 41/43 estimate included deployment checks from an older build.
+
+- [Use-case mapping](../../docs/test/evidence/SCRUM-103-2026-12-27/audit/use-cases.json) contains 178 links between 25 UC units and 109 distinct UC-linked behavior groups. All units have at least five linked groups. P18 and O21 are retained as data variants outside these counts.
+- [Scenario records](../../docs/test/evidence/SCRUM-103-2026-12-27/audit/groups.json) connect behaviors to [execution names and verdicts](../../docs/test/evidence/SCRUM-103-2026-12-27/audit/executions.json), [features](../../docs/test/evidence/SCRUM-103-2026-12-27/audit/features.json) and [129 related workbook rows](../../docs/test/evidence/SCRUM-103-2026-12-27/audit/case-crosswalk.json). The supplied PA4 workbook retains 693 Not Run rows.
+- F28 and F29 need current real-provider requests and grounded responses across both labs and modes. F43 needs authenticated deployment evidence. The local provider stub and earlier hosted checks cannot close these items.
+- The [F34 script](../../docs/test/evidence/SCRUM-103-2026-12-27/extra/check-f34.mjs) confirmed the language lock from Run through timing and switching after Stop before confirmation in Guided and Open Lab. The Open Lab case used a prepared unlock. T37 exercised the successful Guided route.
+
+## Separate coverage measurements
+
+| Test level | Statements | Lines | Functions | Branches |
+| --- | --- | --- | --- | --- |
+| [Unit](../../docs/test/evidence/SCRUM-103-2026-12-27/unit.json) | 2,196/2,387 · 92.00% | 2,053/2,177 · 94.30% | 310/336 · 92.26% | 1,256/1,442 · 87.10% |
+| [System, complete repeat](../../docs/test/evidence/SCRUM-103-2026-12-27/system-repeat.json) | 1,638/1,937 · 84.56% | 15,141/17,091 · 88.59% | 828/961 · 86.16% | 2,322/3,104 · 74.81% |
+
+Unit aggregates sum the Vitest V8 and c8 counts. System coverage uses the browser V8 export from `npm run coverage:system` across 114 client source files. Server-side system coverage remains unmeasured. Both observed statement figures exceed 80% within their stated scopes. The [first system run](../../docs/test/evidence/SCRUM-103-2026-12-27/system-first.json) has a nonzero exit and is retained separately.
+
+## Review and handover
+
+Linh reviews the agent inventory, group distinctness and measurement boundaries. Khôi reviews the consolidated report before SCRUM-32 closes. Record the P24 disposition, reconcile the executed workbook and obtain current external evidence before acceptance. No reviewer approval is recorded here.
+
+<details>
+<summary>Historical working notes through 23 December 2026 · v0.6 and earlier</summary>
+
 **Version / status:** 0.6 draft, 20/12/2026. Linh reviews the scenario mapping and coverage scope. Khôi reviews the consolidated report.
 
 **PA5(c) finding.** Huy mapped at least five scenario groups to each of 25 UC units. The [scenario matrix](../../docs/test/SCRUM-101_Traceability.md) covers **41/43 features (95.35%)** against an 80% target. F28 and F29 have partial Guided evidence pending review across modes. UC09 has API evidence only. Linh must verify that the groups represent distinct behaviors and that the feature inventory matches the approved scope.
@@ -292,6 +341,10 @@ No due date is assigned here to SCRUM-100–103 because estimates have not been 
 
 Sources: [PA5 brief](PA5.pdf), [PA4 current register](../PA4/README.md), [8 December Jira snapshot](../../docs/test/evidence/2026-12-08-document-sync/jira-sprint5.json), [current CI/health checkpoint](../../docs/test/evidence/2026-12-08-document-sync/checkpoint.json), [System Test Report](PhysiX_System_Test_Report.md), [SCRUM-97](../../docs/test/SCRUM-97_Final_Scientific_Validation_Report.md) and [Cypress report](../../labs/cypress-physix/docs/UI_Test_Automation_Report.md).
 
+</details>
+
+## Revision history
+
 | Date | Version | Change |
 | --- | --- | --- |
 | 07/12/2026 | 0.1 draft | Prepared PA5(c) structure, component inventory, candidate UC/scenario mapping and honest evidence/coverage gaps using current Jira and repository sources. |
@@ -300,5 +353,6 @@ Sources: [PA5 brief](PA5.pdf), [PA4 current register](../PA4/README.md), [8 Dece
 | 15/12/2026 | 0.4 draft | Reconciled 401 cases and eight metrics with the original exports. Kept the earlier run separate. |
 | 18/12/2026 | 0.5 draft | Linked the integrated run and UC mapping. Recorded the timing failure, exclusions and separate coverage provenance. |
 | 20/12/2026 | 0.6 draft | Added 18 December metrics and separated the local provider checks from release CI. Linked the F34 lock checks without changing the coverage count. |
-
 | 23/12/2026 | Coordination addendum | Recorded the Jira status discrepancy without changing test verdicts or measured results. |
+| 25/12/2026 | 0.7 draft | Working draft for PA5(c.4) based on the team’s Markdown report, covering testing agents, use-case mapping and separate unit and system coverage. |
+| 27/12/2026 | 0.8 review | Prepared the Word report. Updated traceability and coverage using the reruns on 4bc5508. Documented the P24 failure and pending review. |

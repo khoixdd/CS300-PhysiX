@@ -1,0 +1,1223 @@
+{
+  "TC-UC02-01": {
+    "row": 26,
+    "unit": "UC02",
+    "name": "Library opens with the full catalogue",
+    "status": "Not Run",
+    "groups": [
+      "C01",
+      "C02"
+    ]
+  },
+  "TC-UC02-03": {
+    "row": 28,
+    "unit": "UC02",
+    "name": "Search by title, apparatus keyword and without Vietnamese accents",
+    "status": "Not Run",
+    "groups": [
+      "C05",
+      "L01",
+      "L02"
+    ]
+  },
+  "TC-UC02-04": {
+    "row": 29,
+    "unit": "UC02",
+    "name": "No matching experiment",
+    "status": "Not Run",
+    "groups": [
+      "L03",
+      "L04"
+    ]
+  },
+  "TC-UC02-05": {
+    "row": 30,
+    "unit": "UC02",
+    "name": "Coming-soon experiment cannot be started",
+    "status": "Not Run",
+    "groups": [
+      "C03"
+    ]
+  },
+  "TC-UC02-07": {
+    "row": 32,
+    "unit": "UC02",
+    "name": "Open an available experiment",
+    "status": "Not Run",
+    "groups": [
+      "I04"
+    ]
+  },
+  "TC-UC02-08": {
+    "row": 33,
+    "unit": "UC02",
+    "name": "Availability filter and topic filter",
+    "status": "Not Run",
+    "groups": [
+      "G02"
+    ]
+  },
+  "TC-UC03.1.1-01": {
+    "row": 35,
+    "unit": "UC03.1.1",
+    "name": "Introduction shows objectives, apparatus, ranges and model",
+    "status": "Not Run",
+    "groups": [
+      "I01",
+      "I02",
+      "I03",
+      "I07"
+    ]
+  },
+  "TC-UC03.1.1-02": {
+    "row": 36,
+    "unit": "UC03.1.1",
+    "name": "Navigation options",
+    "status": "Not Run",
+    "groups": [
+      "I04"
+    ]
+  },
+  "TC-UC03.1.1-03": {
+    "row": 37,
+    "unit": "UC03.1.1",
+    "name": "Open Lab locked before a Guided pass",
+    "status": "Not Run",
+    "groups": [
+      "I05"
+    ]
+  },
+  "TC-UC03.1.1-04": {
+    "row": 38,
+    "unit": "UC03.1.1",
+    "name": "Direct URL to Open Lab without completion",
+    "status": "Not Run",
+    "groups": [
+      "I06"
+    ]
+  },
+  "TC-UC03.1.2-01": {
+    "row": 42,
+    "unit": "UC03.1.2",
+    "name": "Complete the six-trial Guided protocol",
+    "status": "Not Run",
+    "groups": [
+      "P06"
+    ]
+  },
+  "TC-UC03.1.2-02": {
+    "row": 43,
+    "unit": "UC03.1.2",
+    "name": "Run disabled until settings match the active trial",
+    "status": "Not Run",
+    "groups": [
+      "P11"
+    ]
+  },
+  "TC-UC03.1.2-03": {
+    "row": 44,
+    "unit": "UC03.1.2",
+    "name": "Parameter bounds and invalid input",
+    "status": "Not Run",
+    "groups": [
+      "P12"
+    ]
+  },
+  "TC-UC03.1.2-04": {
+    "row": 45,
+    "unit": "UC03.1.2",
+    "name": "Manual stopwatch: Run and release do not start timing",
+    "status": "Not Run",
+    "groups": [
+      "P03"
+    ]
+  },
+  "TC-UC03.1.2-06": {
+    "row": 47,
+    "unit": "UC03.1.2",
+    "name": "Controls locked during the measured interval",
+    "status": "Not Run",
+    "groups": [
+      "P17"
+    ]
+  },
+  "TC-UC03.1.2-07": {
+    "row": 48,
+    "unit": "UC03.1.2",
+    "name": "Retry discards only the provisional row",
+    "status": "Not Run",
+    "groups": [
+      "P04",
+      "P07"
+    ]
+  },
+  "TC-UC03.1.2-09": {
+    "row": 50,
+    "unit": "UC03.1.2",
+    "name": "Release angle out of bounds",
+    "status": "Not Run",
+    "groups": [
+      "P13"
+    ]
+  },
+  "TC-UC03.1.2-11": {
+    "row": 52,
+    "unit": "UC03.1.2",
+    "name": "Simulation / WebGL exception",
+    "status": "Not Run",
+    "groups": [
+      "R01"
+    ]
+  },
+  "TC-UC03.1.3-01": {
+    "row": 57,
+    "unit": "UC03.1.3",
+    "name": "Enter Pendulum Open Lab after a pass",
+    "status": "Not Run",
+    "groups": [
+      "P05",
+      "P20"
+    ]
+  },
+  "TC-UC03.1.3-02": {
+    "row": 58,
+    "unit": "UC03.1.3",
+    "name": "Free settings with chosen N",
+    "status": "Not Run",
+    "groups": [
+      "P08"
+    ]
+  },
+  "TC-UC03.1.3-03": {
+    "row": 59,
+    "unit": "UC03.1.3",
+    "name": "Invalid Open Lab values",
+    "status": "Not Run",
+    "groups": [
+      "P09"
+    ]
+  },
+  "TC-UC03.1.3-05": {
+    "row": 61,
+    "unit": "UC03.1.3",
+    "name": "No Guided checklist or completion effect",
+    "status": "Not Run",
+    "groups": [
+      "P05"
+    ]
+  },
+  "TC-UC03.1.3-06": {
+    "row": 62,
+    "unit": "UC03.1.3",
+    "name": "Locked entry is refused",
+    "status": "Not Run",
+    "groups": [
+      "I06"
+    ]
+  },
+  "TC-UC03.1.3-07": {
+    "row": 63,
+    "unit": "UC03.1.3",
+    "name": "Parameter change during an active timed run",
+    "status": "Not Run",
+    "groups": [
+      "P22"
+    ]
+  },
+  "TC-UC03.1.4-01": {
+    "row": 65,
+    "unit": "UC03.1.4",
+    "name": "Pass the Guided assessment and unlock Open Lab",
+    "status": "Not Run",
+    "groups": [
+      "P20",
+      "P21",
+      "P24"
+    ]
+  },
+  "TC-UC03.1.4-05": {
+    "row": 69,
+    "unit": "UC03.1.4",
+    "name": "Submit disabled while conclusions are missing",
+    "status": "Not Run",
+    "groups": [
+      "P19"
+    ]
+  },
+  "TC-UC03.1.4-07": {
+    "row": 71,
+    "unit": "UC03.1.4",
+    "name": "Graphs and pair comparison",
+    "status": "Not Run",
+    "groups": [
+      "P23"
+    ]
+  },
+  "TC-UC03.1.4-10": {
+    "row": 74,
+    "unit": "UC03.1.4",
+    "name": "Open Lab results",
+    "status": "Not Run",
+    "groups": [
+      "P08"
+    ]
+  },
+  "TC-UC03.2.1-01": {
+    "row": 76,
+    "unit": "UC03.2.1",
+    "name": "Introduction content",
+    "status": "Not Run",
+    "groups": [
+      "I01",
+      "I02",
+      "I03",
+      "I07"
+    ]
+  },
+  "TC-UC03.2.1-02": {
+    "row": 77,
+    "unit": "UC03.2.1",
+    "name": "Start Guided and Back to library",
+    "status": "Not Run",
+    "groups": [
+      "I04"
+    ]
+  },
+  "TC-UC03.2.1-03": {
+    "row": 78,
+    "unit": "UC03.2.1",
+    "name": "Open Lab locked until Ohm Guided is passed",
+    "status": "Not Run",
+    "groups": [
+      "I06"
+    ]
+  },
+  "TC-UC03.2.1-06": {
+    "row": 81,
+    "unit": "UC03.2.1",
+    "name": "Reading the introduction never unlocks Open Lab",
+    "status": "Not Run",
+    "groups": [
+      "I05"
+    ]
+  },
+  "TC-UC03.2.2-01": {
+    "row": 83,
+    "unit": "UC03.2.2",
+    "name": "Complete both five-point series",
+    "status": "Not Run",
+    "groups": [
+      "O15"
+    ]
+  },
+  "TC-UC03.2.2-02": {
+    "row": 84,
+    "unit": "UC03.2.2",
+    "name": "Step gating – Next refused until the step is complete",
+    "status": "Not Run",
+    "groups": [
+      "O06",
+      "W02"
+    ]
+  },
+  "TC-UC03.2.2-07": {
+    "row": 89,
+    "unit": "UC03.2.2",
+    "name": "Record only at the next planned setting (±0.05 V)",
+    "status": "Not Run",
+    "groups": [
+      "O08",
+      "O20",
+      "O22"
+    ]
+  },
+  "TC-UC03.2.2-08": {
+    "row": 90,
+    "unit": "UC03.2.2",
+    "name": "Record refused with K open or zero current",
+    "status": "Not Run",
+    "groups": [
+      "O19"
+    ]
+  },
+  "TC-UC03.2.2-09": {
+    "row": 91,
+    "unit": "UC03.2.2",
+    "name": "Measure again discards only the provisional row",
+    "status": "Not Run",
+    "groups": [
+      "O11"
+    ]
+  },
+  "TC-UC03.2.2-10": {
+    "row": 92,
+    "unit": "UC03.2.2",
+    "name": "Conductor change only with K open, 0 V and in step 4",
+    "status": "Not Run",
+    "groups": [
+      "O14"
+    ]
+  },
+  "TC-UC03.2.2-12": {
+    "row": 94,
+    "unit": "UC03.2.2",
+    "name": "Restart attempt",
+    "status": "Not Run",
+    "groups": [
+      "O13",
+      "O24"
+    ]
+  },
+  "TC-UC03.2.2-15": {
+    "row": 97,
+    "unit": "UC03.2.2",
+    "name": "Provisional row locks the bench",
+    "status": "Not Run",
+    "groups": [
+      "O09",
+      "O10"
+    ]
+  },
+  "TC-UC03.2.2-16": {
+    "row": 98,
+    "unit": "UC03.2.2",
+    "name": "Confirmed rows are restored after F5; a provisional row is not",
+    "status": "Not Run",
+    "groups": [
+      "O12"
+    ]
+  },
+  "TC-UC03.2.3-01": {
+    "row": 100,
+    "unit": "UC03.2.3",
+    "name": "Enter Ohm Open Lab after a pass",
+    "status": "Not Run",
+    "groups": [
+      "O01"
+    ]
+  },
+  "TC-UC03.2.3-02": {
+    "row": 101,
+    "unit": "UC03.2.3",
+    "name": "Free voltages and any number of points",
+    "status": "Not Run",
+    "groups": [
+      "O03",
+      "O05",
+      "O21"
+    ]
+  },
+  "TC-UC03.2.3-03": {
+    "row": 102,
+    "unit": "UC03.2.3",
+    "name": "Faults still detected in Open Lab",
+    "status": "Not Run",
+    "groups": [
+      "O02"
+    ]
+  },
+  "TC-UC03.2.3-04": {
+    "row": 103,
+    "unit": "UC03.2.3",
+    "name": "Measure again and Reset with confirmation",
+    "status": "Not Run",
+    "groups": [
+      "O04"
+    ]
+  },
+  "TC-UC03.2.3-05": {
+    "row": 104,
+    "unit": "UC03.2.3",
+    "name": "Locked entry refused",
+    "status": "Not Run",
+    "groups": [
+      "I06"
+    ]
+  },
+  "TC-UC03.2.4-01": {
+    "row": 107,
+    "unit": "UC03.2.4",
+    "name": "Pass with correct conclusions",
+    "status": "Not Run",
+    "groups": [
+      "O01",
+      "O05",
+      "O16"
+    ]
+  },
+  "TC-UC03.2.4-02": {
+    "row": 108,
+    "unit": "UC03.2.4",
+    "name": "Submit disabled until everything is answered",
+    "status": "Not Run",
+    "groups": [
+      "O17"
+    ]
+  },
+  "TC-UC03.2.4-03": {
+    "row": 109,
+    "unit": "UC03.2.4",
+    "name": "Incorrect conclusions may be reviewed and resubmitted",
+    "status": "Not Run",
+    "groups": [
+      "O18"
+    ]
+  },
+  "TC-UC03.2.4-08": {
+    "row": 114,
+    "unit": "UC03.2.4",
+    "name": "Vietnamese conclusions",
+    "status": "Not Run",
+    "groups": [
+      "O18"
+    ]
+  },
+  "TC-UC05-02": {
+    "row": 119,
+    "unit": "UC05",
+    "name": "Follow-up questions and closing the panel",
+    "status": "Not Run",
+    "groups": [
+      "A07"
+    ]
+  },
+  "TC-UC05-09": {
+    "row": 126,
+    "unit": "UC05",
+    "name": "Empty and over-long question",
+    "status": "Not Run",
+    "groups": [
+      "A03",
+      "B07",
+      "S03"
+    ]
+  },
+  "TC-UC05-10": {
+    "row": 127,
+    "unit": "UC05",
+    "name": "Hourly question limit",
+    "status": "Not Run",
+    "groups": [
+      "B07"
+    ]
+  },
+  "TC-UC05-14": {
+    "row": 131,
+    "unit": "UC05",
+    "name": "Answer language follows the interface",
+    "status": "Not Run",
+    "groups": [
+      "S05"
+    ]
+  },
+  "TC-UC05-15": {
+    "row": 132,
+    "unit": "UC05",
+    "name": "Ohm’s Law has an AI panel with its own context",
+    "status": "Not Run",
+    "groups": [
+      "A08",
+      "A09"
+    ]
+  },
+  "TC-UC05-16": {
+    "row": 133,
+    "unit": "UC05",
+    "name": "Pendulum context",
+    "status": "Not Run",
+    "groups": [
+      "A01",
+      "S01"
+    ]
+  },
+  "TC-UC05-17": {
+    "row": 134,
+    "unit": "UC05",
+    "name": "Guided step follows the workspace",
+    "status": "Not Run",
+    "groups": [
+      "A08"
+    ]
+  },
+  "TC-UC05-19": {
+    "row": 136,
+    "unit": "UC05",
+    "name": "Provisional and unmeasured values",
+    "status": "Not Run",
+    "groups": [
+      "A10",
+      "S04"
+    ]
+  },
+  "TC-UC05-20": {
+    "row": 137,
+    "unit": "UC05",
+    "name": "Suggestions outside the allow-list get no box",
+    "status": "Not Run",
+    "groups": [
+      "A13"
+    ]
+  },
+  "TC-UC05-23": {
+    "row": 140,
+    "unit": "UC05",
+    "name": "AI locked while the pendulum is timing",
+    "status": "Not Run",
+    "groups": [
+      "P17"
+    ]
+  },
+  "TC-UC05-25": {
+    "row": 142,
+    "unit": "UC05",
+    "name": "Ohm’s Law provisional row blocks suggestions",
+    "status": "Not Run",
+    "groups": [
+      "A10"
+    ]
+  },
+  "TC-UC05-29": {
+    "row": 146,
+    "unit": "UC05",
+    "name": "Valid pendulum suggestion in Guided mode",
+    "status": "Not Run",
+    "groups": [
+      "A06"
+    ]
+  },
+  "TC-UC08-01": {
+    "row": 157,
+    "unit": "UC08",
+    "name": "Export a Guided Pendulum report as PDF",
+    "status": "Not Run",
+    "groups": [
+      "E01",
+      "E05"
+    ]
+  },
+  "TC-UC08-04": {
+    "row": 160,
+    "unit": "UC08",
+    "name": "Nothing selected",
+    "status": "Not Run",
+    "groups": [
+      "E03"
+    ]
+  },
+  "TC-UC08-05": {
+    "row": 161,
+    "unit": "UC08",
+    "name": "Generation or download failure",
+    "status": "Not Run",
+    "groups": [
+      "E04"
+    ]
+  },
+  "TC-UC08-06": {
+    "row": 162,
+    "unit": "UC08",
+    "name": "Cancel export",
+    "status": "Not Run",
+    "groups": [
+      "E02"
+    ]
+  },
+  "TC-UC09-01": {
+    "row": 165,
+    "unit": "UC09",
+    "name": "Send a content error report",
+    "status": "Not Run",
+    "groups": [
+      "B01",
+      "B02",
+      "B04"
+    ]
+  },
+  "TC-UC09-03": {
+    "row": 167,
+    "unit": "UC09",
+    "name": "Description length boundaries and missing type",
+    "status": "Not Run",
+    "groups": [
+      "B03"
+    ]
+  },
+  "TC-UC09-04": {
+    "row": 168,
+    "unit": "UC09",
+    "name": "Connection lost while sending",
+    "status": "Not Run",
+    "groups": [
+      "B05"
+    ]
+  },
+  "TC-UC02-EXT1-01": {
+    "row": 204,
+    "unit": "UC02-EXT1",
+    "name": "Select Grade 11",
+    "status": "Not Run",
+    "groups": [
+      "G01"
+    ]
+  },
+  "TC-UC02-EXT1-02": {
+    "row": 205,
+    "unit": "UC02-EXT1",
+    "name": "Expand a chapter",
+    "status": "Not Run",
+    "groups": [
+      "G02"
+    ]
+  },
+  "TC-UC02-EXT1-03": {
+    "row": 206,
+    "unit": "UC02-EXT1",
+    "name": "Grade remembered for the next visit",
+    "status": "Not Run",
+    "groups": [
+      "G03"
+    ]
+  },
+  "TC-UC02-EXT1-04": {
+    "row": 207,
+    "unit": "UC02-EXT1",
+    "name": "Grade without available experiments",
+    "status": "Not Run",
+    "groups": [
+      "G04"
+    ]
+  },
+  "TC-UC02-EXT1-05": {
+    "row": 208,
+    "unit": "UC02-EXT1",
+    "name": "Catalogue cannot be loaded",
+    "status": "Not Run",
+    "groups": [
+      "G05"
+    ]
+  },
+  "TC-UC02-EXT2-01": {
+    "row": 210,
+    "unit": "UC02-EXT2",
+    "name": "Search by title",
+    "status": "Not Run",
+    "groups": [
+      "L02"
+    ]
+  },
+  "TC-UC02-EXT2-02": {
+    "row": 211,
+    "unit": "UC02-EXT2",
+    "name": "Search by apparatus",
+    "status": "Not Run",
+    "groups": [
+      "L01"
+    ]
+  },
+  "TC-UC02-EXT2-03": {
+    "row": 212,
+    "unit": "UC02-EXT2",
+    "name": "Accent- and case-insensitive search",
+    "status": "Not Run",
+    "groups": [
+      "C04",
+      "L02"
+    ]
+  },
+  "TC-UC02-EXT2-04": {
+    "row": 213,
+    "unit": "UC02-EXT2",
+    "name": "No match",
+    "status": "Not Run",
+    "groups": [
+      "L03",
+      "L04"
+    ]
+  },
+  "TC-UC02-EXT2-05": {
+    "row": 214,
+    "unit": "UC02-EXT2",
+    "name": "Special characters and long input",
+    "status": "Not Run",
+    "groups": [
+      "L05"
+    ]
+  },
+  "TC-UC03.x.1-INC1-01": {
+    "row": 216,
+    "unit": "UC03.x.1-INC1",
+    "name": "Pendulum apparatus and ranges",
+    "status": "Not Run",
+    "groups": [
+      "I01",
+      "I09"
+    ]
+  },
+  "TC-UC03.x.1-INC1-02": {
+    "row": 217,
+    "unit": "UC03.x.1-INC1",
+    "name": "Ohm apparatus and ranges",
+    "status": "Not Run",
+    "groups": [
+      "I01",
+      "I09"
+    ]
+  },
+  "TC-UC03.x.1-INC1-04": {
+    "row": 219,
+    "unit": "UC03.x.1-INC1",
+    "name": "3D assets fail to load",
+    "status": "Not Run",
+    "groups": [
+      "I08"
+    ]
+  },
+  "TC-UC03.x.1-INC1-05": {
+    "row": 220,
+    "unit": "UC03.x.1-INC1",
+    "name": "No state change",
+    "status": "Not Run",
+    "groups": [
+      "I05",
+      "I10"
+    ]
+  },
+  "TC-UC03.x.1-INC2-01": {
+    "row": 222,
+    "unit": "UC03.x.1-INC2",
+    "name": "Curriculum mapping and objectives",
+    "status": "Not Run",
+    "groups": [
+      "I07"
+    ]
+  },
+  "TC-UC03.x.1-INC2-02": {
+    "row": 223,
+    "unit": "UC03.x.1-INC2",
+    "name": "Formula and assumptions",
+    "status": "Not Run",
+    "groups": [
+      "I02"
+    ]
+  },
+  "TC-UC03.x.1-INC2-03": {
+    "row": 224,
+    "unit": "UC03.x.1-INC2",
+    "name": "Measurement protocol",
+    "status": "Not Run",
+    "groups": [
+      "I07",
+      "I08"
+    ]
+  },
+  "TC-UC03.x.1-INC2-04": {
+    "row": 225,
+    "unit": "UC03.x.1-INC2",
+    "name": "Ohm formula and model limits",
+    "status": "Not Run",
+    "groups": [
+      "I02"
+    ]
+  },
+  "TC-UC03.x.1-INC2-05": {
+    "row": 226,
+    "unit": "UC03.x.1-INC2",
+    "name": "Bilingual content",
+    "status": "Not Run",
+    "groups": [
+      "I03",
+      "I09",
+      "I10"
+    ]
+  },
+  "TC-UC05-EXT1-01": {
+    "row": 228,
+    "unit": "UC05-EXT1",
+    "name": "Hint for the current step",
+    "status": "Not Run",
+    "groups": [
+      "A01",
+      "A09",
+      "A10",
+      "A14"
+    ]
+  },
+  "TC-UC05-EXT1-02": {
+    "row": 229,
+    "unit": "UC05-EXT1",
+    "name": "Context includes the step",
+    "status": "Not Run",
+    "groups": [
+      "A01",
+      "A08"
+    ]
+  },
+  "TC-UC05-EXT1-04": {
+    "row": 231,
+    "unit": "UC05-EXT1",
+    "name": "AI unavailable – built-in instructions",
+    "status": "Not Run",
+    "groups": [
+      "A03"
+    ]
+  },
+  "TC-UC05-EXT1-05": {
+    "row": 232,
+    "unit": "UC05-EXT1",
+    "name": "Hint never advances the step",
+    "status": "Not Run",
+    "groups": [
+      "A01"
+    ]
+  },
+  "TC-UC05-EXT2-01": {
+    "row": 234,
+    "unit": "UC05-EXT2",
+    "name": "Explain an unexpected reading",
+    "status": "Not Run",
+    "groups": [
+      "A11"
+    ]
+  },
+  "TC-UC05-EXT2-02": {
+    "row": 235,
+    "unit": "UC05-EXT2",
+    "name": "Formula derivation",
+    "status": "Not Run",
+    "groups": [
+      "A02"
+    ]
+  },
+  "TC-UC05-EXT2-03": {
+    "row": 236,
+    "unit": "UC05-EXT2",
+    "name": "Request for unmeasured values",
+    "status": "Not Run",
+    "groups": [
+      "A03"
+    ]
+  },
+  "TC-UC05-EXT2-05": {
+    "row": 238,
+    "unit": "UC05-EXT2",
+    "name": "Recorded trials unchanged",
+    "status": "Not Run",
+    "groups": [
+      "A02",
+      "A12",
+      "A14"
+    ]
+  },
+  "TC-UC05-EXT3-01": {
+    "row": 240,
+    "unit": "UC05-EXT3",
+    "name": "Apply a valid suggestion",
+    "status": "Not Run",
+    "groups": [
+      "A06"
+    ]
+  },
+  "TC-UC05-EXT3-02": {
+    "row": 241,
+    "unit": "UC05-EXT3",
+    "name": "Value not allowed",
+    "status": "Not Run",
+    "groups": [
+      "A13"
+    ]
+  },
+  "TC-UC05-EXT3-03": {
+    "row": 242,
+    "unit": "UC05-EXT3",
+    "name": "Ignore",
+    "status": "Not Run",
+    "groups": [
+      "A04"
+    ]
+  },
+  "TC-UC05-EXT3-04": {
+    "row": 243,
+    "unit": "UC05-EXT3",
+    "name": "Suggestion never applied without confirmation",
+    "status": "Not Run",
+    "groups": [
+      "A05"
+    ]
+  },
+  "TC-UC05-EXT3-05": {
+    "row": 244,
+    "unit": "UC05-EXT3",
+    "name": "Suggestion during a locked state",
+    "status": "Not Run",
+    "groups": [
+      "A06",
+      "A10",
+      "S02",
+      "S05"
+    ]
+  },
+  "TC-UC03.1.2-INC1-01": {
+    "row": 246,
+    "unit": "UC03.1.2-INC1",
+    "name": "Set values by typing",
+    "status": "Not Run",
+    "groups": [
+      "P06"
+    ]
+  },
+  "TC-UC03.1.2-INC1-02": {
+    "row": 247,
+    "unit": "UC03.1.2-INC1",
+    "name": "Set values by manipulating the apparatus",
+    "status": "Not Run",
+    "groups": [
+      "P15"
+    ]
+  },
+  "TC-UC03.1.2-INC1-03": {
+    "row": 248,
+    "unit": "UC03.1.2-INC1",
+    "name": "Lower and upper bounds",
+    "status": "Not Run",
+    "groups": [
+      "P11"
+    ]
+  },
+  "TC-UC03.1.2-INC1-04": {
+    "row": 249,
+    "unit": "UC03.1.2-INC1",
+    "name": "Outside the range",
+    "status": "Not Run",
+    "groups": [
+      "P12"
+    ]
+  },
+  "TC-UC03.1.2-INC1-05": {
+    "row": 250,
+    "unit": "UC03.1.2-INC1",
+    "name": "Non-numeric input",
+    "status": "Not Run",
+    "groups": [
+      "P14"
+    ]
+  },
+  "TC-UC03.1.2-INC2-01": {
+    "row": 252,
+    "unit": "UC03.1.2-INC2",
+    "name": "Release at 10°",
+    "status": "Not Run",
+    "groups": [
+      "P16"
+    ]
+  },
+  "TC-UC03.1.2-INC2-02": {
+    "row": 253,
+    "unit": "UC03.1.2-INC2",
+    "name": "Release at 5° for trial 6",
+    "status": "Not Run",
+    "groups": [
+      "P18",
+      "P24"
+    ]
+  },
+  "TC-UC03.1.2-INC2-03": {
+    "row": 254,
+    "unit": "UC03.1.2-INC2",
+    "name": "Controls locked after Run",
+    "status": "Not Run",
+    "groups": [
+      "P17"
+    ]
+  },
+  "TC-UC03.1.2-INC2-04": {
+    "row": 255,
+    "unit": "UC03.1.2-INC2",
+    "name": "Angle outside 1°–10°",
+    "status": "Not Run",
+    "groups": [
+      "P13",
+      "P25"
+    ]
+  },
+  "TC-UC03.1.2-INC2-05": {
+    "row": 256,
+    "unit": "UC03.1.2-INC2",
+    "name": "Keyboard release",
+    "status": "Not Run",
+    "groups": [
+      "P06",
+      "P25"
+    ]
+  },
+  "TC-UC03.1.2-INC3-01": {
+    "row": 258,
+    "unit": "UC03.1.2-INC3",
+    "name": "Start and stop with buttons",
+    "status": "Not Run",
+    "groups": [
+      "P01"
+    ]
+  },
+  "TC-UC03.1.2-INC3-02": {
+    "row": 259,
+    "unit": "UC03.1.2-INC3",
+    "name": "Start and stop with key T",
+    "status": "Not Run",
+    "groups": [
+      "P02",
+      "P06"
+    ]
+  },
+  "TC-UC03.1.2-INC3-03": {
+    "row": 260,
+    "unit": "UC03.1.2-INC3",
+    "name": "No automatic stop",
+    "status": "Not Run",
+    "groups": [
+      "P03"
+    ]
+  },
+  "TC-UC03.1.2-INC3-05": {
+    "row": 262,
+    "unit": "UC03.1.2-INC3",
+    "name": "Retry",
+    "status": "Not Run",
+    "groups": [
+      "P04",
+      "P07"
+    ]
+  },
+  "TC-UC03.2.2-INC1-01": {
+    "row": 264,
+    "unit": "UC03.2.2-INC1",
+    "name": "Wire terminal by terminal",
+    "status": "Not Run",
+    "groups": [
+      "W01"
+    ]
+  },
+  "TC-UC03.2.2-INC1-02": {
+    "row": 265,
+    "unit": "UC03.2.2-INC1",
+    "name": "Auto-wire",
+    "status": "Not Run",
+    "groups": [
+      "O07",
+      "W03"
+    ]
+  },
+  "TC-UC03.2.2-INC1-03": {
+    "row": 266,
+    "unit": "UC03.2.2-INC1",
+    "name": "Check list order",
+    "status": "Not Run",
+    "groups": [
+      "W02"
+    ]
+  },
+  "TC-UC03.2.2-INC1-04": {
+    "row": 267,
+    "unit": "UC03.2.2-INC1",
+    "name": "Wrong connection keeps K disabled",
+    "status": "Not Run",
+    "groups": [
+      "O02",
+      "O06"
+    ]
+  },
+  "TC-UC03.2.2-INC1-05": {
+    "row": 268,
+    "unit": "UC03.2.2-INC1",
+    "name": "Stacked plug on a shared terminal",
+    "status": "Not Run",
+    "groups": [
+      "W01"
+    ]
+  },
+  "TC-UC03.2.2-INC2-03": {
+    "row": 272,
+    "unit": "UC03.2.2-INC2",
+    "name": "Range 0–12 V",
+    "status": "Not Run",
+    "groups": [
+      "O21"
+    ]
+  },
+  "TC-UC03.2.2-INC2-04": {
+    "row": 273,
+    "unit": "UC03.2.2-INC2",
+    "name": "Display resolution",
+    "status": "Not Run",
+    "groups": [
+      "O09",
+      "O20"
+    ]
+  },
+  "TC-UC03.2.2-INC2-05": {
+    "row": 274,
+    "unit": "UC03.2.2-INC2",
+    "name": "Switch open gives zero readings",
+    "status": "Not Run",
+    "groups": [
+      "O07",
+      "O19",
+      "O23"
+    ]
+  },
+  "TC-UC03.2.2-INC3-01": {
+    "row": 276,
+    "unit": "UC03.2.2-INC3",
+    "name": "Record and confirm a settled point",
+    "status": "Not Run",
+    "groups": [
+      "O12",
+      "O15"
+    ]
+  },
+  "TC-UC03.2.2-INC3-02": {
+    "row": 277,
+    "unit": "UC03.2.2-INC3",
+    "name": "Recorded values equal displayed readings",
+    "status": "Not Run",
+    "groups": [
+      "O09"
+    ]
+  },
+  "TC-UC03.2.2-INC3-03": {
+    "row": 278,
+    "unit": "UC03.2.2-INC3",
+    "name": "Only the next planned setting",
+    "status": "Not Run",
+    "groups": [
+      "O08"
+    ]
+  },
+  "TC-UC03.2.2-INC3-04": {
+    "row": 279,
+    "unit": "UC03.2.2-INC3",
+    "name": "Measure again",
+    "status": "Not Run",
+    "groups": [
+      "O04",
+      "O11"
+    ]
+  },
+  "TC-UC03.2.2-INC3-06": {
+    "row": 281,
+    "unit": "UC03.2.2-INC3",
+    "name": "Provisional row is not part of the series",
+    "status": "Not Run",
+    "groups": [
+      "O10"
+    ]
+  },
+  "TC-LNG-03": {
+    "row": 723,
+    "unit": "LNG",
+    "name": "Language switch keeps the Pendulum experiment state",
+    "status": "Not Run",
+    "groups": [
+      "L06"
+    ]
+  }
+}

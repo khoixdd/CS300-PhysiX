@@ -1,0 +1,14 @@
+{
+  "id": "P25",
+  "name": "Recover after a sub-minimum release without rearming",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "sha": "4bc5508e3cf4e35979b41ce1dcc536c81c4f57d9",
+  "start": "2026-12-27T10:50:33.950Z",
+  "browser": "158.0.8127.0",
+  "afterRejection": "0.5",
+  "recovered": "Start enabled with zero elapsed time",
+  "status": "Passed"
+}

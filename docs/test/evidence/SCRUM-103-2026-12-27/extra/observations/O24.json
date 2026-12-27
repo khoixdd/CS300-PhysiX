@@ -1,0 +1,13 @@
+{
+  "id": "O24",
+  "name": "Confirm restart and reload to verify that the old Guided point stays cleared",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "sha": "4bc5508e3cf4e35979b41ce1dcc536c81c4f57d9",
+  "start": "2026-12-27T10:50:41.616Z",
+  "browser": "158.0.8127.0",
+  "restored": "Step 1, X 0/5, six pending leads",
+  "status": "Passed"
+}

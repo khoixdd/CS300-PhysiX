@@ -1,0 +1,90 @@
+{
+  "mode": "open",
+  "sha": "4bc5508e3cf4e35979b41ce1dcc536c81c4f57d9",
+  "start": "2026-12-27T10:47:18.536Z",
+  "browser": "158.0.8127.0",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "states": [
+    {
+      "phase": "setup",
+      "locale": "en",
+      "disabled": false,
+      "elapsed": null,
+      "rows": []
+    },
+    {
+      "phase": "armed",
+      "locale": "en",
+      "disabled": true,
+      "elapsed": null,
+      "rows": []
+    },
+    {
+      "phase": "released",
+      "locale": "en",
+      "disabled": true,
+      "elapsed": "0.00s",
+      "rows": []
+    },
+    {
+      "phase": "timing",
+      "locale": "en",
+      "disabled": true,
+      "elapsed": "0.05s",
+      "rows": []
+    },
+    {
+      "phase": "provisional-en",
+      "locale": "en",
+      "disabled": false,
+      "elapsed": "0.43s",
+      "rows": []
+    },
+    {
+      "phase": "provisional-vi",
+      "locale": "vi",
+      "disabled": false,
+      "elapsed": "0.43s",
+      "rows": []
+    },
+    {
+      "phase": "confirmed-en",
+      "locale": "en",
+      "disabled": false,
+      "elapsed": null,
+      "rows": [
+        "10.800.087"
+      ]
+    },
+    {
+      "phase": "confirmed-vi",
+      "locale": "vi",
+      "disabled": false,
+      "elapsed": null,
+      "rows": [
+        "10.800.087"
+      ]
+    },
+    {
+      "phase": "confirmed-en-again",
+      "locale": "en",
+      "disabled": false,
+      "elapsed": null,
+      "rows": [
+        "10.800.087"
+      ]
+    }
+  ],
+  "confirmed": {
+    "trial": 1,
+    "lengthM": 0.8,
+    "massKg": 0.1,
+    "releaseAngleRad": 0.08726646259971647,
+    "oscillationCount": 5,
+    "elapsedS": 0.4330000000000003
+  },
+  "status": "Passed"
+}

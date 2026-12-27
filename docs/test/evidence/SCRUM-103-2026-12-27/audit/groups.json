@@ -1,0 +1,2688 @@
+{
+  "C01": {
+    "script": "physix-platform/tests/e2e/catalog.spec.ts",
+    "related": "TC-UC02-01",
+    "features": [
+      "F01"
+    ],
+    "assertion": "Registry order and 17 cards",
+    "executions": [
+      "T14"
+    ],
+    "units": [
+      "UC02"
+    ],
+    "workbook": [
+      "TC-UC02-01"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      26
+    ]
+  },
+  "C02": {
+    "script": "physix-platform/tests/e2e/catalog.spec.ts",
+    "related": "TC-UC02-01",
+    "features": [
+      "F01"
+    ],
+    "assertion": "Two available badges and no legacy toolbar checkboxes or topic chips",
+    "executions": [
+      "T14"
+    ],
+    "units": [
+      "UC02"
+    ],
+    "workbook": [
+      "TC-UC02-01"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      26
+    ]
+  },
+  "C03": {
+    "script": "physix-platform/tests/e2e/catalog.spec.ts",
+    "related": "TC-UC02-05",
+    "features": [
+      "F01"
+    ],
+    "assertion": "Heat previews have no start link and a planned URL returns to the library",
+    "executions": [
+      "T14"
+    ],
+    "units": [
+      "UC02"
+    ],
+    "workbook": [
+      "TC-UC02-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      30
+    ]
+  },
+  "C04": {
+    "script": "physix-platform/tests/e2e/catalog.spec.ts",
+    "related": "TC-UC02-EXT2-03",
+    "features": [
+      "F03",
+      "F34"
+    ],
+    "assertion": "Accent-free Vietnamese query after locale change",
+    "executions": [
+      "T14"
+    ],
+    "units": [
+      "UC02-EXT2"
+    ],
+    "workbook": [
+      "TC-UC02-EXT2-03"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      212
+    ]
+  },
+  "C05": {
+    "script": "physix-platform/tests/e2e/catalog.spec.ts",
+    "related": "TC-UC02-03",
+    "features": [
+      "F03"
+    ],
+    "assertion": "UC identifier selects the correct title",
+    "executions": [
+      "T14"
+    ],
+    "units": [
+      "UC02"
+    ],
+    "workbook": [
+      "TC-UC02-03"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      28
+    ]
+  },
+  "L01": {
+    "script": "physix-platform/tests/e2e/library-intro.spec.ts",
+    "related": "TC-UC02-03, TC-UC02-EXT2-02",
+    "features": [
+      "F03"
+    ],
+    "assertion": "Apparatus lookup in VI and EN",
+    "executions": [
+      "T20"
+    ],
+    "units": [
+      "UC02",
+      "UC02-EXT2"
+    ],
+    "workbook": [
+      "TC-UC02-03",
+      "TC-UC02-EXT2-02"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      28,
+      211
+    ]
+  },
+  "L02": {
+    "script": "physix-platform/tests/e2e/library-intro.spec.ts",
+    "related": "TC-UC02-EXT2-01, TC-UC02-03, TC-UC02-EXT2-03",
+    "features": [
+      "F03"
+    ],
+    "assertion": "Mixed case, spaces and grade selection",
+    "executions": [
+      "T21"
+    ],
+    "units": [
+      "UC02",
+      "UC02-EXT2"
+    ],
+    "workbook": [
+      "TC-UC02-EXT2-01",
+      "TC-UC02-03",
+      "TC-UC02-EXT2-03"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      210,
+      28,
+      212
+    ]
+  },
+  "L03": {
+    "script": "physix-platform/tests/e2e/library-intro.spec.ts",
+    "related": "TC-UC02-04, TC-UC02-EXT2-04",
+    "features": [
+      "F03"
+    ],
+    "assertion": "Search outside the selected grade yields an empty state",
+    "executions": [
+      "T21"
+    ],
+    "units": [
+      "UC02",
+      "UC02-EXT2"
+    ],
+    "workbook": [
+      "TC-UC02-04",
+      "TC-UC02-EXT2-04"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      29,
+      213
+    ]
+  },
+  "L04": {
+    "script": "physix-platform/tests/e2e/library-intro.spec.ts",
+    "related": "TC-UC02-04, TC-UC02-EXT2-04",
+    "features": [
+      "F03"
+    ],
+    "assertion": "Clear resets text and selected grade",
+    "executions": [
+      "T21"
+    ],
+    "units": [
+      "UC02",
+      "UC02-EXT2"
+    ],
+    "workbook": [
+      "TC-UC02-04",
+      "TC-UC02-EXT2-04"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      29,
+      213
+    ]
+  },
+  "L05": {
+    "script": "physix-platform/tests/e2e/library-intro.spec.ts",
+    "related": "TC-UC02-EXT2-05",
+    "features": [
+      "F03"
+    ],
+    "assertion": "Special and long strings then valid search",
+    "executions": [
+      "T22"
+    ],
+    "units": [
+      "UC02-EXT2"
+    ],
+    "workbook": [
+      "TC-UC02-EXT2-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      214
+    ]
+  },
+  "I01": {
+    "script": "physix-platform/tests/e2e/library-intro.spec.ts",
+    "related": "TC-UC03.1.1-01, TC-UC03.2.1-01, TC-UC03.x.1-INC1-01, TC-UC03.x.1-INC1-02",
+    "features": [
+      "F04",
+      "F16"
+    ],
+    "assertion": "Correct four apparatus items per demo",
+    "executions": [
+      "T23",
+      "T26"
+    ],
+    "units": [
+      "UC03.1.1",
+      "UC03.2.1",
+      "UC03.x.1-INC1"
+    ],
+    "workbook": [
+      "TC-UC03.1.1-01",
+      "TC-UC03.2.1-01",
+      "TC-UC03.x.1-INC1-01",
+      "TC-UC03.x.1-INC1-02"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      35,
+      76,
+      216,
+      217
+    ]
+  },
+  "I02": {
+    "script": "physix-platform/tests/e2e/library-intro.spec.ts",
+    "related": "TC-UC03.1.1-01, TC-UC03.2.1-01, TC-UC03.x.1-INC2-02, TC-UC03.x.1-INC2-04",
+    "features": [
+      "F04",
+      "F16"
+    ],
+    "assertion": "Formula, angle and assumptions or meter placement",
+    "executions": [
+      "T23",
+      "T26"
+    ],
+    "units": [
+      "UC03.1.1",
+      "UC03.2.1",
+      "UC03.x.1-INC2"
+    ],
+    "workbook": [
+      "TC-UC03.1.1-01",
+      "TC-UC03.2.1-01",
+      "TC-UC03.x.1-INC2-02",
+      "TC-UC03.x.1-INC2-04"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      35,
+      76,
+      223,
+      225
+    ]
+  },
+  "I03": {
+    "script": "physix-platform/tests/e2e/library-intro.spec.ts",
+    "related": "TC-UC03.1.1-01, TC-UC03.2.1-01, TC-UC03.x.1-INC2-05",
+    "features": [
+      "F34"
+    ],
+    "assertion": "Switch language and check the translated introduction",
+    "executions": [
+      "T23",
+      "T26"
+    ],
+    "units": [
+      "UC03.1.1",
+      "UC03.2.1",
+      "UC03.x.1-INC2"
+    ],
+    "workbook": [
+      "TC-UC03.1.1-01",
+      "TC-UC03.2.1-01",
+      "TC-UC03.x.1-INC2-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      35,
+      76,
+      226
+    ]
+  },
+  "I04": {
+    "script": "physix-platform/tests/e2e/library-intro.spec.ts",
+    "related": "TC-UC02-07, TC-UC03.1.1-02, TC-UC03.2.1-02",
+    "features": [
+      "F05",
+      "F17"
+    ],
+    "assertion": "Back restores catalogue and Start reaches correct Guided URL",
+    "executions": [
+      "T23",
+      "T26"
+    ],
+    "units": [
+      "UC02",
+      "UC03.1.1",
+      "UC03.2.1"
+    ],
+    "workbook": [
+      "TC-UC02-07",
+      "TC-UC03.1.1-02",
+      "TC-UC03.2.1-02"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      32,
+      36,
+      77
+    ]
+  },
+  "I05": {
+    "script": "physix-platform/tests/e2e/library-intro.spec.ts",
+    "related": "TC-UC03.1.1-03, TC-UC03.2.1-06, TC-UC03.x.1-INC1-05",
+    "features": [
+      "F05",
+      "F17"
+    ],
+    "assertion": "Seek actual video and preserve session. Only pendulum displays demo counts",
+    "executions": [
+      "T24",
+      "T27"
+    ],
+    "units": [
+      "UC03.1.1",
+      "UC03.2.1",
+      "UC03.x.1-INC1"
+    ],
+    "workbook": [
+      "TC-UC03.1.1-03",
+      "TC-UC03.2.1-06",
+      "TC-UC03.x.1-INC1-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      37,
+      81,
+      220
+    ]
+  },
+  "I06": {
+    "script": "physix-platform/tests/e2e/library-intro.spec.ts",
+    "related": "TC-UC03.1.1-04, TC-UC03.2.1-03, TC-UC03.1.3-06, TC-UC03.2.3-05",
+    "features": [
+      "F10",
+      "F23"
+    ],
+    "assertion": "Both direct Open URLs redirect while locked",
+    "executions": [
+      "T24",
+      "T27"
+    ],
+    "units": [
+      "UC03.1.1",
+      "UC03.1.3",
+      "UC03.2.1",
+      "UC03.2.3"
+    ],
+    "workbook": [
+      "TC-UC03.1.1-04",
+      "TC-UC03.2.1-03",
+      "TC-UC03.1.3-06",
+      "TC-UC03.2.3-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      38,
+      78,
+      62,
+      104
+    ]
+  },
+  "I07": {
+    "script": "physix-platform/tests/e2e/library-intro.spec.ts",
+    "related": "TC-UC03.1.1-01, TC-UC03.2.1-01, TC-UC03.x.1-INC2-01, TC-UC03.x.1-INC2-03",
+    "features": [
+      "F04",
+      "F16"
+    ],
+    "assertion": "Three objectives include manual timing or paired readings",
+    "executions": [
+      "T23",
+      "T26"
+    ],
+    "units": [
+      "UC03.1.1",
+      "UC03.2.1",
+      "UC03.x.1-INC2"
+    ],
+    "workbook": [
+      "TC-UC03.1.1-01",
+      "TC-UC03.2.1-01",
+      "TC-UC03.x.1-INC2-01",
+      "TC-UC03.x.1-INC2-03"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      35,
+      76,
+      222,
+      224
+    ]
+  },
+  "P01": {
+    "script": "physix-platform/tests/e2e/manual-counting.spec.ts",
+    "related": "TC-UC03.1.2-INC3-01",
+    "features": [
+      "F38"
+    ],
+    "assertion": "Keyboard guide with hidden and visible instructions",
+    "executions": [
+      "T31",
+      "T32"
+    ],
+    "units": [
+      "UC03.1.2-INC3"
+    ],
+    "workbook": [
+      "TC-UC03.1.2-INC3-01"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      258
+    ]
+  },
+  "P02": {
+    "script": "physix-platform/tests/e2e/manual-counting.spec.ts",
+    "related": "TC-UC03.1.2-INC3-02",
+    "features": [
+      "F08",
+      "F34"
+    ],
+    "assertion": "Zero, half and same-direction return",
+    "executions": [
+      "T31",
+      "T32"
+    ],
+    "units": [
+      "UC03.1.2-INC3"
+    ],
+    "workbook": [
+      "TC-UC03.1.2-INC3-02"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      259
+    ]
+  },
+  "P03": {
+    "script": "physix-platform/tests/e2e/manual-counting.spec.ts",
+    "related": "TC-UC03.1.2-04, TC-UC03.1.2-INC3-03",
+    "features": [
+      "F07",
+      "F08"
+    ],
+    "assertion": "Release does not start timing and 40 seconds do not stop it",
+    "executions": [
+      "T33"
+    ],
+    "units": [
+      "UC03.1.2",
+      "UC03.1.2-INC3"
+    ],
+    "workbook": [
+      "TC-UC03.1.2-04",
+      "TC-UC03.1.2-INC3-03"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      45,
+      260
+    ]
+  },
+  "P04": {
+    "script": "physix-platform/tests/e2e/manual-counting.spec.ts",
+    "related": "TC-UC03.1.2-07, TC-UC03.1.2-INC3-05",
+    "features": [
+      "F09"
+    ],
+    "assertion": "Retry discards provisional time",
+    "executions": [
+      "T33"
+    ],
+    "units": [
+      "UC03.1.2",
+      "UC03.1.2-INC3"
+    ],
+    "workbook": [
+      "TC-UC03.1.2-07",
+      "TC-UC03.1.2-INC3-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      48,
+      262
+    ]
+  },
+  "P05": {
+    "script": "physix-platform/tests/e2e/pendulum-guided.spec.ts",
+    "related": "TC-UC03.1.3-01, TC-UC03.1.3-05",
+    "features": [
+      "F10",
+      "F12"
+    ],
+    "assertion": "Guide preserves passed worksheet and unlock",
+    "executions": [
+      "T37"
+    ],
+    "units": [
+      "UC03.1.3"
+    ],
+    "workbook": [
+      "TC-UC03.1.3-01",
+      "TC-UC03.1.3-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      57,
+      61
+    ]
+  },
+  "P06": {
+    "script": "physix-platform/tests/e2e/pendulum-guided.spec.ts",
+    "related": "TC-UC03.1.2-01, TC-UC03.1.2-INC1-01, TC-UC03.1.2-INC2-05, TC-UC03.1.2-INC3-02",
+    "features": [
+      "F06",
+      "F07",
+      "F08"
+    ],
+    "assertion": "Enter six prescribed setups, keyboard release and T timing",
+    "executions": [
+      "T37"
+    ],
+    "units": [
+      "UC03.1.2",
+      "UC03.1.2-INC1",
+      "UC03.1.2-INC2",
+      "UC03.1.2-INC3"
+    ],
+    "workbook": [
+      "TC-UC03.1.2-01",
+      "TC-UC03.1.2-INC1-01",
+      "TC-UC03.1.2-INC2-05",
+      "TC-UC03.1.2-INC3-02"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      42,
+      246,
+      256,
+      259
+    ]
+  },
+  "P07": {
+    "script": "physix-platform/tests/e2e/pendulum-guided.spec.ts",
+    "related": "TC-UC03.1.2-07, TC-UC03.1.2-INC3-05",
+    "features": [
+      "F09",
+      "F35"
+    ],
+    "assertion": "Retry and reload keep the confirmed trial",
+    "executions": [
+      "T42"
+    ],
+    "units": [
+      "UC03.1.2",
+      "UC03.1.2-INC3"
+    ],
+    "workbook": [
+      "TC-UC03.1.2-07",
+      "TC-UC03.1.2-INC3-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      48,
+      262
+    ]
+  },
+  "P08": {
+    "script": "physix-platform/tests/e2e/pendulum-guided.spec.ts",
+    "related": "TC-UC03.1.3-02, TC-UC03.1.4-10",
+    "features": [
+      "F11",
+      "F12",
+      "F13"
+    ],
+    "assertion": "N-dependent cues, t/N, restored table and plot",
+    "executions": [
+      "T40"
+    ],
+    "units": [
+      "UC03.1.3",
+      "UC03.1.4"
+    ],
+    "workbook": [
+      "TC-UC03.1.3-02",
+      "TC-UC03.1.4-10"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      58,
+      74
+    ]
+  },
+  "P09": {
+    "script": "physix-platform/tests/e2e/pendulum-guided.spec.ts",
+    "related": "TC-UC03.1.3-03",
+    "features": [
+      "F11"
+    ],
+    "assertion": "Reject invalid N",
+    "executions": [
+      "T40"
+    ],
+    "units": [
+      "UC03.1.3"
+    ],
+    "workbook": [
+      "TC-UC03.1.3-03"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      59
+    ]
+  },
+  "P11": {
+    "script": "physix-platform/tests/e2e/assistant-guards.spec.ts",
+    "related": "TC-UC03.1.2-INC1-03, TC-UC03.1.2-02",
+    "features": [
+      "F06"
+    ],
+    "assertion": "Bounds accepted while incorrect targets block Run",
+    "executions": [
+      "T09"
+    ],
+    "units": [
+      "UC03.1.2",
+      "UC03.1.2-INC1"
+    ],
+    "workbook": [
+      "TC-UC03.1.2-INC1-03",
+      "TC-UC03.1.2-02"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      248,
+      43
+    ]
+  },
+  "P12": {
+    "script": "physix-platform/tests/e2e/assistant-guards.spec.ts",
+    "related": "TC-UC03.1.2-INC1-04, TC-UC03.1.2-03",
+    "features": [
+      "F06"
+    ],
+    "assertion": "Reject length and mass outside limits then recover",
+    "executions": [
+      "T09"
+    ],
+    "units": [
+      "UC03.1.2",
+      "UC03.1.2-INC1"
+    ],
+    "workbook": [
+      "TC-UC03.1.2-INC1-04",
+      "TC-UC03.1.2-03"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      249,
+      44
+    ]
+  },
+  "P13": {
+    "script": "physix-platform/tests/e2e/assistant-guards.spec.ts",
+    "related": "TC-UC03.1.2-09, TC-UC03.1.2-INC2-04",
+    "features": [
+      "F07"
+    ],
+    "assertion": "Refuse release after half-degree movement",
+    "executions": [
+      "T09"
+    ],
+    "units": [
+      "UC03.1.2",
+      "UC03.1.2-INC2"
+    ],
+    "workbook": [
+      "TC-UC03.1.2-09",
+      "TC-UC03.1.2-INC2-04"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      50,
+      255
+    ]
+  },
+  "P14": {
+    "script": "physix-platform/tests/e2e/pendulum-guided.spec.ts",
+    "related": "TC-UC03.1.2-INC1-05",
+    "features": [
+      "F06"
+    ],
+    "assertion": "Non-numeric input shows valid bounds",
+    "executions": [
+      "T37"
+    ],
+    "units": [
+      "UC03.1.2-INC1"
+    ],
+    "workbook": [
+      "TC-UC03.1.2-INC1-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      250
+    ]
+  },
+  "P15": {
+    "script": "physix-platform/tests/e2e/pendulum-guided.spec.ts",
+    "related": "TC-UC03.1.2-INC1-02",
+    "features": [
+      "F06"
+    ],
+    "assertion": "Slider snaps and releases near target",
+    "executions": [
+      "T38"
+    ],
+    "units": [
+      "UC03.1.2-INC1"
+    ],
+    "workbook": [
+      "TC-UC03.1.2-INC1-02"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      247
+    ]
+  },
+  "P16": {
+    "script": "physix-platform/tests/e2e/pendulum-guided.spec.ts",
+    "related": "TC-UC03.1.2-INC2-01",
+    "features": [
+      "F07",
+      "F37"
+    ],
+    "assertion": "Real bob drag locks the camera until release and starts motion",
+    "executions": [
+      "T42"
+    ],
+    "units": [
+      "UC03.1.2-INC2"
+    ],
+    "workbook": [
+      "TC-UC03.1.2-INC2-01"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      252
+    ]
+  },
+  "P17": {
+    "script": "physix-platform/tests/e2e/pendulum-guided.spec.ts",
+    "related": "TC-UC03.1.2-INC2-03, TC-UC03.1.2-06, TC-UC05-23",
+    "features": [
+      "F06",
+      "F30"
+    ],
+    "assertion": "Run locks length and assistant",
+    "executions": [
+      "T37"
+    ],
+    "units": [
+      "UC03.1.2",
+      "UC03.1.2-INC2",
+      "UC05"
+    ],
+    "workbook": [
+      "TC-UC03.1.2-INC2-03",
+      "TC-UC03.1.2-06",
+      "TC-UC05-23"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      254,
+      47,
+      140
+    ]
+  },
+  "P18": {
+    "script": "physix-platform/tests/e2e/pendulum-guided.spec.ts",
+    "related": "TC-UC03.1.2-INC2-02",
+    "features": [
+      "F07"
+    ],
+    "assertion": "Trial 6 uses 5° within P06. Kept as a data variant.",
+    "executions": [
+      "T37"
+    ],
+    "alias": "P06",
+    "units": [],
+    "workbook": [
+      "TC-UC03.1.2-INC2-02"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      253
+    ]
+  },
+  "P19": {
+    "script": "physix-platform/tests/e2e/pendulum-guided.spec.ts",
+    "related": "TC-UC03.1.4-05",
+    "features": [
+      "F15"
+    ],
+    "assertion": "With missing conclusions, Submit stays disabled.",
+    "executions": [
+      "T37"
+    ],
+    "units": [
+      "UC03.1.4"
+    ],
+    "workbook": [
+      "TC-UC03.1.4-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      69
+    ]
+  },
+  "P20": {
+    "script": "physix-platform/tests/e2e/pendulum-guided.spec.ts",
+    "related": "TC-UC03.1.4-01, TC-UC03.1.3-01",
+    "features": [
+      "F15",
+      "F10"
+    ],
+    "assertion": "Pass four groups to enter Open",
+    "executions": [
+      "T37"
+    ],
+    "units": [
+      "UC03.1.3",
+      "UC03.1.4"
+    ],
+    "workbook": [
+      "TC-UC03.1.4-01",
+      "TC-UC03.1.3-01"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      65,
+      57
+    ]
+  },
+  "P21": {
+    "script": "physix-platform/tests/e2e/pendulum-guided.spec.ts",
+    "related": "TC-UC03.1.4-01",
+    "features": [
+      "F34",
+      "F35"
+    ],
+    "assertion": "Switch to VI and return to the six recorded Guided trials and four conclusion rows.",
+    "executions": [
+      "T37"
+    ],
+    "units": [
+      "UC03.1.4"
+    ],
+    "workbook": [
+      "TC-UC03.1.4-01"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      65
+    ]
+  },
+  "P22": {
+    "script": "physix-platform/tests/e2e/pendulum-guided.spec.ts",
+    "related": "TC-UC03.1.3-07",
+    "features": [
+      "F11"
+    ],
+    "assertion": "Count disabled after Run",
+    "executions": [
+      "T40"
+    ],
+    "units": [
+      "UC03.1.3"
+    ],
+    "workbook": [
+      "TC-UC03.1.3-07"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      63
+    ]
+  },
+  "E01": {
+    "script": "physix-platform/tests/e2e/pendulum-guided.spec.ts",
+    "related": "TC-UC08-01",
+    "features": [
+      "F32"
+    ],
+    "assertion": "Preview six confirmed trials",
+    "executions": [
+      "T37"
+    ],
+    "units": [
+      "UC08"
+    ],
+    "workbook": [
+      "TC-UC08-01"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      157
+    ]
+  },
+  "E02": {
+    "script": "physix-platform/tests/e2e/pendulum-guided.spec.ts",
+    "related": "TC-UC08-06",
+    "features": [
+      "F32",
+      "F33"
+    ],
+    "assertion": "Deselect one, cancel and retain Guided pass",
+    "executions": [
+      "T37"
+    ],
+    "units": [
+      "UC08"
+    ],
+    "workbook": [
+      "TC-UC08-06"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      162
+    ]
+  },
+  "E03": {
+    "script": "physix-platform/tests/e2e/pendulum-guided.spec.ts",
+    "related": "TC-UC08-04",
+    "features": [
+      "F33"
+    ],
+    "assertion": "Empty selection disables download",
+    "executions": [
+      "T37"
+    ],
+    "units": [
+      "UC08"
+    ],
+    "workbook": [
+      "TC-UC08-04"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      160
+    ]
+  },
+  "E04": {
+    "script": "physix-platform/tests/e2e/pendulum-guided.spec.ts",
+    "related": "TC-UC08-05",
+    "features": [
+      "F33"
+    ],
+    "assertion": "One injected browser PDF URL failure leaves preview intact",
+    "executions": [
+      "T37"
+    ],
+    "units": [
+      "UC08"
+    ],
+    "workbook": [
+      "TC-UC08-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      161
+    ]
+  },
+  "E05": {
+    "script": "physix-platform/tests/e2e/pendulum-guided.spec.ts",
+    "related": "TC-UC08-01",
+    "features": [
+      "F33"
+    ],
+    "assertion": "Retry downloads PDF and returns to results",
+    "executions": [
+      "T37"
+    ],
+    "units": [
+      "UC08"
+    ],
+    "workbook": [
+      "TC-UC08-01"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      157
+    ]
+  },
+  "O01": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.3-01, TC-UC03.2.4-01",
+    "features": [
+      "F23",
+      "F26"
+    ],
+    "assertion": "Reload passed Guided assessment then enter Open",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC03.2.3",
+      "UC03.2.4"
+    ],
+    "workbook": [
+      "TC-UC03.2.3-01",
+      "TC-UC03.2.4-01"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      100,
+      107
+    ]
+  },
+  "O02": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.3-03, TC-UC03.2.2-INC1-04",
+    "features": [
+      "F18",
+      "F24"
+    ],
+    "assertion": "Clear wires, refuse closing, restore sample and lock rewiring",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC03.2.2-INC1",
+      "UC03.2.3"
+    ],
+    "workbook": [
+      "TC-UC03.2.3-03",
+      "TC-UC03.2.2-INC1-04"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      102,
+      267
+    ]
+  },
+  "O03": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.3-02",
+    "features": [
+      "F24"
+    ],
+    "assertion": "Exercise End, Home and a 0.2 V increment in Open Lab.",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC03.2.3"
+    ],
+    "workbook": [
+      "TC-UC03.2.3-02"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      101
+    ]
+  },
+  "O04": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.3-04, TC-UC03.2.2-INC3-04",
+    "features": [
+      "F24"
+    ],
+    "assertion": "Open provisional reading locks slider until retry",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC03.2.2-INC3",
+      "UC03.2.3"
+    ],
+    "workbook": [
+      "TC-UC03.2.3-04",
+      "TC-UC03.2.2-INC3-04"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      103,
+      279
+    ]
+  },
+  "O05": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.3-02, TC-UC03.2.4-01",
+    "features": [
+      "F23",
+      "F24",
+      "F35"
+    ],
+    "assertion": "Open accepts 4 then 2 V, restores two rows and preserves Guided pass",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC03.2.3",
+      "UC03.2.4"
+    ],
+    "workbook": [
+      "TC-UC03.2.3-02",
+      "TC-UC03.2.4-01"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      101,
+      107
+    ]
+  },
+  "O06": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.2-02, TC-UC03.2.2-INC1-04",
+    "features": [
+      "F18",
+      "F19"
+    ],
+    "assertion": "Six leads pending, Next blocked and switch refused",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC03.2.2",
+      "UC03.2.2-INC1"
+    ],
+    "workbook": [
+      "TC-UC03.2.2-02",
+      "TC-UC03.2.2-INC1-04"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      84,
+      267
+    ]
+  },
+  "O07": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.2-INC1-02, TC-UC03.2.2-INC2-05",
+    "features": [
+      "F18",
+      "F21"
+    ],
+    "assertion": "Six sample connections and zero current with K open",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC03.2.2-INC1",
+      "UC03.2.2-INC2"
+    ],
+    "workbook": [
+      "TC-UC03.2.2-INC1-02",
+      "TC-UC03.2.2-INC2-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      265,
+      274
+    ]
+  },
+  "O08": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.2-07, TC-UC03.2.2-INC3-03",
+    "features": [
+      "F20"
+    ],
+    "assertion": "Reject 4 V while waiting for 2 V",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC03.2.2",
+      "UC03.2.2-INC3"
+    ],
+    "workbook": [
+      "TC-UC03.2.2-07",
+      "TC-UC03.2.2-INC3-03"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      89,
+      278
+    ]
+  },
+  "O09": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.2-15, TC-UC03.2.2-INC3-02, TC-UC03.2.2-INC2-04",
+    "features": [
+      "F21",
+      "F22"
+    ],
+    "assertion": "Compare provisional U and I to live meter strings with units",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC03.2.2",
+      "UC03.2.2-INC2",
+      "UC03.2.2-INC3"
+    ],
+    "workbook": [
+      "TC-UC03.2.2-15",
+      "TC-UC03.2.2-INC3-02",
+      "TC-UC03.2.2-INC2-04"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      97,
+      277,
+      273
+    ]
+  },
+  "O10": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.2-15, TC-UC03.2.2-INC3-06",
+    "features": [
+      "F22"
+    ],
+    "assertion": "Pending values lock presets and switch without incrementing count",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC03.2.2",
+      "UC03.2.2-INC3"
+    ],
+    "workbook": [
+      "TC-UC03.2.2-15",
+      "TC-UC03.2.2-INC3-06"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      97,
+      281
+    ]
+  },
+  "O11": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.2-09, TC-UC03.2.2-INC3-04",
+    "features": [
+      "F22"
+    ],
+    "assertion": "Measure again removes pending row",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC03.2.2",
+      "UC03.2.2-INC3"
+    ],
+    "workbook": [
+      "TC-UC03.2.2-09",
+      "TC-UC03.2.2-INC3-04"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      91,
+      279
+    ]
+  },
+  "O12": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.2-16, TC-UC03.2.2-INC3-01",
+    "features": [
+      "F22",
+      "F35"
+    ],
+    "assertion": "Reload restores three confirmed values and discards the pending fourth",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC03.2.2",
+      "UC03.2.2-INC3"
+    ],
+    "workbook": [
+      "TC-UC03.2.2-16",
+      "TC-UC03.2.2-INC3-01"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      98,
+      276
+    ]
+  },
+  "O13": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.2-12",
+    "features": [
+      "F36"
+    ],
+    "assertion": "Cancel restart keeps current step",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC03.2.2"
+    ],
+    "workbook": [
+      "TC-UC03.2.2-12"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      94
+    ]
+  },
+  "O14": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.2-10",
+    "features": [
+      "F19"
+    ],
+    "assertion": "Changing conductor requires K open and zero supply",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC03.2.2"
+    ],
+    "workbook": [
+      "TC-UC03.2.2-10"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      92
+    ]
+  },
+  "O15": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.2-01, TC-UC03.2.2-INC3-01",
+    "features": [
+      "F20",
+      "F22"
+    ],
+    "assertion": "Complete both prescribed series and open K to access results",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC03.2.2",
+      "UC03.2.2-INC3"
+    ],
+    "workbook": [
+      "TC-UC03.2.2-01",
+      "TC-UC03.2.2-INC3-01"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      83,
+      276
+    ]
+  },
+  "O16": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.4-01",
+    "features": [
+      "F25",
+      "F26"
+    ],
+    "assertion": "Both series pass and I–U axes carry units",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC03.2.4"
+    ],
+    "workbook": [
+      "TC-UC03.2.4-01"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      107
+    ]
+  },
+  "O17": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.4-02",
+    "features": [
+      "F26"
+    ],
+    "assertion": "Block incomplete conclusions",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC03.2.4"
+    ],
+    "workbook": [
+      "TC-UC03.2.4-02"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      108
+    ]
+  },
+  "O18": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.4-03, TC-UC03.2.4-08",
+    "features": [
+      "F26"
+    ],
+    "assertion": "One wrong Vietnamese answer yields one flagged group then correction passes",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC03.2.4"
+    ],
+    "workbook": [
+      "TC-UC03.2.4-03",
+      "TC-UC03.2.4-08"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      109,
+      114
+    ]
+  },
+  "A01": {
+    "script": "physix-platform/tests/e2e/assistant-guards.spec.ts",
+    "related": "TC-UC05-16, TC-UC05-EXT1-05, TC-UC05-EXT1-01, TC-UC05-EXT1-02",
+    "features": [
+      "F27"
+    ],
+    "assertion": "First trial hint identifies 0.50 m, 100 g and 10 degrees",
+    "executions": [
+      "T07"
+    ],
+    "units": [
+      "UC05",
+      "UC05-EXT1"
+    ],
+    "workbook": [
+      "TC-UC05-16",
+      "TC-UC05-EXT1-05",
+      "TC-UC05-EXT1-01",
+      "TC-UC05-EXT1-02"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      133,
+      232,
+      228,
+      229
+    ]
+  },
+  "A02": {
+    "script": "physix-platform/tests/e2e/assistant-guards.spec.ts",
+    "related": "TC-UC05-EXT2-02, TC-UC05-EXT2-05",
+    "features": [
+      "F31"
+    ],
+    "assertion": "Local formula explanation preserves worksheet",
+    "executions": [
+      "T07"
+    ],
+    "units": [
+      "UC05-EXT2"
+    ],
+    "workbook": [
+      "TC-UC05-EXT2-02",
+      "TC-UC05-EXT2-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      235,
+      238
+    ]
+  },
+  "A03": {
+    "script": "physix-platform/tests/e2e/assistant-guards.spec.ts",
+    "related": "TC-UC05-09, TC-UC05-EXT1-04, TC-UC05-EXT2-03",
+    "features": [
+      "F31"
+    ],
+    "assertion": "Block blanks, limit length and answer offline without a fabricated reading",
+    "executions": [
+      "T07"
+    ],
+    "units": [
+      "UC05",
+      "UC05-EXT1",
+      "UC05-EXT2"
+    ],
+    "workbook": [
+      "TC-UC05-09",
+      "TC-UC05-EXT1-04",
+      "TC-UC05-EXT2-03"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      126,
+      231,
+      236
+    ]
+  },
+  "A04": {
+    "script": "physix-platform/tests/e2e/assistant-guards.spec.ts",
+    "related": "TC-UC05-EXT3-03",
+    "features": [
+      "F30"
+    ],
+    "assertion": "Ignore retains original length",
+    "executions": [
+      "T08"
+    ],
+    "units": [
+      "UC05-EXT3"
+    ],
+    "workbook": [
+      "TC-UC05-EXT3-03"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      242
+    ]
+  },
+  "A05": {
+    "script": "physix-platform/tests/e2e/assistant-guards.spec.ts",
+    "related": "TC-UC05-EXT3-04",
+    "features": [
+      "F30"
+    ],
+    "assertion": "Escape and reopen discard unconfirmed review",
+    "executions": [
+      "T08"
+    ],
+    "units": [
+      "UC05-EXT3"
+    ],
+    "workbook": [
+      "TC-UC05-EXT3-04"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      243
+    ]
+  },
+  "A06": {
+    "script": "physix-platform/tests/e2e/assistant-guards.spec.ts",
+    "related": "TC-UC05-29, TC-UC05-EXT3-01, TC-UC05-EXT3-05",
+    "features": [
+      "F30"
+    ],
+    "assertion": "Confirmation applies validated values and Run locks assistant",
+    "executions": [
+      "T08"
+    ],
+    "units": [
+      "UC05",
+      "UC05-EXT3"
+    ],
+    "workbook": [
+      "TC-UC05-29",
+      "TC-UC05-EXT3-01",
+      "TC-UC05-EXT3-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      146,
+      240,
+      244
+    ]
+  },
+  "A07": {
+    "script": "physix-platform/tests/e2e/accessibility-rendering.spec.ts",
+    "related": "TC-UC05-02",
+    "features": [
+      "F27"
+    ],
+    "assertion": "Keyboard access and focus restoration beside bench",
+    "executions": [
+      "T01"
+    ],
+    "units": [
+      "UC05"
+    ],
+    "workbook": [
+      "TC-UC05-02"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      119
+    ]
+  },
+  "A08": {
+    "script": "physix-platform/tests/e2e/accessibility-rendering.spec.ts",
+    "related": "TC-UC05-15, TC-UC05-17, TC-UC05-EXT1-02",
+    "features": [
+      "F27"
+    ],
+    "assertion": "Ohm context updates from step one to two",
+    "executions": [
+      "T02"
+    ],
+    "units": [
+      "UC05",
+      "UC05-EXT1"
+    ],
+    "workbook": [
+      "TC-UC05-15",
+      "TC-UC05-17",
+      "TC-UC05-EXT1-02"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      132,
+      134,
+      229
+    ]
+  },
+  "A09": {
+    "script": "physix-platform/tests/e2e/accessibility-rendering.spec.ts",
+    "related": "TC-UC05-15, TC-UC05-EXT1-01",
+    "features": [
+      "F27"
+    ],
+    "assertion": "Circuit explanation has no apply or record action",
+    "executions": [
+      "T02"
+    ],
+    "units": [
+      "UC05",
+      "UC05-EXT1"
+    ],
+    "workbook": [
+      "TC-UC05-15",
+      "TC-UC05-EXT1-01"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      132,
+      228
+    ]
+  },
+  "R01": {
+    "script": "physix-platform/tests/e2e/accessibility-rendering.spec.ts",
+    "related": "TC-UC03.1.2-11",
+    "features": [
+      "F39"
+    ],
+    "assertion": "Missing WebGL 2.0 displays an explanation and recovery guidance in both labs.",
+    "executions": [
+      "T05",
+      "T06"
+    ],
+    "units": [
+      "UC03.1.2"
+    ],
+    "workbook": [
+      "TC-UC03.1.2-11"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      52
+    ]
+  },
+  "B01": {
+    "script": "physix-server/tests/system-http.test.js",
+    "related": "TC-UC09-01",
+    "features": [
+      "F42"
+    ],
+    "assertion": "Submit and retrieve an actual local report",
+    "executions": [
+      "B01"
+    ],
+    "units": [
+      "UC09"
+    ],
+    "workbook": [
+      "TC-UC09-01"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      165
+    ]
+  },
+  "B02": {
+    "script": "physix-server/tests/system-http.test.js",
+    "related": "TC-UC09-01",
+    "features": [
+      "F42"
+    ],
+    "assertion": "Read back redacted contact details",
+    "executions": [
+      "B02"
+    ],
+    "units": [
+      "UC09"
+    ],
+    "workbook": [
+      "TC-UC09-01"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      165
+    ]
+  },
+  "B03": {
+    "script": "physix-server/tests/system-http.test.js",
+    "related": "TC-UC09-03",
+    "features": [
+      "F42"
+    ],
+    "assertion": "Invalid requests consume no IDs and upper boundary succeeds",
+    "executions": [
+      "B03"
+    ],
+    "units": [
+      "UC09"
+    ],
+    "workbook": [
+      "TC-UC09-03"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      167
+    ]
+  },
+  "B04": {
+    "script": "physix-server/tests/system-http.test.js",
+    "related": "TC-UC09-01",
+    "features": [
+      "F42"
+    ],
+    "assertion": "Missing ID returns 404",
+    "executions": [
+      "B04"
+    ],
+    "units": [
+      "UC09"
+    ],
+    "workbook": [
+      "TC-UC09-01"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      165
+    ]
+  },
+  "B05": {
+    "script": "physix-server/tests/system-http.test.js",
+    "related": "TC-UC09-04",
+    "features": [
+      "F42"
+    ],
+    "assertion": "No storage returns 503 for both methods",
+    "executions": [
+      "B05"
+    ],
+    "units": [
+      "UC09"
+    ],
+    "workbook": [
+      "TC-UC09-04"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      168
+    ]
+  },
+  "B06": {
+    "script": "physix-server/tests/system-http.test.js",
+    "related": "API",
+    "features": [
+      "F43"
+    ],
+    "assertion": "Local health metadata and unknown route cache policy",
+    "executions": [
+      "B06"
+    ],
+    "units": [],
+    "workbook": [],
+    "outcome": "Passed",
+    "caseRows": []
+  },
+  "B07": {
+    "script": "physix-server/tests/system-http.test.js",
+    "related": "TC-UC05-09, TC-UC05-10",
+    "features": [
+      "F41"
+    ],
+    "assertion": "Blank rejection, built-in answer and configured rate limit",
+    "executions": [
+      "B07"
+    ],
+    "units": [
+      "UC05"
+    ],
+    "workbook": [
+      "TC-UC05-09",
+      "TC-UC05-10"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      126,
+      127
+    ]
+  },
+  "P23": {
+    "script": "physix-platform/tests/e2e/pendulum-guided.spec.ts",
+    "related": "TC-UC03.1.4-07",
+    "features": [
+      "F13",
+      "F14"
+    ],
+    "assertion": "Pair labels identify trials 1–2, 3–4 and 5–6. All three reference checks are green.",
+    "executions": [
+      "T37"
+    ],
+    "units": [
+      "UC03.1.4"
+    ],
+    "workbook": [
+      "TC-UC03.1.4-07"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      71
+    ]
+  },
+  "A10": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC05-19, TC-UC05-25, TC-UC05-EXT1-01, TC-UC05-EXT3-05",
+    "features": [
+      "F29",
+      "F30"
+    ],
+    "assertion": "Built-in hint flags provisional state and offers no action",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC05",
+      "UC05-EXT1",
+      "UC05-EXT3"
+    ],
+    "workbook": [
+      "TC-UC05-19",
+      "TC-UC05-25",
+      "TC-UC05-EXT1-01",
+      "TC-UC05-EXT3-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      136,
+      142,
+      228,
+      244
+    ]
+  },
+  "A11": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC05-EXT2-01",
+    "features": [
+      "F29"
+    ],
+    "assertion": "Meter model explains both internal resistances while a point is pending",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC05-EXT2"
+    ],
+    "workbook": [
+      "TC-UC05-EXT2-01"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      234
+    ]
+  },
+  "A12": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC05-EXT2-05",
+    "features": [
+      "F29"
+    ],
+    "assertion": "Explain I–U slope without saving the pending row",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC05-EXT2"
+    ],
+    "workbook": [
+      "TC-UC05-EXT2-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      238
+    ]
+  },
+  "W01": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.2-INC1-01, TC-UC03.2.2-INC1-05",
+    "features": [
+      "F18"
+    ],
+    "assertion": "Follow all 12 endpoints including shared nodes to complete the virtual sample",
+    "executions": [
+      "T36"
+    ],
+    "units": [
+      "UC03.2.2-INC1"
+    ],
+    "workbook": [
+      "TC-UC03.2.2-INC1-01",
+      "TC-UC03.2.2-INC1-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      264,
+      268
+    ]
+  },
+  "W02": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.2-INC1-03, TC-UC03.2.2-02",
+    "features": [
+      "F18"
+    ],
+    "assertion": "First complete lead leaves five pending and cannot advance",
+    "executions": [
+      "T36"
+    ],
+    "units": [
+      "UC03.2.2",
+      "UC03.2.2-INC1"
+    ],
+    "workbook": [
+      "TC-UC03.2.2-INC1-03",
+      "TC-UC03.2.2-02"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      266,
+      84
+    ]
+  },
+  "W03": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.2-INC1-02",
+    "features": [
+      "F18"
+    ],
+    "assertion": "Clear complete manual circuit and recover with sample",
+    "executions": [
+      "T36"
+    ],
+    "units": [
+      "UC03.2.2-INC1"
+    ],
+    "workbook": [
+      "TC-UC03.2.2-INC1-02"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      265
+    ]
+  },
+  "I08": {
+    "script": "physix-platform/tests/e2e/library-intro.spec.ts",
+    "related": "TC-UC03.x.1-INC1-04, TC-UC03.x.1-INC2-03",
+    "features": [
+      "F04",
+      "F16"
+    ],
+    "assertion": "Failed walkthrough media leaves written apparatus and objectives accessible. No 3D asset claim",
+    "executions": [
+      "T25",
+      "T28"
+    ],
+    "units": [
+      "UC03.x.1-INC1",
+      "UC03.x.1-INC2"
+    ],
+    "workbook": [
+      "TC-UC03.x.1-INC1-04",
+      "TC-UC03.x.1-INC2-03"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      219,
+      224
+    ]
+  },
+  "I09": {
+    "script": "physix-platform/tests/e2e/library-intro.spec.ts",
+    "related": "TC-UC03.x.1-INC1-01, TC-UC03.x.1-INC1-02, TC-UC03.x.1-INC2-05",
+    "features": [
+      "F34"
+    ],
+    "assertion": "Vietnamese equipment and model terms correspond to the correct experiment",
+    "executions": [
+      "T25",
+      "T28"
+    ],
+    "units": [
+      "UC03.x.1-INC1",
+      "UC03.x.1-INC2"
+    ],
+    "workbook": [
+      "TC-UC03.x.1-INC1-01",
+      "TC-UC03.x.1-INC1-02",
+      "TC-UC03.x.1-INC2-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      216,
+      217,
+      226
+    ]
+  },
+  "I10": {
+    "script": "physix-platform/tests/e2e/library-intro.spec.ts",
+    "related": "TC-UC03.x.1-INC1-05, TC-UC03.x.1-INC2-05",
+    "features": [
+      "F04",
+      "F16",
+      "F34"
+    ],
+    "assertion": "Recover the actual movie after reload, retain English apparatus, model and objective",
+    "executions": [
+      "T25",
+      "T28"
+    ],
+    "units": [
+      "UC03.x.1-INC1",
+      "UC03.x.1-INC2"
+    ],
+    "workbook": [
+      "TC-UC03.x.1-INC1-05",
+      "TC-UC03.x.1-INC2-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      220,
+      226
+    ]
+  },
+  "A13": {
+    "script": "physix-platform/tests/e2e/assistant-guards.spec.ts",
+    "related": "TC-UC05-20, TC-UC05-EXT3-02",
+    "features": [
+      "F30"
+    ],
+    "assertion": "An out-of-range free-text request does not replace the validated built-in card",
+    "executions": [
+      "T07"
+    ],
+    "units": [
+      "UC05",
+      "UC05-EXT3"
+    ],
+    "workbook": [
+      "TC-UC05-20",
+      "TC-UC05-EXT3-02"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      137,
+      241
+    ]
+  },
+  "A14": {
+    "script": "physix-platform/tests/e2e/assistant-guards.spec.ts",
+    "related": "TC-UC05-EXT2-05, TC-UC05-EXT1-01",
+    "features": [
+      "F31"
+    ],
+    "assertion": "Changing from formula to counting explanation retains the original worksheet",
+    "executions": [
+      "T07"
+    ],
+    "units": [
+      "UC05-EXT1",
+      "UC05-EXT2"
+    ],
+    "workbook": [
+      "TC-UC05-EXT2-05",
+      "TC-UC05-EXT1-01"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      238,
+      228
+    ]
+  },
+  "O19": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.2-INC2-05, TC-UC03.2.2-08",
+    "features": [
+      "F21"
+    ],
+    "assertion": "With open circuit the 2 V preset changes the source only and recording stays disabled",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC03.2.2",
+      "UC03.2.2-INC2"
+    ],
+    "workbook": [
+      "TC-UC03.2.2-INC2-05",
+      "TC-UC03.2.2-08"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      274,
+      90
+    ]
+  },
+  "O20": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.2-INC2-04, TC-UC03.2.2-07",
+    "features": [
+      "F20"
+    ],
+    "assertion": "4.0 V output remains distinct from required 2 V target",
+    "executions": [
+      "T35"
+    ],
+    "units": [
+      "UC03.2.2",
+      "UC03.2.2-INC2"
+    ],
+    "workbook": [
+      "TC-UC03.2.2-INC2-04",
+      "TC-UC03.2.2-07"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      273,
+      89
+    ]
+  },
+  "O21": {
+    "script": "physix-platform/tests/e2e/ohms-law-guided.spec.ts",
+    "related": "TC-UC03.2.2-INC2-03, TC-UC03.2.3-02",
+    "features": [
+      "F24"
+    ],
+    "assertion": "12.0 V display at the upper bound inside O03. Kept as a data variant.",
+    "executions": [
+      "T35"
+    ],
+    "alias": "O03",
+    "units": [],
+    "workbook": [
+      "TC-UC03.2.2-INC2-03",
+      "TC-UC03.2.3-02"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      272,
+      101
+    ]
+  },
+  "G01": {
+    "script": "physix-platform/tests/e2e/curriculum.spec.ts",
+    "related": "TC-UC02-EXT1-01",
+    "features": [
+      "F02"
+    ],
+    "assertion": "All 17 cards occur once across Grades 10–12 in textbook chapter order",
+    "executions": [
+      "T15"
+    ],
+    "units": [
+      "UC02-EXT1"
+    ],
+    "workbook": [
+      "TC-UC02-EXT1-01"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      204
+    ]
+  },
+  "G02": {
+    "script": "physix-platform/tests/e2e/curriculum.spec.ts",
+    "related": "TC-UC02-EXT1-02, proposed TC-UC02-08 revision",
+    "features": [
+      "F02",
+      "F03"
+    ],
+    "assertion": "Grade 11 / Chapter IV shows two cards including Lesson 23. Search narrows the list, language switching retains the chapter and changing grade resets the chapter",
+    "executions": [
+      "T16"
+    ],
+    "units": [
+      "UC02-EXT1"
+    ],
+    "workbook": [
+      "TC-UC02-EXT1-02",
+      "TC-UC02-08"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      205,
+      33
+    ]
+  },
+  "G03": {
+    "script": "physix-platform/tests/e2e/curriculum.spec.ts",
+    "related": "TC-UC02-EXT1-03",
+    "features": [
+      "F02"
+    ],
+    "assertion": "Reload keeps Grade 10 and invalid stored grades fall back to all",
+    "executions": [
+      "T17"
+    ],
+    "units": [
+      "UC02-EXT1"
+    ],
+    "workbook": [
+      "TC-UC02-EXT1-03"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      206
+    ]
+  },
+  "G04": {
+    "script": "physix-platform/tests/e2e/curriculum.spec.ts",
+    "related": "TC-UC02-EXT1-04",
+    "features": [
+      "F02"
+    ],
+    "assertion": "Grade 6 shows an unavailable state with no launch links and an exit to Grade 11",
+    "executions": [
+      "T18"
+    ],
+    "units": [
+      "UC02-EXT1"
+    ],
+    "workbook": [
+      "TC-UC02-EXT1-04"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      207
+    ]
+  },
+  "G05": {
+    "script": "physix-platform/tests/e2e/curriculum.spec.ts",
+    "related": "TC-UC02-EXT1-05",
+    "features": [
+      "F02"
+    ],
+    "assertion": "Aborted curriculum request offers a successful retry with query and grade intact",
+    "executions": [
+      "T19"
+    ],
+    "units": [
+      "UC02-EXT1"
+    ],
+    "workbook": [
+      "TC-UC02-EXT1-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      208
+    ]
+  },
+  "V01": {
+    "script": "physix-platform/tests/e2e/camera-help.spec.ts",
+    "related": "UC03.1.2, UC03.2.2",
+    "features": [
+      "F37"
+    ],
+    "assertion": "Both 3D views rotate, pan within bounds, zoom and return to the initial view",
+    "executions": [
+      "T10",
+      "T11"
+    ],
+    "units": [
+      "UC03.1.2",
+      "UC03.2.2"
+    ],
+    "workbook": [],
+    "outcome": "Passed",
+    "caseRows": []
+  },
+  "H01": {
+    "script": "physix-platform/tests/e2e/camera-help.spec.ts",
+    "related": "UC02, SCRUM-35",
+    "features": [
+      "F40"
+    ],
+    "assertion": "Student and teacher guides in VI and EN cover both labs. FAQ items use bold questions and separate answer paragraphs. Returning to Library retains the selected chapter and search",
+    "executions": [
+      "T12"
+    ],
+    "units": [
+      "UC02"
+    ],
+    "workbook": [],
+    "outcome": "Passed",
+    "caseRows": []
+  },
+  "H02": {
+    "script": "physix-platform/tests/e2e/camera-help.spec.ts",
+    "related": "UC02, SCRUM-35",
+    "features": [
+      "F40"
+    ],
+    "assertion": "The direct Teacher Guide link works at 390 px, survives a language switch and reload, and keeps the Ohm demo and the six-trial table reachable without horizontal overflow",
+    "executions": [
+      "T13"
+    ],
+    "units": [
+      "UC02"
+    ],
+    "workbook": [],
+    "outcome": "Passed",
+    "caseRows": []
+  },
+  "D01": {
+    "script": "physix-server/scripts/check-deployment.mjs",
+    "related": "API",
+    "features": [
+      "F43"
+    ],
+    "assertion": "SPA and deep link load the same immutable script",
+    "executions": [
+      "D01"
+    ],
+    "units": [],
+    "workbook": [],
+    "outcome": "Historical",
+    "caseRows": []
+  },
+  "D02": {
+    "script": "physix-server/scripts/check-deployment.mjs",
+    "related": "API",
+    "features": [
+      "F43"
+    ],
+    "assertion": "Public health returns release metadata and JSON with no-store",
+    "executions": [
+      "D02"
+    ],
+    "units": [],
+    "workbook": [],
+    "outcome": "Historical",
+    "caseRows": []
+  },
+  "D03": {
+    "script": "physix-server/scripts/check-deployment.mjs",
+    "related": "API",
+    "features": [
+      "F43"
+    ],
+    "assertion": "Allowed origin receives CORS permission and an unrelated origin does not",
+    "executions": [
+      "D03"
+    ],
+    "units": [],
+    "workbook": [],
+    "outcome": "Historical",
+    "caseRows": []
+  },
+  "D04": {
+    "script": "physix-server/scripts/check-deployment.mjs",
+    "related": "API",
+    "features": [
+      "F43"
+    ],
+    "assertion": "Unknown API returns JSON 404 with expected headers",
+    "executions": [
+      "D04"
+    ],
+    "units": [],
+    "workbook": [],
+    "outcome": "Historical",
+    "caseRows": []
+  },
+  "P24": {
+    "script": "extra/check-guards.mjs",
+    "related": "TC-UC03.1.2-INC2-02, TC-UC03.1.4-01",
+    "features": [
+      "F06",
+      "F07",
+      "F10",
+      "F14",
+      "F15"
+    ],
+    "assertion": "A repeated 10° in trial 6 still produced completion and an unlock. Expected the wrong pair to block completion.",
+    "executions": [
+      "P24"
+    ],
+    "units": [
+      "UC03.1.2",
+      "UC03.1.2-INC2",
+      "UC03.1.4"
+    ],
+    "workbook": [
+      "TC-UC03.1.2-INC2-02",
+      "TC-UC03.1.4-01"
+    ],
+    "outcome": "Failed",
+    "caseRows": [
+      253,
+      65
+    ]
+  },
+  "P25": {
+    "script": "extra/check-guards.mjs",
+    "related": "TC-UC03.1.2-INC2-04, TC-UC03.1.2-INC2-05",
+    "features": [
+      "F07"
+    ],
+    "assertion": "After a rejected 0.5° release, correct to 10° without Run. Timer stays at zero until started.",
+    "executions": [
+      "P25"
+    ],
+    "units": [
+      "UC03.1.2-INC2"
+    ],
+    "workbook": [
+      "TC-UC03.1.2-INC2-04",
+      "TC-UC03.1.2-INC2-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      255,
+      256
+    ]
+  },
+  "O22": {
+    "script": "extra/check-guards.mjs",
+    "related": "TC-UC03.2.2-07",
+    "features": [
+      "F20",
+      "F22"
+    ],
+    "assertion": "Reject 2 V after its confirmation. A fresh 4 V point advances X to 2/5 with 6 V next.",
+    "executions": [
+      "O22"
+    ],
+    "units": [
+      "UC03.2.2",
+      "UC03.2.2-INC3"
+    ],
+    "workbook": [
+      "TC-UC03.2.2-07"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      89
+    ]
+  },
+  "O23": {
+    "script": "extra/check-guards.mjs",
+    "related": "TC-UC03.2.2-INC2-05",
+    "features": [
+      "F19",
+      "F21"
+    ],
+    "assertion": "Open K at 4 V. Current returns to zero, Record locks and closing K restores the reading without an extra point.",
+    "executions": [
+      "O23"
+    ],
+    "units": [
+      "UC03.2.2-INC2"
+    ],
+    "workbook": [
+      "TC-UC03.2.2-INC2-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      274
+    ]
+  },
+  "O24": {
+    "script": "extra/check-guards.mjs",
+    "related": "TC-UC03.2.2-12",
+    "features": [
+      "F36",
+      "F35"
+    ],
+    "assertion": "Restart with confirmation and reload. Step 1, six pending leads and X 0/5 are restored.",
+    "executions": [
+      "O24"
+    ],
+    "units": [
+      "UC03.2.2"
+    ],
+    "workbook": [
+      "TC-UC03.2.2-12"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      94
+    ]
+  },
+  "L06": {
+    "script": "extra/check-f34.mjs",
+    "related": "TC-LNG-03",
+    "features": [
+      "F34",
+      "F35"
+    ],
+    "assertion": "Check language lock across three phases and translate before Confirm. Both the stopped reading and confirmed t/N survive.",
+    "executions": [
+      "F34-G",
+      "F34-O"
+    ],
+    "units": [
+      "UC03.1.2",
+      "UC03.1.3"
+    ],
+    "workbook": [
+      "TC-LNG-03"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      723
+    ]
+  },
+  "S01": {
+    "script": "physix-platform/tests/e2e/ai-assistant-live.spec.ts",
+    "related": "TC-UC05-16",
+    "features": [
+      "F27",
+      "F31",
+      "F29"
+    ],
+    "assertion": "Pendulum context, loading indicator and provider response through the local stub.",
+    "executions": [
+      "AI-S1"
+    ],
+    "units": [
+      "UC05",
+      "UC05-EXT1"
+    ],
+    "workbook": [
+      "TC-UC05-16"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      133
+    ]
+  },
+  "S02": {
+    "script": "physix-platform/tests/e2e/ai-assistant-live.spec.ts",
+    "related": "TC-UC05-EXT3-05",
+    "features": [
+      "F30"
+    ],
+    "assertion": "Allow the proposed change only after review and confirmation.",
+    "executions": [
+      "AI-S2"
+    ],
+    "units": [
+      "UC05-EXT3"
+    ],
+    "workbook": [
+      "TC-UC05-EXT3-05"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      244
+    ]
+  },
+  "S03": {
+    "script": "physix-platform/tests/e2e/ai-assistant-live.spec.ts",
+    "related": "TC-UC05-09",
+    "features": [
+      "F31"
+    ],
+    "assertion": "Provider error and timeout leave controls usable. Retry restores service.",
+    "executions": [
+      "AI-S3"
+    ],
+    "units": [
+      "UC05",
+      "UC05-EXT2"
+    ],
+    "workbook": [
+      "TC-UC05-09"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      126
+    ]
+  },
+  "S04": {
+    "script": "physix-platform/tests/e2e/ai-assistant-live.spec.ts",
+    "related": "TC-UC05-19",
+    "features": [
+      "F29",
+      "F30"
+    ],
+    "assertion": "After the bench changes, the previous answer becomes stale.",
+    "executions": [
+      "AI-S4"
+    ],
+    "units": [
+      "UC05",
+      "UC05-EXT1"
+    ],
+    "workbook": [
+      "TC-UC05-19"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      136
+    ]
+  },
+  "S05": {
+    "script": "physix-platform/tests/e2e/ai-assistant-live.spec.ts",
+    "related": "TC-UC05-EXT3-05, TC-UC05-14",
+    "features": [
+      "F30",
+      "F34"
+    ],
+    "assertion": "Vietnamese Ohm assistance rejects the wrong next voltage, then applies 2 V.",
+    "executions": [
+      "AI-S5"
+    ],
+    "units": [
+      "UC05-EXT3"
+    ],
+    "workbook": [
+      "TC-UC05-EXT3-05",
+      "TC-UC05-14"
+    ],
+    "outcome": "Passed",
+    "caseRows": [
+      244,
+      131
+    ]
+  }
+}

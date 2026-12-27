@@ -1,0 +1,4654 @@
+{
+  "generatedAt": "2026-12-27T10:45:32.781Z",
+  "commit": "4bc5508e3cf4e35979b41ce1dcc536c81c4f57d9",
+  "workingTreeDirty": false,
+  "environment": {
+    "node": "v22.15.0",
+    "platform": "linux x64"
+  },
+  "command": "npm run test:unit",
+  "runners": {
+    "frontend": {
+      "tool": "vitest",
+      "exitStatus": 0
+    },
+    "backend": {
+      "tool": "node:test",
+      "exitStatus": 0
+    }
+  },
+  "agents": [
+    {
+      "agent": "bounds-agent",
+      "level": "frontend",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "oracle": "Pendulum parameter bounds (pendulumModel.ts, SAD parameter table): length 0.20–1.50 m, mass 0.05–0.20 kg, release angle bound; relative tolerance 1e-9 for unit-conversion rounding.",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "generatedCases": 39,
+      "executed": 39,
+      "passed": 39,
+      "failed": 0
+    },
+    {
+      "agent": "timestep-agent",
+      "level": "frontend",
+      "component": "src/simulation-core/loop/FixedTimestepAccumulator.ts",
+      "oracle": "Fixed-timestep contract (AGENTS.md, SAD): steps = floor(accumulated time / dt), the remainder carries over as alpha = remainder / dt, catch-up is capped at maxStepsPerConsume and the excess is dropped. dt = 0.25 s and deltas in 1/16 s steps are exact in binary, so the oracle is exact.",
+      "file": "physix-platform/tests/unit/generated/timestep-agent.generated.test.ts",
+      "generatedCases": 19,
+      "executed": 19,
+      "passed": 19,
+      "failed": 0
+    },
+    {
+      "agent": "controls-agent",
+      "level": "frontend",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "oracle": "PA3 UI Design §6.3 \"States and Control Availability\" and UC03.1.2 alternative flows 2–3: from Run until Stop timer only the stopwatch works; Confirm needs a reading > 0; Pause/Resume does not exist.",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "generatedCases": 72,
+      "executed": 72,
+      "passed": 72,
+      "failed": 0
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "level": "frontend",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "oracle": "Ohm's law I = U / R (KNTT11 Lesson 26) with R_X = 20 Ω and R_Y = 100 Ω (±1 %): exact with ideal meters; within the 1 % conductor tolerance with realistic meters (ammeter 0.05 Ω, voltmeter 10 MΩ, wires 0.01 Ω).",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "generatedCases": 28,
+      "executed": 28,
+      "passed": 28,
+      "failed": 0
+    },
+    {
+      "agent": "pendulum-model-agent",
+      "level": "frontend",
+      "component": "src/experiments/simple-pendulum/pendulumModel.ts",
+      "oracle": "T₀ = 2π√(l/g) with g = 9.8 m/s² (KNTT11, small-angle approximation); the exact large-amplitude period T = 4√(l/g)·K(sin(θ₀/2)) is never shorter than T₀ and agrees with T₀(1 + θ₀²/16) to within 0.1 % for θ₀ ≤ 20°; unit conversions are exact inverses.",
+      "file": "physix-platform/tests/unit/generated/pendulum-model-agent.generated.test.ts",
+      "generatedCases": 17,
+      "executed": 17,
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "agent": "locale-agent",
+      "level": "frontend",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "oracle": "Approved localisation contract (AGENTS.md): Vietnamese default, remembered VI/EN choice, English source copy translated by the VI dictionary and pattern rules, surrounding whitespace and physical values untouched.",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "generatedCases": 23,
+      "executed": 23,
+      "passed": 23,
+      "failed": 0
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "level": "frontend",
+      "component": "src/services/aiAssistantService.ts",
+      "oracle": "SAD v2.7 §5.4 and the approved AI decisions: question ≤ 500 characters, context ≤ 16 KB UTF-8 JSON, 2000-character answer cap, anonymous X-PhysiX-Client header, built-in guidance whenever the backend is missing, slow, failing or malformed. SAD v2.7.1 §4.4.5 live contract (SCRUM-94): error codes RATE_LIMITED / INVALID_REQUEST / PROVIDER_ERROR / NOT_CONFIGURED, suggestion allow-list per experiment, no suggestion on degraded answers, revision fingerprint. The network is replaced by a mock (no external dependency).",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "generatedCases": 29,
+      "executed": 32,
+      "passed": 32,
+      "failed": 0
+    },
+    {
+      "agent": "backend-validation-agent",
+      "level": "backend",
+      "component": "physix-server/src/validation.js",
+      "oracle": "SAD v2.7 §5.4 API contract: experimentId ∈ {simple-pendulum, ohms-law}; integer stepIndex 0–50; question 1–500 characters (not blank); verifiedStateSummary an object of at most 16 384 bytes as UTF-8 JSON; feedback message 1–2000 characters, page ≤ 200 characters.",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "generatedCases": 30,
+      "executed": 30,
+      "passed": 30,
+      "failed": 0
+    },
+    {
+      "agent": "rate-limit-agent",
+      "level": "backend",
+      "component": "physix-server/src/rateLimit.js",
+      "oracle": "Approved decision 4 (03/Dec/2026): fixed one-minute window, 20 requests per browser tab and 120 per IP; the window restarts exactly windowMs after its first request; keys are independent.",
+      "file": "physix-server/tests/generated/rate-limit-agent.generated.test.js",
+      "generatedCases": 12,
+      "executed": 12,
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "agent": "pii-agent",
+      "level": "backend",
+      "component": "physix-server/src/pii.js",
+      "oracle": "SAD v2.7 privacy rule: emails, phone numbers and student IDs are replaced before a question leaves the server; ordinary physics text, including numbers with units, is left unchanged.",
+      "file": "physix-server/tests/generated/pii-agent.generated.test.js",
+      "generatedCases": 9,
+      "executed": 9,
+      "passed": 9,
+      "failed": 0
+    }
+  ],
+  "summary": {
+    "total": 444,
+    "passed": 444,
+    "failed": 0,
+    "skipped": 0,
+    "byKind": {
+      "normal": 94,
+      "boundary": 115,
+      "error": 94,
+      "unclassified": 141
+    }
+  },
+  "coverage": {
+    "frontend": {
+      "statements": {
+        "covered": 1276,
+        "total": 1426,
+        "pct": 89.48
+      },
+      "branches": {
+        "covered": 906,
+        "total": 1046,
+        "pct": 86.61
+      },
+      "functions": {
+        "covered": 256,
+        "total": 280,
+        "pct": 91.42
+      },
+      "lines": {
+        "covered": 1133,
+        "total": 1216,
+        "pct": 93.17
+      }
+    },
+    "backend": {
+      "statements": {
+        "covered": 920,
+        "total": 961,
+        "pct": 95.73
+      },
+      "branches": {
+        "covered": 350,
+        "total": 396,
+        "pct": 88.38
+      },
+      "functions": {
+        "covered": 54,
+        "total": 56,
+        "pct": 96.42
+      },
+      "lines": {
+        "covered": 920,
+        "total": 961,
+        "pct": 95.73
+      }
+    },
+    "combined": {
+      "statements": {
+        "covered": 2196,
+        "total": 2387,
+        "pct": 92
+      },
+      "branches": {
+        "covered": 1256,
+        "total": 1442,
+        "pct": 87.1
+      },
+      "functions": {
+        "covered": 310,
+        "total": 336,
+        "pct": 92.26
+      },
+      "lines": {
+        "covered": 2053,
+        "total": 2177,
+        "pct": 94.3
+      }
+    }
+  },
+  "cases": [
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "accepts the standard diagram",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 4.335972999999967,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "accepts the ammeter after the conductor (series order does not matter)",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 0.4134999999999991,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "accepts the switch on the negative side of the loop",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 0.3002639999999701,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "source terminals joined",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 1.9786320000000615,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "ammeter straight across the source",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 0.6570910000000367,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "jumper across the conductor",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 0.6899089999999433,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "jumper across the ammeter",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 0.5499220000000378,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "jumper across switch K",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 0.38308600000004844,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "ammeter across the conductor",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 0.45034499999997024,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "voltmeter in the loop instead of the ammeter",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 0.42503799999997227,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "ammeter − terminal left free",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 0.6755980000000363,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "ammeter missing from a closed loop",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 0.5750790000000734,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "switch missing from a closed loop",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 0.5355610000000297,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "ammeter connected backwards",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 0.4211320000000569,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "source leads swapped (both meters backwards)",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 0.6465940000000501,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "voltmeter not wired",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 0.4604500000000371,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "voltmeter across the ammeter",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 0.5116550000000188,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "voltmeter across the source",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 0.4202699999999595,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "voltmeter connected backwards",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 0.4570649999999432,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "lists every free loop terminal, starting where current stops",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 0.6189440000000559,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "reports the empty bench as unconnected terminals, starting at the source +",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 0.33707800000001953,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "a backwards ammeter reads a negative current with K closed",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 0.761675000000082,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "an ammeter across the conductor trips the breaker with K closed",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 0.323498000000086,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/circuitDiagnosis.ts + src/features/ohms-law-workspace/ohmsLawCopy.ts (wiring feedback)",
+      "case": "refusing K on a backwards ammeter explains the exact fix",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/circuitDiagnosis.test.ts",
+      "durationMs": 2.7864250000000084,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "cannot skip a step: Next is refused until the step is complete",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 8.87782100000004,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "step 1 also requires the source at 0 V",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 1.2868909999999687,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "keeps switch K open in steps 1, 4 and 6 even for a valid circuit",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 3.578363999999965,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "refuses to close K with voltmeter missing",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 2.016798000000108,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "refuses to close K with voltmeter reversed",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 0.717439000000013,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "refuses to close K with jumper across the conductor",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 0.7138839999997799,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "refuses to close K with ammeter left out of the loop",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 0.555911000000151,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "records only the next planned setting, in order, five per conductor",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 8.148003000000017,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "stores exactly the solver readings at the moment of recording",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 1.246661000000131,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "refuses recording outside steps 3 and 5",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 0.6063950000000204,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "changes conductor only with K open, 0 V and in step 4",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 2.1336109999999735,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "refuses rewiring while K is closed",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 0.7397229999999126,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "Record creates a provisional row that counts only after Confirm",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 1.1763969999999517,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "Measure again discards only the provisional row and keeps confirmed rows",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 3.160808000000088,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "locks the source, conductor, switch, wiring, meters and Next step while provisional (AF8)",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 1.9078680000000077,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "step 6 completes only after K is opened",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 2.5294450000001234,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "restart returns to step 1 with an unwired bench and no rows",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 1.8715240000001359,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "U/I is undefined at I = 0 and never 0 Ω",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 0.29009900000005473,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "fits R through the origin as ΣUI/ΣI²",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 0.1938359999999193,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "passes ideal series and the realistic-meter readings within 5%",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 3.91799600000013,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "fails a series 6% away from the nominal resistance and an incomplete series",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 0.26205700000014076,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "requires every conclusion and the correct key",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 0.7640279999998256,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "never invents a pass for missing work",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 0.9802180000001499,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "unlocks only Ohm Open Lab after a passing assessment and freezes the readings",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 7.195906999999806,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "lets incorrect conclusions be reviewed and resubmitted without unlocking",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 5.633779999999888,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "restores confirmed rows and progress after a reload, but not a provisional reading",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 3.5443740000000616,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "restores the conclusion answers and a failed submission for resubmission",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 4.8129579999999805,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "keeps a passed attempt frozen after a reload",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 4.512017999999898,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "restart clears only the Guided attempt; Open Lab rows and the unlock stay",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 5.881425000000036,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "closing the tab (cleared storage) starts a fresh attempt",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 6.85621500000002,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "rejects tampered or inconsistent stored data instead of inventing progress",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 3.357338000000027,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/ohms-law + src/store/useOhmsLawStore.ts",
+      "case": "rejects a stored pass that the recomputed assessment does not support",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawGuidedFlow.test.ts",
+      "durationMs": 5.795198000000028,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "Standard Valid Circuit — Conductor X (20 Ω) › ideal meters: U = 6.0 V => I = 0.300 A (300 mA), R = 20.0 Ω exactly",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawSolver.test.ts",
+      "durationMs": 4.068448999999873,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "Standard Valid Circuit — Conductor X (20 Ω) › realistic meters: R_A = 0.05 Ω, R_V = 10 MΩ => slight burden voltage and current",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawSolver.test.ts",
+      "durationMs": 0.6395139999999628,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "Standard Valid Circuit — Conductor X (20 Ω) › 5-point voltage sweep (2V, 4V, 6V, 8V, 10V) exhibits strict linearity",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawSolver.test.ts",
+      "durationMs": 0.5999460000000454,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "Standard Valid Circuit — Conductor Y (100 Ω) › ideal meters: U = 10.0 V => I = 0.100 A (100 mA), R = 100.0 Ω",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawSolver.test.ts",
+      "durationMs": 0.3599220000000969,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "Standard Valid Circuit — Conductor Y (100 Ω) › comparing Conductor X (20 Ω) vs Y (100 Ω) under same voltage gives ratio I_X / I_Y = 5.0",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawSolver.test.ts",
+      "durationMs": 0.4473000000000411,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "Switch and Circuit States › switch open results in I = 0 and U = 0",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawSolver.test.ts",
+      "durationMs": 0.320643999999902,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "Fault and Error Detection › detects direct short circuit between power supply terminals",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawSolver.test.ts",
+      "durationMs": 0.31135999999992237,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "Fault and Error Detection › detects short circuit through ammeter without resistor",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawSolver.test.ts",
+      "durationMs": 0.3431569999997919,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "Fault and Error Detection › detects voltmeter connected in series (high resistance drops current to ~0)",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawSolver.test.ts",
+      "durationMs": 0.3747040000000652,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "Fault and Error Detection › detects incomplete wiring when wires are missing",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawSolver.test.ts",
+      "durationMs": 0.2842399999999543,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "Fault and Error Detection › detects reversed polarity on voltmeter and returns negative voltage reading",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/ohmsLawSolver.test.ts",
+      "durationMs": 0.23080000000004475,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumGuidedSteps.ts + src/store/useWorksheetStore.ts + src/services/pdfReportService.ts",
+      "case": "requires complete observations and explicit conclusion answers",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumGuidedFlow.test.ts",
+      "durationMs": 5.60924399999999,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumGuidedSteps.ts + src/store/useWorksheetStore.ts + src/services/pdfReportService.ts",
+      "case": "checks each pair independently even when every individual deviation passes",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumGuidedFlow.test.ts",
+      "durationMs": 0.505006000000094,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumGuidedSteps.ts + src/store/useWorksheetStore.ts + src/services/pdfReportService.ts",
+      "case": "fails if conclusion length.sqrt is wrong",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumGuidedFlow.test.ts",
+      "durationMs": 0.5191769999998996,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumGuidedSteps.ts + src/store/useWorksheetStore.ts + src/services/pdfReportService.ts",
+      "case": "fails if conclusion mass.independent is wrong",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumGuidedFlow.test.ts",
+      "durationMs": 0.16614499999991494,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumGuidedSteps.ts + src/store/useWorksheetStore.ts + src/services/pdfReportService.ts",
+      "case": "fails if conclusion angle.small is wrong",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumGuidedFlow.test.ts",
+      "durationMs": 0.14097799999990457,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumGuidedSteps.ts + src/store/useWorksheetStore.ts + src/services/pdfReportService.ts",
+      "case": "fails if conclusion formula is wrong",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumGuidedFlow.test.ts",
+      "durationMs": 0.1335870000000341,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumGuidedSteps.ts + src/store/useWorksheetStore.ts + src/services/pdfReportService.ts",
+      "case": "does not start the clock on release; confirms only the manually timed interval",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumGuidedFlow.test.ts",
+      "durationMs": 48.05435199999988,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumGuidedSteps.ts + src/store/useWorksheetStore.ts + src/services/pdfReportService.ts",
+      "case": "only unlocks after success; restart keeps unlock and separate Open records",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumGuidedFlow.test.ts",
+      "durationMs": 1.5705900000000383,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumGuidedSteps.ts + src/store/useWorksheetStore.ts + src/services/pdfReportService.ts",
+      "case": "rejects unsupported or incomplete trial plans",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumGuidedFlow.test.ts",
+      "durationMs": 0.6116839999999684,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumGuidedSteps.ts + src/store/useWorksheetStore.ts + src/services/pdfReportService.ts",
+      "case": "writes a complete PDF with selected measurements and attempt-level assessment",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumGuidedFlow.test.ts",
+      "durationMs": 20.442088999999896,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "K(0) = π/2 and T(θ₀→0) equals the small-angle period",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 2.0226969999999937,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "small-angle period for l = 1.00 m, g = 9.8 m/s² is 2.0071 s (hand value)",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 0.1577630000000454,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "l = 0.2 m, θ₀ = 1°: matches exact period within 0.01 % and 2π√(l/g) within 1 %",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 4.906065000000012,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "l = 0.2 m, θ₀ = 5°: matches exact period within 0.01 % and 2π√(l/g) within 1 %",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 2.8689770000000863,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "l = 0.2 m, θ₀ = 10°: matches exact period within 0.01 % and 2π√(l/g) within 1 %",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 2.9996399999999994,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "l = 0.5 m, θ₀ = 1°: matches exact period within 0.01 % and 2π√(l/g) within 1 %",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 3.71401400000002,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "l = 0.5 m, θ₀ = 5°: matches exact period within 0.01 % and 2π√(l/g) within 1 %",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 2.64076,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "l = 0.5 m, θ₀ = 10°: matches exact period within 0.01 % and 2π√(l/g) within 1 %",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 1.7303249999999935,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "l = 0.8 m, θ₀ = 1°: matches exact period within 0.01 % and 2π√(l/g) within 1 %",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 2.1255499999999756,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "l = 0.8 m, θ₀ = 5°: matches exact period within 0.01 % and 2π√(l/g) within 1 %",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 2.055325000000039,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "l = 0.8 m, θ₀ = 10°: matches exact period within 0.01 % and 2π√(l/g) within 1 %",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 2.1079429999999775,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "l = 1 m, θ₀ = 1°: matches exact period within 0.01 % and 2π√(l/g) within 1 %",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 2.8489869999999655,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "l = 1 m, θ₀ = 5°: matches exact period within 0.01 % and 2π√(l/g) within 1 %",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 3.9950399999999036,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "l = 1 m, θ₀ = 10°: matches exact period within 0.01 % and 2π√(l/g) within 1 %",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 2.1805309999999736,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "l = 1.5 m, θ₀ = 1°: matches exact period within 0.01 % and 2π√(l/g) within 1 %",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 2.620339999999942,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "l = 1.5 m, θ₀ = 5°: matches exact period within 0.01 % and 2π√(l/g) within 1 %",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 2.436617999999953,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "l = 1.5 m, θ₀ = 10°: matches exact period within 0.01 % and 2π√(l/g) within 1 %",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 2.546410000000037,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "the period is slightly longer at 10° than at 5° (non-linear model)",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 4.202726999999982,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "caps catch-up after a long pause at 0.25 s of simulation time",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 0.3737620000000561,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "conserves energy to 1e-8 relative over 60 s at θ₀ = 10°",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 29.380449,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "gives bit-identical states for the same step count, whatever the frame rate",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 65.04144299999996,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "accepts the bounds and rejects values outside or non-numeric",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 2.0575280000000475,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "clamps drag to 10°, refuses release below 1°, and ignores timer input before release",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 0.5532670000000053,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "locks parameters during a run and freezes motion and stopwatch on Stop",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 1.642676000000165,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "passes ideal timings and uses √2 as the required ratio for trials 1–2",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 0.8200910000000476,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/simulation-core/solvers/ode/rk4Solver.ts + src/experiments/simple-pendulum (solver, analysis)",
+      "case": "fails a pair check even when each trial is individually within 5 %",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumOde.test.ts",
+      "durationMs": 0.19515800000021954,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumSession.ts + src/store/useWorksheetStore.ts",
+      "case": "accepts confirmed Guided records that follow the plan",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumSession.test.ts",
+      "durationMs": 3.9667879999999514,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumSession.ts + src/store/useWorksheetStore.ts",
+      "case": "rejects an unknown version as a whole",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumSession.test.ts",
+      "durationMs": 0.2761480000000347,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumSession.ts + src/store/useWorksheetStore.ts",
+      "case": "rejects a record off the Guided plan as a whole",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumSession.test.ts",
+      "durationMs": 0.1313639999999623,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumSession.ts + src/store/useWorksheetStore.ts",
+      "case": "rejects records out of order as a whole",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumSession.test.ts",
+      "durationMs": 0.08735899999999219,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumSession.ts + src/store/useWorksheetStore.ts",
+      "case": "rejects a length outside 0.20–1.50 m as a whole",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumSession.test.ts",
+      "durationMs": 0.2621070000000145,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumSession.ts + src/store/useWorksheetStore.ts",
+      "case": "rejects a release angle above 10° as a whole",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumSession.test.ts",
+      "durationMs": 0.10318299999994451,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumSession.ts + src/store/useWorksheetStore.ts",
+      "case": "rejects a zero stopwatch interval as a whole",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumSession.test.ts",
+      "durationMs": 0.07564099999990503,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumSession.ts + src/store/useWorksheetStore.ts",
+      "case": "rejects a Guided count other than ten as a whole",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumSession.test.ts",
+      "durationMs": 0.0801890000000185,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumSession.ts + src/store/useWorksheetStore.ts",
+      "case": "rejects a non-numeric field as a whole",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumSession.test.ts",
+      "durationMs": 0.07415000000003147,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumSession.ts + src/store/useWorksheetStore.ts",
+      "case": "rejects more than six Guided records as a whole",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumSession.test.ts",
+      "durationMs": 0.06726000000003296,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumSession.ts + src/store/useWorksheetStore.ts",
+      "case": "rejects submitted with fewer than six trials as a whole",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumSession.test.ts",
+      "durationMs": 0.08298200000001543,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumSession.ts + src/store/useWorksheetStore.ts",
+      "case": "rejects an oversized answer as a whole",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumSession.test.ts",
+      "durationMs": 0.08965299999999843,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumSession.ts + src/store/useWorksheetStore.ts",
+      "case": "accepts a release on either side of the vertical (|θ₀| within 1°–10°)",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumSession.test.ts",
+      "durationMs": 0.25816199999997025,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumSession.ts + src/store/useWorksheetStore.ts",
+      "case": "restores confirmed trials after a reload but never a provisional reading",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumSession.test.ts",
+      "durationMs": 3.99961600000006,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumSession.ts + src/store/useWorksheetStore.ts",
+      "case": "restart clears the stored attempt",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumSession.test.ts",
+      "durationMs": 1.2844259999999394,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumSession.ts + src/store/useWorksheetStore.ts",
+      "case": "preserves each selected Open Lab count and reading across reloads",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumSession.test.ts",
+      "durationMs": 2.9557049999998526,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumSession.ts + src/store/useWorksheetStore.ts",
+      "case": "recomputes a submitted assessment instead of trusting it",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumSession.test.ts",
+      "durationMs": 1.0458439999999882,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumSession.ts + src/store/useWorksheetStore.ts",
+      "case": "discards a passing session whose Open Lab unlock is missing, and Open Lab rows without an unlock",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumSession.test.ts",
+      "durationMs": 0.824427999999898,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "src/experiments/simple-pendulum/pendulumSession.ts + src/store/useWorksheetStore.ts",
+      "case": "ignores a malformed stored value",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-platform/tests/scientific/pendulumSession.test.ts",
+      "durationMs": 0.34969599999999446,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[normal] a provider answer is passed through",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 87.27556900000002,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[normal] a built-in answer from the backend keeps its degraded flag",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 3.6095910000001368,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[boundary] an unknown source is reported as built-in",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.7382400000001326,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[boundary] an answer longer than 2000 characters is cut to 2000",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 1.829140999999936,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[error] HTTP 429 falls back to built-in guidance",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.6552070000000185,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[error] HTTP 500 falls back to built-in guidance",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.6378119999999399,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[error] an empty answer falls back to built-in guidance",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.5777330000000802,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[error] malformed JSON falls back to built-in guidance",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.5273089999998319,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[error] a network failure falls back to built-in guidance",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.5445240000001377,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[boundary] a 500-character question is sent",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.7697769999999764,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[boundary] a 501-character question stays local",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.33854999999994106,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[boundary] a context of exactly 16 384 bytes is sent",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.5192059999999401,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[boundary] a context of 16 385 bytes stays local",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.4247179999999844,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[normal] a stored report returns its id",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.5581740000000082,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[error] a refused report returns null",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.4718870000001516,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[error] a network failure returns null",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.40930500000013126,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[normal] live: a provider answer keeps an allowed suggestion",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 1.640141999999969,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[normal] live: a server built-in answer is returned without suggestion",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.5485300000000279,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[boundary] live: a suggestion key of the other experiment is dropped",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.4634739999999056,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[boundary] live: a non-numeric suggested value is dropped",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.7313299999998435,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[boundary] live: a degraded answer never carries a suggestion",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.6223589999999604,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[error] live: HTTP 429 is RATE_LIMITED",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.503783999999996,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[error] live: HTTP 400 is INVALID_REQUEST",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.3942329999999856,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[error] live: HTTP 503 is PROVIDER_ERROR",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.43154699999990953,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[error] live: malformed JSON is PROVIDER_ERROR",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.4657079999999496,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[error] live: a network failure is PROVIDER_ERROR",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.5409790000001067,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[boundary] live: a 500-character question is sent",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.46926300000018273,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[boundary] live: a 501-character question stays local as INVALID_REQUEST",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.2694880000001376,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[error] live: a blank question stays local as INVALID_REQUEST",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.5055460000000949,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[normal] live: without a configured backend the client reports NOT_CONFIGURED",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.8305269999998472,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[boundary] live: the revision fingerprint is stable for equal state and changes with it",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 1.0144279999999526,
+      "error": null
+    },
+    {
+      "agent": "ai-adapter-agent",
+      "component": "src/services/aiAssistantService.ts",
+      "case": "[error] live: readSuggestion rejects non-objects, other actions and unknown conductors",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ai-adapter-agent.generated.test.ts",
+      "durationMs": 0.5118760000000293,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[normal] LENGTH_BOUND midpoint is accepted",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 2.3297500000001037,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[boundary] LENGTH_BOUND exact min is accepted",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.19592899999997826,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[boundary] LENGTH_BOUND exact max is accepted",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.07559199999991506,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[boundary] LENGTH_BOUND min minus rounding noise (1e-12 relative) is accepted",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.05688400000008187,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[boundary] LENGTH_BOUND max plus rounding noise (1e-12 relative) is accepted",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.0536690000001272,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[error] LENGTH_BOUND just below min (1e-6 relative) is BELOW_MIN",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 1.5216169999998783,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[error] LENGTH_BOUND just above max (1e-6 relative) is ABOVE_MAX",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.21011099999986982,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[error] LENGTH_BOUND NaN is NOT_A_NUMBER",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.2589029999999184,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[error] LENGTH_BOUND Infinity is NOT_A_NUMBER",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.1618189999999231,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[error] LENGTH_BOUND -Infinity is NOT_A_NUMBER",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.15232500000001892,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[normal] MASS_BOUND midpoint is accepted",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.0945889999998144,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[boundary] MASS_BOUND exact min is accepted",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.08725899999990361,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[boundary] MASS_BOUND exact max is accepted",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.11487000000010994,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[boundary] MASS_BOUND min minus rounding noise (1e-12 relative) is accepted",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.0797379999999066,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[boundary] MASS_BOUND max plus rounding noise (1e-12 relative) is accepted",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.08081900000001951,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[error] MASS_BOUND just below min (1e-6 relative) is BELOW_MIN",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.14246000000002823,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[error] MASS_BOUND just above max (1e-6 relative) is ABOVE_MAX",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.13289599999984603,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[error] MASS_BOUND NaN is NOT_A_NUMBER",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.1184849999999642,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[error] MASS_BOUND Infinity is NOT_A_NUMBER",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.12780799999995907,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[error] MASS_BOUND -Infinity is NOT_A_NUMBER",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.11903600000005099,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[normal] RELEASE_ANGLE_BOUND midpoint is accepted",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.10005799999998999,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[boundary] RELEASE_ANGLE_BOUND exact min is accepted",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.08533599999987018,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[boundary] RELEASE_ANGLE_BOUND exact max is accepted",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.07012299999996685,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[boundary] RELEASE_ANGLE_BOUND min minus rounding noise (1e-12 relative) is accepted",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.0668190000001232,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[boundary] RELEASE_ANGLE_BOUND max plus rounding noise (1e-12 relative) is accepted",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.19948400000021138,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[error] RELEASE_ANGLE_BOUND just below min (1e-6 relative) is BELOW_MIN",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.12835999999992964,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[error] RELEASE_ANGLE_BOUND just above max (1e-6 relative) is ABOVE_MAX",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.12691799999993236,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[error] RELEASE_ANGLE_BOUND NaN is NOT_A_NUMBER",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.12446300000010524,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[error] RELEASE_ANGLE_BOUND Infinity is NOT_A_NUMBER",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.17543899999986934,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[error] RELEASE_ANGLE_BOUND -Infinity is NOT_A_NUMBER",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.1417189999999664,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[normal] validateAgainstBounds collects every issue (length ok, mass ok)",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.39867900000012924,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[error] validateAgainstBounds collects every issue (length ok, mass bad)",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.1489400000000387,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[error] validateAgainstBounds collects every issue (length bad, mass ok)",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.10703799999987496,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[error] validateAgainstBounds collects every issue (length bad, mass bad)",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.12773799999990842,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[normal] clampToBound keeps an inside value",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.195348999999851,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[boundary] clampToBound raises a low value to min",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.21622999999999593,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[boundary] clampToBound lowers a high value to max",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.07584199999996599,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[error] clampToBound returns the fallback for NaN",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.06722899999999754,
+      "error": null
+    },
+    {
+      "agent": "bounds-agent",
+      "component": "src/simulation-core/validation/parameterBounds.ts",
+      "case": "[error] clampToBound returns the fallback for Infinity",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/bounds-agent.generated.test.ts",
+      "durationMs": 0.06356400000004214,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] setup: match=true valid=true reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 3.5172439999998915,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] setup: match=true valid=true reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.26684399999999187,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[normal] setup: match=true valid=true reading=18.94s",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.17143299999997907,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] setup: match=true valid=false reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.19234400000004825,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] setup: match=true valid=false reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.25642800000014176,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[error] setup: match=true valid=false reading=18.94s",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.16843900000003487,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] setup: match=false valid=true reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.1648929999998927,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] setup: match=false valid=true reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.14177899999981491,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[error] setup: match=false valid=true reading=18.94s",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.14121799999998075,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] setup: match=false valid=false reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.22124600000006467,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] setup: match=false valid=false reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.14387299999998504,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[error] setup: match=false valid=false reading=18.94s",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.1334670000001097,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] armed: match=true valid=true reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.13806399999998575,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] armed: match=true valid=true reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.13477899999998044,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[normal] armed: match=true valid=true reading=18.94s",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.15775299999995696,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] armed: match=true valid=false reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.12993199999982608,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] armed: match=true valid=false reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.15259500000001935,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[error] armed: match=true valid=false reading=18.94s",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.15847400000006928,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] armed: match=false valid=true reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.1301220000000285,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] armed: match=false valid=true reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.19953400000008514,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[error] armed: match=false valid=true reading=18.94s",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.12790900000004513,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] armed: match=false valid=false reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.12201000000004569,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] armed: match=false valid=false reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.19326599999999416,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[error] armed: match=false valid=false reading=18.94s",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.24859700000001794,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] released: match=true valid=true reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.36475899999982175,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] released: match=true valid=true reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.15037200000006123,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[normal] released: match=true valid=true reading=18.94s",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.11708299999986593,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] released: match=true valid=false reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.1494000000000142,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] released: match=true valid=false reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.11223500000005515,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[error] released: match=true valid=false reading=18.94s",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.1153199999998833,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] released: match=false valid=true reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.12179900000000998,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] released: match=false valid=true reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.11290699999995013,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[error] released: match=false valid=true reading=18.94s",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.33963199999993776,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] released: match=false valid=false reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.1571519999999964,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] released: match=false valid=false reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.11734400000000278,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[error] released: match=false valid=false reading=18.94s",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.11128499999995256,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] timing: match=true valid=true reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.11365799999998671,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] timing: match=true valid=true reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.10938099999998485,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[normal] timing: match=true valid=true reading=18.94s",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.15757300000018404,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] timing: match=true valid=false reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.10969199999999546,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] timing: match=true valid=false reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.26478099999985716,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[error] timing: match=true valid=false reading=18.94s",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.12859000000003107,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] timing: match=false valid=true reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.11377799999991112,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] timing: match=false valid=true reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.2024189999999635,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[error] timing: match=false valid=true reading=18.94s",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.11592100000007122,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] timing: match=false valid=false reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.10485399999993206,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] timing: match=false valid=false reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 2.74115699999993,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[error] timing: match=false valid=false reading=18.94s",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.16505400000005466,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] provisional: match=true valid=true reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.13236499999993612,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] provisional: match=true valid=true reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.1627610000000459,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[normal] provisional: match=true valid=true reading=18.94s",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.11883499999999003,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] provisional: match=true valid=false reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.23069099999997889,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] provisional: match=true valid=false reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.11938600000007682,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[error] provisional: match=true valid=false reading=18.94s",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.10767900000018926,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] provisional: match=false valid=true reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.10625699999991411,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] provisional: match=false valid=true reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.10752899999988585,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[error] provisional: match=false valid=true reading=18.94s",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.16372200000000703,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] provisional: match=false valid=false reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.25578700000005483,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] provisional: match=false valid=false reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.12322199999994154,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[error] provisional: match=false valid=false reading=18.94s",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.1063970000000154,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] error: match=true valid=true reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.11044299999980467,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] error: match=true valid=true reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.10934199999996963,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[normal] error: match=true valid=true reading=18.94s",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.24521200000003773,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] error: match=true valid=false reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.13040300000011484,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] error: match=true valid=false reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.10588699999993878,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[error] error: match=true valid=false reading=18.94s",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.10320299999989402,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] error: match=false valid=true reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.18806799999993018,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] error: match=false valid=true reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.18982000000005428,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[error] error: match=false valid=true reading=18.94s",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.18085700000006,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] error: match=false valid=false reading=0s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.20850700000005418,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[boundary] error: match=false valid=false reading=0.01s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.220154999999977,
+      "error": null
+    },
+    {
+      "agent": "controls-agent",
+      "component": "src/experiments/simple-pendulum/pendulumControls.ts",
+      "case": "[error] error: match=false valid=false reading=18.94s",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/controls-agent.generated.test.ts",
+      "durationMs": 0.1175540000001547,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[boundary] \"Trial 1\" becomes \"Lượt đo 1\"",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 3.1694800000000214,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[normal] \"Trial 2\" becomes \"Lượt đo 2\"",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 0.3411429999998745,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[normal] \"Trial 3\" becomes \"Lượt đo 3\"",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 0.12168900000006033,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[normal] \"Trial 4\" becomes \"Lượt đo 4\"",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 0.22978999999986627,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[normal] \"Trial 5\" becomes \"Lượt đo 5\"",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 0.0960219999999481,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[boundary] \"Trial 6\" becomes \"Lượt đo 6\"",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 0.16696700000011333,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[normal] confirmed-trials counter is translated",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 0.22805700000003526,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[normal] degree values keep their number",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 0.2398040000000492,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[normal] plot caption with reference curve",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 0.1660349999999653,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[boundary] surrounding whitespace is preserved",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 0.16430300000001807,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[boundary] an empty string stays empty",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 0.08683799999994335,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[boundary] whitespace-only text is returned unchanged",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 0.14318099999991318,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[error] unknown text falls back to the English source",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 0.23673900000017056,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[error] a trial number outside the pattern is not mistranslated",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 0.10233100000004924,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[normal] dictionary entry #1 is used in Vietnamese and ignored in English",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 1.554384999999911,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[normal] dictionary entry #2 is used in Vietnamese and ignored in English",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 0.30797499999994216,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[normal] dictionary entry #3 is used in Vietnamese and ignored in English",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 0.24234799999999268,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[normal] dictionary entry #4 is used in Vietnamese and ignored in English",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 0.1872760000001108,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[normal] dictionary entry #5 is used in Vietnamese and ignored in English",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 0.1687299999998686,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[normal] setLocale(\"en\") stores the choice and sets <html lang>",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 2.143986000000041,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[normal] setLocale(\"vi\") stores the choice and sets <html lang>",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 0.36421800000016447,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[error] an unsupported locale is ignored",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 0.09775500000000648,
+      "error": null
+    },
+    {
+      "agent": "locale-agent",
+      "component": "src/content/localize.tsx + src/store/useLocaleStore.ts",
+      "case": "[error] blocked storage does not break switching",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/locale-agent.generated.test.ts",
+      "durationMs": 1.1045910000000276,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[normal] ideal meters, conductor X, U = 2 V gives I = U/R exactly",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 3.215016999999989,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[normal] realistic meters, conductor X, U = 2 V gives I within 1 % of U/R",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.33511399999997593,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[normal] ideal meters, conductor X, U = 4 V gives I = U/R exactly",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.14696699999990415,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[normal] realistic meters, conductor X, U = 4 V gives I within 1 % of U/R",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.2257640000000265,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[normal] ideal meters, conductor X, U = 6 V gives I = U/R exactly",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.1421699999999646,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[normal] realistic meters, conductor X, U = 6 V gives I within 1 % of U/R",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.136792000000014,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[normal] ideal meters, conductor X, U = 8 V gives I = U/R exactly",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.11923600000000079,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[normal] realistic meters, conductor X, U = 8 V gives I within 1 % of U/R",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.11579100000005838,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[normal] ideal meters, conductor X, U = 10 V gives I = U/R exactly",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.1611679999999751,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[normal] realistic meters, conductor X, U = 10 V gives I within 1 % of U/R",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.15657099999998536,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[normal] ideal meters, conductor Y, U = 2 V gives I = U/R exactly",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.16718700000001263,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[normal] realistic meters, conductor Y, U = 2 V gives I within 1 % of U/R",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.1221499999999196,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[normal] ideal meters, conductor Y, U = 4 V gives I = U/R exactly",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.10537599999997838,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[normal] realistic meters, conductor Y, U = 4 V gives I within 1 % of U/R",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.10380300000008447,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[normal] ideal meters, conductor Y, U = 6 V gives I = U/R exactly",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.10477500000001783,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[normal] realistic meters, conductor Y, U = 6 V gives I within 1 % of U/R",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.1045249999999669,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[normal] ideal meters, conductor Y, U = 8 V gives I = U/R exactly",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.09941700000001674,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[normal] realistic meters, conductor Y, U = 8 V gives I within 1 % of U/R",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.1534159999999929,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[normal] ideal meters, conductor Y, U = 10 V gives I = U/R exactly",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.11193500000001677,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[normal] realistic meters, conductor Y, U = 10 V gives I within 1 % of U/R",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.11001199999998335,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[boundary] conductor X at U = 0 V draws no current",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.0986560000000054,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[boundary] conductor X with switch K open reads I = 0 and U = 0",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.10043799999994008,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[error] conductor X with the supply shorted trips the breaker",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.2023189999999886,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[error] conductor X with no wires is not a working circuit",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.7754449999999906,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[boundary] conductor Y at U = 0 V draws no current",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.14318100000002687,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[boundary] conductor Y with switch K open reads I = 0 and U = 0",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.11175500000001648,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[error] conductor Y with the supply shorted trips the breaker",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.23724000000004253,
+      "error": null
+    },
+    {
+      "agent": "ohm-solver-agent",
+      "component": "src/simulation-core/solvers/electrical/ohmsLawSolver.ts",
+      "case": "[error] conductor Y with no wires is not a working circuit",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/ohm-solver-agent.generated.test.ts",
+      "durationMs": 0.12314200000002984,
+      "error": null
+    },
+    {
+      "agent": "pendulum-model-agent",
+      "component": "src/experiments/simple-pendulum/pendulumModel.ts",
+      "case": "[boundary] small-angle period for l = 0.2 m equals 2π√(l/9.8) = 0.897598 s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/pendulum-model-agent.generated.test.ts",
+      "durationMs": 2.040343000000007,
+      "error": null
+    },
+    {
+      "agent": "pendulum-model-agent",
+      "component": "src/experiments/simple-pendulum/pendulumModel.ts",
+      "case": "[normal] small-angle period for l = 0.35 m equals 2π√(l/9.8) = 1.187410 s",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/pendulum-model-agent.generated.test.ts",
+      "durationMs": 0.11919600000010178,
+      "error": null
+    },
+    {
+      "agent": "pendulum-model-agent",
+      "component": "src/experiments/simple-pendulum/pendulumModel.ts",
+      "case": "[normal] small-angle period for l = 0.5 m equals 2π√(l/9.8) = 1.419227 s",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/pendulum-model-agent.generated.test.ts",
+      "durationMs": 0.06897200000003068,
+      "error": null
+    },
+    {
+      "agent": "pendulum-model-agent",
+      "component": "src/experiments/simple-pendulum/pendulumModel.ts",
+      "case": "[normal] small-angle period for l = 0.8 m equals 2π√(l/9.8) = 1.795196 s",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/pendulum-model-agent.generated.test.ts",
+      "durationMs": 0.05634300000008352,
+      "error": null
+    },
+    {
+      "agent": "pendulum-model-agent",
+      "component": "src/experiments/simple-pendulum/pendulumModel.ts",
+      "case": "[normal] small-angle period for l = 1 m equals 2π√(l/9.8) = 2.007090 s",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/pendulum-model-agent.generated.test.ts",
+      "durationMs": 0.0988759999999047,
+      "error": null
+    },
+    {
+      "agent": "pendulum-model-agent",
+      "component": "src/experiments/simple-pendulum/pendulumModel.ts",
+      "case": "[normal] small-angle period for l = 1.2 m equals 2π√(l/9.8) = 2.198657 s",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/pendulum-model-agent.generated.test.ts",
+      "durationMs": 0.06448599999998805,
+      "error": null
+    },
+    {
+      "agent": "pendulum-model-agent",
+      "component": "src/experiments/simple-pendulum/pendulumModel.ts",
+      "case": "[boundary] small-angle period for l = 1.5 m equals 2π√(l/9.8) = 2.458173 s",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/pendulum-model-agent.generated.test.ts",
+      "durationMs": 0.05476099999998496,
+      "error": null
+    },
+    {
+      "agent": "pendulum-model-agent",
+      "component": "src/experiments/simple-pendulum/pendulumModel.ts",
+      "case": "[normal] exact period at θ₀ = 1° matches T₀(1 + θ₀²/16) within 0.1 %",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/pendulum-model-agent.generated.test.ts",
+      "durationMs": 0.2611249999999927,
+      "error": null
+    },
+    {
+      "agent": "pendulum-model-agent",
+      "component": "src/experiments/simple-pendulum/pendulumModel.ts",
+      "case": "[normal] exact period at θ₀ = 5° matches T₀(1 + θ₀²/16) within 0.1 %",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/pendulum-model-agent.generated.test.ts",
+      "durationMs": 0.11056399999995392,
+      "error": null
+    },
+    {
+      "agent": "pendulum-model-agent",
+      "component": "src/experiments/simple-pendulum/pendulumModel.ts",
+      "case": "[normal] exact period at θ₀ = 10° matches T₀(1 + θ₀²/16) within 0.1 %",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/pendulum-model-agent.generated.test.ts",
+      "durationMs": 0.0767839999999751,
+      "error": null
+    },
+    {
+      "agent": "pendulum-model-agent",
+      "component": "src/experiments/simple-pendulum/pendulumModel.ts",
+      "case": "[normal] exact period at θ₀ = 15° matches T₀(1 + θ₀²/16) within 0.1 %",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/pendulum-model-agent.generated.test.ts",
+      "durationMs": 0.08410400000002483,
+      "error": null
+    },
+    {
+      "agent": "pendulum-model-agent",
+      "component": "src/experiments/simple-pendulum/pendulumModel.ts",
+      "case": "[boundary] exact period at θ₀ = 20° matches T₀(1 + θ₀²/16) within 0.1 %",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/pendulum-model-agent.generated.test.ts",
+      "durationMs": 0.09538099999997485,
+      "error": null
+    },
+    {
+      "agent": "pendulum-model-agent",
+      "component": "src/experiments/simple-pendulum/pendulumModel.ts",
+      "case": "[boundary] degrees ↔ radians and grams ↔ kilograms round-trip for 0",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/pendulum-model-agent.generated.test.ts",
+      "durationMs": 0.1440429999998969,
+      "error": null
+    },
+    {
+      "agent": "pendulum-model-agent",
+      "component": "src/experiments/simple-pendulum/pendulumModel.ts",
+      "case": "[normal] degrees ↔ radians and grams ↔ kilograms round-trip for 0.05",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/pendulum-model-agent.generated.test.ts",
+      "durationMs": 0.07419900000002144,
+      "error": null
+    },
+    {
+      "agent": "pendulum-model-agent",
+      "component": "src/experiments/simple-pendulum/pendulumModel.ts",
+      "case": "[normal] degrees ↔ radians and grams ↔ kilograms round-trip for 0.2",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/pendulum-model-agent.generated.test.ts",
+      "durationMs": 0.06517599999995127,
+      "error": null
+    },
+    {
+      "agent": "pendulum-model-agent",
+      "component": "src/experiments/simple-pendulum/pendulumModel.ts",
+      "case": "[normal] degrees ↔ radians and grams ↔ kilograms round-trip for 12.5",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/pendulum-model-agent.generated.test.ts",
+      "durationMs": 0.063733999999954,
+      "error": null
+    },
+    {
+      "agent": "pendulum-model-agent",
+      "component": "src/experiments/simple-pendulum/pendulumModel.ts",
+      "case": "[normal] degrees ↔ radians and grams ↔ kilograms round-trip for 90",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/pendulum-model-agent.generated.test.ts",
+      "durationMs": 0.13844400000004953,
+      "error": null
+    },
+    {
+      "agent": "timestep-agent",
+      "component": "src/simulation-core/loop/FixedTimestepAccumulator.ts",
+      "case": "[normal] seeded sequence #1 (8 frames) runs 12 steps",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/timestep-agent.generated.test.ts",
+      "durationMs": 2.766525999999999,
+      "error": null
+    },
+    {
+      "agent": "timestep-agent",
+      "component": "src/simulation-core/loop/FixedTimestepAccumulator.ts",
+      "case": "[normal] seeded sequence #2 (9 frames) runs 11 steps",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/timestep-agent.generated.test.ts",
+      "durationMs": 0.32910599999991064,
+      "error": null
+    },
+    {
+      "agent": "timestep-agent",
+      "component": "src/simulation-core/loop/FixedTimestepAccumulator.ts",
+      "case": "[normal] seeded sequence #3 (10 frames) runs 15 steps",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/timestep-agent.generated.test.ts",
+      "durationMs": 0.13524000000006708,
+      "error": null
+    },
+    {
+      "agent": "timestep-agent",
+      "component": "src/simulation-core/loop/FixedTimestepAccumulator.ts",
+      "case": "[normal] seeded sequence #4 (11 frames) runs 18 steps",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/timestep-agent.generated.test.ts",
+      "durationMs": 0.1206280000001243,
+      "error": null
+    },
+    {
+      "agent": "timestep-agent",
+      "component": "src/simulation-core/loop/FixedTimestepAccumulator.ts",
+      "case": "[normal] seeded sequence #5 (12 frames) runs 22 steps",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/timestep-agent.generated.test.ts",
+      "durationMs": 0.12235099999998056,
+      "error": null
+    },
+    {
+      "agent": "timestep-agent",
+      "component": "src/simulation-core/loop/FixedTimestepAccumulator.ts",
+      "case": "[normal] seeded sequence #6 (13 frames) runs 20 steps",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/timestep-agent.generated.test.ts",
+      "durationMs": 0.1891089999999167,
+      "error": null
+    },
+    {
+      "agent": "timestep-agent",
+      "component": "src/simulation-core/loop/FixedTimestepAccumulator.ts",
+      "case": "[boundary] a delta of exactly cap × dt runs cap steps and keeps no remainder",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/timestep-agent.generated.test.ts",
+      "durationMs": 0.12135899999998401,
+      "error": null
+    },
+    {
+      "agent": "timestep-agent",
+      "component": "src/simulation-core/loop/FixedTimestepAccumulator.ts",
+      "case": "[boundary] a delta above cap × dt runs cap steps and drops the excess",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/timestep-agent.generated.test.ts",
+      "durationMs": 0.09675300000003517,
+      "error": null
+    },
+    {
+      "agent": "timestep-agent",
+      "component": "src/simulation-core/loop/FixedTimestepAccumulator.ts",
+      "case": "[boundary] a delta just below one step runs nothing and keeps alpha",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/timestep-agent.generated.test.ts",
+      "durationMs": 0.13732299999992392,
+      "error": null
+    },
+    {
+      "agent": "timestep-agent",
+      "component": "src/simulation-core/loop/FixedTimestepAccumulator.ts",
+      "case": "[error] consume(0) runs no steps",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/timestep-agent.generated.test.ts",
+      "durationMs": 0.19160299999998642,
+      "error": null
+    },
+    {
+      "agent": "timestep-agent",
+      "component": "src/simulation-core/loop/FixedTimestepAccumulator.ts",
+      "case": "[error] consume(-1) runs no steps",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/timestep-agent.generated.test.ts",
+      "durationMs": 0.07472099999995407,
+      "error": null
+    },
+    {
+      "agent": "timestep-agent",
+      "component": "src/simulation-core/loop/FixedTimestepAccumulator.ts",
+      "case": "[error] consume(NaN) runs no steps",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/timestep-agent.generated.test.ts",
+      "durationMs": 0.05787600000007842,
+      "error": null
+    },
+    {
+      "agent": "timestep-agent",
+      "component": "src/simulation-core/loop/FixedTimestepAccumulator.ts",
+      "case": "[error] consume(Infinity) runs no steps",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/timestep-agent.generated.test.ts",
+      "durationMs": 0.08780899999987923,
+      "error": null
+    },
+    {
+      "agent": "timestep-agent",
+      "component": "src/simulation-core/loop/FixedTimestepAccumulator.ts",
+      "case": "[error] stepS = 0 is refused",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/timestep-agent.generated.test.ts",
+      "durationMs": 0.32138499999996384,
+      "error": null
+    },
+    {
+      "agent": "timestep-agent",
+      "component": "src/simulation-core/loop/FixedTimestepAccumulator.ts",
+      "case": "[error] stepS = -0.25 is refused",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/timestep-agent.generated.test.ts",
+      "durationMs": 0.12446399999998903,
+      "error": null
+    },
+    {
+      "agent": "timestep-agent",
+      "component": "src/simulation-core/loop/FixedTimestepAccumulator.ts",
+      "case": "[error] stepS = NaN is refused",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/timestep-agent.generated.test.ts",
+      "durationMs": 0.09942700000010518,
+      "error": null
+    },
+    {
+      "agent": "timestep-agent",
+      "component": "src/simulation-core/loop/FixedTimestepAccumulator.ts",
+      "case": "[error] stepS = Infinity is refused",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/timestep-agent.generated.test.ts",
+      "durationMs": 0.08780000000001564,
+      "error": null
+    },
+    {
+      "agent": "timestep-agent",
+      "component": "src/simulation-core/loop/FixedTimestepAccumulator.ts",
+      "case": "[error] maxStepsPerConsume = 0 is refused",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/timestep-agent.generated.test.ts",
+      "durationMs": 0.0808999999999287,
+      "error": null
+    },
+    {
+      "agent": "timestep-agent",
+      "component": "src/simulation-core/loop/FixedTimestepAccumulator.ts",
+      "case": "[error] maxStepsPerConsume = 1.5 is refused",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-platform/tests/unit/generated/timestep-agent.generated.test.ts",
+      "durationMs": 0.08980299999984709,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[normal] a Guided Pendulum context is accepted with its step and trials (T-AI-05)",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 0.937365,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[normal] an Open Lab context without guidedStep is accepted for both experiments",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 0.552756,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[error] an Open Lab request that carries a Guided step is INVALID_REQUEST (T-AI-08)",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 0.308606,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[error] a Guided request without its step, an unknown mode or locale is refused",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 0.2169,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[boundary] question 500 accepted, 501 refused; context above 16 KB refused",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 0.500869,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[boundary] at most 60 confirmed rows are forwarded",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 0.349005,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[normal] the system prompt names the experiment, mode, language and allow-list",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 0.619886,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[normal] the user prompt carries the context exactly and flags an empty measurement set (T-AI-09)",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 0.836225,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[error] personal data in the question or context is scrubbed before it leaves the server",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 0.230491,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[normal] allowed keys are kept with their SI unit",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 1.252069,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[boundary] an out-of-range value of an allowed key is kept for the browser to reject (T-AI-02b)",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 0.124805,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[error] other actions, keys of the other experiment and malformed values are removed (T-AI-12b)",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 0.405098,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[normal] JSON output, fenced JSON and plain text are all read; empty output is rejected",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 0.377908,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[normal] a real provider answer with a suggestion returns through the proxy; the key stays server-side (T-AI-01, T-AI-02)",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 58.239267,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[normal] an Ohm’s Law Guided question goes out in Vietnamese with exactly the three rows (T-AI-06)",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 12.116083,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[error] a suggestion outside the allow-list is dropped but the answer is kept (T-AI-12b)",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 9.742147,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[error] provider HTTP 500 falls back to built-in guidance in the learner’s language (T-AI-13)",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 8.635973,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[error] a provider slower than the timeout returns TIMEOUT with built-in guidance (T-AI-03)",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 335.381881,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[error] an Open Lab request with a Guided step is answered 400 INVALID_REQUEST without calling the provider",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 12.615791,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[boundary] the rate limit answers 429 RATE_LIMITED after the allowance",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 20.755242,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[normal] health reports provider mode and the model, never the key",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 5.259667,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "sends Gemini JSON with current lab context and validates the suggestion",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 1.002029,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "quota failures preserve the built-in guidance",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 1.100655,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "provider redirects are rejected without forwarding the credential",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 0.615829,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/ai.js + physix-server/src/validation.js (SCRUM-94 live context, prompt, suggestion allow-list, provider stub)",
+      "case": "[normal] no key: deterministic built-in guidance, not degraded, per language and mode",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/ai-live.test.js",
+      "durationMs": 4.567115,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src (app, config, ai, jsonStore, worker entry)",
+      "case": "health endpoint reports the custom backend and JSON storage",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-server/tests/api.test.js",
+      "durationMs": 46.961883,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src (app, config, ai, jsonStore, worker entry)",
+      "case": "health reports provider mode, model and release without exposing the key",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-server/tests/api.test.js",
+      "durationMs": 8.390862,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src (app, config, ai, jsonStore, worker entry)",
+      "case": "allowed origins accept bare hostnames as HTTPS origins",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-server/tests/api.test.js",
+      "durationMs": 15.143715,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src (app, config, ai, jsonStore, worker entry)",
+      "case": "behind a trusted proxy the rate limit is per forwarded client, not per proxy",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-server/tests/api.test.js",
+      "durationMs": 67.840827,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src (app, config, ai, jsonStore, worker entry)",
+      "case": "AI assist returns deterministic guidance with no state mutations",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-server/tests/api.test.js",
+      "durationMs": 4.604751,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src (app, config, ai, jsonStore, worker entry)",
+      "case": "AI assist validates its contract and rate-limits per client",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-server/tests/api.test.js",
+      "durationMs": 16.547057,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src (app, config, ai, jsonStore, worker entry)",
+      "case": "PII scrubbing removes emails and phone numbers",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-server/tests/api.test.js",
+      "durationMs": 0.292282,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src (app, config, ai, jsonStore, worker entry)",
+      "case": "content error reports persist atomically with an R-2026 id",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-server/tests/api.test.js",
+      "durationMs": 17.684317,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src (app, config, ai, jsonStore, worker entry)",
+      "case": "JsonStore returns an empty list for a missing collection",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-server/tests/api.test.js",
+      "durationMs": 1.313249,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src (app, config, ai, jsonStore, worker entry)",
+      "case": "students behind one IP get separate allowances, bounded by a per-IP ceiling",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-server/tests/api.test.js",
+      "durationMs": 14.943548,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src (app, config, ai, jsonStore, worker entry)",
+      "case": "CORS preflight allows the anonymous client header",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-server/tests/api.test.js",
+      "durationMs": 3.889204,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[normal] a valid simple-pendulum request is accepted",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 2.176174,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[normal] a valid ohms-law request is accepted",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 1.111912,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[boundary] a question of 1 characters is accepted",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.11505,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[boundary] a question of 500 characters is accepted",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.089112,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[boundary] a question of 501 characters is refused",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.207637,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[boundary] stepIndex 0 is accepted",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.212103,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[boundary] stepIndex 50 is accepted",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.087289,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[error] stepIndex -1 is refused",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.084525,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[error] stepIndex 51 is refused",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.086488,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[error] stepIndex 1.5 is refused",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.066558,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[error] stepIndex \"2\" is refused",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.066108,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[boundary] a context of exactly 16 384 bytes is accepted",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.220315,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[boundary] a context of 16 385 bytes is refused",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.156221,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[boundary] multi-byte text is measured in UTF-8 bytes, not characters",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.140317,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[error] a blank question is refused",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.071255,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[error] a missing question is refused",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.071025,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[error] an unknown experiment is refused",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.072728,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[error] an array context is refused",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.074491,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[error] a null context is refused",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.078175,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[error] a JSON array body is refused",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.233385,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[error] a null body is refused",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.086078,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[normal] a report with experiment and page is accepted",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.220936,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[normal] a report without optional fields is accepted",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.090794,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[boundary] a 2000-character message is accepted",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.073738,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[boundary] a 2001-character message is refused",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.079597,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[boundary] a 200-character page is accepted",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.072868,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[boundary] a 201-character page is refused",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.098636,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[error] a blank message is refused",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.072407,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[error] an unknown experiment is refused",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.070754,
+      "error": null
+    },
+    {
+      "agent": "backend-validation-agent",
+      "component": "physix-server/src/validation.js",
+      "case": "[error] a non-object body is refused",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/generated/backend-validation-agent.generated.test.js",
+      "durationMs": 0.061941,
+      "error": null
+    },
+    {
+      "agent": "pii-agent",
+      "component": "physix-server/src/pii.js",
+      "case": "[normal] an email is replaced",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/generated/pii-agent.generated.test.js",
+      "durationMs": 4.430027,
+      "error": null
+    },
+    {
+      "agent": "pii-agent",
+      "component": "physix-server/src/pii.js",
+      "case": "[normal] a Vietnamese mobile number is replaced",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/generated/pii-agent.generated.test.js",
+      "durationMs": 0.118935,
+      "error": null
+    },
+    {
+      "agent": "pii-agent",
+      "component": "physix-server/src/pii.js",
+      "case": "[normal] an international number is replaced",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/generated/pii-agent.generated.test.js",
+      "durationMs": 0.067029,
+      "error": null
+    },
+    {
+      "agent": "pii-agent",
+      "component": "physix-server/src/pii.js",
+      "case": "[normal] a student ID is replaced",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/generated/pii-agent.generated.test.js",
+      "durationMs": 0.068992,
+      "error": null
+    },
+    {
+      "agent": "pii-agent",
+      "component": "physix-server/src/pii.js",
+      "case": "[normal] several kinds in one question are all replaced",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/generated/pii-agent.generated.test.js",
+      "durationMs": 0.056914,
+      "error": null
+    },
+    {
+      "agent": "pii-agent",
+      "component": "physix-server/src/pii.js",
+      "case": "[boundary] physics values with units are kept",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/generated/pii-agent.generated.test.js",
+      "durationMs": 0.282877,
+      "error": null
+    },
+    {
+      "agent": "pii-agent",
+      "component": "physix-server/src/pii.js",
+      "case": "[boundary] a period with decimals is kept",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/generated/pii-agent.generated.test.js",
+      "durationMs": 0.126296,
+      "error": null
+    },
+    {
+      "agent": "pii-agent",
+      "component": "physix-server/src/pii.js",
+      "case": "[boundary] surrounding whitespace is trimmed",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/generated/pii-agent.generated.test.js",
+      "durationMs": 0.057044,
+      "error": null
+    },
+    {
+      "agent": "pii-agent",
+      "component": "physix-server/src/pii.js",
+      "case": "[error] a non-string input is converted, not thrown",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/generated/pii-agent.generated.test.js",
+      "durationMs": 0.058156,
+      "error": null
+    },
+    {
+      "agent": "rate-limit-agent",
+      "component": "physix-server/src/rateLimit.js",
+      "case": "[normal] limit 1: the first 1 requests in a window are allowed",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/generated/rate-limit-agent.generated.test.js",
+      "durationMs": 1.003211,
+      "error": null
+    },
+    {
+      "agent": "rate-limit-agent",
+      "component": "physix-server/src/rateLimit.js",
+      "case": "[boundary] limit 1: request 2 in the same window is refused",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/generated/rate-limit-agent.generated.test.js",
+      "durationMs": 0.123833,
+      "error": null
+    },
+    {
+      "agent": "rate-limit-agent",
+      "component": "physix-server/src/rateLimit.js",
+      "case": "[boundary] limit 1: a new window starts at exactly 60 000 ms",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/generated/rate-limit-agent.generated.test.js",
+      "durationMs": 0.069092,
+      "error": null
+    },
+    {
+      "agent": "rate-limit-agent",
+      "component": "physix-server/src/rateLimit.js",
+      "case": "[normal] limit 20: the first 20 requests in a window are allowed",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/generated/rate-limit-agent.generated.test.js",
+      "durationMs": 0.082602,
+      "error": null
+    },
+    {
+      "agent": "rate-limit-agent",
+      "component": "physix-server/src/rateLimit.js",
+      "case": "[boundary] limit 20: request 21 in the same window is refused",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/generated/rate-limit-agent.generated.test.js",
+      "durationMs": 0.097955,
+      "error": null
+    },
+    {
+      "agent": "rate-limit-agent",
+      "component": "physix-server/src/rateLimit.js",
+      "case": "[boundary] limit 20: a new window starts at exactly 60 000 ms",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/generated/rate-limit-agent.generated.test.js",
+      "durationMs": 0.16892,
+      "error": null
+    },
+    {
+      "agent": "rate-limit-agent",
+      "component": "physix-server/src/rateLimit.js",
+      "case": "[normal] limit 120: the first 120 requests in a window are allowed",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/generated/rate-limit-agent.generated.test.js",
+      "durationMs": 0.193165,
+      "error": null
+    },
+    {
+      "agent": "rate-limit-agent",
+      "component": "physix-server/src/rateLimit.js",
+      "case": "[boundary] limit 120: request 121 in the same window is refused",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/generated/rate-limit-agent.generated.test.js",
+      "durationMs": 0.098986,
+      "error": null
+    },
+    {
+      "agent": "rate-limit-agent",
+      "component": "physix-server/src/rateLimit.js",
+      "case": "[boundary] limit 120: a new window starts at exactly 60 000 ms",
+      "kind": "boundary",
+      "result": "passed",
+      "file": "physix-server/tests/generated/rate-limit-agent.generated.test.js",
+      "durationMs": 1.680663,
+      "error": null
+    },
+    {
+      "agent": "rate-limit-agent",
+      "component": "physix-server/src/rateLimit.js",
+      "case": "[normal] separate keys keep separate allowances",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/generated/rate-limit-agent.generated.test.js",
+      "durationMs": 0.079297,
+      "error": null
+    },
+    {
+      "agent": "rate-limit-agent",
+      "component": "physix-server/src/rateLimit.js",
+      "case": "[error] a refused key stays refused until the window ends",
+      "kind": "error",
+      "result": "passed",
+      "file": "physix-server/tests/generated/rate-limit-agent.generated.test.js",
+      "durationMs": 0.055392,
+      "error": null
+    },
+    {
+      "agent": "rate-limit-agent",
+      "component": "physix-server/src/rateLimit.js",
+      "case": "[normal] reset() clears every allowance",
+      "kind": "normal",
+      "result": "passed",
+      "file": "physix-server/tests/generated/rate-limit-agent.generated.test.js",
+      "durationMs": 0.080318,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/worker.js",
+      "case": "only /api paths reach the handler; everything else is a static asset",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-server/tests/worker.test.js",
+      "durationMs": 36.861157,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/worker.js",
+      "case": "health reports provider mode, KV storage and release without the key",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-server/tests/worker.test.js",
+      "durationMs": 3.321204,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/worker.js",
+      "case": "assistant answers with built-in guidance and rate-limits per CF-Connecting-IP",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-server/tests/worker.test.js",
+      "durationMs": 3.284541,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/worker.js",
+      "case": "content-error reports use KV when bound and report 503 when not",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-server/tests/worker.test.js",
+      "durationMs": 3.625855,
+      "error": null
+    },
+    {
+      "agent": "existing-suite",
+      "component": "physix-server/src/worker.js",
+      "case": "oversized and malformed bodies are rejected",
+      "kind": "unclassified",
+      "result": "passed",
+      "file": "physix-server/tests/worker.test.js",
+      "durationMs": 1.467387,
+      "error": null
+    }
+  ]
+}

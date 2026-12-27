@@ -1,0 +1,14 @@
+{
+  "id": "O22",
+  "name": "Reject duplicate voltage and recover on the next target without losing the first row",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "sha": "4bc5508e3cf4e35979b41ce1dcc536c81c4f57d9",
+  "start": "2026-12-27T10:50:35.743Z",
+  "browser": "158.0.8127.0",
+  "duplicate": "blocked at X 1/5",
+  "recovered": "X 2/5, next target 6 V",
+  "status": "Passed"
+}

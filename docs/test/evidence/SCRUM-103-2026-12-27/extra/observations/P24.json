@@ -1,0 +1,90 @@
+{
+  "id": "P24",
+  "name": "An unchanged angle in trials 5 and 6 must not qualify for Guided completion",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "sha": "4bc5508e3cf4e35979b41ce1dcc536c81c4f57d9",
+  "start": "2026-12-27T10:50:45.361Z",
+  "browser": "158.0.8127.0",
+  "session": {
+    "version": 1,
+    "guidedRecords": [
+      {
+        "trial": 1,
+        "lengthM": 0.5,
+        "massKg": 0.1,
+        "releaseAngleRad": 0.17453292519943295,
+        "oscillationCount": 10,
+        "elapsedS": 14.249999999997403
+      },
+      {
+        "trial": 2,
+        "lengthM": 1,
+        "massKg": 0.1,
+        "releaseAngleRad": 0.17453292519943295,
+        "oscillationCount": 10,
+        "elapsedS": 20.00000000000207
+      },
+      {
+        "trial": 3,
+        "lengthM": 0.8,
+        "massKg": 0.05,
+        "releaseAngleRad": 0.17453292519943295,
+        "oscillationCount": 10,
+        "elapsedS": 17.99999999999932
+      },
+      {
+        "trial": 4,
+        "lengthM": 0.8,
+        "massKg": 0.2,
+        "releaseAngleRad": 0.17453292519943295,
+        "oscillationCount": 10,
+        "elapsedS": 17.999999999999627
+      },
+      {
+        "trial": 5,
+        "lengthM": 0.8,
+        "massKg": 0.1,
+        "releaseAngleRad": 0.17453292519943295,
+        "oscillationCount": 10,
+        "elapsedS": 17.99999999999932
+      },
+      {
+        "trial": 6,
+        "lengthM": 0.8,
+        "massKg": 0.1,
+        "releaseAngleRad": 0.17453292519943295,
+        "oscillationCount": 10,
+        "elapsedS": 17.99999999999932
+      }
+    ],
+    "openRecords": [],
+    "answers": {
+      "length.sqrt": "true",
+      "length.double": "false",
+      "mass.independent": "true",
+      "mass.heavier": "false",
+      "angle.small": "true",
+      "angle.unlimited": "false",
+      "formula": "pendulum"
+    },
+    "submitted": true
+  },
+  "unlock": {
+    "simple-pendulum": true
+  },
+  "resultHeading": [
+    "Your measurements.Your conclusion.",
+    "Guided investigation completed",
+    "Recorded measurements",
+    "Period against length",
+    "One variable at a time",
+    "String length",
+    "Bob mass",
+    "Initial angle",
+    "What does your evidence support?"
+  ],
+  "status": "Failed"
+}
