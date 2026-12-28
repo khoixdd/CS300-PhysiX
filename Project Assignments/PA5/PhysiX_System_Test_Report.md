@@ -1,5 +1,7 @@
 # System Test Report
 
+**28 December 2026** — [SCRUM-32 execution, defects and production retests](../../docs/test/SCRUM-32_Execution_2026-12-28.md). This update supersedes the earlier testing status below. PM acceptance remains pending.
+
 ## 23 December coordination update
 
 SCRUM-32 and SCRUM-94 now show Done. Their visible comments do not include a new closure handover. SCRUM-101 and SCRUM-103 remain In Progress. This synchronization adds no new execution results and does not close defect entries or change historical coverage. Linh links the completed reports, execution record and review decisions for Khôi’s acceptance.

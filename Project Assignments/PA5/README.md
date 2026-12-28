@@ -1,5 +1,7 @@
 # PA5 document set (Build 3 / MVP 1.1)
 
+**28 December 2026** — [SCRUM-32 execution, defects and production retests](../../docs/test/SCRUM-32_Execution_2026-12-28.md). This update supersedes the earlier testing status below. PM acceptance remains pending.
+
 The [official PA5 brief](PA5.pdf), supplied on 4 December 2026, sets the presentation at **13:00 on 29 December 2026** and the submission deadline at **31 December 2026**, for **170 points**. It supersedes the earlier assumed course deadline. SDP v2.5 still records Sprint 5 as 30 November–13 December and an internal code freeze on 11 December; those historical planning dates have not been silently changed. The [continuation plan](PA5_Presentation_Plan.md) proposes checkpoints through submission.
 
 The PA0–PA4 directories retain earlier coursework. The following register combines the official requirements with the existing internal commitments; a guide or sign-off required by the SDP is not presented as a separate scored section of the PA5 brief.
