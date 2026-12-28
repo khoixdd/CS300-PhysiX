@@ -8,7 +8,13 @@ The PA0–PA4 directories retain earlier coursework. The following register comb
 
 <a id="current-documentation-register--8-december-2026"></a>
 
-## PA5 report summary — 23 December 2026
+## Rehearsal and submission status, 28 December
+
+Use the [20-slide PDF](presentation/PhysiX_PA5_Presentation.pdf), [five scripts](presentation/talk-scripts/README.md) and [runbook](presentation/presentation-runbook.md). The 15-minute plan covers slides 1–18. Slides 19–20 support Q&A. Actual speaking times and backup playback still need a rehearsal.
+
+The [tracking report](Project_Execution_and_Tracking.md) records eight Done, four Testing, three In Review and one In Progress. The approved test scope covers 264 cases. The [system report](PhysiX_System_Test_Report.md) records 133 passes, 22 failures, 100 blocked and nine without a run. Two later P24 retests passed. Keep those separate from the original 155 verdicts.
+
+## Historical PA5 report summary — 23 December 2026
 
 The board now has **11 Done, four In Progress and one In Review**. SCRUM-32 and SCRUM-94 show Done, but new closure evidence is not visible in their comment threads. Refer to [Tracking](Project_Execution_and_Tracking.md) for the remaining review.
 
@@ -113,7 +119,7 @@ The brief explicitly says testers are **not required to fix every discovered def
 | MVP release and deployment | Phúc ([SCRUM-34](https://physix.atlassian.net/browse/SCRUM-34)) | [Release mvp-1.1](https://github.com/khoixdd/CS300-PhysiX/releases/tag/mvp-1.1) · [release notes](../../docs/release/mvp-1.1-release-notes.md) · [deployment guide](../../docs/release/PhysiX_Deployment_Guide.md) · [evidence](../../docs/test/evidence/SCRUM-34/README.md) | Published and deployed. Recorded MVP 1.1 smoke results: 20 passed, 2 skipped; recorded live E2E: 13 passed, 1 skipped. The 3 December checkpoint observed deployed release `90d5ad1`. The current protected candidate is 10a89ee. |
 | Performance and accessibility report | Phúc ([SCRUM-33](https://physix.atlassian.net/browse/SCRUM-33)) | [docs/test/SCRUM-33_Performance_Accessibility_Report.md](../../docs/test/SCRUM-33_Performance_Accessibility_Report.md) | Jira Done; report available. Measurement on the reference computer and Firefox/Safari checks remain disclosed as open |
 | Ohm's Law workflow and data-integrity validation | Phúc ([SCRUM-96](https://physix.atlassian.net/browse/SCRUM-96)) | [docs/test/SCRUM-96_Ohms_Law_Validation_Report.md](../../docs/test/SCRUM-96_Ohms_Law_Validation_Report.md) | Jira Done; validation report available. Keep reviewer acceptance separate from the status |
-| Final system and regression test report | Linh ([SCRUM-32](https://physix.atlassian.net/browse/SCRUM-32)) | [Interim test report](PhysiX_System_Test_Report.md) | Version 0.10 draft, aligned to the two sheets and bug-report columns of `test-report template-v1.1.xlsx`; original rerun baseline `90d5ad1`, historical executions and historical 8 December metadata/observation index. Manual case mapping, screenshots, missing test environments and final owner acceptance remain open |
+| Final system and regression test report | Linh ([SCRUM-32](https://physix.atlassian.net/browse/SCRUM-32)) | [Interim test report](PhysiX_System_Test_Report.md) | v0.11 covers 25 use cases and eight defects. Operator names, 109 outstanding cases and release review remain open. |
 | Unit-testing agents | Phúc; Bảo supports, Linh reviews ([SCRUM-100](https://physix.atlassian.net/browse/SCRUM-100)) | [Agent report](../../docs/test/SCRUM-100_Unit_Testing_Agents_Report.md) | Jira Done. 441 passes on 3d77aef with a local runner correction. |
 | Unit/system code coverage | Phúc; Linh reviews ([SCRUM-102](https://physix.atlassian.net/browse/SCRUM-102)) | [Scope/results](../../docs/test/PhysiX_Code_Coverage_Scope.md) | Jira Done. Linh reviews the 18 December exclusions and release rerun. |
 | Consolidated automated-testing report | Linh ([SCRUM-103](https://physix.atlassian.net/browse/SCRUM-103)) | [Review copy](PhysiX_Automated_Testing_Report.md) | Version 0.8, 27 December. Pending QA and PM review. See [evidence](../../docs/test/evidence/SCRUM-103-2026-12-27/README.md) for P24 and the tested source. |
@@ -121,9 +127,9 @@ The brief explicitly says testers are **not required to fix every discovered def
 | UI Design implementation update | Huy; Khôi reviews | [UI v1.5.2 draft](PhysiX_UI_Design_v1.5.md) | New shared shell, instructions, camera and diagnosis documented; original PA4 v1.4 retained; final screenshots and acceptance still open |
 | Contextual assistant | Linh ([SCRUM-94](https://physix.atlassian.net/browse/SCRUM-94)) | [AI integration report](../../docs/test/SCRUM-94_AI_Integration_Report.md) | Jira Done on 23 December. Gemini Helium on the protected demo. New closure handover is not visible in the comment thread. |
 | User guide, teacher guide and final documentation | Huy ([SCRUM-35](https://physix.atlassian.net/browse/SCRUM-35)) | [Student](../../docs/guides/Student.md) and [Teacher](../../docs/guides/Teacher.md) guides | Merged. First-use observation pending. |
-| Final presentation and live demonstration | Khôi ([SCRUM-36](https://physix.atlassian.net/browse/SCRUM-36)) | [Outline](PA5_Presentation_Plan.md) | Updated timing and demo path. [Slides and team scripts](presentation/README.md) are available. Content review and rehearsal remain open. |
+| Final presentation and live demonstration | Khôi ([SCRUM-36](https://physix.atlassian.net/browse/SCRUM-36)) | [Outline](PA5_Presentation_Plan.md) | 18 main slides, two Q&A slides and five synchronized scripts. Check sign-in, elapsed times and backup. |
 | Usability/customer checklist (SDP and Vision NFR-U1–U8) | Team | — | Not in the repository yet. Never record a signature that was not given |
-| Weekly reports and Sprint 5 execution/tracking | Khôi | [Week 9](Week09_Report.md) · [Week 10](Week10_Report.md) · [Week 11](Week11_Report.md) · [Week 12](Week12_Report.md) · [Tracking](Project_Execution_and_Tracking.md) | Versions listed in the current documentation register. Weekly reports follow the course Word template content; Tracking follows the team's PA4 structure. Owner hours/estimates and final review remain open; continue weekly reports through presentation |
+| Weekly reports and Sprint 5 execution/tracking | Khôi | [Week 9](Week09_Report.md) · [Week 10](Week10_Report.md) · [Week 11](Week11_Report.md) · [Week 12](Week12_Report.md) · [Tracking](Project_Execution_and_Tracking.md) | Week 12 v0.6 separates the 28 December follow-up. Tracking v0.15 records scope approval. Add actual outcomes after presentation. |
 
 Vision v2.6, Use-Case Specification v3.0, SDP v2.5, Master Test Plan v1.1 and the 693-case workbook remain the [PA4 requirements/test-design baseline](../PA4/README.md). The PA5 UI v1.5.2 draft documents implementation changes and unresolved gaps; it does not silently replace approved requirements.
 
@@ -158,6 +164,8 @@ These close the points raised in the Sprint 5 document review. SAD v2.7 records 
 - [Repository documentation index](../../docs/README.md)
 
 ## Revision history
+
+- 28 December 2026 — Reconciled the rehearsal package, approved scope, case totals and remaining review work.
 
 - 27 December 2026 — Updated SCRUM-103 to v0.8 with the local retest, dated evidence and open review decisions.
 

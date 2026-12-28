@@ -1,6 +1,6 @@
 # PhysiX PA5 presentation
 
-Shared presentation draft for the 29 December presentation. Published to the repository on 23 December 2026. Khôi coordinates SCRUM-36. All five members review their own content and a teammate’s contribution.
+Rehearsal edition for 29 December 2026. The first shared draft was published on 23 December. Khôi coordinates SCRUM-36. All five members review their own content and a teammate’s contribution.
 
 - [Presentation PDF](PhysiX_PA5_Presentation.pdf) contains 18 main slides and two Q&A slides.
 - [Complete team script](talk-scripts/PhysiX_PA5_Full_Team_Script.md) and [individual scripts](talk-scripts/README.md) use a 15-minute target, including the live demo.
@@ -32,7 +32,7 @@ Prefer the installed project dependency. Set PLAYWRIGHT_MODULE to its absolute p
 
 ## Evidence and revisions
 
-The screenshots show local Guided Gemini checks on 19 December. They are not a new production test. The 92.06% unit and 84.82% system statements belong to the 18 December 3d77aef run with the documented local HTTP exclusion. Final candidate coverage and feature mapping remain subject to review. The title-only revision did not change slide body content. The deck’s numerical results have not been changed merely because Jira now shows SCRUM-32 and SCRUM-94 Done.
+The screenshots show local Guided Gemini checks on 19 December. They are not a new production test. Slides 15–16 and the Q&A table use the [28 December testing report](../../../docs/test/SCRUM-32_Execution_2026-12-28.md) for the workbook and the c185b8e rerun. The [feature map](../PhysiX_Automated_Testing_Report.md) covers the earlier build 4bc5508. The team tracks live Gemini separately.
 
 The visual reference was SOICT2026_Slides_2050_Source.zip supplied by Khôi. This deck follows its canvas, typography hierarchy and footer navigation with PhysiX cream / terracotta colors. It uses original explanatory diagrams and PhysiX screenshots, not the reference paper’s content or branding.
 
@@ -40,3 +40,5 @@ The visual reference was SOICT2026_Slides_2050_Source.zip supplied by Khôi. Thi
 | --- | --- |
 | 20 December preparation | Created and revised the draft, shortened headings and prepared team speech. |
 | 23 December repository publication | Added the current reviewed-by-Khôi design and rewritten scripts. Team content review, final evidence update and timed rehearsal remain open. |
+| 28 December rehearsal | Updated the PA5 results, coverage figures and Linh’s part in both scripts. |
+| 28 December team handover | Aligned roles, architecture, lab controls, test environments and the closing example with the two dated builds. Synchronized five scripts, handoffs and contingency cues. |

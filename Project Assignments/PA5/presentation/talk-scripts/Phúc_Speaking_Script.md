@@ -1,52 +1,33 @@
-# PhysiX PA5 — Phúc
+# PhysiX · Phúc
 
-| Time | Speaker | Slides | Duration |
-| --- | --- | --- | --- |
-| 00:00–03:00 | Khôi | 1–6 | 3 minutes |
-| 03:00–05:30 | Phúc | 7–8 | 2 minutes 30 seconds |
-| 05:30–09:00 | Huy | 9–10 | 3 minutes 30 seconds, including demo |
-| 09:00–11:00 | Bảo | 11–12 | 2 minutes |
-| 11:00–14:00 | Linh | 13–16 | 3 minutes, including AI |
-| 14:00–15:00 | Khôi | 17–18 | 1 minute |
+29 December 2026 · Group 04 · 15 minutes including the demo.
 
-Read the English under Say. Vietnamese cues are for rehearsal. Times use the group timer.
+Speak the English paragraphs. Follow the Vietnamese cues silently. Use slides 19–20 only for questions. Times are rehearsal targets.
+
+[Speaker order](README.md)
 
 ## Slide 7 — Application architecture
 
 **Phúc · 03:00–04:30**
 
-**Thao tác** — Chỉ từng vùng trên sơ đồ theo lời nói. Dừng ngắn ở browser → backend → Gemini.
+**Thao tác** — Lần theo mũi tên bên trái trước. Sau đó chỉ sang Worker và Gemini.
 
 **Say**
 
-Thank you, Khôi. This is our application architecture.
+Let’s follow one click. When a student confirms a reading, the React interface sends an action to our Zustand store. The store keeps track of the current step and which readings the student has accepted.
 
-We chose a layered client–server design. Each part has a clear job.
+We built the browser app in TypeScript. The simulation core handles the physics and checks the circuit. Three.js draws the scene through React Three Fiber. The instruments and the table use the same calculated values. We also use session storage to recover confirmed work after a refresh in the same tab.
 
-In the browser, React provides the interface. TypeScript helps us define the data and actions shared between components. Zustand coordinates the current step, settings and recorded trials.
-
-The simulation core calculates the physics and checks valid actions. Three.js and React Three Fiber display the laboratory, moving objects and instruments. The scene uses the calculated state to present the experiment.
-
-The browser also sends AI questions to our custom backend. That backend checks the request and calls Gemini. The API key stays on the server. Cloudflare serves the application files and API through one Worker.
-
-This applies separation of concerns. We can test the physics without rendering the room, and change the AI provider without rewriting the simulation. The diagram also shows browser-session storage, which supports recovery within the tab’s session.
+Now follow the second path. When a student asks for help, the browser sends the question and the current lab step to our backend. One Cloudflare Worker serves the app and handles the API. It calls Gemini and keeps the key on the server. The student must confirm a suggested change, and the lab checks it again before applying it.
 
 ## Slide 8 — Physics and recorded data
 
 **Phúc · 04:30–05:30**
 
-**Thao tác** — Chỉ Calculate → Present → Record. Chuyển mic cho Huy.
+**Thao tác** — Chỉ cách tách tính toán và hiển thị. Báo Huy mở sẵn ứng dụng.
 
 **Say**
 
-Let us follow one measurement through the design.
+Why separate the physics from the graphics? Think of two laptops drawing the same pendulum at different frame rates. We want them to use the same physics. Our solver advances in steps of one millisecond. The renderer draws the motion between those steps. We can test the solver without opening a 3D scene.
 
-First, the solver calculates the physical state. For the pendulum, it advances in fixed steps of one millisecond. A slower screen update does not change that calculation interval.
-
-Second, the scene and instruments show values from this state. They must agree with each other.
-
-Third, confirming a trial saves a snapshot. That recorded value must stay unchanged when the next trial begins.
-
-This design gives us clear responsibilities and makes errors easier to investigate. We can ask whether a problem comes from calculation, display or recording. It also keeps AI suggestions subject to the same validation rules.
-
-Huy will now show these ideas in the app.
+We also keep a temporary reading separate from confirmed data. Once a student accepts a trial, we save a snapshot of its values. Changing the length for the next trial should leave that earlier row intact. Huy will show you how that works in the lab.

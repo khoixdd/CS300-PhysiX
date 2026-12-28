@@ -1,74 +1,67 @@
-# PhysiX PA5 — Linh
+# PhysiX · Linh
 
-| Time | Speaker | Slides | Duration |
-| --- | --- | --- | --- |
-| 00:00–03:00 | Khôi | 1–6 | 3 minutes |
-| 03:00–05:30 | Phúc | 7–8 | 2 minutes 30 seconds |
-| 05:30–09:00 | Huy | 9–10 | 3 minutes 30 seconds, including demo |
-| 09:00–11:00 | Bảo | 11–12 | 2 minutes |
-| 11:00–14:00 | Linh | 13–16 | 3 minutes, including AI |
-| 14:00–15:00 | Khôi | 17–18 | 1 minute |
+29 December 2026 · Group 04 · 15 minutes including the demo.
 
-Read the English under Say. Vietnamese cues are for rehearsal. Times use the group timer.
+Speak the English paragraphs. Follow the Vietnamese cues silently. Use slides 19–20 only for questions. Times are rehearsal targets.
+
+[Speaker order](README.md)
 
 ## Slide 13 — Contextual AI assistant
 
 **Linh · 11:00–11:45**
 
-**Thao tác** — Panel đã mở đúng bước. Hỏi “What should I do at this step?” Chỉ nhận xét câu trả lời sau khi quan sát thật.
+**Thao tác** — Hỏi trực tiếp trong lab. Chờ tối đa 8 giây. Chỉ dùng câu dự phòng khi dịch vụ lỗi. Tránh bấm Apply khi chưa xem thay đổi.
 
 **Say**
 
-Our assistant knows the selected experiment, current step and relevant measurements. I will ask what to do at this step.
+I’ll ask the assistant, “What should I check before I record this reading?” It receives the current experiment and step. Let’s compare its advice with what we see on screen.
 
-We check whether its answer matches the lab in front of us. If it suggests changing a setting, the user must confirm. The app checks that the change is still allowed before applying it.
+If it suggests changing a setting, I can review the suggestion first. The lab still checks whether the change is allowed. Students can also follow the built-in guide.
 
-If the service fails, built-in guidance lets the experiment continue. The assistant supports learning, while the simulation controls the physics.
+**Chỉ dùng nếu AI không phản hồi**
+
+The live service isn’t responding right now. I’ll open the built-in guide so we can continue the experiment.
 
 ## Slide 14 — Test plan
 
 **Linh · 11:45–12:25**
 
-**Thao tác** — Giải thích các cấp kiểm thử.
+**Thao tác** — Trở về PDF. Phân biệt môi trường chạy cục bộ và hai lượt kiểm tra bản triển khai.
 
 **Say**
 
-We planned tests at different levels.
+We started with two questions. Does the calculation work for normal inputs, limits, and invalid values? We used Vitest and Node’s test runner for that. Can a student retry a measurement and reload the page? We used Playwright to follow those steps in Chromium on Linux. We also repeated two Pendulum checks on the deployed app in Edge on Windows.
 
-Unit tests check individual parts, such as a formula or input rule. Integration tests check how parts work together. Browser tests follow actions a user would perform.
-
-We cover normal inputs, boundary values and errors. We also check retry, reload and AI failure.
-
-Each executed case needs an actual result, pass or fail, tester and date. This gives another person enough information to understand and repeat the check.
-
-## Slide 15 — Automated test results
+## Slide 15 — Test results
 
 **Linh · 12:25–13:05**
 
-**Thao tác** — Đọc số rõ ràng, nhấn simulated AI.
+**Thao tác** — Chỉ cột trái rồi cột phải. Không cộng hai bộ số. Không gọi 264 là số ca đã chạy.
 
 **Say**
 
-Our ten testing agents create cases, run them and write reports.
+We selected 264 cases. Of those, 133 passed and 22 failed, pointing to eight distinct defects. Another 100 were blocked, and nine had not run.
 
-The recorded run passed four hundred and forty-one unit tests. The browser run passed forty-one tests, with one duplicate test skipped. Five separate tests used a simulated AI service.
-
-We also link scenarios to features. The current mapping covers forty-one of forty-three features, pending review. This is requirements traceability. It helps us see which behavior has evidence and which still needs checking.
+Automated tests exercised 40 of 43 features, including failures. Ten agents generate and run unit tests. On December 28, all 455 unit tests passed. In the browser, 41 passed and one was skipped. Five additional checks used a simulated AI service.
 
 ## Slide 16 — Code coverage
 
 **Linh · 13:05–14:00**
 
-**Thao tác** — Chỉ hai thanh và mốc 80%. Chuyển mic cho Khôi.
+**Thao tác** — Đọc hai tỷ lệ statement coverage. Minh họa hai lượt cuối 10° → 10° và 10° → 5°. Chuyển cho Khôi.
 
 **Say**
 
-Code coverage answers a different question. How much code did the tests actually run?
+Our unit tests reached 92.02 percent of statements across the app and backend. Our system tests reached 84.56 percent of browser statements. Both exceeded our target of 80 percent.
 
-The recorded statement coverage was ninety-two point zero six percent for unit tests and eighty-four point eight two percent for system tests. Both were above the required eighty percent.
+Coverage tells us which code ran. We still need to check what the student can do. For example, the last Pendulum comparison required a change from ten degrees to five. Repeating ten degrees also unlocked Open Lab. After the fix, we tested both paths on the deployed app. The repeated angle was rejected, and the correct change worked. Khôi will close with what we learned.
 
-Unit coverage includes selected app logic and backend code. System coverage here measures the browser app, so we report the results separately.
+## Slide 19 — Appendix · Coverage metrics
 
-These figures apply to the version identified on the slide, before Gemini. The final version needs its own measurement. Coverage shows what ran, while assertions check whether the result was correct.
+**Linh · Q&A**
 
-Khôi will close with our quality requirements and lessons.
+**Thao tác** — Linh • Chỉ mở khi được hỏi về coverage. Dùng mốc 27/12 cho 40/43.
+
+**Say**
+
+Statement coverage tells us which instructions ran. Branch coverage asks whether we tried different outcomes of a decision. On December 27, automated tests exercised 40 of 43 features. A failed check still counts as exercising a feature. The five simulated AI checks tell us nothing about the live provider’s availability.

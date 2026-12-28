@@ -1,52 +1,39 @@
-# PhysiX PA5 — Huy
+# PhysiX · Huy
 
-| Time | Speaker | Slides | Duration |
-| --- | --- | --- | --- |
-| 00:00–03:00 | Khôi | 1–6 | 3 minutes |
-| 03:00–05:30 | Phúc | 7–8 | 2 minutes 30 seconds |
-| 05:30–09:00 | Huy | 9–10 | 3 minutes 30 seconds, including demo |
-| 09:00–11:00 | Bảo | 11–12 | 2 minutes |
-| 11:00–14:00 | Linh | 13–16 | 3 minutes, including AI |
-| 14:00–15:00 | Khôi | 17–18 | 1 minute |
+29 December 2026 · Group 04 · 15 minutes including the demo.
 
-Read the English under Say. Vietnamese cues are for rehearsal. Times use the group timer.
+Speak the English paragraphs. Follow the Vietnamese cues silently. Use slides 19–20 only for questions. Times are rehearsal targets.
+
+[Speaker order](README.md)
 
 ## Slide 9 — Demo · Simple Pendulum
 
 **Huy · 05:30–07:10**
 
-**Thao tác** — Mở sẵn thư viện. Làm một lượt thật, chỉ nói câu về ghi nhận sau khi row thực sự xuất hiện. Tab hoàn thành phải được giới thiệu là chuẩn bị sẵn.
+**Thao tác** — Library → Pendulum → Guided. Chọn 0.50 m, 100 g, Run, kéo 10°. Bấm T ở lượt 0 và 10. Im lặng khi đếm. Chọn Next trial rồi đổi sang tab đã chuẩn bị.
 
 **Say**
 
-I will start with Simple Pendulum.
+I’ll open Simple Pendulum and check the first target. I’ll set the length to half a meter and the mass to one hundred grams. Now I’ll release the bob from ten degrees.
 
-From the library, I open the introduction and enter Guided Lab. The instructions show the target, while the controls let me set the apparatus.
+I’ll start timing when it crosses the center from left to right. That’s zero. I’ll stop after ten complete cycles.
 
-I set the length to zero point five metres and the mass to one hundred grams. I select Run, pull the bob to ten degrees and release it.
+Here’s the reading. If I mistimed it, I could retry. I’ll choose Next trial to keep it.
 
-At the first left-to-right centre crossing, I start the timer and count zero. I stop after ten complete cycles, then confirm the measurement.
-
-Here is the recorded row.
-
-This other tab is a prepared completed session. It lets us show the trial comparison and results within the presentation time. After passing the guided activity, the user can enter Open Lab and explore supported settings.
+I prepared this second session earlier. After six trials, I can confirm the measurements, compare the graphs, and answer the conclusion questions. Completing the activity unlocks Open Lab.
 
 ## Slide 10 — Demo · Ohm’s Law
 
 **Huy · 07:10–09:00**
 
-**Thao tác** — Để sẵn một lỗi dây có thể sửa nhanh. Thao tác và đọc giá trị thật. Chỉ nói đã ghi nhận sau khi Confirm thành công.
+**Thao tác** — K mở, nguồn 0 V. Cho xem lỗi, sửa dây, Next → đóng K → Next → X → 2 V. Đọc số thực tế và đơn vị. Record trial → Confirm. Chuyển sang tab X/Y đã chuẩn bị.
 
 **Say**
 
-Now I will demonstrate Ohm’s Law.
+Let’s try Ohm’s Law. I’ve left one connection out. Before I close the switch, look at the message. It tells me what to check. I’ll connect the missing terminals and move to the next step.
 
-I have left one connection incomplete. The app explains the wiring problem. I correct it, set the voltage and close the switch.
+Now I’ll close switch K, move to conductor X, and set the source to two volts. The voltmeter shows the voltage across X. The ammeter shows the current through it. Let’s read both meters together.
 
-The instruments now show voltage and current, with their units.
+I’ll select Record trial. This row is temporary. I can measure again, or I can confirm it. I’ll confirm it now.
 
-Recording creates a temporary reading. I can select Measure Again to repeat it, or Confirm to keep it. Confirming adds the row to the recorded data. Earlier confirmed rows remain available.
-
-This prepared session shows the later comparison between conductors X and Y. The table and graph help users explain the relationship between voltage and current.
-
-We designed both labs around a complete learning task, while keeping their apparatus and procedures different. Bảo will now explain how the measurements work.
+Here’s a comparison I prepared earlier. At the same voltage, which conductor carries more current? Bảo will explain how we check whether these readings make sense.

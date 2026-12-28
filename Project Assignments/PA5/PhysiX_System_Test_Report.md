@@ -2,7 +2,13 @@
 
 **28 December 2026** — [SCRUM-32 execution, defects and production retests](../../docs/test/SCRUM-32_Execution_2026-12-28.md). This update supersedes the earlier testing status below. PM acceptance remains pending.
 
-## 23 December coordination update
+## Current scope and outstanding checks
+
+Khôi’s [scope decision](https://physix.atlassian.net/browse/SCRUM-32?focusedCommentId=10413) covers 183 original cases, 14 additions and 67 shared checks. See [Section (b)](#pa5-section-b-required-summary-totals) for the results. QA still needs to identify the operators and close the 109 gaps with evidence. Recheck the 51st Open Lab reading after refresh on the candidate.
+
+On `c185b8e`, two signed-in P24 checks passed. The repeated angle kept Open Lab locked and the correct angle change unlocked it. Both sessions retained six rows on refresh. These outcomes supplement the original failure on `4bc5508`.
+
+## Historical coordination update, 23 December
 
 SCRUM-32 and SCRUM-94 now show Done. Their visible comments do not include a new closure handover. SCRUM-101 and SCRUM-103 remain In Progress. This synchronization adds no new execution results and does not close defect entries or change historical coverage. Linh links the completed reports, execution record and review decisions for Khôi’s acceptance.
 
@@ -13,7 +19,7 @@ SCRUM-32 and SCRUM-94 now show Done. Their visible comments do not include a new
 
 **Project:** PhysiX, Phy6 (Group 04)\
 **Report owner:** Võ Quốc Linh, SCRUM-32\
-**Version / status:** 0.10 draft. Linh still needs to reconcile the PA5 functional execution record.
+**Earlier version** · v0.10, reviewed on 20 December. See Section (b) below for v0.11 results.
 
 ### 20 December release review
 
@@ -131,23 +137,23 @@ The official [brief](PA5.pdf), received on 4 December, requires the following su
 
 | Required metric | Current report value |
 | --- | --- |
-| Number of use cases tested | Not yet reconciled from executed PA5 case IDs. |
-| Number of test cases | Not yet reconciled for the implemented-UC execution set. The current 693-case PA4 design inventory (previously 668) is not a completed PA5 run. |
-| Number of passed test cases | Not yet reconciled from Actual Result / Status / Tester / Date Tested. |
-| Number of failed test cases | Not yet reconciled; no zero-failure claim for the functional case record. |
-| Number of defects found | **7 report entries indexed below: 3 Open / 4 Closed** from the cited source reports and source inspection. This is not a reconciled count of all defects in the final PA5 execution set. |
+| Number of use cases tested | 25 with at least one verdict. Five have complete results and 20 have partial results. |
+| Number of test cases | 264 selected. Of these, 155 had verdicts (58.71%), 100 were blocked and nine had no run. |
+| Number of passed test cases | 133 (85.81% of the 155 with verdicts). |
+| Number of failed test cases | 22 on the original build. |
+| Number of defects found | Eight distinct defects in the [28 December execution report](../../docs/test/SCRUM-32_Execution_2026-12-28.md). Several cases can expose the same defect. |
 
 Section (b) requires at least **3 cases per implemented UC** and execution of all cases written for this activity. Preserve PA4 future/deferred cases with their scope clearly stated, and reconcile the PA5 execution set. Do not mark unimplemented or unexecuted cases Passed or turn automated suite totals into these counts.
 
 ### PA5 Section (c) separate automation evidence
 
-The [automated report](PhysiX_Automated_Testing_Report.md) separates the 7 and 13 December runs. SCRUM-101 now reports 41/43 features exercised, pending review. Do not count automated passes as completed workbook rows.
+The [automated report](PhysiX_Automated_Testing_Report.md) covers 40 of 43 features on 27 December (93.02%), including failures. The 28 December rerun reached 92.02% unit statement coverage and 84.56% browser statement coverage. Keep the workbook verdicts separate from these runs.
 
 The dedicated automated-testing report required by (c.4) must contain: the agents and main components tested; case names, scripts and Passed/Failed results; at least **5 automated system/UI scenarios per UC**; an application feature inventory and scenario mapping showing **functional coverage ≥80%**; and **separate unit and system** statement/line, function and branch coverage reports. **Statement coverage must reach ≥80% for each test level.** System coverage must be collected from an instrumented application during the system test run. No function/branch percentage threshold is specified in the brief, but both metrics must be measured and reported.
 
 Linh should coordinate those outputs with component developers and document the one-command unit test execution. This interim template-based defect report covers (b); it does not by itself fulfill the additional automated-testing document in (c.4).
 
-### Functions covered and work still open
+### Historical functions and open items before 28 December
 
 | Function ID / area | Evidence available | Remaining work |
 | --- | --- | --- |
@@ -158,7 +164,7 @@ Linh should coordinate those outputs with component developers and document the 
 | UC05 | Both panels, backend validation/rate limits and built-in guidance. | Resolve W9-01 below and test real provider context, permitted changes and outage fallback for both labs. |
 | Performance / compatibility / usability | SCRUM-33 and deployment evidence. | Actual reference hardware, Firefox/Safari and customer-representative usability sign-off. |
 
-### Execution evidence and conclusion
+### Earlier execution evidence and conclusion
 
 - [Fresh command outputs](../../docs/test/evidence/2026-12-03-checkpoint/verification.txt) and [environment / exit-code record](../../docs/test/evidence/2026-12-03-checkpoint/verification.json)
 - [Observed public health response](../../docs/test/evidence/2026-12-03-checkpoint/health.json)
@@ -169,6 +175,8 @@ Linh should coordinate those outputs with component developers and document the 
 Add current-session screenshots before final review: (1) Ohm provisional reading and Confirm/Measure again; (2) confirmed-data/progress restoration after reload; (3) assistant behavior clearly distinguishing fallback from a real provider answer after integration. Record date, environment and SHA for each image. Historical Build 1 screenshots are not current execution evidence.
 
 ## Bug report
+
+The following entries are historical. The [28 December execution report](../../docs/test/SCRUM-32_Execution_2026-12-28.md) contains the current eight findings and their retest procedures.
 
 This section preserves all nine columns of the supplied Excel template. Its comments restrict **Severity** to High / Medium / Low and **Status** to Open / Closed. W9-01 and W10-01 are local report identifiers, not newly created Jira issues. Severities are proposed for Linh's triage; Open/Closed records source findings and fixes, not a Jira transition or final scientific approval. This is a provisional cross-report index; reconcile duplicates and the final execution-set count before submission.
 
@@ -198,9 +206,9 @@ Missing hardware/browser tests, missing customer sign-off and the skipped placeh
 | 15/12/2026 | 0.8 draft | Added dated rerun, branch observations and integration checks without closing defects. |
 | 18/12/2026 | 0.9 draft | Recorded release health, local fallback and the integrated Edge retests. Preserved the open defect decisions. |
 | 20/12/2026 | 0.10 draft | Added the local provider walkthrough, protected deployment report and Edge follow-up. Added F34 regression criteria for the approved NFR-U7 exception. |
+| 23/12/2026 | Coordination addendum | Recorded the Jira status discrepancy without changing test verdicts or measured results. |
+| 28/12/2026 | 0.11 | Added approved scope, execution totals and the two P24 retests. Release review remains open. |
 
 Template source: `APCS/template/test-report template-v1.1.xlsx`. This template is **Excel, not Word**. Its sample people, 2018 dates and example login defects are not PhysiX evidence and have been replaced. Supplementary summary tables supply the build, environment and execution details absent from the otherwise minimal template. This Markdown file is the repository representation; it is not an Excel export.
 
 Requirements: [Official PA5 brief](PA5.pdf), [Master Test Plan](../PA4/PA4-Group04/PhysiX_Test_Plan.docx), [functional case workbook](../PA4/PA4-Group04/PhysiX_Test_Cases.xlsx), [SAD v2.7.1](04_Rup_Sad/PhysiX_SAD_v2.7.md). See the [PA5 register](README.md) and [Week 9 report](Week09_Report.md). The SDP's **11/12 freeze and 13/12 handover** are earlier internal targets; the official **presentation is 29/12/2026 at 13:00 and submission is 31/12/2026**. Testers must record all defects, but the brief does not require every defect to be fixed before presentation. No final approval is recorded by this draft.
-
-| 23/12/2026 | Coordination addendum | Recorded the Jira status discrepancy without changing test verdicts or measured results. |

@@ -6,7 +6,7 @@
 **Project Name:** PhysiX – 3D Virtual Physics Laboratory\
 **Prepared by:** AI-assisted draft for Đặng Trần Tuấn Khôi, Project Manager / Product Owner\
 **Reporting cut-off:** 27/12/2026 (ICT). The 28 December follow-up is listed separately.\
-**Version:** 0.5 closing draft. Member estimates and PM review remain open.
+**Version:** 0.6 closing draft. Member estimates and PM review remain open.
 
 ## Team members
 
@@ -62,7 +62,9 @@ The [Sprint 5 register](Project_Execution_and_Tracking.md#4-sprint-5-issue-regis
 
 Phúc [fixed P24](https://github.com/khoixdd/CS300-PhysiX/commit/c185b8e) and reported two successful signed-in production checks on [SCRUM-104](https://physix.atlassian.net/browse/SCRUM-104). After reload, 10°/10° stayed locked and 10°/5° stayed unlocked. Both sessions retained six readings. The team still needs to review the rounded angle message, live Gemini and the deployment checks for F43.
 
-Huy confirmed the scenario grouping and proposed bilingual Help text on [SCRUM-35](https://physix.atlassian.net/browse/SCRUM-35). The in-app change and first-use observation remain open. Bảo supplied speaking notes for slides 11–12 and flagged the 5.251° display issue. Khôi requested the [updated workbook](https://physix.atlassian.net/browse/SCRUM-32) and a [separate appendix for the retest](https://physix.atlassian.net/browse/SCRUM-103).
+Huy confirmed the scenario grouping and proposed bilingual Help text on [SCRUM-35](https://physix.atlassian.net/browse/SCRUM-35). The in-app change and first-use observation remain open. Bảo supplied speaking notes for slides 11–12 and flagged the 5.251° display issue. Linh subsequently delivered the updated register and Test Report v0.11. Khôi approved the 264-case scope under SCRUM-32.
+
+The [28 December execution report](../../docs/test/SCRUM-32_Execution_2026-12-28.md) lists 133 passes and 22 failures across 155 executed cases. Eight distinct defects were reported. Another 100 cases were blocked and nine had no run. Linh and Phúc still need to check SESSION-51 on the candidate. The updated slides and five scripts distinguish the initial failure from the later P24 retests. A timed rehearsal and final acceptance remain open.
 
 ## Next week's goals
 
@@ -71,7 +73,7 @@ Huy confirmed the scenario grouping and proposed bilingual Help text on [SCRUM-3
 | STT | Description | Due Date | Responsibility |
 | --- | --- | --- | --- |
 | 1 | Review the P24 evidence, live Gemini responses, scientific findings, Help and the test reports. Record outstanding limitations and the acceptance decision in SCRUM-99. | 28/12 · Jira target | Khôi with all owners |
-| 2 | Update test figures in the [speaking material](presentation/README.md), sign in to the demo and rehearse the backup. Record actual times against the 15-minute target and two-minute minimum per speaker. | 28/12 · SCRUM-36 | Khôi and team |
+| 2 | Use the updated [speaking material](presentation/README.md), sign in to the demo and rehearse the backup. Record actual times against the 15-minute target and two-minute minimum per speaker. | 28/12 · SCRUM-36 | Khôi and team |
 | 3 | Present both experiments, answer individual questions and update weekly reporting through the presentation. | 29/12 at 13:00 | All five members |
 | 4 | Check the [submission inventory](PhysiX_PA5_Submission_Checklist.md), extract the archive and verify the run instructions. If over 10 MB, verify instructor access and prepare the Drive link file. | 30/12 proposed | Khôi with Phúc |
 | 5 | Submit the verified package and retain the submission confirmation. | 31/12 | Khôi |
@@ -85,5 +87,6 @@ Huy confirmed the scenario grouping and proposed bilingual Help text on [SCRUM-3
 | 23/12/2026 | 0.3 draft | Added actual presentation preparation and Jira status observations; kept planned work separate. |
 | 26/12/2026 | 0.4 draft | Confirmed the current board and repository, linked the dated SCRUM-104 review and CI extracts, corrected SCRUM-32 scheduling, and identified owner actions before weekly closure. No new test execution or acceptance claimed. |
 | 28/12/2026 | 0.5 closing draft | Recorded work through 27 December. Added the 28 December Jira snapshot and production retest as a separate follow-up. |
+| 28/12/2026 | 0.6 | Reconciled the separate follow-up with the case register, Test Report v0.11 and presentation handover. |
 
 [PA5 brief](PA5.pdf) · [Week 11](Week11_Report.md) · [Test run](../../docs/test/SCRUM-101_System_Testing.md) · [AI integration](../../docs/test/SCRUM-94_AI_Integration_Report.md)

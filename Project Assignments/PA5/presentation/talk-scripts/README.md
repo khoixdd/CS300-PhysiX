@@ -1,11 +1,17 @@
 # Team speaking scripts
 
-Updated to the current short slide headers. Start with PhysiX_PA5_Full_Team_Script.md for the full sequence and rehearsal instructions. Separate files contain each person’s own part.
+29 December 2026 · Group 04 · 15 minutes including the demo.
 
-Approximate spoken word counts
+Speak the English paragraphs. Follow the Vietnamese cues silently. Use slides 19–20 only for questions. Times are rehearsal targets.
 
-- Khôi — 494 words
-- Phúc — 266 words
-- Huy — 240 words
-- Bảo — 221 words
-- Linh — 326 words
+[Slides](../PhysiX_PA5_Presentation.pdf) · [Full script](PhysiX_PA5_Full_Team_Script.md) · [Demo setup](../presentation-runbook.md)
+
+| Speaker | Main slides | Time | Words |
+| --- | --- | --- | --- |
+| [Khôi](Khôi_Speaking_Script.md) | 1, 2, 3, 4, 5, 6, 17, 18 | 04:00 | 425 |
+| [Phúc](Phúc_Speaking_Script.md) | 7, 8 | 02:30 | 245 |
+| [Huy](Huy_Speaking_Script.md) | 9, 10 | 03:30 | 214 |
+| [Bảo](Bảo_Speaking_Script.md) | 11, 12 | 02:00 | 205 |
+| [Linh](Linh_Speaking_Script.md) | 13, 14, 15, 16 | 03:00 | 278 |
+
+Counts exclude Q&A, cues and the optional fallback line. Huy uses part of his time for the live experiment. Khôi returns for the close.

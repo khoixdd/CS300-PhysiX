@@ -1,126 +1,97 @@
-# PhysiX PA5 — Khôi
+# PhysiX · Khôi
 
-| Time | Speaker | Slides | Duration |
-| --- | --- | --- | --- |
-| 00:00–03:00 | Khôi | 1–6 | 3 minutes |
-| 03:00–05:30 | Phúc | 7–8 | 2 minutes 30 seconds |
-| 05:30–09:00 | Huy | 9–10 | 3 minutes 30 seconds, including demo |
-| 09:00–11:00 | Bảo | 11–12 | 2 minutes |
-| 11:00–14:00 | Linh | 13–16 | 3 minutes, including AI |
-| 14:00–15:00 | Khôi | 17–18 | 1 minute |
+29 December 2026 · Group 04 · 15 minutes including the demo.
 
-Read the English under Say. Vietnamese cues are for rehearsal. Times use the group timer.
+Speak the English paragraphs. Follow the Vietnamese cues silently. Use slides 19–20 only for questions. Times are rehearsal targets.
 
-## Slide 1 — PhysiX<span class="accent">.</span>
+[Speaker order](README.md)
+
+## Slide 1 — PhysiX
 
 **Khôi · 00:00–00:20**
 
-**Thao tác** — Mở bìa, giới thiệu trực tiếp với khán giả.
+**Thao tác** — Mở slide bìa. Dừng một nhịp sau câu hỏi.
 
 **Say**
 
-Good afternoon, everyone. We are Group Four, and this is PhysiX, our three-dimensional physics laboratory.
-
-We will demonstrate the app and explain how we applied software engineering, from understanding the users to designing, building and testing the product.
+If two students time the same pendulum and get different answers, how can they find out why? We’re Group Four. We built PhysiX so students can repeat an experiment and check their own measurements.
 
 ## Slide 2 — Users and product vision
 
 **Khôi · 00:20–00:55**
 
-**Thao tác** — Chỉ người dùng và giá trị sản phẩm.
+**Thao tác** — Chỉ vào chuỗi thao tác cuối slide. Nhấn mạnh nhu cầu của học sinh.
 
 **Say**
 
-Our users are physics students and teachers in Vietnam. Students need to understand how an experiment leads to a measurement and a conclusion. Teachers need a practical way to demonstrate that process.
-
-PhysiX brings the apparatus, instructions and recorded results into one browser app. Students can change supported settings, take measurements and compare trials. Teachers use the same interface.
-
-For our first working product, we focus on two Grade Eleven experiments.
+Imagine a Grade 11 student who knows the formula for a period but starts the stopwatch at the wrong moment. A formula alone won’t tell them what happened. In PhysiX, students can watch the motion, take a reading, and compare it with another trial. Teachers can use the same lab in a browser to show the class where the difference came from.
 
 ## Slide 3 — Project journey · PA1–PA5
 
 **Khôi · 00:55–01:30**
 
-**Thao tác** — Chỉ từng PA. Nhấn mối liên hệ yêu cầu → thiết kế → kiểm thử.
+**Thao tác** — Đi theo một ví dụ qua năm PA. Không đọc từng ô.
 
 **Say**
 
-The project developed across five assignments.
-
-In PA1, we defined the problem and product vision. In PA2, we turned that vision into requirements and use cases. PA3 helped us design the architecture and interface. In PA4, we built the experiments and prepared the test plan. PA5 brings the app, automated tests and reports together.
-
-The connection matters. Requirements guide the design, and tests check whether the implementation matches those requirements.
+Our first prototype helped us decide what a student should be able to do. In PA2, we wrote use cases, including what happens after a mistake. In PA3, we designed how the interface and the physics engine would work together. In PA4, we built the workflows and wrote test cases. In PA5, we automated checks and compared the results with our original requirements.
 
 ## Slide 4 — MVP scope
 
 **Khôi · 01:30–02:00**
 
-**Thao tác** — Chỉ Guided → Open Lab. Không liệt kê tính năng tương lai như đã có.
+**Thao tác** — Chỉ hai thí nghiệm chạy được và điều kiện mở Open Lab.
 
 **Say**
 
-Our MVP contains Simple Pendulum and Ohm’s Law.
-
-Guided Lab starts with prepared apparatus and clear steps. After completing the guided activity, users can explore supported settings in Open Lab.
-
-We also include bilingual guidance and contextual AI. We deferred user accounts to concentrate on complete experiment workflows. This was a scope decision. The wider product vision describes more than this first implemented release.
+We chose two experiments for the MVP. In Simple Pendulum, students measure time. In Ohm’s Law, they build a circuit and measure voltage and current. Both start in Guided Lab. After completing the required steps, students can explore supported settings in Open Lab. They can use Vietnamese or English and start without an account.
 
 ## Slide 5 — Team roles and collaboration
 
 **Khôi · 02:00–02:25**
 
-**Thao tác** — Chỉ vai trò và nêu cách bàn giao.
+**Thao tác** — Nêu ví dụ phối hợp trên Jira. Không đọc chức danh của cả nhóm.
 
 **Say**
 
-I handle requirements and project coordination. Phúc leads architecture and integration. Huy develops the interface. Bảo checks the physics, and Linh handles AI and testing.
-
-Jira records responsibility. Git branches and pull requests make changes reviewable. Weekly reports show progress and dependencies. These tools support our process of assigning, implementing, checking and reviewing work.
+I set the acceptance criteria and reviewed the evidence. Huy built the controls, and Bảo checked the physics. Linh found that repeating an angle could unlock Open Lab too early. Phúc fixed the rule. We then checked both a correct and an incorrect attempt.
 
 ## Slide 6 — Use-case overview
 
 **Khôi · 02:25–03:00**
 
-**Thao tác** — Đi theo luồng use case. Chuyển mic cho Phúc.
+**Thao tác** — Chỉ từ Library đến Guided. Nhấn vào Retry rồi chuyển cho Phúc.
 
 **Say**
 
-The use cases describe what users can achieve.
-
-A learner selects an experiment, reads its introduction, follows the procedure and confirms measurements. They can then compare results, complete the assessment and explore Open Lab. The AI assistant supports them during the experiment.
-
-We use these flows to write acceptance criteria and tests. For example, repeating a measurement must keep earlier confirmed rows.
-
-Phúc will explain how the design supports this workflow.
+Here’s one use case. A student chooses a lab, reads the objective, takes a measurement, and reviews the result. What if they stop the timer too late? They should be able to retry without losing earlier readings. That gave us a clear acceptance check. We can compare the table before and after a retry. Phúc will show how the design supports that.
 
 ## Slide 17 — Quality requirements
 
 **Khôi · 14:00–14:35**
 
-**Thao tác** — Nêu hành vi người dùng có thể kiểm tra.
+**Thao tác** — Chỉ hàng ngôn ngữ và hàng mất kết nối AI. Nói rõ điều kiện cần kiểm tra.
 
 **Say**
 
-Users also need the app to be clear and reliable.
-
-We show units, the current step and a useful error message. Repeating a measurement must preserve confirmed trials. If AI fails, the experiment should remain usable.
-
-For Pendulum, we approved locking the language selector from Run until Stop. After stopping, users can switch languages without losing results.
-
-These quality requirements become observable behavior that we can test.
+One quality requirement was to support both Vietnamese and English. But switching languages while timing a pendulum could interrupt the measurement. We agreed to lock the selector from Run until Stop. Our acceptance check is to switch after stopping and compare the readings. Another requirement was reliability. If the assistant is unavailable, students should still be able to finish the experiment.
 
 ## Slide 18 — Results and lessons learned
 
 **Khôi · 14:35–15:00**
 
-**Thao tác** — Nhìn khán giả. Kết ở slide 18.
+**Thao tác** — Kết ở slide 18. Chỉ mở slide 19–20 khi có câu hỏi phù hợp.
 
 **Say**
 
-We developed two interactive laboratories and the supporting instructions, measurements and AI assistance.
+PhysiX lets students run two experiments, compare their measurements, and explain the results. Remember our opening question? Even with correct calculations, a student can follow the wrong procedure. That’s why we tested the mistakes students might make, too. Thank you. We’re happy to take questions.
 
-We also learned to connect the stages of software engineering. A requirement should lead to a design decision, implemented behavior and test evidence.
+## Slide 20 — Q&A · From requirement to test
 
-Our main lesson is to integrate and review complete workflows early.
+**Khôi · Q&A**
 
-Thank you. We welcome your questions about the app and our work.
+**Thao tác** — Khôi • Chỉ mở khi được hỏi về truy vết yêu cầu. Tách duyệt phạm vi khỏi nghiệm thu sản phẩm.
+
+**Say**
+
+We turned a requirement into an observable test. Confirm one reading, start another, and retry. The first row must stay unchanged. We separated temporary and confirmed data in the design, then checked the table after retry. I approved the scope of 264 cases. Final release acceptance is still open.

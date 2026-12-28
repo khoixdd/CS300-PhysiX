@@ -1,9 +1,9 @@
 # PhysiX PA5 speaker notes
-Draft · evidence cut-off 20 December 2026 · 15 minutes for slides 1–18
+28 December 2026. Slides 1–18 take 15 minutes including the live demo.
 
 ## 01 · PhysiX
 Khôi · 20 seconds
-Introduce the five-person team and the two runnable experiments. This is the PA5 presentation draft, based on evidence available on 20 December. The scheduled presentation is 29 December.
+Introduce the five-person team and the two runnable experiments. This is the PA5 presentation draft, based on evidence available on 28 December. The scheduled presentation is 29 December.
 Sources — CS300 · Final project presentation · 29 December 2026
 
 ## 02 · Users and product vision
@@ -23,8 +23,8 @@ Sources — PA5 scope matrix · UC03.1, UC03.2, UC05
 
 ## 05 · Team roles and collaboration
 Khôi · 25 seconds
-Name each person’s responsibility using the table. Explain the workflow behind the tools. Khôi prioritizes the work and clarifies scope. Developers work on assigned Jira issues and share changes through Git branches and pull requests. Reviewers check the implementation and its test evidence before final acceptance. Weekly reports keep dependencies and risks visible. Use Phúc’s release handover and Linh’s test review as a dependency example. A professional workflow means clear responsibility, reviewable changes and evidence of results. Commit counts alone do not measure contribution.
-Sources — Project Execution and Tracking v0.10 · Team roles
+Describe how the team handled P24. Linh recorded the failure, Phúc changed the check, and the team reviewed two retests. Khôi approved the 264-case scope. Release acceptance remains open.
+Sources — Project Execution and Tracking v0.15, sections 5 and 6
 
 ## 06 · Use-case overview
 Khôi · 35 seconds
@@ -33,8 +33,8 @@ Sources — PA5 scope matrix · Use-Case Specification v3.0
 
 ## 07 · Application architecture
 Phúc · 90 seconds
-Explain the primary layered client–server style. Walk through one action from UI to Zustand coordination and the pure solver, then calculated state to the scene and recorded snapshot. AI travels through the custom backend to Gemini. Responses return through the adapter and state is revalidated before Apply. Cloudflare serves static assets and API. sessionStorage is browser-tab recovery, not an account database. Keys are server-side. The arrow diagram shows the main paths, not every import.
-Sources — SAD v2.7.1 · implementation candidate 10a89ee · approved provider change
+Trace a student action through the browser, store and solver. Follow an AI question through the Cloudflare Worker. The server holds the provider key. The diagram refers to candidate c185b8e, and live verification is separate.
+Sources — Software Architecture Document v2.7.1, release candidate c185b8e
 
 ## 08 · Physics and recorded data
 Phúc · 60 seconds
@@ -43,12 +43,12 @@ Sources — AGENTS.md · pendulum stepping · circuitDiagnosis.ts
 
 ## 09 · Demo · Simple Pendulum
 Huy · 100 seconds
-Switch to the running app after a clean setup. Enter from the library, show objectives and open Guided. Set the first trial to 0.50 m and 100 g, Run, release at 10 degrees and time manually. Demonstrate Record/Confirm and the resulting row. Use a clearly labelled pre-prepared completed session to show multi-trial graph, assessment and unlocked Open Lab within the time budget. Do not claim that loading a prepared session constitutes completing all six trials live. Show F5 recovery only if rehearsed within the limit.
+Switch to the running app after a clean setup. Enter from the library, show objectives and open Guided. Set the first trial to 0.50 m and 100 g, Run, release at 10 degrees and time manually. Choose Next trial for the first reading. Explain that Confirm measurements appears on trial six. Use a clearly labelled pre-prepared completed session to show multi-trial graph, assessment and unlocked Open Lab within the time budget. Do not claim that loading a prepared session constitutes completing all six trials live. Show F5 recovery only if rehearsed within the limit.
 Sources — SCRUM-104 local evidence · pendulum.png
 
 ## 10 · Demo · Ohm’s Law
 Huy · 110 seconds
-In the running Ohm lab, show one incomplete connection and the specific diagnosis, correct it, set the source and close K. Read both instruments with units. Create the provisional row, show Confirm and Measure Again, then commit one row. Use a labelled prepared session to show the completed X/Y comparison and result graph. Demonstrate a supported Open Lab change if time permits. Explain that Confirm preserves a snapshot and repeat measurement does not erase previous rows.
+In the running Ohm lab, show one incomplete connection and the specific diagnosis, correct it, advance, close K and select 2 V at the measurement step. Read both instruments with units. Create the provisional row, show Confirm and Measure Again, then commit one row. Use a labelled prepared session to show the completed X/Y comparison and result graph. Demonstrate a supported Open Lab change if time permits. Explain that Confirm preserves a snapshot and repeat measurement does not erase previous rows.
 Sources — SCRUM-104 local evidence · ohms-law.png
 
 ## 11 · Measurement methods
@@ -68,18 +68,18 @@ Sources — SCRUM-104 local browser evidence · 19 December
 
 ## 14 · Test plan
 Linh · 40 seconds
-Our test plan starts with two questions. Are the calculations correct, and can a user complete the experiment? Unit tests check individual parts. Browser tests act like a user. We also try invalid values, retry, reload and AI failure. Our reports record the actual result, pass or fail, tester and date. The PA5 brief requires at least three cases per implemented use case and five automated scenarios per use case. The PA4 workbook contains 693 designed cases across a broader scope. Do not describe these as 693 completed tests. The functional execution totals still need Linh’s review. Environment details are Node 22.15.0, Edge and a local production build, with hosted checks reported separately.
-Sources — Master Test Plan v1.1 · PA5(b)–(c) · System Test Report
+Explain normal, boundary and invalid inputs. Local case checks used Chromium on Linux. The team used Edge InPrivate on Windows for the two signed-in Pendulum checks. These checks do not establish compatibility for every lab. Test Plan v1.2 selects 264 cases. The workbook still needs the human tester names.
+Sources — Master Test Plan v1.2 and Test Report v0.11, rows 18–20 and 353–357
 
-## 15 · Automated test results
+## 15 · Test results
 Linh · 40 seconds
-PA5 calls the ten test programs testing agents. They generate cases from reviewed rules, execute assertions and produce a report through npm run test:unit. Cases include normal inputs, boundary values and errors. The recorded run on 3d77aef passed 441 unit tests. The repeated system run passed 41 browser tests and five separate tests with a simulated AI provider; one duplicate placeholder was skipped. A simulated provider makes the tests repeatable but cannot prove that Gemini works live. The proposed functional coverage is 41/43, or 95.35 percent. Linh still reviews the feature mapping and live AI coverage. Do not add overlapping backend regression totals to the unit total.
-Sources — 18 December SCRUM-104 evidence · SCRUM-101 traceability
+Khôi approved 264 cases on SCRUM-32, comment 10413. Test Report v0.11, rows 346–351, separates 183 original IDs, 14 added cases and 67 shared checks on 4bc5508. Only Pass and Fail count as executed. The separate feature map in Automated Testing Report v0.8 covers 40 of 43 features on 4bc5508, including failures. F28, F29 and F43 still need live AI and deployment checks. The 28 December automated runs on c185b8e overlap with the workbook. Never add the totals. The ten agents use npm run test:unit. The five simulated AI checks do not verify live Gemini.
+Sources — PhysiX Test Report v0.11, 28 December 2026, and Automated Testing Report v0.8, 27 December 2026
 
 ## 16 · Code coverage
 Linh · 55 seconds
-Statement coverage means the share of executable code instructions reached by tests. Unit coverage sums 2146 covered statements out of 2331 eligible statements across frontend logic and backend. System coverage is 1643 out of 1937 statements in the browser application only. These are different test levels and source boundaries, so report them separately. The dashed marker shows the PA5 target of 80 percent. The local unit runner excluded HTTP system tests. Measurements predate Gemini and do not certify the later release. Code coverage and functional coverage answer different questions. Functional coverage counts features exercised, while code coverage counts code reached. Appendix slide 19 explains line, function and branch coverage.
-Sources — Measured on 18 December · version 3d77aef, before Gemini · repeat on the final version
+Explain the 80% statement target. Unit tests reached 2,202 of 2,393 statements in selected application and backend code. System tests reached 1,643 of 1,943 browser statements. A test can reach a condition without catching a wrong decision. P24 failed on 4bc5508. On c185b8e, the signed-in retests kept Open Lab locked for 10° then 10° and unlocked it for 10° then 5°. Both sessions retained six readings after reload. See Test Report v0.11, rows 353–369, and SCRUM-104. Slide 19 explains the other metrics.
+Sources — PhysiX Test Report v0.11, production retests and coverage on 28 December 2026, build c185b8e
 
 ## 17 · Quality requirements
 Khôi · 35 seconds
@@ -88,13 +88,13 @@ Sources — Quality requirements in the Vision · language-lock decision approve
 
 ## 18 · Results and lessons learned
 Khôi · 25 seconds
-Close with two connected outcomes: the application and the engineering process that produced it. Give a concrete example such as preserving a confirmed trial after retry. That behavior starts as a requirement, appears in the state design, is implemented in the app and is checked by tests. Explain the lesson from late integration without claiming a perfect process. Invite the staff to ask about any requirement, design choice, implementation or test. The 29 December talk must use the reviewed results available at that time; retain honest limitations until they are resolved.
-Sources — PA5 tracking · SCRUM-104 In Review · SCRUM-99 In Progress
+Close with the repeated-angle defect. Khôi approved the test scope only. The Jira snapshot on 28 December shows SCRUM-104 and SCRUM-99 in Testing. Keep the open checks separate from the successful retest. Invite questions, then use slides 19 and 20 only if needed.
+Sources — On 28 December 2026, SCRUM-104 and SCRUM-99 were both in Testing.
 
 ## 19 · Appendix · Coverage metrics
 Linh · Q&A only
 For an if statement, branch coverage asks whether tests exercised both the true and false outcome. Function coverage asks whether a function was called. Neither guarantees that all outputs were asserted correctly. Statement and line coverage can differ because a source line may contain multiple instructions. Both statement figures exceed the required 80 percent. The assignment requires the other metrics to be reported, without an extra 80 percent branch or function threshold. The counts, exclusions, instrumentation and tested version are recorded in the reports.
-Sources — 18 December measurement · version 3d77aef · detailed counts in the testing report
+Sources — PhysiX Test Report v0.11, coverage on 28 December 2026, build c185b8e
 
 ## 20 · Q&A · From requirement to test
 Khôi · Q&A only

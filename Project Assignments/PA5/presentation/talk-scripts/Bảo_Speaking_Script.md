@@ -1,46 +1,33 @@
-# PhysiX PA5 — Bảo
+# PhysiX · Bảo
 
-| Time | Speaker | Slides | Duration |
-| --- | --- | --- | --- |
-| 00:00–03:00 | Khôi | 1–6 | 3 minutes |
-| 03:00–05:30 | Phúc | 7–8 | 2 minutes 30 seconds |
-| 05:30–09:00 | Huy | 9–10 | 3 minutes 30 seconds, including demo |
-| 09:00–11:00 | Bảo | 11–12 | 2 minutes |
-| 11:00–14:00 | Linh | 13–16 | 3 minutes, including AI |
-| 14:00–15:00 | Khôi | 17–18 | 1 minute |
+29 December 2026 · Group 04 · 15 minutes including the demo.
 
-Read the English under Say. Vietnamese cues are for rehearsal. Times use the group timer.
+Speak the English paragraphs. Follow the Vietnamese cues silently. Use slides 19–20 only for questions. Times are rehearsal targets.
+
+[Speaker order](README.md)
 
 ## Slide 11 — Measurement methods
 
 **Bảo · 09:00–09:45**
 
-**Thao tác** — Giải thích hai hình. Không chạy lại demo.
+**Thao tác** — Chỉ ba mốc 0, ½, 1 rồi chỉ vị trí hai đồng hồ trên mạch.
 
 **Say**
 
-The two experiments use different measurement methods.
+Watch the direction of the bob. We start at the center, moving right. When it comes back through the center moving left, that’s only half a cycle. When it crosses moving right again, that’s one full cycle. Divide the total time by the number of cycles to get the period.
 
-For the pendulum, a full cycle ends when the bob returns to the same position moving in the same direction. The opposite-direction crossing is only half a cycle. We time several full cycles, then divide the total time by the number of cycles. Manual timing introduces reaction-time error.
-
-For Ohm’s Law, the ammeter is in series and the voltmeter is across the conductor. We record voltage and current together. When calculating resistance, we check the units and avoid dividing by zero.
+For Ohm’s Law, the ammeter goes in series. The voltmeter goes across the conductor. Convert milliamps to amps before dividing voltage by current, and only divide when the current is nonzero.
 
 ## Slide 12 — Scientific validation
 
 **Bảo · 09:45–11:00**
 
-**Thao tác** — Chỉ phương trình và đường đi từ reference đến graph. Nói rõ giả thiết.
+**Thao tác** — Đây là ví dụ lý thuyết. Chỉ lần lượt công thức, đồng hồ, bảng và đồ thị.
 
 **Say**
 
-We check scientific correctness using independent reference equations.
+We used reference equations to check both experiments. For a small angle, the pendulum period is two pi times the square root of length over gravity. At half a meter, with gravity around nine point eight, we expect about one point four two seconds. Timing ten cycles reduces the effect of reaction time on each period.
 
-For the pendulum, the small-angle reference is two pi times the square root of length divided by gravity. We state the assumptions because a reference is meaningful only within its intended conditions.
+For an ideal circuit, two volts across one hundred ohms gives twenty milliamps. That’s an example. In the lab, the meter model and rounding can affect the displayed value.
 
-For an ideal supported circuit, current equals voltage divided by resistance. The configured instrument model and display rounding also affect the readings users see.
-
-Our checks follow the full path from the equation to the solver, instruments, recorded row and graph. The values must stay consistent across those parts.
-
-This connects testing theory with our project. Verification checks the implementation against expected results. Scientific validation examines whether the model and assumptions are suitable for the experiment. We record tolerances so the checks can be repeated.
-
-Linh will explain our AI and automated testing.
+We compare the reference with the solver, then follow the reading to the instrument, the table, and the graph. That helps us tell a calculation error from a display error. Linh will show how we test the complete workflow.

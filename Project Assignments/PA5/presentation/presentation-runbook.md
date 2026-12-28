@@ -31,16 +31,30 @@ The official brief requires a 15-minute presentation, up to 10 minutes of indivi
 
 Before presenting, verify authorised access and the actual candidate SHA. Prepare clean and completed sessions in separate tabs. Completed data must be labelled as prepared. Keep the prior screenshot evidence separate from new execution.
 
-Huy demonstrates the learner path from library to introduction, one real Pendulum trial, confirmation and its recorded row. Use a prepared completed session to show the graph, assessment and bounded Open Lab. Then demonstrate a recoverable wiring error in Ohm, its specific diagnosis, corrected instrument readings, provisional row and Confirm. Finish with a prepared X/Y result comparison if the live time allows.
+Huy starts with a fresh Guided Pendulum tab. Set 0.50 m and 100 g. Select Run and release at 10°. Press T at the first left-to-right center crossing and count zero. Press T again at the tenth return in that direction. Select Next trial to keep the first row. Use a prepared session to explain Confirm measurements on trial six, the graph, conclusions and Open Lab.
 
-Linh asks the assistant about the current state in one lab, explains the contextual answer and shows the confirmation rule. Keep the existing local evidence of both Guided labs available. Explain fallback if the provider is unavailable. The screen images in the PDF support the talk, while the application provides the live demonstration.
+For Ohm, start with K open. Show one missing wire and use the diagnosis to fix it. Advance, close K, advance to X and select 2 V. Read U and I with their units. Select Record trial, explain Measure again and choose Confirm. Compare X and Y at the same voltage using a labelled prepared session. Leave a measurement step ready for Linh.
+
+Linh asks “What should I check before I record this reading?” She explains the contextual answer and shows the confirmation rule. Keep the existing local evidence of both Guided labs available. Explain fallback if the provider is unavailable. The screen images in the PDF support the talk, while the application provides the live demonstration.
 
 ## Evidence still to close
 
-The 18 December coverage figures belong to 3d77aef and a documented local unit runner correction. They do not certify the later Gemini candidate. Feature coverage 41/43 remains provisional. Linh needs the reconciled PA5 functional UC/case/pass/fail/defect totals and review decisions. Do not substitute the broader 693-case design workbook for executed results. Before final presentation, replace figures only with reviewed exports from a named baseline and retain limitations honestly.
+Khôi approved [264 PA5 cases](https://physix.atlassian.net/browse/SCRUM-32?focusedCommentId=10413). On 4bc5508, 155 had verdicts, 100 were blocked and nine had no run. The [27 December feature map](../PhysiX_Automated_Testing_Report.md) counts 40 of 43 features exercised, including failures. The [28 December retest and coverage report](../../../docs/test/SCRUM-32_Execution_2026-12-28.md) records 455 unit passes and 41 browser passes on c185b8e. Keep the five simulated AI checks separate from live Gemini. Before presenting, check the deployment, assistant responses and session recovery after trial 51.
 
 The presentation content has been checked against the PA5 brief and PA1–PA5 documents. The source deck is a draft for rehearsal, not a new execution or final acceptance record.
 
 ## Purpose of the Q&A reference slides
 
 Slides 19 and 20 are used only if the staff asks for technical detail. Slide 19 explains coverage definitions. Slide 20 traces one delivered behavior through requirements, state design, implementation and regression checks. The main presentation closes on slide 18 with product outcomes and the engineering process. The appendix is not a list of unfinished tasks.
+
+## Timed run record for SCRUM-36
+
+Khôi records the build, device, browser and actual time after rehearsal. Fill in observed outcomes only. Keep the two reference slides out of the 15 minutes.
+
+| Check | Owner | Result to record |
+| --- | --- | --- |
+| Access and fallback | Phúc | Signed-in deployment, build ID and backup playback |
+| Pendulum and Ohm | Huy | First saved trial, wiring recovery and confirmed row |
+| Measurement explanation | Bảo | Two-minute slot and agreement with instrument units |
+| Assistant | Linh | Actual provider response or observed fallback and step |
+| Handoffs | Khôi | Times for all six speaking blocks, total and corrections |

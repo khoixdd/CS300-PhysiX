@@ -2,13 +2,30 @@
 
 | Thông tin | Nội dung |
 | --- | --- |
-| Phiên bản / ngày kiểm tra | 1.4 — 23/12/2026 |
+| Phiên bản / ngày kiểm tra | 1.5 — 28/12/2026 |
 | Người điều phối | Khôi — PM / PO / BA; AI hỗ trợ tổng hợp |
 | Thuyết trình | **13:00, 29/12/2026**; 15 phút trình bày, tối đa 10 phút Q&A |
 | Hạn nộp | **31/12/2026** |
-| Bản kiểm tra | Main [10a89ee](https://github.com/khoixdd/CS300-PhysiX/commit/10a89ee), Cloudflare Access. Coverage ngày 18/12 thuộc 3d77aef. |
-| Jira ngày 20/12 | 16 tasks · 9 Done, 5 In Progress, 1 Testing, 1 In Review, 0 To Do |
+| Bản kiểm tra | `4bc5508` cho báo cáo gốc. `c185b8e` cho hai lượt kiểm tra lại P24 và coverage ngày 28/12. |
+| Jira ngày 28/12 | 16 task · 8 Done, 4 Testing, 3 In Review, 1 In Progress |
 | Phạm vi sản phẩm | Hai demo Pendulum và Ohm; Guest; AI Level 2; **tạm hoãn user/account và cloud History** |
+
+## Phần còn chờ ngày 28/12
+
+Khôi [đã duyệt phạm vi 264 ca](https://physix.atlassian.net/browse/SCRUM-32?focusedCommentId=10413). Trong [báo cáo của Linh](../../docs/test/SCRUM-32_Execution_2026-12-28.md), 133 ca đạt, 22 ca lỗi, 100 ca bị chặn và 9 ca chưa chạy. Hai lần kiểm tra lại P24 đều đạt trên bản triển khai mới. Giữ kết quả gốc để đối chiếu.
+
+| Người phụ trách | Cần bổ sung khi có kết quả |
+| --- | --- |
+| Linh | Xác nhận người chạy, rà 109 ca chưa có kết luận, kiểm tra Gemini trên hai thí nghiệm ở cả hai chế độ. |
+| Phúc và Linh | Kiểm tra lại dữ liệu sau khi tải lại trang ở lượt 49, 50 và 51. Phúc bổ sung kiểm tra F43 cho bản triển khai. |
+| Huy và Bảo | Huy kiểm tra Help và lượt dùng đầu tiên. Bảo đối chiếu số đo, sai số và phản hồi góc sát ngưỡng. |
+| Khôi | Bấm giờ [bài nói của nhóm](presentation/talk-scripts/README.md), thử bản dự phòng, ghi kết quả vào SCRUM-36 và quyết định nghiệm thu vào SCRUM-99. Sau buổi trình bày, cập nhật báo cáo đến ngày 29/12. |
+
+Thư mục nộp gồm README, PDF trình bày, Tracking, báo cáo tuần 09–12, kế hoạch kiểm thử, danh sách ca, hai báo cáo kiểm thử và bằng chứng HTML. Để riêng bài nói. Khi có kết quả mới, ghi người chạy, ngày, bản code, kết quả thực tế và đường dẫn bằng chứng trước khi sửa tổng số. Sau khi tự nén, kiểm tra bản giải nén và quyền truy cập nếu vượt 10 MB.
+
+## Đối chiếu trước ngày 28/12
+
+Các trạng thái bên dưới là lịch sử. Ưu tiên bảng ngày 28/12 và [Tracking](Project_Execution_and_Tracking.md) cho lần bàn giao này.
 
 Đây là checklist điều phối nội bộ bằng tiếng Việt. Các báo cáo nộp theo template vẫn cần hoàn thiện bằng tiếng Anh, định dạng tốt và có revision history. “Đã có” chỉ xác nhận tài liệu/code/bằng chứng tồn tại; không đồng nghĩa đã nghiệm thu. Chỉ đóng một mục khi phần còn thiếu được xử lý và reviewer ghi nhận kết quả.
 
@@ -102,5 +119,5 @@ Các ô dưới đây là điều kiện đóng gói, chưa được đánh dấ
 | 15/12/2026 | 1.1 | Đối chiếu 29 bình luận Jira và cập nhật bằng chứng ngày 13/12, nhánh Huy, README, báo cáo và đề cương trình bày. |
 | 20/12/2026 | 1.2 | Cập nhật Jira, kiểm thử, tài liệu hướng dẫn và bản demo có kiểm soát truy cập. |
 | 20/12/2026 | 1.3 | Ghi nhận quyết định đổi provider cho UC05. Linh tiếp tục nghiệm thu SCRUM-94. Đã duyệt ngoại lệ NFR-U7 cho con lắc. |
-
 | 23/12/2026 | 1.4 | Đồng bộ trạng thái Jira và thêm slide, bài nói, runbook. Rehearsal và bằng chứng nghiệm thu vẫn cần hoàn thiện. |
+| 28/12/2026 | 1.5 | Cập nhật phạm vi đã duyệt, kết quả P24, tài liệu trình bày và phân công các việc còn chờ. |

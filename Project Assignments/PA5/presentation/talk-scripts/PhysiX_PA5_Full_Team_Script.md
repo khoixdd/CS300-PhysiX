@@ -1,345 +1,247 @@
-# PhysiX PA5 — Team speaking script
+# PhysiX · Team speaking script
 
-Rewritten for the current short slide headings. English speech with Vietnamese action cues. Read only the text under **Say**. Slides 19–20 are for questions and have no planned talk time.
+29 December 2026 · Group 04 · 15 minutes including the demo.
 
-## Timing
+Speak the English paragraphs. Follow the Vietnamese cues silently. Use slides 19–20 only for questions. Times are rehearsal targets.
 
-| Time | Speaker | Slides | Duration |
+| Speaker | Main slides | Time | Words |
 | --- | --- | --- | --- |
-| 00:00–03:00 | Khôi | 1–6 | 3 minutes |
-| 03:00–05:30 | Phúc | 7–8 | 2 minutes 30 seconds |
-| 05:30–09:00 | Huy | 9–10 | 3 minutes 30 seconds, including demo |
-| 09:00–11:00 | Bảo | 11–12 | 2 minutes |
-| 11:00–14:00 | Linh | 13–16 | 3 minutes, including AI |
-| 14:00–15:00 | Khôi | 17–18 | 1 minute |
+| [Khôi](Khôi_Speaking_Script.md) | 1, 2, 3, 4, 5, 6, 17, 18 | 04:00 | 425 |
+| [Phúc](Phúc_Speaking_Script.md) | 7, 8 | 02:30 | 245 |
+| [Huy](Huy_Speaking_Script.md) | 9, 10 | 03:30 | 214 |
+| [Bảo](Bảo_Speaking_Script.md) | 11, 12 | 02:00 | 205 |
+| [Linh](Linh_Speaking_Script.md) | 13, 14, 15, 16 | 03:00 | 278 |
 
-The plan totals 15 minutes. Khôi speaks for 4 minutes overall. Each member has at least 2 minutes. Timing includes actions, pauses and handoffs and must be checked in rehearsal.
-
-## Slide 1 — PhysiX<span class="accent">.</span>
+## Slide 1 — PhysiX
 
 **Khôi · 00:00–00:20**
 
-**Thao tác** — Mở bìa, giới thiệu trực tiếp với khán giả.
+**Thao tác** — Mở slide bìa. Dừng một nhịp sau câu hỏi.
 
 **Say**
 
-Good afternoon, everyone. We are Group Four, and this is PhysiX, our three-dimensional physics laboratory.
-
-We will demonstrate the app and explain how we applied software engineering, from understanding the users to designing, building and testing the product.
+If two students time the same pendulum and get different answers, how can they find out why? We’re Group Four. We built PhysiX so students can repeat an experiment and check their own measurements.
 
 ## Slide 2 — Users and product vision
 
 **Khôi · 00:20–00:55**
 
-**Thao tác** — Chỉ người dùng và giá trị sản phẩm.
+**Thao tác** — Chỉ vào chuỗi thao tác cuối slide. Nhấn mạnh nhu cầu của học sinh.
 
 **Say**
 
-Our users are physics students and teachers in Vietnam. Students need to understand how an experiment leads to a measurement and a conclusion. Teachers need a practical way to demonstrate that process.
-
-PhysiX brings the apparatus, instructions and recorded results into one browser app. Students can change supported settings, take measurements and compare trials. Teachers use the same interface.
-
-For our first working product, we focus on two Grade Eleven experiments.
+Imagine a Grade 11 student who knows the formula for a period but starts the stopwatch at the wrong moment. A formula alone won’t tell them what happened. In PhysiX, students can watch the motion, take a reading, and compare it with another trial. Teachers can use the same lab in a browser to show the class where the difference came from.
 
 ## Slide 3 — Project journey · PA1–PA5
 
 **Khôi · 00:55–01:30**
 
-**Thao tác** — Chỉ từng PA. Nhấn mối liên hệ yêu cầu → thiết kế → kiểm thử.
+**Thao tác** — Đi theo một ví dụ qua năm PA. Không đọc từng ô.
 
 **Say**
 
-The project developed across five assignments.
-
-In PA1, we defined the problem and product vision. In PA2, we turned that vision into requirements and use cases. PA3 helped us design the architecture and interface. In PA4, we built the experiments and prepared the test plan. PA5 brings the app, automated tests and reports together.
-
-The connection matters. Requirements guide the design, and tests check whether the implementation matches those requirements.
+Our first prototype helped us decide what a student should be able to do. In PA2, we wrote use cases, including what happens after a mistake. In PA3, we designed how the interface and the physics engine would work together. In PA4, we built the workflows and wrote test cases. In PA5, we automated checks and compared the results with our original requirements.
 
 ## Slide 4 — MVP scope
 
 **Khôi · 01:30–02:00**
 
-**Thao tác** — Chỉ Guided → Open Lab. Không liệt kê tính năng tương lai như đã có.
+**Thao tác** — Chỉ hai thí nghiệm chạy được và điều kiện mở Open Lab.
 
 **Say**
 
-Our MVP contains Simple Pendulum and Ohm’s Law.
-
-Guided Lab starts with prepared apparatus and clear steps. After completing the guided activity, users can explore supported settings in Open Lab.
-
-We also include bilingual guidance and contextual AI. We deferred user accounts to concentrate on complete experiment workflows. This was a scope decision. The wider product vision describes more than this first implemented release.
+We chose two experiments for the MVP. In Simple Pendulum, students measure time. In Ohm’s Law, they build a circuit and measure voltage and current. Both start in Guided Lab. After completing the required steps, students can explore supported settings in Open Lab. They can use Vietnamese or English and start without an account.
 
 ## Slide 5 — Team roles and collaboration
 
 **Khôi · 02:00–02:25**
 
-**Thao tác** — Chỉ vai trò và nêu cách bàn giao.
+**Thao tác** — Nêu ví dụ phối hợp trên Jira. Không đọc chức danh của cả nhóm.
 
 **Say**
 
-I handle requirements and project coordination. Phúc leads architecture and integration. Huy develops the interface. Bảo checks the physics, and Linh handles AI and testing.
-
-Jira records responsibility. Git branches and pull requests make changes reviewable. Weekly reports show progress and dependencies. These tools support our process of assigning, implementing, checking and reviewing work.
+I set the acceptance criteria and reviewed the evidence. Huy built the controls, and Bảo checked the physics. Linh found that repeating an angle could unlock Open Lab too early. Phúc fixed the rule. We then checked both a correct and an incorrect attempt.
 
 ## Slide 6 — Use-case overview
 
 **Khôi · 02:25–03:00**
 
-**Thao tác** — Đi theo luồng use case. Chuyển mic cho Phúc.
+**Thao tác** — Chỉ từ Library đến Guided. Nhấn vào Retry rồi chuyển cho Phúc.
 
 **Say**
 
-The use cases describe what users can achieve.
-
-A learner selects an experiment, reads its introduction, follows the procedure and confirms measurements. They can then compare results, complete the assessment and explore Open Lab. The AI assistant supports them during the experiment.
-
-We use these flows to write acceptance criteria and tests. For example, repeating a measurement must keep earlier confirmed rows.
-
-Phúc will explain how the design supports this workflow.
+Here’s one use case. A student chooses a lab, reads the objective, takes a measurement, and reviews the result. What if they stop the timer too late? They should be able to retry without losing earlier readings. That gave us a clear acceptance check. We can compare the table before and after a retry. Phúc will show how the design supports that.
 
 ## Slide 7 — Application architecture
 
 **Phúc · 03:00–04:30**
 
-**Thao tác** — Chỉ từng vùng trên sơ đồ theo lời nói. Dừng ngắn ở browser → backend → Gemini.
+**Thao tác** — Lần theo mũi tên bên trái trước. Sau đó chỉ sang Worker và Gemini.
 
 **Say**
 
-Thank you, Khôi. This is our application architecture.
+Let’s follow one click. When a student confirms a reading, the React interface sends an action to our Zustand store. The store keeps track of the current step and which readings the student has accepted.
 
-We chose a layered client–server design. Each part has a clear job.
+We built the browser app in TypeScript. The simulation core handles the physics and checks the circuit. Three.js draws the scene through React Three Fiber. The instruments and the table use the same calculated values. We also use session storage to recover confirmed work after a refresh in the same tab.
 
-In the browser, React provides the interface. TypeScript helps us define the data and actions shared between components. Zustand coordinates the current step, settings and recorded trials.
-
-The simulation core calculates the physics and checks valid actions. Three.js and React Three Fiber display the laboratory, moving objects and instruments. The scene uses the calculated state to present the experiment.
-
-The browser also sends AI questions to our custom backend. That backend checks the request and calls Gemini. The API key stays on the server. Cloudflare serves the application files and API through one Worker.
-
-This applies separation of concerns. We can test the physics without rendering the room, and change the AI provider without rewriting the simulation. The diagram also shows browser-session storage, which supports recovery within the tab’s session.
+Now follow the second path. When a student asks for help, the browser sends the question and the current lab step to our backend. One Cloudflare Worker serves the app and handles the API. It calls Gemini and keeps the key on the server. The student must confirm a suggested change, and the lab checks it again before applying it.
 
 ## Slide 8 — Physics and recorded data
 
 **Phúc · 04:30–05:30**
 
-**Thao tác** — Chỉ Calculate → Present → Record. Chuyển mic cho Huy.
+**Thao tác** — Chỉ cách tách tính toán và hiển thị. Báo Huy mở sẵn ứng dụng.
 
 **Say**
 
-Let us follow one measurement through the design.
+Why separate the physics from the graphics? Think of two laptops drawing the same pendulum at different frame rates. We want them to use the same physics. Our solver advances in steps of one millisecond. The renderer draws the motion between those steps. We can test the solver without opening a 3D scene.
 
-First, the solver calculates the physical state. For the pendulum, it advances in fixed steps of one millisecond. A slower screen update does not change that calculation interval.
-
-Second, the scene and instruments show values from this state. They must agree with each other.
-
-Third, confirming a trial saves a snapshot. That recorded value must stay unchanged when the next trial begins.
-
-This design gives us clear responsibilities and makes errors easier to investigate. We can ask whether a problem comes from calculation, display or recording. It also keeps AI suggestions subject to the same validation rules.
-
-Huy will now show these ideas in the app.
+We also keep a temporary reading separate from confirmed data. Once a student accepts a trial, we save a snapshot of its values. Changing the length for the next trial should leave that earlier row intact. Huy will show you how that works in the lab.
 
 ## Slide 9 — Demo · Simple Pendulum
 
 **Huy · 05:30–07:10**
 
-**Thao tác** — Mở sẵn thư viện. Làm một lượt thật, chỉ nói câu về ghi nhận sau khi row thực sự xuất hiện. Tab hoàn thành phải được giới thiệu là chuẩn bị sẵn.
+**Thao tác** — Library → Pendulum → Guided. Chọn 0.50 m, 100 g, Run, kéo 10°. Bấm T ở lượt 0 và 10. Im lặng khi đếm. Chọn Next trial rồi đổi sang tab đã chuẩn bị.
 
 **Say**
 
-I will start with Simple Pendulum.
+I’ll open Simple Pendulum and check the first target. I’ll set the length to half a meter and the mass to one hundred grams. Now I’ll release the bob from ten degrees.
 
-From the library, I open the introduction and enter Guided Lab. The instructions show the target, while the controls let me set the apparatus.
+I’ll start timing when it crosses the center from left to right. That’s zero. I’ll stop after ten complete cycles.
 
-I set the length to zero point five metres and the mass to one hundred grams. I select Run, pull the bob to ten degrees and release it.
+Here’s the reading. If I mistimed it, I could retry. I’ll choose Next trial to keep it.
 
-At the first left-to-right centre crossing, I start the timer and count zero. I stop after ten complete cycles, then confirm the measurement.
-
-Here is the recorded row.
-
-This other tab is a prepared completed session. It lets us show the trial comparison and results within the presentation time. After passing the guided activity, the user can enter Open Lab and explore supported settings.
+I prepared this second session earlier. After six trials, I can confirm the measurements, compare the graphs, and answer the conclusion questions. Completing the activity unlocks Open Lab.
 
 ## Slide 10 — Demo · Ohm’s Law
 
 **Huy · 07:10–09:00**
 
-**Thao tác** — Để sẵn một lỗi dây có thể sửa nhanh. Thao tác và đọc giá trị thật. Chỉ nói đã ghi nhận sau khi Confirm thành công.
+**Thao tác** — K mở, nguồn 0 V. Cho xem lỗi, sửa dây, Next → đóng K → Next → X → 2 V. Đọc số thực tế và đơn vị. Record trial → Confirm. Chuyển sang tab X/Y đã chuẩn bị.
 
 **Say**
 
-Now I will demonstrate Ohm’s Law.
+Let’s try Ohm’s Law. I’ve left one connection out. Before I close the switch, look at the message. It tells me what to check. I’ll connect the missing terminals and move to the next step.
 
-I have left one connection incomplete. The app explains the wiring problem. I correct it, set the voltage and close the switch.
+Now I’ll close switch K, move to conductor X, and set the source to two volts. The voltmeter shows the voltage across X. The ammeter shows the current through it. Let’s read both meters together.
 
-The instruments now show voltage and current, with their units.
+I’ll select Record trial. This row is temporary. I can measure again, or I can confirm it. I’ll confirm it now.
 
-Recording creates a temporary reading. I can select Measure Again to repeat it, or Confirm to keep it. Confirming adds the row to the recorded data. Earlier confirmed rows remain available.
-
-This prepared session shows the later comparison between conductors X and Y. The table and graph help users explain the relationship between voltage and current.
-
-We designed both labs around a complete learning task, while keeping their apparatus and procedures different. Bảo will now explain how the measurements work.
+Here’s a comparison I prepared earlier. At the same voltage, which conductor carries more current? Bảo will explain how we check whether these readings make sense.
 
 ## Slide 11 — Measurement methods
 
 **Bảo · 09:00–09:45**
 
-**Thao tác** — Giải thích hai hình. Không chạy lại demo.
+**Thao tác** — Chỉ ba mốc 0, ½, 1 rồi chỉ vị trí hai đồng hồ trên mạch.
 
 **Say**
 
-The two experiments use different measurement methods.
+Watch the direction of the bob. We start at the center, moving right. When it comes back through the center moving left, that’s only half a cycle. When it crosses moving right again, that’s one full cycle. Divide the total time by the number of cycles to get the period.
 
-For the pendulum, a full cycle ends when the bob returns to the same position moving in the same direction. The opposite-direction crossing is only half a cycle. We time several full cycles, then divide the total time by the number of cycles. Manual timing introduces reaction-time error.
-
-For Ohm’s Law, the ammeter is in series and the voltmeter is across the conductor. We record voltage and current together. When calculating resistance, we check the units and avoid dividing by zero.
+For Ohm’s Law, the ammeter goes in series. The voltmeter goes across the conductor. Convert milliamps to amps before dividing voltage by current, and only divide when the current is nonzero.
 
 ## Slide 12 — Scientific validation
 
 **Bảo · 09:45–11:00**
 
-**Thao tác** — Chỉ phương trình và đường đi từ reference đến graph. Nói rõ giả thiết.
+**Thao tác** — Đây là ví dụ lý thuyết. Chỉ lần lượt công thức, đồng hồ, bảng và đồ thị.
 
 **Say**
 
-We check scientific correctness using independent reference equations.
+We used reference equations to check both experiments. For a small angle, the pendulum period is two pi times the square root of length over gravity. At half a meter, with gravity around nine point eight, we expect about one point four two seconds. Timing ten cycles reduces the effect of reaction time on each period.
 
-For the pendulum, the small-angle reference is two pi times the square root of length divided by gravity. We state the assumptions because a reference is meaningful only within its intended conditions.
+For an ideal circuit, two volts across one hundred ohms gives twenty milliamps. That’s an example. In the lab, the meter model and rounding can affect the displayed value.
 
-For an ideal supported circuit, current equals voltage divided by resistance. The configured instrument model and display rounding also affect the readings users see.
-
-Our checks follow the full path from the equation to the solver, instruments, recorded row and graph. The values must stay consistent across those parts.
-
-This connects testing theory with our project. Verification checks the implementation against expected results. Scientific validation examines whether the model and assumptions are suitable for the experiment. We record tolerances so the checks can be repeated.
-
-Linh will explain our AI and automated testing.
+We compare the reference with the solver, then follow the reading to the instrument, the table, and the graph. That helps us tell a calculation error from a display error. Linh will show how we test the complete workflow.
 
 ## Slide 13 — Contextual AI assistant
 
 **Linh · 11:00–11:45**
 
-**Thao tác** — Panel đã mở đúng bước. Hỏi “What should I do at this step?” Chỉ nhận xét câu trả lời sau khi quan sát thật.
+**Thao tác** — Hỏi trực tiếp trong lab. Chờ tối đa 8 giây. Chỉ dùng câu dự phòng khi dịch vụ lỗi. Tránh bấm Apply khi chưa xem thay đổi.
 
 **Say**
 
-Our assistant knows the selected experiment, current step and relevant measurements. I will ask what to do at this step.
+I’ll ask the assistant, “What should I check before I record this reading?” It receives the current experiment and step. Let’s compare its advice with what we see on screen.
 
-We check whether its answer matches the lab in front of us. If it suggests changing a setting, the user must confirm. The app checks that the change is still allowed before applying it.
+If it suggests changing a setting, I can review the suggestion first. The lab still checks whether the change is allowed. Students can also follow the built-in guide.
 
-If the service fails, built-in guidance lets the experiment continue. The assistant supports learning, while the simulation controls the physics.
+**Chỉ dùng nếu AI không phản hồi**
+
+The live service isn’t responding right now. I’ll open the built-in guide so we can continue the experiment.
 
 ## Slide 14 — Test plan
 
 **Linh · 11:45–12:25**
 
-**Thao tác** — Giải thích các cấp kiểm thử.
+**Thao tác** — Trở về PDF. Phân biệt môi trường chạy cục bộ và hai lượt kiểm tra bản triển khai.
 
 **Say**
 
-We planned tests at different levels.
+We started with two questions. Does the calculation work for normal inputs, limits, and invalid values? We used Vitest and Node’s test runner for that. Can a student retry a measurement and reload the page? We used Playwright to follow those steps in Chromium on Linux. We also repeated two Pendulum checks on the deployed app in Edge on Windows.
 
-Unit tests check individual parts, such as a formula or input rule. Integration tests check how parts work together. Browser tests follow actions a user would perform.
-
-We cover normal inputs, boundary values and errors. We also check retry, reload and AI failure.
-
-Each executed case needs an actual result, pass or fail, tester and date. This gives another person enough information to understand and repeat the check.
-
-## Slide 15 — Automated test results
+## Slide 15 — Test results
 
 **Linh · 12:25–13:05**
 
-**Thao tác** — Đọc số rõ ràng, nhấn simulated AI.
+**Thao tác** — Chỉ cột trái rồi cột phải. Không cộng hai bộ số. Không gọi 264 là số ca đã chạy.
 
 **Say**
 
-Our ten testing agents create cases, run them and write reports.
+We selected 264 cases. Of those, 133 passed and 22 failed, pointing to eight distinct defects. Another 100 were blocked, and nine had not run.
 
-The recorded run passed four hundred and forty-one unit tests. The browser run passed forty-one tests, with one duplicate test skipped. Five separate tests used a simulated AI service.
-
-We also link scenarios to features. The current mapping covers forty-one of forty-three features, pending review. This is requirements traceability. It helps us see which behavior has evidence and which still needs checking.
+Automated tests exercised 40 of 43 features, including failures. Ten agents generate and run unit tests. On December 28, all 455 unit tests passed. In the browser, 41 passed and one was skipped. Five additional checks used a simulated AI service.
 
 ## Slide 16 — Code coverage
 
 **Linh · 13:05–14:00**
 
-**Thao tác** — Chỉ hai thanh và mốc 80%. Chuyển mic cho Khôi.
+**Thao tác** — Đọc hai tỷ lệ statement coverage. Minh họa hai lượt cuối 10° → 10° và 10° → 5°. Chuyển cho Khôi.
 
 **Say**
 
-Code coverage answers a different question. How much code did the tests actually run?
+Our unit tests reached 92.02 percent of statements across the app and backend. Our system tests reached 84.56 percent of browser statements. Both exceeded our target of 80 percent.
 
-The recorded statement coverage was ninety-two point zero six percent for unit tests and eighty-four point eight two percent for system tests. Both were above the required eighty percent.
-
-Unit coverage includes selected app logic and backend code. System coverage here measures the browser app, so we report the results separately.
-
-These figures apply to the version identified on the slide, before Gemini. The final version needs its own measurement. Coverage shows what ran, while assertions check whether the result was correct.
-
-Khôi will close with our quality requirements and lessons.
+Coverage tells us which code ran. We still need to check what the student can do. For example, the last Pendulum comparison required a change from ten degrees to five. Repeating ten degrees also unlocked Open Lab. After the fix, we tested both paths on the deployed app. The repeated angle was rejected, and the correct change worked. Khôi will close with what we learned.
 
 ## Slide 17 — Quality requirements
 
 **Khôi · 14:00–14:35**
 
-**Thao tác** — Nêu hành vi người dùng có thể kiểm tra.
+**Thao tác** — Chỉ hàng ngôn ngữ và hàng mất kết nối AI. Nói rõ điều kiện cần kiểm tra.
 
 **Say**
 
-Users also need the app to be clear and reliable.
-
-We show units, the current step and a useful error message. Repeating a measurement must preserve confirmed trials. If AI fails, the experiment should remain usable.
-
-For Pendulum, we approved locking the language selector from Run until Stop. After stopping, users can switch languages without losing results.
-
-These quality requirements become observable behavior that we can test.
+One quality requirement was to support both Vietnamese and English. But switching languages while timing a pendulum could interrupt the measurement. We agreed to lock the selector from Run until Stop. Our acceptance check is to switch after stopping and compare the readings. Another requirement was reliability. If the assistant is unavailable, students should still be able to finish the experiment.
 
 ## Slide 18 — Results and lessons learned
 
 **Khôi · 14:35–15:00**
 
-**Thao tác** — Nhìn khán giả. Kết ở slide 18.
+**Thao tác** — Kết ở slide 18. Chỉ mở slide 19–20 khi có câu hỏi phù hợp.
 
 **Say**
 
-We developed two interactive laboratories and the supporting instructions, measurements and AI assistance.
+PhysiX lets students run two experiments, compare their measurements, and explain the results. Remember our opening question? Even with correct calculations, a student can follow the wrong procedure. That’s why we tested the mistakes students might make, too. Thank you. We’re happy to take questions.
 
-We also learned to connect the stages of software engineering. A requirement should lead to a design decision, implemented behavior and test evidence.
+## Slide 19 — Appendix · Coverage metrics
 
-Our main lesson is to integrate and review complete workflows early.
+**Linh · Q&A**
 
-Thank you. We welcome your questions about the app and our work.
+**Thao tác** — Linh • Chỉ mở khi được hỏi về coverage. Dùng mốc 27/12 cho 40/43.
 
-## Demo preparation and rehearsal
+**Say**
 
-1. Rehearse with one group timer. Speak the transition sentence while the next person prepares their tab.
-2. Huy uses a clean session for the live trial and a separate prepared session for later results. Label prepared data before showing it. Include time for the real ten-cycle measurement.
-3. Phúc checks approved access, the demonstrated version, tabs and backup recording before the talk. Use the exact supported workflow rather than improvising a new setup.
-4. Linh rehearses one short question at a known experiment step. The answer must be checked against the actual state. If the response takes time, explain the context and confirmation rules while waiting.
-5. Keep Bảo’s full two-minute section. Do not solve an overrun by cutting one member below the required speaking time.
-6. Practice at a clear, natural pace. The scheduled 15 minutes is a target, not a measured rehearsal result.
+Statement coverage tells us which instructions ran. Branch coverage asks whether we tried different outcomes of a decision. On December 27, automated tests exercised 40 of 43 features. A failed check still counts as exercising a feature. The five simulated AI checks tell us nothing about the live provider’s availability.
 
-## If something goes wrong
+## Slide 20 — Q&A · From requirement to test
 
-**AI is unavailable**
+**Khôi · Q&A**
 
-“The live service is unavailable. The app has returned to built-in guidance, so the experiment can continue.”
+**Thao tác** — Khôi • Chỉ mở khi được hỏi về truy vết yêu cầu. Tách duyệt phạm vi khỏi nghiệm thu sản phẩm.
 
-Use this only when the actual screen shows that recovery. Otherwise describe the observed result.
+**Say**
 
-**The demonstration cannot continue**
-
-“I will use our backup recording to show this step.”
-
-Identify the recording as a backup. Do not narrate a failed action as if it succeeded.
-
-## Before the final presentation
-
-Review the figures on slides 15–16 together with the testing reports. This script uses the current recorded results and keeps their limitations. If reviewed results change before 29 December, change the slide and spoken numbers together. Do not invent executed-case totals or treat pending reviews as completed.
-
-## Optional answers for appendix slides
-
-**Slide 19 — Coverage metrics**
-
-“Statement coverage counts executable instructions reached. Line coverage counts code lines reached. Function coverage asks whether a function was called. Branch coverage asks whether different decision outcomes were tried, such as both true and false. These measures tell us where testing could go deeper.”
-
-**Slide 20 — From requirement to test**
-
-“Our example is keeping confirmed measurements. We describe the expected result in a use case. The design separates temporary readings from confirmed data. The implementation controls Record, Confirm and retry. Tests compare the rows before and after those actions. Linking the requirement, code and result gives us traceability.”
-
-Each person answers their own questions. These are preparation cues, not mandatory memorised responses.
+We turned a requirement into an observable test. Confirm one reading, start another, and retry. The first row must stay unchanged. We separated temporary and confirmed data in the design, then checked the table after retry. I approved the scope of 264 cases. Final release acceptance is still open.

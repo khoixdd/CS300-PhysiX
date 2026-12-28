@@ -1,6 +1,6 @@
 # PhysiX · PA5 presentation and release plan
 
-**Group 04 · 23 December 2026 · v0.3 proposed by the PM for team review**
+**Group 04 · 28 December 2026 · v0.4 for rehearsal**
 
 [PA5](PA5.pdf) schedules the presentation for **29 December at 13:00**. Allow 15 minutes for the team and up to 10 minutes for individual questions. This is a working outline. No rehearsal, delivery or release approval is recorded.
 
@@ -20,17 +20,16 @@ Use the [PDF and editable source](presentation/README.md), [full team script](pr
 | 14:00–15:00 | Khôi | 17–18 | Quality requirements, delivered work and lessons. |
 | Q&A only | All | 19–20 | Coverage definitions and requirement-to-test example. |
 
-**Technical review before rehearsal.** Phúc checks the demo and backup against the candidate SHA under SCRUM-36. The [Sprint 5 review](PA5_Jira_Review_2026-12-15.md) distinguishes Huy’s `1171734` UI run from Phúc’s `ff6fa00` coverage run. Label both if cited. Do not present either as an integrated release result.
+**Before rehearsal.** Phúc verifies demo access, deployment revision and backup under SCRUM-36. Use the [28 December execution report](../../docs/test/SCRUM-32_Execution_2026-12-28.md) for the later automation run. Keep the 264-case register and the 40/43 feature count on `4bc5508` separate from the P24 retests and coverage on `c185b8e`.
 
 ## Live demo and rehearsal
 
-Before the clock starts, Phúc and Khôi verify Cloudflare Access for approved adult reviewers on the [protected demo](https://physix.physix.workers.dev). Check the deployed version against [10a89ee](https://github.com/khoixdd/CS300-PhysiX/commit/10a89ee). Rehearse sign-in and prepare a labelled recording in case access fails. Explain that the demo uses Gemini Helium and that the 18 December coverage numbers belong to 3d77aef.
+Before the clock starts, Phúc and Khôi verify Cloudflare Access for approved adult reviewers on the [protected demo](https://physix.physix.workers.dev). Check the deployed version against [c185b8e](https://github.com/khoixdd/CS300-PhysiX/commit/c185b8e). Label any prepared data or backup recording. Use the [demo sequence](presentation/presentation-runbook.md#live-demonstration) and the [individual scripts](presentation/talk-scripts/README.md).
 
-1. Huy opens Guided Pendulum in a fresh tab on the chosen build. Use the first trial at 0.50 m, 100 g and 10°. Show the difference between release and starting the timer.
-2. Count zero at the first left-to-right center crossing. The reverse crossing is half a cycle. Stop manually at the tenth return in the starting direction. Confirm the measurement and show the recorded row.
-3. Bảo compares the measured period with elapsed time divided by ten. Explain operator error. Use a clearly labelled prepared session to show six-trial results if needed.
-4. Linh asks what remains to be wired in Ohm and checks the answer against the actual switch and voltage. In Pendulum, show that the suggested length changes only after Apply. If the provider fails, identify built-in guidance and keep the lab running.
-5. Khôi logs the SHA, browser, actual time for each speaker, demo outcome, question gaps and follow-up owners. Each speaker should answer independently about another teammate’s work. Retain a labelled backup recording of the same build.
+1. Huy times ten cycles, keeps the first reading with Next trial, then shows a prepared six-trial session. For Ohm, repair a wire, close K, move to X, select 2 V and confirm a reading.
+2. Bảo explains full cycles, meter placement, units and the scientific assumptions behind both examples.
+3. Linh asks Gemini about the current measurement. If the service fails, demonstrate built-in guidance. Record the live outcome separately from the simulated tests.
+4. Khôi logs the build, browser, speaker times, backup result, demo outcome and follow-up owners. Each member prepares to explain one teammate’s contribution.
 
 ## Proposed checkpoints
 
@@ -48,5 +47,5 @@ Before the clock starts, Phúc and Khôi verify Cloudflare Access for approved a
 | --- | --- | --- |
 | 15/12/2026 | 0.1 | Drafted the talk, demo and handover schedule for team confirmation. |
 | 20/12/2026 | 0.2 | Added the access check, assistant walkthrough and backup plan. |
-
 | 23/12/2026 | 0.3 | Published 18 main slides, two Q&A references and rewritten shared scripts; aligned speaker timings. |
+| 28/12/2026 | 0.4 | Updated the candidate, both live sequences, results and five speaking parts. |
