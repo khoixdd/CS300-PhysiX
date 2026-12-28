@@ -1,5 +1,42 @@
 # SCRUM-97 — Final scientific validation
 
+## 28 December 2026 · Review update
+
+**[SCRUM-97](https://physix.atlassian.net/browse/SCRUM-97) · In Review · Nguyễn Văn Lê Bảo · Requested reviewer Võ Quốc Linh**
+
+Bảo submitted the validation package in [PR #16](https://github.com/khoixdd/CS300-PhysiX/pull/16), merged at `d4ea71a`. [Khôi acknowledged the handoff](https://physix.atlassian.net/browse/SCRUM-97?focusedCommentId=10100) on 11 December. [Bảo shared the report, reference data and logs with Linh](https://physix.atlassian.net/browse/SCRUM-97?focusedCommentId=10259) on 28 December. The [PA5 system report](<../../Project Assignments/PA5/PhysiX_System_Test_Report.md>) cites the results and lists SCI-97-01 and SCI-97-02 as closed. **Final scientific approval is still pending for both labs.**
+
+### Pendulum · P24 and manual counting
+
+On [4bc5508](evidence/SCRUM-103-2026-12-27/extra/observations/P24.json), repeating 10° in trial 6 could unlock Open Lab. The [fix](https://github.com/khoixdd/CS300-PhysiX/commit/c185b8e) checks the recorded release magnitude against each target. The solver and the 5% period and pair limits are unchanged. A valid period alone cannot establish that the student changed the angle.
+
+[Production retest](https://physix.atlassian.net/browse/SCRUM-97?focusedCommentId=10406) on 28 December, `c185b8e`, signed-in Edge InPrivate 159.0.4402.78, Vietnamese UI, two fresh tabs. Both attempts retained all six records after refresh.
+
+| Trial 5 → 6 | Measurements | Pairs | Conclusions | Open Lab after refresh | Retest |
+| --- | ---: | ---: | ---: | --- | --- |
+| 10° → 10° | 5/6 | 3/3 | 4/4 | Direct access blocked | Pass |
+| 10° → 5° | 6/6 | 3/3 | 4/4 | Accessible | Pass |
+
+The negative case passed because the application rejected trial 6. Keep these [two retests](SCRUM-32_Execution_2026-12-28.md) separate from the original failure.
+
+[Bảo’s local boundary checks](https://physix.atlassian.net/browse/SCRUM-97?focusedCommentId=10374) on `c185b8e` support ±0.25°, half a keyboard increment. Trials 1–5 allow magnitudes from 9.75° to the 10° drag limit. Trial 6 accepted 4.75° and 5.25° on either side of vertical and rejected 4.74°, 5.26° and 10°. A rejected 5.251° can still display as 5.25°. Compare 5.250° and 5.251° on both sides of vertical on the demo build and check that the message explains which way to move the bob. The two production cases above did not cover this boundary.
+
+**Pendulum finding.** The [reference periods and counting instructions](SCRUM-19_20_Pendulum_References.md) agree with the model. P24 now distinguishes a valid change in angle from a repeat. The automated retest cannot establish a learner’s counting skill. For OBS-97-01, the 6 December Edge drag failed before timing began, so that attempt provides no period measurement. The [18 December Edge retest](evidence/SCRUM-104-2026-12-18/README.md) passed direct drag, release, Retry and the six-trial flow on `3d77aef` at 1600 × 1000. **OBS-97-01 remains open** pending comparison with the original environment by Bảo and Linh.
+
+### Ohm’s Law · precision and instrument assumptions
+
+**Ohm’s Law finding.** The [SCRUM-88 reference comparison](SCRUM-88_Ohm_References.md) accounts for the 198.9 mA observed in O23 with X at 4 V. The later circuit diagnosis preserves the standard circuit equations. The ideal and realistic values differ because the latter includes the meters and leads. The 0.11 Ω series term assumes the standard six-wire circuit. Linh’s [O23 observation](https://physix.atlassian.net/browse/SCRUM-97?focusedCommentId=10152) supports that example. Acceptance of the model assumptions and full measurement series still needs a recorded review.
+
+### Review record
+
+Bảo and Linh should reconcile OBS-97-01 and the rounded angle feedback. Linh should record a decision for each experiment, the reviewed build and any remaining limitations in [SCRUM-97](https://physix.atlassian.net/browse/SCRUM-97) and the [SCRUM-32 execution record](SCRUM-32_Execution_2026-12-28.md). No new browser or application test run is claimed here.
+
+---
+
+## Original validation record · 6 December 2026
+
+The status, working branch, comments, checklist and delivery state below describe the original run before the merge. The 28 December update supersedes those workflow details and preserves the original verdicts.
+
 | Field | Value |
 | --- | --- |
 | Issue | [SCRUM-97](https://physix.atlassian.net/browse/SCRUM-97), In Progress (unchanged) |
@@ -10,7 +47,7 @@
 | Working branch | `feature/SCRUM-97-final-scientific-validation`; uncommitted changes |
 | Conclusion | Automated scientific checks pass after the precision correction. Final scientific approval is **pending**, with an unresolved baseline 3D interaction failure. |
 
-## Scope and Jira context
+### Scope and Jira context
 
 Jira was queried using the verified account ID, without a status filter. All ten assigned issues were retrieved, including descriptions and mapped custom fields; comments were separately requested for each issue (zero comments on all ten). No issue has explicit issue links. SCRUM-97 has no parent Epic or explicit blockers. The practical prerequisites are the completed pendulum model/reference work (SCRUM-19/20) and Ohm solver (SCRUM-88); their Jira status is Done. Human review and inclusion in Linh's final Test Report remain external dependencies.
 
@@ -31,7 +68,7 @@ SCRUM-63/64/65 are subtasks of SCRUM-48; their separate descriptions are absent.
 
 SCRUM-97's description says **High / December 10**, while its structured fields say **Medium / 2026-12-09**. Neither was changed. No Jira status, comment, assignment or issue was written, and no message was sent to another member.
 
-## Requirements and independent references
+### Requirements and independent references
 
 Requirements were checked in the existing PA4 Vision v2.6 and Use-Case Specification v3.0, the [SAD v2.7](<../../Project Assignments/PA5/04_Rup_Sad/PhysiX_SAD_v2.7.md>), the [pendulum model](../../physix-platform/docs/physics/simple-pendulum-model.md), and the [SCRUM-96 integration report](SCRUM-96_Ohms_Law_Validation_Report.md). Existing PA4 Word artifacts were read without rewriting or exporting them. The canonical shared location of `PHYSIX_PA2_SKILL.md` remains unverified; no new repository link was invented.
 
@@ -47,7 +84,7 @@ The [Ohm reference dataset](../../physix-platform/tests/fixtures/SCRUM-97-ohms-r
 
 The existing wire model is a lumped approximation rather than a general circuit-network solver. Invalid-circuit readings are diagnostic states and cannot be committed as valid measurements. These limits should be included in human scientific review.
 
-## Integrated verification and comparisons
+### Integrated verification and comparisons
 
 The new [33-check integration suite](../../physix-platform/tests/integration/finalScientificValidation.test.tsx) drives actual experiment actions and confirmed snapshots, session serialization/validation, real table components and SVG graphs without mounting a Three.js scene. It checks independent answer keys, deterministic repeated inputs, zero/nonfinite/boundary inputs, immutable rows, unchanged values after formatting, and the resistance threshold just below/above 5%. Existing scientific suites additionally cover energy conservation, frame-rate independence, faults, conversions and workflow errors.
 
@@ -79,7 +116,7 @@ All six solver periods meet both reference thresholds. The controlled-pair requi
 
 The realistic ratio and fitted resistance are approximately 19.99996000008 Ω (X) and 99.99900001000 Ω (Y), each within 5% of nominal. In ideal mode the ten currents are exactly the V/R references within the arithmetic allowance. Table presentation retains its own rounding; full raw precision is retained in recordings and graph coordinates.
 
-## Defects, changes and retests
+### Defects, changes and retests
 
 | ID | Finding and scope | Ownership / result |
 | --- | --- | --- |
@@ -89,7 +126,7 @@ The realistic ratio and fitted resistance are approximately 19.99996000008 Ω (X
 
 The only production change is in `simulation-core/solvers/electrical/ohmsLawSolver.ts`. No scene, workflow gating, assessment thresholds, UI copy, provider integration, schema or dependency declaration changed. This avoids overlapping other members' implementation work. The Sprint 5 history since `mvp-1.0` was reviewed for domain/core/store changes: the relevant later commit adds pendulum session persistence and assistant infrastructure; full-session restoration and raw-value preservation are covered here.
 
-## Execution evidence and reproduction
+### Execution evidence and reproduction
 
 Environment: Windows, Node **22.15.0** supplied through `npx --package=node@22.15.0 --call`, npm 11.20.0, committed lockfile (`npm ci`), Vitest 5.0.5, Playwright 1.64.1, installed Microsoft Edge. This is correctness evidence, not a performance benchmark or cross-browser certification.
 
@@ -120,7 +157,7 @@ Initial setup attempts encountered a nested `npm exec` argument error and a temp
 
 Existing warnings remain: Vite native-config compatibility notices, a minified 3D chunk over 500 kB, and npm's 12 dependency advisories (9 moderate, 2 high, 1 critical). No audit fix or dependency upgrade was attempted. Backend code is unchanged; backend tests, performance benchmarking, Firefox/Safari and production deployment were not run for this task.
 
-## Acceptance checklist and review record
+### Acceptance checklist and review record
 
 | SCRUM-97 acceptance criterion | Evidence / disposition |
 | --- | --- |
