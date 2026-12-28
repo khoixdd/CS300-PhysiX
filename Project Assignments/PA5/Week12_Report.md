@@ -6,7 +6,7 @@
 **Project Name:** PhysiX – 3D Virtual Physics Laboratory\
 **Prepared by:** AI-assisted draft for Đặng Trần Tuấn Khôi, Project Manager / Product Owner\
 **Reporting cut-off:** 27/12/2026 (ICT). The 28 December follow-up is listed separately.\
-**Version:** 0.6 closing draft. Member estimates and PM review remain open.
+**Version:** 0.7 closing draft. Member estimates and PM review remain open.
 
 ## Team members
 
@@ -62,9 +62,9 @@ The [Sprint 5 register](Project_Execution_and_Tracking.md#4-sprint-5-issue-regis
 
 Phúc [fixed P24](https://github.com/khoixdd/CS300-PhysiX/commit/c185b8e) and reported two successful signed-in production checks on [SCRUM-104](https://physix.atlassian.net/browse/SCRUM-104). After reload, 10°/10° stayed locked and 10°/5° stayed unlocked. Both sessions retained six readings. The team still needs to review the rounded angle message, live Gemini and the deployment checks for F43.
 
-Huy confirmed the scenario grouping and proposed bilingual Help text on [SCRUM-35](https://physix.atlassian.net/browse/SCRUM-35). The in-app change and first-use observation remain open. Bảo supplied speaking notes for slides 11–12 and flagged the 5.251° display issue. Linh subsequently delivered the updated register and Test Report v0.11. Khôi approved the 264-case scope under SCRUM-32.
+Huy confirmed the scenario grouping and proposed bilingual Help text on [SCRUM-35](https://physix.atlassian.net/browse/SCRUM-35). The change reached main at `d741c5d`. Huy [relayed feedback](../../docs/guides/Walkthrough.md) from a classmate outside the team who completed all six trials and unlocked Open Lab. Finding the aid with the panel collapsed, counting zero and retrying still need observation. Bảo supplied speaking notes for slides 11–12 and flagged the 5.251° display issue. Linh subsequently delivered the updated register and Test Report v0.12. Khôi approved the 264-case scope under SCRUM-32.
 
-The [28 December execution report](../../docs/test/SCRUM-32_Execution_2026-12-28.md) lists 133 passes and 22 failures across 155 executed cases. Eight distinct defects were reported. Another 100 cases were blocked and nine had no run. Linh and Phúc still need to check SESSION-51 on the candidate. The updated slides and five scripts distinguish the initial failure from the later P24 retests. A timed rehearsal and final acceptance remain open.
+The [28 December register](../../docs/test/SCRUM-32_Execution_v0.12.md) records 186 passes, 38 failures, 40 blocked cases and no cases marked Not Run. The team needs to review 20 findings, repeat 59 of 224 local verdicts under ENV-01 and retest SESSION-51. Khôi revised slide 15 and Linh’s script. A timed rehearsal and release acceptance remain open.
 
 ## Next week's goals
 
@@ -88,5 +88,6 @@ The [28 December execution report](../../docs/test/SCRUM-32_Execution_2026-12-28
 | 26/12/2026 | 0.4 draft | Confirmed the current board and repository, linked the dated SCRUM-104 review and CI extracts, corrected SCRUM-32 scheduling, and identified owner actions before weekly closure. No new test execution or acceptance claimed. |
 | 28/12/2026 | 0.5 closing draft | Recorded work through 27 December. Added the 28 December Jira snapshot and production retest as a separate follow-up. |
 | 28/12/2026 | 0.6 | Reconciled the separate follow-up with the case register, Test Report v0.11 and presentation handover. |
+| 28/12/2026 | 0.7 | Updated the 28 December follow-up with the evidence archive, v0.12 totals and Help merge. |
 
 [PA5 brief](PA5.pdf) · [Week 11](Week11_Report.md) · [Test run](../../docs/test/SCRUM-101_System_Testing.md) · [AI integration](../../docs/test/SCRUM-94_AI_Integration_Report.md)

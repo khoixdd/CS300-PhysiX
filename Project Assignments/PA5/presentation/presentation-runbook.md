@@ -39,7 +39,7 @@ Linh asks “What should I check before I record this reading?” She explains t
 
 ## Evidence still to close
 
-Khôi approved [264 PA5 cases](https://physix.atlassian.net/browse/SCRUM-32?focusedCommentId=10413). On 4bc5508, 155 had verdicts, 100 were blocked and nine had no run. The [27 December feature map](../PhysiX_Automated_Testing_Report.md) counts 40 of 43 features exercised, including failures. The [28 December retest and coverage report](../../../docs/test/SCRUM-32_Execution_2026-12-28.md) records 455 unit passes and 41 browser passes on c185b8e. Keep the five simulated AI checks separate from live Gemini. Before presenting, check the deployment, assistant responses and session recovery after trial 51.
+Khôi approved [264 PA5 cases](https://physix.atlassian.net/browse/SCRUM-32?focusedCommentId=10413). On 4bc5508, 224 had local verdicts (186 passed, 38 failed), 40 were blocked and none were marked Not Run. The 20 findings need review. Repeat 59 of the 224 under ENV-01. See [SCRUM-32 v0.12](../../../docs/test/SCRUM-32_Execution_v0.12.md). The [27 December feature map](../PhysiX_Automated_Testing_Report.md) counts 40 of 43 features exercised, including failures. The [28 December retest and coverage report](../../../docs/test/SCRUM-32_Execution_2026-12-28.md) records 455 unit passes and 41 browser passes on c185b8e. Keep the five simulated AI checks separate from live Gemini. Before presenting, check the deployment, assistant responses and session recovery after trial 51.
 
 The presentation content has been checked against the PA5 brief and PA1–PA5 documents. The source deck is a draft for rehearsal, not a new execution or final acceptance record.
 

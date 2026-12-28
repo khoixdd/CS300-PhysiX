@@ -6,9 +6,9 @@
 | Field | Record |
 | --- | --- |
 | Prepared by | AI-assisted draft for Đặng Trần Tuấn Khôi, PM / PO / BA |
-| Version / cut-off | 0.15, 28 December 2026 (ICT). The team continues to track work after the planned sprint end. |
+| Version / cut-off | 0.16, 28 December 2026 (ICT). The team continues to track work after the planned sprint end. |
 | Evidence basis | SDP v2.5, PA5 brief, SAD v2.7.1, Master Test Plan v1.2, Git history, CI, Jira status and team comments |
-| Repository baseline | Test register on `4bc5508`, P24 retests and coverage on `c185b8e`, [28 December execution report](../../docs/test/SCRUM-32_Execution_2026-12-28.md) in `161b965`. |
+| Repository baseline | [SCRUM-32 v0.12](../../docs/test/SCRUM-32_Execution_v0.12.md) on `4bc5508`, [P24 and coverage](../../docs/test/SCRUM-32_Execution_2026-12-28.md) on `c185b8e`, bilingual Help on `d741c5d`. |
 | Structure reference | The team's [PA4 tracking report](../PA4/PA4-Group04/Project_Execution_and_Tracking.docx), Sections 1–10. No separate course Tracking template was found in `APCS/template`. |
 
 ## Repository and Jira synchronization — 28 December 2026
@@ -17,8 +17,8 @@
 
 | Owner | Next handover before acceptance |
 | --- | --- |
-| Linh | Resolve 109 cases without verdicts, identify the human testers, repeat SESSION-51 with Phúc and verify live Gemini. |
-| Huy | Add the proposed VI/EN language-lock text to Help and record a first-time learner’s attempt. |
+| Linh | Review 40 blocked cases and 20 findings. Repeat 59 local checks under ENV-01, identify the human testers, retest SESSION-51 with Phúc and verify live Gemini. |
+| Huy | Follow up on [external feedback](../../docs/guides/Walkthrough.md). Observe how a new user finds the aid with the panel collapsed, counts zero and retries. |
 | Phúc | Provide the remaining signed-in routing and API checks for F43. Review the angle feedback with Huy and Bảo. |
 | Bảo | Document the boundary behavior and the scientific conclusion for each lab with Linh. |
 | Khôi | Khôi approved the 264-case scope. Verify demo access, time the rehearsal, check the backup and record the release decision under SCRUM-99. |
@@ -74,10 +74,10 @@ Khôi published the scope matrix and reporting checklist on 10 December and refr
 
 | Issue / owner | Scope | Status on 28 Dec | Jira due date | Evidence and follow-up |
 | --- | --- | --- | --- | --- |
-| [SCRUM-32](https://physix.atlassian.net/browse/SCRUM-32) / Linh | System and regression tests | In Progress | 24/12 | Test Report v0.11 and the 264-case register are available. Review 109 cases without verdicts, operator names and SESSION-51. |
+| [SCRUM-32](https://physix.atlassian.net/browse/SCRUM-32) / Linh | System and regression tests | In Progress | 24/12 | Test Report v0.12 has 224 local verdicts and 40 blocked cases. Review 20 findings, operator names, ENV-01 and SESSION-51. |
 | [SCRUM-33](https://physix.atlassian.net/browse/SCRUM-33) / Phúc | Performance and accessibility | Done | 09/12 | [Performance measurements](../../docs/test/SCRUM-33_Performance_Accessibility_Report.md) cover an earlier layout. Retain the separate keyboard and WebGL checks. Huy proposed a keyboard-only Help check. |
 | [SCRUM-34](https://physix.atlassian.net/browse/SCRUM-34) / Phúc | Deployment and release | Done | 09/12 | [MVP 1.1](https://github.com/khoixdd/CS300-PhysiX/releases/tag/mvp-1.1) is published. See SCRUM-104 for the protected candidate. |
-| [SCRUM-35](https://physix.atlassian.net/browse/SCRUM-35) / Huy | Guides and Help | In Review | 09/12 | [Student](../../docs/guides/Student.md) and [teacher](../../docs/guides/Teacher.md) guides are available. Add the proposed VI/EN Run-to-Stop rule in Help and record the [first-use observation](../../docs/guides/Walkthrough.md). |
+| [SCRUM-35](https://physix.atlassian.net/browse/SCRUM-35) / Huy | Guides and Help | In Review | 09/12 | [Student](../../docs/guides/Student.md) and [teacher](../../docs/guides/Teacher.md) guides are available. Help explains the Run-to-Stop rule in VI/EN. Complete the outstanding [first-use observations](../../docs/guides/Walkthrough.md). |
 | [SCRUM-36](https://physix.atlassian.net/browse/SCRUM-36) / Khôi | Presentation and demo | Testing | 28/12 | Updated [slides and five scripts](presentation/README.md). Bảo supplied notes for slides 11–12. Time the rehearsal and check the backup. |
 | [SCRUM-94](https://physix.atlassian.net/browse/SCRUM-94) / Linh | Contextual Gemini assistant | Testing | 22/12 | Check F28/F29 in Guided and Open Lab for both experiments. Record the current step, reading state, confirmation where supported and fallback. |
 | [SCRUM-95](https://physix.atlassian.net/browse/SCRUM-95) / Huy | Pendulum workflow | Done | 05/12 | Phúc reported both P24 production outcomes after reload. Keep the separate observation of a learner counting cycles under SCRUM-35. |
@@ -88,7 +88,7 @@ Khôi published the scope matrix and reporting checklist on 10 December and refr
 | [SCRUM-100](https://physix.atlassian.net/browse/SCRUM-100) / Phúc | Unit-testing agents | Done | Not assigned | Ten agents. Phúc reports 455 unit passes on `c185b8e`. Linh reviews reproducibility and the missing explicit model-agent error case. |
 | [SCRUM-101](https://physix.atlassian.net/browse/SCRUM-101) / Huy | System and UI scenarios | Done | Not assigned | Huy confirmed the [mapping](../../docs/test/evidence/SCRUM-103-2026-12-27/audit/use-cases.json). Count P18 with P06 and O21 with O03. Retain P24 separately. |
 | [SCRUM-102](https://physix.atlassian.net/browse/SCRUM-102) / Phúc | Separate code coverage | Done | Not assigned | Phúc supplied the unit and frontend system exports in Section 8. Linh checks the scope and exclusions. |
-| [SCRUM-103](https://physix.atlassian.net/browse/SCRUM-103) / Linh | Automated testing report | In Review | Not assigned | The [automated report v0.8](PhysiX_Automated_Testing_Report.md) preserves the original failure. Review both later passes in Test Report v0.11, rows 353 onward. |
+| [SCRUM-103](https://physix.atlassian.net/browse/SCRUM-103) / Linh | Automated testing report | In Review | Not assigned | The [automated report v0.8](PhysiX_Automated_Testing_Report.md) preserves the original failure. Review both later passes in Test Report v0.12, rows 353 onward. |
 | [SCRUM-104](https://physix.atlassian.net/browse/SCRUM-104) / Phúc | Integrated release candidate | Testing | 28/12 | P24 passed on the [signed-in demo](https://physix.physix.workers.dev) per Phúc. Review SESSION-51, F43, Gemini, Help and scientific findings with Khôi. |
 
 **Scheduling.** SCRUM-35, 97, 94 and 32 are past their Jira due dates. SCRUM-36, 99 and 104 are due on 28 December. The earlier targets for 36 and 104 were 25 and 21 December respectively. Jira lists no due date for 100–103.
@@ -118,6 +118,7 @@ Khôi published the scope matrix and reporting checklist on 10 December and refr
 | 27 December | Linh published the automated report and traceability evidence. | [2b845e5](https://github.com/khoixdd/CS300-PhysiX/commit/2b845e5) records the P24 failure on `4bc5508` and the F34 results. |
 | 28 December | Phúc fixed the release-angle check. Bảo tested the boundary and Huy proposed clearer feedback. | [Fix and regression tests](https://github.com/khoixdd/CS300-PhysiX/commit/c185b8e) and [scientific discussion](https://physix.atlassian.net/browse/SCRUM-97). |
 | 28 December | Khôi requested follow-ups on six tasks. Huy confirmed the scenario grouping and supplied Help wording. Phúc reported two signed-in P24 retests. | [SCRUM-101](https://physix.atlassian.net/browse/SCRUM-101), [SCRUM-35](https://physix.atlassian.net/browse/SCRUM-35) and [SCRUM-104](https://physix.atlassian.net/browse/SCRUM-104). |
+| 28 December | Linh supplied v0.12 and the archive. Khôi updated slide 15 and Linh’s script. Huy’s bilingual Help change reached main. | [System results](../../docs/test/SCRUM-32_Execution_v0.12.md) and [deployment](https://github.com/khoixdd/CS300-PhysiX/actions/runs/52286613926). |
 
 Further source updates on 7 December: PR #17 merged at `961fc5c` (agents, separate coverage and DEF-02), followed by `d479490` (circuit diagnosis), `71c5980` (shared workspace/camera) and `317e533` (favicon). The tests/coverage measured at 89b2e61 predate those later source changes. Their evidence must not be relabelled as a measured run of 317e533.
 
@@ -126,9 +127,9 @@ Further source updates on 7 December: PR #17 merged at `961fc5c` (agents, separa
 | Member / role | Contribution | How the team used it |
 | --- | --- | --- |
 | Khôi / PM, PO, BA | Maintained scope, reporting, the acceptance checklist and speaking plan. Reviewed SCRUM-104 and approved the 264-case scope on SCRUM-32. | Owners received six specific follow-ups. Final acceptance remains open under SCRUM-99. |
-| Phúc / architect, developer | Delivered integration, deployment, agent and coverage work. Corrected the P24 angle check and published the signed-in retest. | Linh can append both outcomes to the report and trace them to the fixed build. |
+| Phúc / architect, developer | Delivered integration, deployment, agent and coverage work. Corrected the P24 angle check and published the signed-in retest. | Linh recorded both retests against the fixed build. |
 | Linh / AI, QA | Integrated the contextual assistant and produced the [v0.8 report](PhysiX_Automated_Testing_Report.md). The negative test found P24. | Phúc reproduced the defect. Huy reviewed the scenario groups and Bảo checked the angle tolerance. |
-| Huy / UI, frontend | Delivered timing, wiring, library filters, guides and UI scenarios in PRs #18–19. Proposed bilingual Help wording and clearer angle feedback. | Linh can retain the individual case links while counting duplicate behaviors once. Help text still needs implementation. |
+| Huy / UI, frontend | Delivered timing, wiring, filters, guides and scenarios. Added the Pendulum language lock to VI/EN Help. | The [walkthrough](../../docs/guides/Walkthrough.md) records a classmate’s feedback relayed by Huy. The participant completed six trials and unlocked Open Lab. |
 | Bảo / physics, testing | Supplied scientific references, Ohm precision checks, the pendulum boundary review and presentation notes for slides 11–12. | Huy suggested feedback that tells learners which way to adjust the angle. Linh still needs to document the decision for both labs. |
 
 ## 7. Quality control and impediments
@@ -138,7 +139,8 @@ Further source updates on 7 December: PR #17 merged at `961fc5c` (agents, separa
 | Live Gemini evidence is incomplete for F28 and F29. | Linh checks both labs in both modes. Huy suggested retrying while an answer is pending to see whether the assistant mistakes an old provisional value for a confirmed reading. |
 | The protected demo requires sign-in. | Phúc checks routing, API health and revision, origin handling and error responses for F43. Khôi verifies access on the presentation device. The P24 recording covers the unlock only. |
 | A rejected 5.251° release can display as 5.25°. | Bảo reported the ambiguity. Huy suggested indicating the direction of correction. Compare 5.250° and 5.251° on both sides of vertical and retain the raw-value check. |
-| Help omits the language-lock exception. | Huy adds the wording agreed for both Pendulum modes and observes a new learner. Bảo checks counting from zero to the next same-direction crossing. |
+| A classmate completed Guided Pendulum. Three tasks still need observation. | Huy checks aid discovery and retry. Bảo checks counting from zero to the next same-direction crossing. |
+| Three new high-priority findings need reproduction. | Check recovery from a missing lab module (LOAD-UI), a lost WebGL context while timing (GL-TIMER) and a chart error in Results (PLOT-UI). |
 | Usability and compatibility evidence remains incomplete. | Huy and Phúc identify the reference hardware, distinguish earlier timing results from current keyboard checks, and disclose any untested Firefox or Safari behavior. |
 | Open Lab reload can lose recorded work at trial 51. | Linh and Phúc should check trials 49, 50 and 51 on the candidate. Verify the Guided and Open rows after refreshing. |
 | The demo needs a timed run. | Khôi and the team check transitions, speaker times, access and the backup demo. |
@@ -171,28 +173,30 @@ Both statement measurements exceed 80% on each listed revision. The system denom
 
 **28 December.** All seven workflows succeeded on `c185b8e`. Phúc identified Worker version `5542df95-41ff-4600-9e38-615d4c903147` and attached `PhysiX-c185b8e-deployment-and-coverage.zip` to [SCRUM-104](https://physix.atlassian.net/browse/SCRUM-104). GitHub recorded [472 Vitest passes](https://github.com/khoixdd/CS300-PhysiX/actions/runs/52144322489), [41 Playwright passes and one skip](https://github.com/khoixdd/CS300-PhysiX/actions/runs/52144322486), and [48 backend passes and a successful deployment](https://github.com/khoixdd/CS300-PhysiX/actions/runs/52144322519). The unit and package suites overlap. Phúc’s five simulated AI tests remain separate from live Gemini verification. This reporting update checked saved results and team comments without rerunning the product tests.
 
+**Later on 28 December.** All seven workflows passed on `d741c5d`, including [Playwright](https://github.com/khoixdd/CS300-PhysiX/actions/runs/52286613986) and [Cloudflare deployment](https://github.com/khoixdd/CS300-PhysiX/actions/runs/52286613926). Earlier coverage and the workbook retain their measured revisions.
+
 **Earlier comparisons.** The [18 December measurements](../../docs/test/evidence/SCRUM-104-2026-12-18/README.md) belong to `3d77aef`. The [23 December review](../../docs/test/SCRUM-104_Release_Candidate_Review_2026-12-23.md) and [CI extracts](../../docs/test/evidence/SCRUM-104-review-2026-12-23/summary.json) preserve the earlier candidate. Section 5 links the December deployment, Cypress and scientific checkpoints.
 
 ## 9. PA5 deliverable register and acceptance gate
 
-**PA5(b) functional testing.** Khôi’s [scope decision](https://physix.atlassian.net/browse/SCRUM-32?focusedCommentId=10413) covers 264 cases in Test Report v0.11. The earlier 183-case copy was a subset. See the [28 December execution report](../../docs/test/SCRUM-32_Execution_2026-12-28.md) for the eight distinct defects and retest steps.
+**PA5(b) functional testing.** Khôi’s [scope decision](https://physix.atlassian.net/browse/SCRUM-32?focusedCommentId=10413) covers 264 cases on `4bc5508`. The [v0.12 register](../../docs/test/SCRUM-32_Execution_v0.12.md) adds 53 passes and 16 failures. The 38 failed cases map to 20 findings, including requirement questions.
 
 | Selected cases | Total | Pass | Fail | Blocked | Not run | With verdict |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Original functional | 183 | 99 | 17 | 61 | 6 | 116 |
+| Original functional | 183 | 143 | 29 | 11 | 0 | 172 |
 | Added functional | 14 | 9 | 4 | 1 | 0 | 13 |
-| Shared requirements | 67 | 25 | 1 | 38 | 3 | 26 |
-| **PA5** | **264** | **133** | **22** | **100** | **9** | **155** |
+| Shared requirements | 67 | 34 | 5 | 28 | 0 | 39 |
+| **PA5** | **264** | **186** | **38** | **40** | **0** | **224** |
 
-All 25 use cases have a verdict for at least one case. Five have complete results and 20 have partial results. Execution reached 155/264 (58.71%). Of those executed, 133/155 passed (85.81%). A runner name identifies the tool. Linh still needs to confirm the operator for each run. The two later P24 passes remain separate from the original verdicts.
+Of 25 use cases, 20 have complete results and five have partial results. Execution reached 224/264 (84.85%). Of those executed, 186/224 passed (83.04%). Repeat 59 of these 224 on Windows 10 22H2 with Chrome 120+ (ENV-01). The 40 blocked cases are separate. Confirm the human operators. The two P24 retests remain separate.
 
 **PA5(c) automation.** On `4bc5508`, the [mapping](../../docs/test/evidence/SCRUM-103-2026-12-27/audit/use-cases.json) covers 25 use cases with at least five groups each, 178 links and 109 distinct groups. Huy confirmed the two merged variants. The 40/43 ratio counts exercised features, including failures. The older 41/43 figure used deployment evidence from an earlier revision. F28, F29 and F43 remain outside the current count.
 
 | Deliverable | Available evidence | Next action |
 | --- | --- | --- |
-| Architecture and release | SAD v2.7.1, MVP 1.1 release and the protected `c185b8e` demo | Phúc records the F43 outcome and any limits. |
+| Architecture and release | SAD v2.7.1, MVP 1.1 release and the protected `d741c5d` demo | Phúc records the F43 outcome and any limits. |
 | Testing | [System report](PhysiX_System_Test_Report.md), [automated report v0.8](PhysiX_Automated_Testing_Report.md) and the P24 attachment | Linh reviews outstanding cases and operator names. Khôi checks retests and remaining release risks. |
-| Guides and usability | [Student](../../docs/guides/Student.md) and [teacher](../../docs/guides/Teacher.md) guides, Help screenshots and F34 checks on `4bc5508` | Huy updates Help and records the [walkthrough](../../docs/guides/Walkthrough.md). |
+| Guides and usability | [Student](../../docs/guides/Student.md) and [teacher](../../docs/guides/Teacher.md) guides, F34 and F40 checks on `d741c5d` | Huy follows up on the [walkthrough](../../docs/guides/Walkthrough.md). |
 | Presentation | [Slides and scripts](presentation/README.md) with a [15-minute plan](PA5_Presentation_Plan.md) | Khôi records the rehearsal, at least two minutes per speaker, demo handoffs and backup result. |
 | Reporting | [Week 9](Week09_Report.md), [Week 10](Week10_Report.md), [Week 11](Week11_Report.md) and [Week 12](Week12_Report.md) closing drafts | Khôi collects effort estimates and reports through the presentation. |
 | Submission | [PA5 checklist](PhysiX_PA5_Submission_Checklist.md) | Khôi checks the latest versions, source and test instructions, archive extraction and instructor access to the Drive link if over 10 MB. |
@@ -233,3 +237,4 @@ The official presentation is **29 December at 13:00**. Submission is due **31 De
 | 28/12/2026 | 0.13 draft | Updated all 16 task records and six transitions. Separated the 27 December test results from the 28 December fix, coverage and signed-in production checks. Recorded remaining reviews and deliverables. |
 | 28/12/2026 | 0.14 | Reconciled the 264 cases and eight defects with Test Report v0.11. |
 | 28/12/2026 | 0.15 | Recorded the scope decision, production retests and presentation handover. |
+| 28/12/2026 | 0.16 | Reconciled SCRUM-32 v0.12, ENV-01 rechecks and the Help deployment. |

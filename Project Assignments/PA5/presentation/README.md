@@ -4,6 +4,7 @@ Rehearsal edition for 29 December 2026. The first shared draft was published on 
 
 - [Presentation PDF](PhysiX_PA5_Presentation.pdf) contains 18 main slides and two Q&A slides.
 - [Complete team script](talk-scripts/PhysiX_PA5_Full_Team_Script.md) and [individual scripts](talk-scripts/README.md) use a 15-minute target, including the live demo.
+- [Oral exam practice](talk-scripts/Word/Oral%20Exam/) includes the team question bank and five individual Word guides. Use the last page for a timed mock interview.
 - [Runbook](presentation-runbook.md) explains the demo and rubric mapping.
 - [All-slide HTML](index.html), [individual HTML pages](slides/01.html) and [speaker notes](speaker-notes.md) provide editable source.
 
@@ -32,7 +33,7 @@ Prefer the installed project dependency. Set PLAYWRIGHT_MODULE to its absolute p
 
 ## Evidence and revisions
 
-The screenshots show local Guided Gemini checks on 19 December. They are not a new production test. Slides 15–16 and the Q&A table use the [28 December testing report](../../../docs/test/SCRUM-32_Execution_2026-12-28.md) for the workbook and the c185b8e rerun. The [feature map](../PhysiX_Automated_Testing_Report.md) covers the earlier build 4bc5508. The team tracks live Gemini separately.
+The screenshots show local Guided Gemini checks on 19 December. They are not a new production test. Slides 15–16 and the Q&A table use the [v0.12 register](../../../docs/test/SCRUM-32_Execution_v0.12.md) for the 264 cases and the [28 December follow-up](../../../docs/test/SCRUM-32_Execution_2026-12-28.md) for the c185b8e rerun. The [feature map](../PhysiX_Automated_Testing_Report.md) covers the earlier build 4bc5508. The team tracks live Gemini separately.
 
 The visual reference was SOICT2026_Slides_2050_Source.zip supplied by Khôi. This deck follows its canvas, typography hierarchy and footer navigation with PhysiX cream / terracotta colors. It uses original explanatory diagrams and PhysiX screenshots, not the reference paper’s content or branding.
 
@@ -42,3 +43,4 @@ The visual reference was SOICT2026_Slides_2050_Source.zip supplied by Khôi. Thi
 | 23 December repository publication | Added the current reviewed-by-Khôi design and rewritten scripts. Team content review, final evidence update and timed rehearsal remain open. |
 | 28 December rehearsal | Updated the PA5 results, coverage figures and Linh’s part in both scripts. |
 | 28 December team handover | Aligned roles, architecture, lab controls, test environments and the closing example with the two dated builds. Synchronized five scripts, handoffs and contingency cues. |
+| 28 December · SCRUM-32 v0.12 | Revised slide 15 and Linh’s script. The 59 Windows rechecks are a subset of 224 local verdicts. |

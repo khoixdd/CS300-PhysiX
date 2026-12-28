@@ -69,17 +69,17 @@ Sources — SCRUM-104 local browser evidence · 19 December
 ## 14 · Test plan
 Linh · 40 seconds
 Explain normal, boundary and invalid inputs. Local case checks used Chromium on Linux. The team used Edge InPrivate on Windows for the two signed-in Pendulum checks. These checks do not establish compatibility for every lab. Test Plan v1.2 selects 264 cases. The workbook still needs the human tester names.
-Sources — Master Test Plan v1.2 and Test Report v0.11, rows 18–20 and 353–357
+Sources — Master Test Plan v1.2 and Test Report v0.12, rows 18–20 and 353–357
 
 ## 15 · Test results
 Linh · 40 seconds
-Khôi approved 264 cases on SCRUM-32, comment 10413. Test Report v0.11, rows 346–351, separates 183 original IDs, 14 added cases and 67 shared checks on 4bc5508. Only Pass and Fail count as executed. The separate feature map in Automated Testing Report v0.8 covers 40 of 43 features on 4bc5508, including failures. F28, F29 and F43 still need live AI and deployment checks. The 28 December automated runs on c185b8e overlap with the workbook. Never add the totals. The ten agents use npm run test:unit. The five simulated AI checks do not verify live Gemini.
-Sources — PhysiX Test Report v0.11, 28 December 2026, and Automated Testing Report v0.8, 27 December 2026
+Khôi approved 264 cases on SCRUM-32, comment 10413. Test Report v0.12, rows 346–351, separates 183 original IDs, 14 added cases and 67 shared checks on 4bc5508. Only Pass and Fail count as executed. Of 264 cases, 186 passed, 38 failed, 40 were blocked and none were marked Not Run. The 20 findings include questions about requirements. Recheck 59 of the 224 local verdicts on Windows 10 with Chrome (ENV-01). The separate feature map in Automated Testing Report v0.8 covers 40 of 43 features on 4bc5508, including failures. F28, F29 and F43 still need live AI and deployment checks. The 28 December automated runs on c185b8e overlap with the workbook. Never add the totals. The ten agents use npm run test:unit. The five simulated AI checks do not verify live Gemini.
+Sources — PhysiX Test Report v0.12, 28 December 2026, and Automated Testing Report v0.8, 27 December 2026
 
 ## 16 · Code coverage
 Linh · 55 seconds
-Explain the 80% statement target. Unit tests reached 2,202 of 2,393 statements in selected application and backend code. System tests reached 1,643 of 1,943 browser statements. A test can reach a condition without catching a wrong decision. P24 failed on 4bc5508. On c185b8e, the signed-in retests kept Open Lab locked for 10° then 10° and unlocked it for 10° then 5°. Both sessions retained six readings after reload. See Test Report v0.11, rows 353–369, and SCRUM-104. Slide 19 explains the other metrics.
-Sources — PhysiX Test Report v0.11, production retests and coverage on 28 December 2026, build c185b8e
+Explain the 80% statement target. Unit tests reached 2,202 of 2,393 statements in selected application and backend code. System tests reached 1,643 of 1,943 browser statements. A test can reach a condition without catching a wrong decision. P24 failed on 4bc5508. On c185b8e, the signed-in retests kept Open Lab locked for 10° then 10° and unlocked it for 10° then 5°. Both sessions retained six readings after reload. See Test Report v0.12, rows 353–369, and SCRUM-104. Slide 19 explains the other metrics.
+Sources — PhysiX Test Report v0.12, production retests and coverage on 28 December 2026, build c185b8e
 
 ## 17 · Quality requirements
 Khôi · 35 seconds
@@ -94,7 +94,7 @@ Sources — On 28 December 2026, SCRUM-104 and SCRUM-99 were both in Testing.
 ## 19 · Appendix · Coverage metrics
 Linh · Q&A only
 For an if statement, branch coverage asks whether tests exercised both the true and false outcome. Function coverage asks whether a function was called. Neither guarantees that all outputs were asserted correctly. Statement and line coverage can differ because a source line may contain multiple instructions. Both statement figures exceed the required 80 percent. The assignment requires the other metrics to be reported, without an extra 80 percent branch or function threshold. The counts, exclusions, instrumentation and tested version are recorded in the reports.
-Sources — PhysiX Test Report v0.11, coverage on 28 December 2026, build c185b8e
+Sources — PhysiX Test Report v0.12, coverage on 28 December 2026, build c185b8e
 
 ## 20 · Q&A · From requirement to test
 Khôi · Q&A only

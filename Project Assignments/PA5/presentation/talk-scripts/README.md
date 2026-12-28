@@ -12,6 +12,12 @@ Speak the English paragraphs. Follow the Vietnamese cues silently. Use slides 19
 | [Phúc](Phúc_Speaking_Script.md) | 7, 8 | 02:30 | 245 |
 | [Huy](Huy_Speaking_Script.md) | 9, 10 | 03:30 | 214 |
 | [Bảo](Bảo_Speaking_Script.md) | 11, 12 | 02:00 | 205 |
-| [Linh](Linh_Speaking_Script.md) | 13, 14, 15, 16 | 03:00 | 278 |
+| [Linh](Linh_Speaking_Script.md) | 13, 14, 15, 16 | 03:00 | 279 |
 
 Counts exclude Q&A, cues and the optional fallback line. Huy uses part of his time for the live experiment. Khôi returns for the close.
+
+## Oral exam practice
+
+Use the [team question bank](Word/Oral%20Exam/00_Team_Oral_Exam.docx) to quiz each other. Each individual guide covers personal decisions, teammates’ roles, code and test evidence. The last page is a ten-minute practice round.
+
+[Khôi](Word/Oral%20Exam/01_Khôi_Oral_Exam.docx) · [Phúc](Word/Oral%20Exam/02_Phúc_Oral_Exam.docx) · [Huy](Word/Oral%20Exam/03_Huy_Oral_Exam.docx) · [Bảo](Word/Oral%20Exam/04_Bảo_Oral_Exam.docx) · [Linh](Word/Oral%20Exam/05_Linh_Oral_Exam.docx)

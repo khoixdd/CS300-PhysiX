@@ -1,6 +1,6 @@
 # PhysiX · PA5 presentation and release plan
 
-**Group 04 · 28 December 2026 · v0.4 for rehearsal**
+**Group 04 · 28 December 2026 · v0.5 for rehearsal**
 
 [PA5](PA5.pdf) schedules the presentation for **29 December at 13:00**. Allow 15 minutes for the team and up to 10 minutes for individual questions. This is a working outline. No rehearsal, delivery or release approval is recorded.
 
@@ -21,6 +21,8 @@ Use the [PDF and editable source](presentation/README.md), [full team script](pr
 | Q&A only | All | 19–20 | Coverage definitions and requirement-to-test example. |
 
 **Before rehearsal.** Phúc verifies demo access, deployment revision and backup under SCRUM-36. Use the [28 December execution report](../../docs/test/SCRUM-32_Execution_2026-12-28.md) for the later automation run. Keep the 264-case register and the 40/43 feature count on `4bc5508` separate from the P24 retests and coverage on `c185b8e`.
+
+**Slide 15.** Use [v0.12](../../docs/test/SCRUM-32_Execution_v0.12.md) for 186 passed, 38 failed and 40 blocked. Recheck 59 of the 224 local verdicts on Windows. The 20 findings include requirement questions. Use `d741c5d` for the bilingual Help demo.
 
 ## Live demo and rehearsal
 
@@ -49,3 +51,4 @@ Before the clock starts, Phúc and Khôi verify Cloudflare Access for approved a
 | 20/12/2026 | 0.2 | Added the access check, assistant walkthrough and backup plan. |
 | 23/12/2026 | 0.3 | Published 18 main slides, two Q&A references and rewritten shared scripts; aligned speaker timings. |
 | 28/12/2026 | 0.4 | Updated the candidate, both live sequences, results and five speaking parts. |
+| 28/12/2026 | 0.5 | Aligned slide 15, Linh’s scripts and the Help demo revision. |

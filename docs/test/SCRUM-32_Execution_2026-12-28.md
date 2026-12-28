@@ -1,5 +1,7 @@
 # PhysiX system testing and regression review
 
+> Historical v0.11 snapshot. Use [v0.12](SCRUM-32_Execution_v0.12.md) for the updated case totals. The P24 and coverage follow-up below remains tied to `c185b8e`.
+
 **28 December 2026 · SCRUM-32 · v0.11 · QA owner Võ Quốc Linh · PM review pending**
 
 Hold acceptance. The production retest passed both P24 scenarios. We still need to check the 51st record on the candidate before relying on session recovery during a demonstration. Preserve the original verdicts until the corresponding cases have a dated result on the new build.

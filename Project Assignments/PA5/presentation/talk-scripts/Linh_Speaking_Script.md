@@ -36,13 +36,13 @@ We started with two questions. Does the calculation work for normal inputs, limi
 
 **Linh · 12:25–13:05**
 
-**Thao tác** — Chỉ cột trái rồi cột phải. Không cộng hai bộ số. Không gọi 264 là số ca đã chạy.
+**Thao tác** — Chỉ cột trái rồi cột phải. 59 ca cần kiểm tra lại nằm trong 224 ca đã chạy. Không cộng hai cột.
 
 **Say**
 
-We selected 264 cases. Of those, 133 passed and 22 failed, pointing to eight distinct defects. Another 100 were blocked, and nine had not run.
+Of the 264 cases, 186 passed, 38 failed and 40 were blocked. We recorded 20 findings. Some need clearer requirements. We also need to repeat 59 checks on Windows.
 
-Automated tests exercised 40 of 43 features, including failures. Ten agents generate and run unit tests. On December 28, all 455 unit tests passed. In the browser, 41 passed and one was skipped. Five additional checks used a simulated AI service.
+Separately, our automated tests covered 40 of 43 features, including failures. Our ten agents ran 455 unit tests. All passed. In the browser, 41 tests passed and one was skipped. Five more checks used a simulated AI service.
 
 ## Slide 16 — Code coverage
 

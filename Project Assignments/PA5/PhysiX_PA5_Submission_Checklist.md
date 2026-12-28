@@ -2,23 +2,25 @@
 
 | Thông tin | Nội dung |
 | --- | --- |
-| Phiên bản / ngày kiểm tra | 1.5 — 28/12/2026 |
+| Phiên bản / ngày kiểm tra | 1.6 — 28/12/2026 |
 | Người điều phối | Khôi — PM / PO / BA; AI hỗ trợ tổng hợp |
 | Thuyết trình | **13:00, 29/12/2026**; 15 phút trình bày, tối đa 10 phút Q&A |
 | Hạn nộp | **31/12/2026** |
-| Bản kiểm tra | `4bc5508` cho báo cáo gốc. `c185b8e` cho hai lượt kiểm tra lại P24 và coverage ngày 28/12. |
+| Bản kiểm tra | `4bc5508` cho báo cáo gốc. `c185b8e` cho hai lượt kiểm tra lại P24 và coverage ngày 28/12. Bản Help đã triển khai ở `d741c5d`. |
 | Jira ngày 28/12 | 16 task · 8 Done, 4 Testing, 3 In Review, 1 In Progress |
 | Phạm vi sản phẩm | Hai demo Pendulum và Ohm; Guest; AI Level 2; **tạm hoãn user/account và cloud History** |
 
 ## Phần còn chờ ngày 28/12
 
-Khôi [đã duyệt phạm vi 264 ca](https://physix.atlassian.net/browse/SCRUM-32?focusedCommentId=10413). Trong [báo cáo của Linh](../../docs/test/SCRUM-32_Execution_2026-12-28.md), 133 ca đạt, 22 ca lỗi, 100 ca bị chặn và 9 ca chưa chạy. Hai lần kiểm tra lại P24 đều đạt trên bản triển khai mới. Giữ kết quả gốc để đối chiếu.
+Khôi [đã duyệt phạm vi 264 ca](https://physix.atlassian.net/browse/SCRUM-32?focusedCommentId=10413). [Báo cáo v0.12](../../docs/test/SCRUM-32_Execution_v0.12.md) ghi nhận 186 ca đạt, 38 ca lỗi, 40 ca bị chặn và 0 ca ở trạng thái Not Run. Cần phân loại 20 nhóm phát hiện trước khi chốt số lỗi sản phẩm. Hai lượt kiểm tra lại P24 trên `c185b8e` đều đạt. Giữ nguyên kết quả gốc trên `4bc5508`.
+
+Trong thư mục nộp, mở `Testing Evidence/SCRUM-32/index.html` để tra cứu theo mã ca. Bản đầy đủ trên [Drive](https://drive.google.com/file/d/1tYhcLHOveDuo4IXrmDGZcArziZkiM_xl/view?usp=drive_link) cần quyền truy cập. Kiểm tra quyền của giảng viên trước khi gửi.
 
 | Người phụ trách | Cần bổ sung khi có kết quả |
 | --- | --- |
-| Linh | Xác nhận người chạy, rà 109 ca chưa có kết luận, kiểm tra Gemini trên hai thí nghiệm ở cả hai chế độ. |
+| Linh | Xác nhận người chạy, rà 40 ca bị chặn, kiểm tra lại 59 trong số 224 ca có kết quả trên Windows theo ENV-01. Kiểm tra Gemini ở cả hai chế độ của mỗi thí nghiệm. |
 | Phúc và Linh | Kiểm tra lại dữ liệu sau khi tải lại trang ở lượt 49, 50 và 51. Phúc bổ sung kiểm tra F43 cho bản triển khai. |
-| Huy và Bảo | Huy kiểm tra Help và lượt dùng đầu tiên. Bảo đối chiếu số đo, sai số và phản hồi góc sát ngưỡng. |
+| Huy và Bảo | Huy đã chuyển phản hồi của một bạn ngoài nhóm. Cần quan sát cách tìm hướng dẫn khi bảng trái thu gọn, đếm từ 0 và đo lại. Bảo đối chiếu số đo, sai số và phản hồi góc sát ngưỡng. |
 | Khôi | Bấm giờ [bài nói của nhóm](presentation/talk-scripts/README.md), thử bản dự phòng, ghi kết quả vào SCRUM-36 và quyết định nghiệm thu vào SCRUM-99. Sau buổi trình bày, cập nhật báo cáo đến ngày 29/12. |
 
 Thư mục nộp gồm README, PDF trình bày, Tracking, báo cáo tuần 09–12, kế hoạch kiểm thử, danh sách ca, hai báo cáo kiểm thử và bằng chứng HTML. Để riêng bài nói. Khi có kết quả mới, ghi người chạy, ngày, bản code, kết quả thực tế và đường dẫn bằng chứng trước khi sửa tổng số. Sau khi tự nén, kiểm tra bản giải nén và quyền truy cập nếu vượt 10 MB.
@@ -41,17 +43,17 @@ Jira có 11 Done, 4 In Progress, 1 In Review. SCRUM-32 và 94 đã Done, cần b
 
 | ID | Hạng mục | Hiện đã có | Còn thiếu / điều kiện hoàn tất | Owner; reviewer / Jira |
 | --- | --- | --- | --- | --- |
-| S01 | Test Cases đã thực thi — PA5(b) | [Workbook PA4](../PA4/PA4-Group04/PhysiX_Test_Cases.xlsx), 693 case thiết kế; bản được cung cấp vẫn Not Run | Chọn/map tập PA5 theo UC thực thi, không gom toàn bộ case tương lai. Mỗi UC ≥3 case; chạy các case của tập này, điền Actual Result, Status, Tester, Date Tested và ghi build/môi trường | Linh điều phối, tester được giao theo case; Khôi review — SCRUM-32 |
-| S02 | Test/Defect Report theo template — PA5(b) | [System Test Report v0.10 draft](PhysiX_System_Test_Report.md), log lịch sử, index 7 defect/observation | Hoàn thiện 5 tổng số UC/case/pass/fail/defect từ tập thực thi; reconcile ID/duplicate/retest. 7 dòng hiện có không phải tổng defect cuối | Linh; Khôi — SCRUM-32 |
-| S03 | Testing agents — PA5(c.1) | [441 ca đạt](../../docs/test/evidence/SCRUM-104-2026-12-18/unit-test-report.txt) trên 3d77aef, loại HTTP system tests bằng bản chỉnh cục bộ. | Linh kiểm tra cách xác định kết quả kỳ vọng, phạm vi và khả năng chạy lại trên bản tích hợp. | Phúc; Bảo hỗ trợ, Linh review — SCRUM-100, Done |
-| S04 | Automated system/UI scenarios — PA5(c.2) | [Ma trận 25 đơn vị UC](../../docs/test/SCRUM-101_Traceability.md). Phúc báo 41 ca Playwright đạt, 1 bỏ qua trên 10a89ee. | ≥5 scenario mỗi UC theo accounting đã chốt; UC/case/scenario/script mapping, actual results, skip/fail và môi trường. Kịch bản chuẩn bị chưa phải case đã pass | Huy; Linh — SCRUM-101, In Progress |
-| S05 | Functional coverage ≥80% — PA5(c.2) | Đề xuất 41/43 (95,35%). F28/F29 mới có bằng chứng một phần ở Guided. | Huy/Linh review granularity, map execution theo F ID và tính tỷ lệ thật. Với 43 feature cần ít nhất 35 được test tự động; hiện chưa có tỷ lệ đo được | Huy; Linh review, Khôi quản lý thay đổi scope — SCRUM-101 |
-| S06 | Unit code coverage — PA5(c.3) | [Unit 92,06%](../../docs/test/evidence/SCRUM-104-2026-12-18/unit-clean.txt) trên 3d77aef. | Đo lại bản chốt. Lưu đủ statement, line, function, branch và môi trường. | Phúc; Linh — SCRUM-102, Done |
-| S07 | System code coverage — PA5(c.3) | [System 84,82%](../../docs/test/evidence/SCRUM-104-2026-12-18/system-repeat.json) trên frontend 3d77aef. | Đo sau merge, rà phạm vi backend, giữ riêng số dòng native và Istanbul. | Phúc; Linh — SCRUM-102 |
-| S08 | Một Automated Testing Report tổng hợp — PA5(c.4) | [v0.6 draft](PhysiX_Automated_Testing_Report.md) | Đủ agents/components, từng case/script/result, feature mapping/functional coverage, unit/system metrics và ảnh/export. Khớp reports gốc và tập thực thi cuối | Linh; Khôi — SCRUM-103, In Progress |
-| S09 | Source code và README | [README gốc](../../README.md) tại ff6fa00 có hướng dẫn cài đặt, chạy và kiểm thử | Chạy thử trên checkout sạch và kiểm tra lại hướng dẫn khi chốt bản demo. | Phúc chủ trì setup/backend; Huy rà UI instructions; Khôi kiểm tra gói — SCRUM-34/99 |
-| S10 | Execution & Tracking — PA5(d) | [Tracking v0.11](Project_Execution_and_Tracking.md) có 16 task, cập nhật 20/12. | Xác minh bình luận, giờ làm, phần trăm và quyết định review mới. | Khôi; mọi owner cung cấp thực tế — SCRUM-99 |
-| S11 | Weekly reports — PA5(e) | [Week 9](Week09_Report.md), [Week 10](Week10_Report.md), [Week 11 v0.4](Week11_Report.md), [Week 12 v0.2](Week12_Report.md) dự kiến. | Xác nhận công việc và tỷ lệ từng tuần. Chốt Week 11 ngày 20/12, tiếp tục Week 12 và các ngày dẫn tới 29/12. | Khôi tổng hợp; từng thành viên xác nhận — SCRUM-99 |
+| S01 | Test Cases đã thực thi — PA5(b) | Hai workbook v0.12 và index.csv khớp 264 mã ca và kết quả. 20/25 UC có đủ kết quả. | Rà 40 ca bị chặn, 59 ca cần kiểm tra lại trên Windows và tên người chạy. | Linh, Khôi — SCRUM-32 |
+| S02 | Test/Defect Report theo template — PA5(b) | [System Test Report v0.12](PhysiX_System_Test_Report.md) ghi nhận 38 ca lỗi trong 20 nhóm. | Ưu tiên SESSION-51, LOAD-UI, GL-TIMER và PLOT-UI. Ghi kết quả theo từng bản. | Linh, Phúc, Khôi — SCRUM-32 |
+| S03 | Testing agents — PA5(c.1) | 10 agent, 455 ca unit đạt trên c185b8e. | Giữ lệnh chạy và phạm vi đo đi kèm kết quả. | Phúc, Linh — SCRUM-100 |
+| S04 | Automated system/UI scenarios — PA5(c.2) | 25 UC, 109 nhóm kịch bản, 178 liên kết. Trên c185b8e, 41 ca trình duyệt đạt và 1 ca bỏ qua. | Giữ riêng 5 kiểm tra dùng AI mô phỏng. | Huy, Linh — SCRUM-101 |
+| S05 | Functional coverage ≥80% — PA5(c.2) | 40/43 tính năng (93,02%) trên 4bc5508, gồm cả ca lỗi. | Bổ sung bằng chứng F28, F29 và F43. | Huy, Linh, Phúc — SCRUM-101 |
+| S06 | Unit code coverage — PA5(c.3) | Unit statement coverage 92,02% trên c185b8e. | Ghi rõ phạm vi mã ứng dụng và backend. | Phúc, Linh — SCRUM-102 |
+| S07 | System code coverage — PA5(c.3) | System statement coverage 84,56% trên c185b8e. | Phạm vi chỉ gồm mã trình duyệt. | Phúc, Linh — SCRUM-102 |
+| S08 | Một Automated Testing Report tổng hợp — PA5(c.4) | [Automated Testing Report v0.8](PhysiX_Automated_Testing_Report.md) ngày 27/12. | Đối chiếu phụ lục P24 với bản v0.12, giữ nguyên số liệu từng lần chạy. | Linh, Khôi — SCRUM-103 |
+| S09 | Source code và README | [README](../../README.md) và README.txt trong bản nộp, checkout d741c5d. | Chạy thử trên checkout sạch và kiểm tra lại hướng dẫn khi chốt bản demo. | Phúc chủ trì setup/backend; Huy rà UI instructions; Khôi kiểm tra gói — SCRUM-34/99 |
+| S10 | Execution & Tracking — PA5(d) | [Tracking v0.16](Project_Execution_and_Tracking.md) ghi nhận 16 task ngày 28/12. | Xác minh bình luận, giờ làm, phần trăm và quyết định review mới. | Khôi; mọi owner cung cấp thực tế — SCRUM-99 |
+| S11 | Weekly reports — PA5(e) | Tuần 9–12. [Week 12 v0.7](Week12_Report.md) tách cập nhật ngày 28/12. | Bổ sung kết quả thực tế ngày 29/12 sau buổi trình bày. | Khôi và các thành viên — SCRUM-99 |
 
 PA5 yêu cầu unit và system statement coverage ≥80% **riêng từng mức**. Function/branch phải báo cáo nhưng không có ngưỡng 80% bổ sung trong đề. Functional coverage là tỷ lệ feature được automated system tests exercise, không phải code coverage hoặc tỷ lệ test pass.
 
@@ -62,23 +64,23 @@ Các mục này phục vụ working software, tài liệu hiện hành và các 
 | ID | Hạng mục | Hiện đã có | Còn thiếu / điều kiện hoàn tất | Owner; reviewer / Jira |
 | --- | --- | --- | --- | --- |
 | P01 | Scope và quyết định sản phẩm | [Scope Matrix v1.3](PhysiX_PA5_Scope_and_Acceptance_Matrix.md); hai demo, Guest, user hoãn | Review mapping/test accounting với Linh/Huy; kiểm tra F34 theo NFR-U7 đã duyệt và chốt camera lúc đo; duy trì link chung theo đúng revision | Khôi; Phúc/Huy/Linh góp ý — SCRUM-99 |
-| P02 | AI Level 2 thật | [Gemini chạy thật trên hai Guided lab ở local](../../docs/test/evidence/SCRUM-104-2026-12-19/README.md). Phúc báo đã thử thành công sau đăng nhập trên production. | Linh kiểm tra từng mode, ngữ cảnh, xác nhận, phản hồi trễ và fallback. Khôi đã duyệt Gemini Helium ngày 20/12. Khôi và Phúc kiểm tra quyền truy cập của giảng viên trước buổi tập. | Linh; Phúc review/hỗ trợ backend/deploy, Huy hỗ trợ UI — SCRUM-94, Done trên Jira, chờ link bàn giao |
+| P02 | AI Level 2 thật | [Gemini chạy thật trên hai Guided lab ở local](../../docs/test/evidence/SCRUM-104-2026-12-19/README.md). Phúc báo đã thử thành công sau đăng nhập trên production. | Linh kiểm tra từng mode, ngữ cảnh, xác nhận, phản hồi trễ và fallback. Khôi đã duyệt Gemini Helium ngày 20/12. Khôi và Phúc kiểm tra quyền truy cập của giảng viên trước buổi tập. | Linh, Phúc, Huy — SCRUM-94, Testing |
 | P03 | Pendulum Open Lab và tương tác | Huy báo test 1171734 trên Edge đạt 16, bỏ qua 1. Nhánh có N tùy chọn và video hiển thị mốc 0–10. Guided vẫn bấm giờ thủ công. | Sau merge, kiểm tra N=5/20, khôi phục, kéo trên Edge, Bảo rà vật lý và Khôi quan sát người học. | Huy; Bảo review vật lý, Phúc hỗ trợ camera — SCRUM-95, Done trên Jira |
 | P04 | Ohm workflow và data integrity | [SCRUM-96 report](../../docs/test/SCRUM-96_Ohms_Law_Validation_Report.md), Jira Done; diagnosis mới đã có | Regression code mới: wiring faults, six-step plan, X/Y sequence, provisional/Confirm/Measure Again, session và Restart. Giữ rõ baseline report cũ và review cuối | Phúc; Bảo review — SCRUM-96/97; Linh tổng hợp 32 |
 | P05 | Scientific validation | [SCRUM-97 report](../../docs/test/SCRUM-97_Final_Scientific_Validation_Report.md), independent fixtures, 33 recorded checks và precision fixes | Review ảnh hưởng diagnosis mới, assumption/tolerance, hướng dẫn chu kỳ; scientific approval thực và integration vào final test report; OBS-97-01 chưa tự đóng | Bảo; Linh — SCRUM-97, Done |
 | P06 | UI Design cuối và screenshots | [PA4 UI v1.4](../PA4/PA4-Group04/PhysiX_UI_Design.docx), [PA5 v1.5.2 draft](PhysiX_UI_Design_v1.5.md) | Huy review, screenshots build cuối, VI/EN/keyboard/panel walkthrough; kiểm tra bộ đếm video sau tích hợp; không coi feedback “80%” là nghiệm thu | Huy; Khôi — SCRUM-35/98 |
-| P07 | User Guide / Teacher Guide / Help | Đã merge [Student](../../docs/guides/Student.md) và [Teacher](../../docs/guides/Teacher.md). | Huy bổ sung ngoại lệ khi đo con lắc vào Help VI/EN. Linh kiểm tra đổi ngôn ngữ sau khi dừng, trước khi ghi và sau khi ghi. Ghi nhận quan sát người dùng lần đầu. | Huy; Khôi, Bảo rà timing — SCRUM-35, Done |
+| P07 | User Guide / Teacher Guide / Help | [Student](../../docs/guides/Student.md), [Teacher](../../docs/guides/Teacher.md) và Help VI/EN đã cập nhật quy tắc khóa ngôn ngữ khi đo. | Bổ sung ba thao tác chưa có trong [phản hồi của bạn cùng lớp](../../docs/guides/Walkthrough.md). | Huy, Bảo, Khôi — SCRUM-35, In Review |
 | P08 | Vision / UC / SDP / SAD hiện hành | [PA4 baseline](../PA4/README.md), [SAD v2.7.1](04_Rup_Sad/PhysiX_SAD_v2.7.md) | Rà khác biệt scope/AI limits/interaction/export và cập nhật revision cần thiết. Giữ bản PA4 đã nộp; không viết lại mọi tài liệu chỉ vì sang PA5 | Khôi điều phối; Phúc SAD; Huy UI; Linh/Bảo phần mình phụ trách — SCRUM-35/99 |
 | P09 | Usability / performance / compatibility | [SCRUM-33 report](../../docs/test/SCRUM-33_Performance_Accessibility_Report.md), Jira Done; scripts/checks có sẵn | Bằng chứng máy tham chiếu và browser còn thiếu; NFR-U1–U8, actual reviewer/customer status. Checklist chưa ký không được ghi đã chấp thuận | Phúc performance/platform; Huy UX; Khôi acceptance — SCRUM-33/98/32 |
-| P10 | Release / deployment cuối | 10a89ee đã triển khai, 7 workflow đạt. SCRUM-104 In Review, hạn 21/12. | Kiểm tra quyền truy cập của giảng viên, bản dự phòng và bằng chứng đúng SHA trước khi chốt. | Phúc; Linh review, Khôi chốt — SCRUM-34/99 |
+| P10 | Release / deployment cuối | d741c5d đã triển khai, 7 workflow đạt. SCRUM-104 ở Testing trong lần rà ngày 28/12. | Kiểm tra quyền truy cập của giảng viên, bản dự phòng và bằng chứng đúng SHA trước khi chốt. | Phúc; Linh review, Khôi chốt — SCRUM-34/99 |
 
 ## 3. Thuyết trình và vấn đáp cá nhân
 
 | ID | Cần chuẩn bị | Hiện trạng đã xác minh | Việc còn làm | Owner |
 | --- | --- | --- | --- | --- |
-| O01 | Slides | [18 slide chính + 2 slide phụ](presentation/PhysiX_PA5_Presentation.pdf), có [bài nói](presentation/talk-scripts/PhysiX_PA5_Full_Team_Script.md); bản tập luyện | Hoàn thiện nội dung, hình ảnh đúng bản chạy và số liệu đã kiểm chứng. | Khôi tổng hợp; mỗi người viết phần mình — SCRUM-36 |
+| O01 | Slides | [18 slide chính + 2 slide phụ](presentation/PhysiX_PA5_Presentation.pdf) và [bài nói](presentation/talk-scripts/README.md) đã đồng bộ v0.12. | Hoàn thiện nội dung, hình ảnh đúng bản chạy và số liệu đã kiểm chứng. | Khôi tổng hợp; mỗi người viết phần mình — SCRUM-36 |
 | O02 | Phân vai và thời lượng | Đã đề xuất phân vai cho 5 người trong 15 phút | Xác nhận lịch, đo thời lượng thật và bảo đảm mỗi người nói ít nhất 2 phút. | Khôi và cả nhóm |
-| O03 | Demo script | Đã có kịch bản demo con lắc trong đề cương | Chạy thử đúng build, kiểm tra tương tác, đồng hồ và dữ liệu xác nhận. | Khôi điều phối; Huy/Phúc/Linh/Bảo chuẩn bị phần mình |
+| O03 | Demo script | [Kịch bản](presentation/presentation-runbook.md) gồm cả Pendulum và Ohm. | Chạy thử đúng build, kiểm tra tương tác, đồng hồ và dữ liệu xác nhận. | Khôi điều phối; Huy/Phúc/Linh/Bảo chuẩn bị phần mình |
 | O04 | Backup demo | Chưa thấy bản backup được dẫn link | Recording/screenshots của đúng build và phương án khi mạng/provider lỗi; đây là chuẩn bị thêm của nhóm | Khôi; Phúc/Huy hỗ trợ |
 | O05 | Phỏng vấn từng người | Thầy nhắc từng người phải hiểu role/việc mình và teammate; đề có vấn đáp cá nhân 40/100 điểm presentation | Mỗi người hoàn thiện hồ sơ đóng góp có evidence, tự walkthrough phần mình, giải thích phần của cả bốn teammate và luyện trả lời độc lập | **Từng thành viên chịu trách nhiệm**; Khôi điều phối, xem [Interview Preparation](PhysiX_PA5_Individual_Interview_Preparation.md) |
 | O06 | Tổng duyệt và mock interview | Chưa có execution record | Ghi thời lượng, câu hỏi, câu trả lời còn yếu, owner sửa và lần retest; không ghi Ready chỉ vì đã đọc tài liệu | Khôi tổ chức; cả nhóm tham gia |
@@ -121,3 +123,4 @@ Các ô dưới đây là điều kiện đóng gói, chưa được đánh dấ
 | 20/12/2026 | 1.3 | Ghi nhận quyết định đổi provider cho UC05. Linh tiếp tục nghiệm thu SCRUM-94. Đã duyệt ngoại lệ NFR-U7 cho con lắc. |
 | 23/12/2026 | 1.4 | Đồng bộ trạng thái Jira và thêm slide, bài nói, runbook. Rehearsal và bằng chứng nghiệm thu vẫn cần hoàn thiện. |
 | 28/12/2026 | 1.5 | Cập nhật phạm vi đã duyệt, kết quả P24, tài liệu trình bày và phân công các việc còn chờ. |
+| 28/12/2026 | 1.6 | Đối chiếu hai workbook, evidence SCRUM-32 v0.12, slide 15 và bản Help trên main. |

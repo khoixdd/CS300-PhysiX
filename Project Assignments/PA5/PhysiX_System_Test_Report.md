@@ -1,10 +1,10 @@
 # System Test Report
 
-**28 December 2026** — [SCRUM-32 execution, defects and production retests](../../docs/test/SCRUM-32_Execution_2026-12-28.md). This update supersedes the earlier testing status below. PM acceptance remains pending.
+**28 December 2026 · v0.12** — [SCRUM-32 results and findings](../../docs/test/SCRUM-32_Execution_v0.12.md) · [Separate P24 production retests](../../docs/test/SCRUM-32_Execution_2026-12-28.md). Release acceptance remains open.
 
 ## Current scope and outstanding checks
 
-Khôi’s [scope decision](https://physix.atlassian.net/browse/SCRUM-32?focusedCommentId=10413) covers 183 original cases, 14 additions and 67 shared checks. See [Section (b)](#pa5-section-b-required-summary-totals) for the results. QA still needs to identify the operators and close the 109 gaps with evidence. Recheck the 51st Open Lab reading after refresh on the candidate.
+Khôi’s [scope decision](https://physix.atlassian.net/browse/SCRUM-32?focusedCommentId=10413) covers 183 original cases, 14 additions and 67 shared checks. See [Section (b)](#pa5-section-b-required-summary-totals) for the results. QA still needs to identify the operators and review 40 blocked cases and repeat 59 of the 224 local verdicts on Windows 10 22H2 with Chrome 120+ (ENV-01). Recheck the 51st Open Lab reading after refresh on the candidate.
 
 On `c185b8e`, two signed-in P24 checks passed. The repeated angle kept Open Lab locked and the correct angle change unlocked it. Both sessions retained six rows on refresh. These outcomes supplement the original failure on `4bc5508`.
 
@@ -19,7 +19,7 @@ SCRUM-32 and SCRUM-94 now show Done. Their visible comments do not include a new
 
 **Project:** PhysiX, Phy6 (Group 04)\
 **Report owner:** Võ Quốc Linh, SCRUM-32\
-**Earlier version** · v0.10, reviewed on 20 December. See Section (b) below for v0.11 results.
+**Earlier version** · v0.10, reviewed on 20 December. See Section (b) below for v0.12 results.
 
 ### 20 December release review
 
@@ -137,11 +137,11 @@ The official [brief](PA5.pdf), received on 4 December, requires the following su
 
 | Required metric | Current report value |
 | --- | --- |
-| Number of use cases tested | 25 with at least one verdict. Five have complete results and 20 have partial results. |
-| Number of test cases | 264 selected. Of these, 155 had verdicts (58.71%), 100 were blocked and nine had no run. |
-| Number of passed test cases | 133 (85.81% of the 155 with verdicts). |
-| Number of failed test cases | 22 on the original build. |
-| Number of defects found | Eight distinct defects in the [28 December execution report](../../docs/test/SCRUM-32_Execution_2026-12-28.md). Several cases can expose the same defect. |
+| Number of use cases tested | 25. Of these, 20 have complete results and five have partial results. |
+| Number of test cases | 264 selected, 224 executed locally (84.85%), 40 blocked and 0 marked Not Run. |
+| Number of passed test cases | 186 (83.04% of the 224 with verdicts). |
+| Number of failed test cases | 38 on `4bc5508`. |
+| Number of defects found | [20 findings](../../docs/test/SCRUM-32_Execution_v0.12.md) linked to 38 failures. Review the requirement conflicts and observations before counting confirmed defects. |
 
 Section (b) requires at least **3 cases per implemented UC** and execution of all cases written for this activity. Preserve PA4 future/deferred cases with their scope clearly stated, and reconcile the PA5 execution set. Do not mark unimplemented or unexecuted cases Passed or turn automated suite totals into these counts.
 
@@ -176,7 +176,7 @@ Add current-session screenshots before final review: (1) Ohm provisional reading
 
 ## Bug report
 
-The following entries are historical. The [28 December execution report](../../docs/test/SCRUM-32_Execution_2026-12-28.md) contains the current eight findings and their retest procedures.
+The following entries are historical. The [v0.11 report](../../docs/test/SCRUM-32_Execution_2026-12-28.md) covers the first eight findings. The [v0.12 supplement](../../docs/test/SCRUM-32_Execution_v0.12.md) includes 12 more.
 
 This section preserves all nine columns of the supplied Excel template. Its comments restrict **Severity** to High / Medium / Low and **Status** to Open / Closed. W9-01 and W10-01 are local report identifiers, not newly created Jira issues. Severities are proposed for Linh's triage; Open/Closed records source findings and fixes, not a Jira transition or final scientific approval. This is a provisional cross-report index; reconcile duplicates and the final execution-set count before submission.
 
@@ -208,6 +208,7 @@ Missing hardware/browser tests, missing customer sign-off and the skipped placeh
 | 20/12/2026 | 0.10 draft | Added the local provider walkthrough, protected deployment report and Edge follow-up. Added F34 regression criteria for the approved NFR-U7 exception. |
 | 23/12/2026 | Coordination addendum | Recorded the Jira status discrepancy without changing test verdicts or measured results. |
 | 28/12/2026 | 0.11 | Added approved scope, execution totals and the two P24 retests. Release review remains open. |
+| 28/12/2026 | 0.12 | Added 69 local verdicts, the 20 finding groups and ENV-01 rechecks. |
 
 Template source: `APCS/template/test-report template-v1.1.xlsx`. This template is **Excel, not Word**. Its sample people, 2018 dates and example login defects are not PhysiX evidence and have been replaced. Supplementary summary tables supply the build, environment and execution details absent from the otherwise minimal template. This Markdown file is the repository representation; it is not an Excel export.
 
