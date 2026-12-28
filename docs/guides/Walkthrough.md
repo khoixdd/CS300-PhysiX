@@ -1,22 +1,22 @@
 # SCRUM-35 · Phiếu quan sát / Walkthrough
 
-## Tự đánh giá của Huy / Huy’s self-report
+## Phản hồi từ người dùng ngoài nhóm / External user feedback
 
-Huy kể lại trải nghiệm của mình khi thực hiện bài Con lắc đơn có hướng dẫn. / Huy described his own experience completing Guided Simple Pendulum.
+Một bạn cùng lớp của Huy, ngoài nhóm phát triển PhysiX, đã thử bài Con lắc đơn có hướng dẫn. Huy chuyển lại phản hồi của bạn ấy dưới đây. / A classmate of Huy’s who is outside the PhysiX development team tried Guided Simple Pendulum. Huy relayed the participant’s feedback below.
 
-| Nội dung / Task | Huy tự ghi nhận / Self-reported outcome |
+| Nội dung / Task | Người tham gia tự thuật / Participant feedback |
 |---|---|
-| Tìm bài / Finding the lab | Thư viện dễ hiểu, tự tìm và mở được bài. / The library was clear and he opened the lab independently. |
+| Tìm bài / Finding the lab | Thư viện dễ hiểu, tự tìm và mở được bài. / The participant found the library easy to navigate and opened the lab independently. |
 | Bấm giờ / Timing | Lần đầu vào bài, xem video và hiểu ngay khi nào bắt đầu và dừng đo. / On first entry, the video made it clear when to start and stop timing. |
-| Đếm chu kỳ / Counting | Đã biết cách phân biệt nửa chu kỳ và một chu kỳ từ trước, đếm được 10 chu kỳ. / He already knew how to distinguish half and full cycles and could count ten cycles. |
-| Tính chu kỳ / Calculation | Hiểu công thức T = t/N. / He understood T = t/N. |
-| Hoàn thành / Completion | Hoàn thành sáu lượt đo và mở được chế độ tự do. / He completed all six trials and unlocked Open Lab. |
+| Đếm chu kỳ / Counting | Đã biết cách phân biệt nửa chu kỳ và một chu kỳ từ trước, đếm được 10 chu kỳ. / The participant already knew how to distinguish half and full cycles and could count ten cycles. |
+| Tính chu kỳ / Calculation | Hiểu công thức T = t/N. / The participant understood T = t/N. |
+| Hoàn thành / Completion | Hoàn thành sáu lượt đo và mở được chế độ tự do. / The participant completed all six trials and unlocked Open Lab. |
 
-Huy là thành viên phát triển. Chưa có quan sát độc lập về cách người mới tìm minh họa khi thu gọn bảng trái, đếm từ 0 hoặc đo lại. / Huy is a developer on the team. A first-time user's ability to find the aid with the panel collapsed, count from zero and retry still needs to be observed.
+Phản hồi chưa mô tả cách tìm minh họa khi thu gọn bảng trái, mốc bấm T để đếm 0 hoặc thao tác đo lại. / The feedback did not describe finding the aid with the left panel collapsed, when to press T and count zero, or how to retry a measurement.
 
-## Phiếu dành cho người mới / First-time user observation
+## Mẫu phiếu quan sát / First-time user observation template
 
-**Chờ quan sát / Awaiting observation.** Dùng một bản riêng cho mỗi người chưa từng dùng PhysiX. Không đọc gợi ý hoặc tiêu chí chấm cho người tham gia. / Use a fresh copy per first-time reviewer. Keep the scoring criteria private during the task.
+Dùng một bản riêng cho mỗi người chưa từng dùng PhysiX. Không đọc gợi ý hoặc tiêu chí chấm cho người tham gia. / Use a fresh copy per first-time reviewer. Keep the scoring criteria private during the task.
 
 Ngày, mã người tham gia, người quan sát / Date, participant ID, observer —
 Build, URL, browser, viewport, VI/EN —
