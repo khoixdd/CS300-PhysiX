@@ -1,6 +1,6 @@
 # Team speaking scripts
 
-29 December 2026 · Group 04 · 15 minutes including the demo.
+29 December 2026 · Group 04 · SCRUM-32 v0.13 · 15 minutes including the demo.
 
 Speak the English paragraphs. Follow the Vietnamese cues silently. Use slides 19–20 only for questions. Times are rehearsal targets.
 
@@ -8,11 +8,11 @@ Speak the English paragraphs. Follow the Vietnamese cues silently. Use slides 19
 
 | Speaker | Main slides | Time | Words |
 | --- | --- | --- | --- |
-| [Khôi](Khôi_Speaking_Script.md) | 1, 2, 3, 4, 5, 6, 17, 18 | 04:00 | 425 |
-| [Phúc](Phúc_Speaking_Script.md) | 7, 8 | 02:30 | 245 |
-| [Huy](Huy_Speaking_Script.md) | 9, 10 | 03:30 | 214 |
-| [Bảo](Bảo_Speaking_Script.md) | 11, 12 | 02:00 | 205 |
-| [Linh](Linh_Speaking_Script.md) | 13, 14, 15, 16 | 03:00 | 279 |
+| [Khôi](Khôi_Speaking_Script.md) | 1, 2, 3, 4, 5, 6, 17, 18 | 04:00 | 415 |
+| [Phúc](Phúc_Speaking_Script.md) | 7, 8 | 02:30 | 249 |
+| [Huy](Huy_Speaking_Script.md) | 9, 10 | 03:30 | 230 |
+| [Bảo](Bảo_Speaking_Script.md) | 11, 12 | 02:00 | 213 |
+| [Linh](Linh_Speaking_Script.md) | 13, 14, 15, 16 | 03:00 | 268 |
 
 Counts exclude Q&A, cues and the optional fallback line. Huy uses part of his time for the live experiment. Khôi returns for the close.
 

@@ -33,7 +33,7 @@ Sources — PA5 scope matrix · Use-Case Specification v3.0
 
 ## 07 · Application architecture
 Phúc · 90 seconds
-Trace a student action through the browser, store and solver. Follow an AI question through the Cloudflare Worker. The server holds the provider key. The diagram refers to candidate c185b8e, and live verification is separate.
+Trace a student action through the browser, store and solver. Follow an AI question through the Cloudflare Worker. The server holds the provider key. The diagram refers to candidate c185b8e, and live verification is separate. Session storage supports same-tab recovery. The d601e01 retest found a boundary failure after Open save 51. Avoid promising unlimited history.
 Sources — Software Architecture Document v2.7.1, release candidate c185b8e
 
 ## 08 · Physics and recorded data
@@ -43,7 +43,7 @@ Sources — AGENTS.md · pendulum stepping · circuitDiagnosis.ts
 
 ## 09 · Demo · Simple Pendulum
 Huy · 100 seconds
-Switch to the running app after a clean setup. Enter from the library, show objectives and open Guided. Set the first trial to 0.50 m and 100 g, Run, release at 10 degrees and time manually. Choose Next trial for the first reading. Explain that Confirm measurements appears on trial six. Use a clearly labelled pre-prepared completed session to show multi-trial graph, assessment and unlocked Open Lab within the time budget. Do not claim that loading a prepared session constitutes completing all six trials live. Show F5 recovery only if rehearsed within the limit.
+Switch to the running app after a clean setup. Enter from the library, show objectives and open Guided. Set the first trial to 0.50 m and 100 g, Run, release at 10 degrees and time manually. Choose Next trial for the first reading. Explain that Confirm measurements appears on trial six. Use a clearly labelled pre-prepared completed session to show multi-trial graph, assessment and unlocked Open Lab within the time budget. Do not claim that loading a prepared session constitutes completing all six trials live. Show F5 recovery only if rehearsed within the limit. Show that trials five and six use 10° and 5°. Identify the prepared tab. A classmate outside the team completed all six trials and unlocked Open Lab. See the SCRUM-35 walkthrough.
 Sources — SCRUM-104 local evidence · pendulum.png
 
 ## 10 · Demo · Ohm’s Law
@@ -58,45 +58,45 @@ Sources — Student guide · Pendulum manual timing · Ohm meter model and scien
 
 ## 12 · Scientific validation
 Bảo · 75 seconds
-Explain the assumptions rather than promising one percent error for every model. Use absolute tolerance near zero. The scientific report records a precision correction and independent checks. Final review still needs to establish agreement on the candidate.
+Explain the assumptions rather than promising one percent error for every model. Use absolute tolerance near zero. The scientific report records a precision correction and independent checks. Final review still needs to establish agreement on the candidate. The ideal 2 V example gives 100 mA for X and 20 mA for Y. The v0.13 local probes still rejected 1.95 V for a 2 V target. Distinguish the input check from meter loading.
 Sources — SCRUM-97 Final Scientific Validation Report
 
 ## 13 · Contextual AI assistant
 Linh · 45 seconds
-Show the actual AI panel in one lab and ask about the current incomplete wiring or required setting. Explain experiment, step and measurement context. For the prepared Pendulum suggestion, show 0.80 m remains unchanged until Apply sets 0.50 m. The 19 December local evidence confirms provider replies in both Guided labs and fallback after blocking the endpoint. Attribute the signed-in production check to Phúc. Rehearse the live question before presenting; if the service fails, demonstrate built-in recovery and explain the result.
+Show the actual AI panel in one lab and ask about the current incomplete wiring or required setting. Explain experiment, step and measurement context. For the prepared Pendulum suggestion, show 0.80 m remains unchanged until Apply sets 0.50 m. The 19 December local evidence confirms provider replies in both Guided labs and fallback after blocking the endpoint. Attribute the signed-in production check to Phúc. Rehearse the live question before presenting; if the service fails, demonstrate built-in recovery and explain the result. For Open Lab, verify the selected cycle count before relying on advice. A local context check sent 10 for pending readings with 5 or 20 cycles. That checks the data we prepare, independently of the live service.
 Sources — SCRUM-104 local browser evidence · 19 December
 
 ## 14 · Test plan
 Linh · 40 seconds
-Explain normal, boundary and invalid inputs. Local case checks used Chromium on Linux. The team used Edge InPrivate on Windows for the two signed-in Pendulum checks. These checks do not establish compatibility for every lab. Test Plan v1.2 selects 264 cases. The workbook still needs the human tester names.
-Sources — Master Test Plan v1.2 and Test Report v0.12, rows 18–20 and 353–357
+Explain normal, boundary and invalid inputs. Local case checks used Chromium on Linux. The team used Edge InPrivate on Windows for the two signed-in Pendulum checks. These checks do not establish compatibility for every lab. Test Plan v1.2 selects 264 cases. The separate feature map on 4bc5508 covers 40 of 43 features. F28, F29 and F43 still need live or deployment checks. The local v0.13 checks use a different build from the signed-in P24 retests. See rows 353–358 and 370–378.
+Sources — Master Test Plan v1.2, Automated Testing Report v0.8 and Test Report v0.13
 
 ## 15 · Test results
 Linh · 40 seconds
-Khôi approved 264 cases on SCRUM-32, comment 10413. Test Report v0.12, rows 346–351, separates 183 original IDs, 14 added cases and 67 shared checks on 4bc5508. Only Pass and Fail count as executed. Of 264 cases, 186 passed, 38 failed, 40 were blocked and none were marked Not Run. The 20 findings include questions about requirements. Recheck 59 of the 224 local verdicts on Windows 10 with Chrome (ENV-01). The separate feature map in Automated Testing Report v0.8 covers 40 of 43 features on 4bc5508, including failures. F28, F29 and F43 still need live AI and deployment checks. The 28 December automated runs on c185b8e overlap with the workbook. Never add the totals. The ten agents use npm run test:unit. The five simulated AI checks do not verify live Gemini.
-Sources — PhysiX Test Report v0.12, 28 December 2026, and Automated Testing Report v0.8, 27 December 2026
+Khôi approved the scope on SCRUM-32, comment 10413. Rows 346–351 separate 183 original cases, 14 additions and 67 shared checks. Pass and Fail count as executed. Of 224 results, 59 need a Windows recheck. The 20 findings include questions about requirements. Rows 370–378 and Retest.csv record local Linux checks on d601e01. Both P24 controls passed. At trial 51, six Guided and 51 Open readings disappeared after reload while access remained. The QA notes survived a session reset, but the raw logs did not. Confirm the behavior on the deployed candidate. Keep the separate component probes and automated runs out of the 264.
+Sources — PhysiX Test Report v0.13, 28 December 2026. Original results on 4bc5508 and local retests on d601e01.
 
 ## 16 · Code coverage
 Linh · 55 seconds
-Explain the 80% statement target. Unit tests reached 2,202 of 2,393 statements in selected application and backend code. System tests reached 1,643 of 1,943 browser statements. A test can reach a condition without catching a wrong decision. P24 failed on 4bc5508. On c185b8e, the signed-in retests kept Open Lab locked for 10° then 10° and unlocked it for 10° then 5°. Both sessions retained six readings after reload. See Test Report v0.12, rows 353–369, and SCRUM-104. Slide 19 explains the other metrics.
-Sources — PhysiX Test Report v0.12, production retests and coverage on 28 December 2026, build c185b8e
+Explain the 80% statement target. Unit tests reached 2,202 of 2,393 statements in selected application and backend code. System tests reached 1,643 of 1,943 browser statements. A test can reach a condition without catching a wrong decision. P24 failed on 4bc5508. On c185b8e, the signed-in retests kept Open Lab locked for 10° then 10° and unlocked it for 10° then 5°. Both sessions retained six readings after reload. See Test Report v0.13, rows 353–369, and SCRUM-104. Slide 19 explains the other metrics. The later local retest on d601e01 found data loss after the 51st Open Lab save. These percentages belong to c185b8e.
+Sources — PhysiX Test Report v0.13, production retests and coverage on 28 December 2026, build c185b8e
 
 ## 17 · Quality requirements
 Khôi · 35 seconds
-These are examples of non-functional requirements, meaning the quality users expect while completing a task. Units and clear instructions support usability. Keeping confirmed trials supports reliability. The bilingual rule includes Khôi’s approved exception from Run until Stop in both Pendulum modes. Huy and Linh still need to verify the full state sequence on the selected version. The AI panel must also remain reachable by keyboard and must not cover the bench, as NFR-U8 requires. Approval of the requirement does not mean that every final acceptance test has passed. First-use and reference-machine performance evidence remain open.
-Sources — Quality requirements in the Vision · language-lock decision approved on 20 December
+Language switching is locked from Run to Stop in both Pendulum modes. Verify that switching after Stop keeps the pending reading. For reliability, a normal retry and a long session exercise different paths. See Test Report v0.13, row 375.
+Sources — PhysiX Vision, language decision of 20 December and Test Report v0.13, 28 December 2026
 
 ## 18 · Results and lessons learned
 Khôi · 25 seconds
-Close with the repeated-angle defect. Khôi approved the test scope only. The Jira snapshot on 28 December shows SCRUM-104 and SCRUM-99 in Testing. Keep the open checks separate from the successful retest. Invite questions, then use slides 19 and 20 only if needed.
-Sources — On 28 December 2026, SCRUM-104 and SCRUM-99 were both in Testing.
+Return to the opening question about different measurements. Students need to compare their procedure and their saved results. Khôi approved the 264-case scope. Release acceptance remains open. Stop here for questions.
+Sources — PhysiX Test Report v0.13, 28 December 2026. P24 and SESSION-51.
 
 ## 19 · Appendix · Coverage metrics
 Linh · Q&A only
-For an if statement, branch coverage asks whether tests exercised both the true and false outcome. Function coverage asks whether a function was called. Neither guarantees that all outputs were asserted correctly. Statement and line coverage can differ because a source line may contain multiple instructions. Both statement figures exceed the required 80 percent. The assignment requires the other metrics to be reported, without an extra 80 percent branch or function threshold. The counts, exclusions, instrumentation and tested version are recorded in the reports.
-Sources — PhysiX Test Report v0.12, coverage on 28 December 2026, build c185b8e
+For an if statement, branch coverage asks whether tests exercised both the true and false outcome. Function coverage asks whether a function was called. Neither guarantees that all outputs were asserted correctly. Statement and line coverage can differ because a source line may contain multiple instructions. Both statement figures exceed the required 80 percent. The assignment requires the other metrics to be reported, without an extra 80 percent branch or function threshold. The counts, exclusions, instrumentation and tested version are recorded in the reports. The 40 of 43 feature count on 4bc5508 includes failed checks. On c185b8e the agents reported 455 unit passes. On d601e01 the team recorded 472 Vitest passes and 48 backend passes, plus 132 passing and 19 failing component probes. Keep those runs separate.
+Sources — PhysiX Test Report v0.13, coverage on 28 December 2026, build c185b8e
 
 ## 20 · Q&A · From requirement to test
 Khôi · Q&A only
-This slide is a Q&A reference, used only if asked how the team applied software engineering theory. Start with the invariant that confirmed measurements cannot silently disappear. Explain how a use case becomes acceptance criteria, how separate pending and confirmed data support the design, and how Record / Confirm and retry implement it. A regression check compares the stored snapshots after a user action. Traceability connects the requirement, implementation and test evidence. This is an example of the review process, not a claim that every final review has been signed off. For change management, use the approved language lock: identify the conflict with NFR-U7, record the PO decision and update the affected documentation and regression criteria. Do not equate approval of a rule with completion of verification.
-Sources — Recorded-trial invariant · PA5 scope matrix · workflow stores · browser regression evidence
+For SESSION-51, start with six Guided readings and 49 prepared Open records. Save through the UI at 50 and 51. Check both tables and the unlock after each refresh. The local observation is in rows 375–378 and Retest.csv. A proposed repair would either preserve accepted data or explain the limit before saving. The team has not approved a new requirement.
+Sources — PhysiX Test Report v0.13, local retest on d601e01, 28 December 2026

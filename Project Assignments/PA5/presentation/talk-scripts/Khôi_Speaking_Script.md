@@ -1,6 +1,6 @@
 # PhysiX · Khôi
 
-29 December 2026 · Group 04 · 15 minutes including the demo.
+29 December 2026 · Group 04 · SCRUM-32 v0.13 · 15 minutes including the demo.
 
 Speak the English paragraphs. Follow the Vietnamese cues silently. Use slides 19–20 only for questions. Times are rehearsal targets.
 
@@ -54,7 +54,7 @@ We chose two experiments for the MVP. In Simple Pendulum, students measure time.
 
 **Say**
 
-I set the acceptance criteria and reviewed the evidence. Huy built the controls, and Bảo checked the physics. Linh found that repeating an angle could unlock Open Lab too early. Phúc fixed the rule. We then checked both a correct and an incorrect attempt.
+I set the acceptance criteria. Huy built the controls and Bảo checked the physics. Linh found that repeating the wrong angle could unlock Open Lab. Phúc fixed the rule. We tested both angles again and kept the original result for comparison.
 
 ## Slide 6 — Use-case overview
 
@@ -70,11 +70,11 @@ Here’s one use case. A student chooses a lab, reads the objective, takes a mea
 
 **Khôi · 14:00–14:35**
 
-**Thao tác** — Chỉ hàng ngôn ngữ và hàng mất kết nối AI. Nói rõ điều kiện cần kiểm tra.
+**Thao tác** — Nêu quy tắc đổi ngôn ngữ. Phân biệt duyệt phạm vi 264 ca với quyết định nghiệm thu.
 
 **Say**
 
-One quality requirement was to support both Vietnamese and English. But switching languages while timing a pendulum could interrupt the measurement. We agreed to lock the selector from Run until Stop. Our acceptance check is to switch after stopping and compare the readings. Another requirement was reliability. If the assistant is unavailable, students should still be able to finish the experiment.
+For usability, we lock the language selector while the pendulum timer is running. After Stop, students can switch languages and keep their reading. For reliability, they should also get their work back after a refresh. I approved the scope of 264 tests. The data loss Linh described is one reason we kept release acceptance open.
 
 ## Slide 18 — Results and lessons learned
 
@@ -84,14 +84,14 @@ One quality requirement was to support both Vietnamese and English. But switchin
 
 **Say**
 
-PhysiX lets students run two experiments, compare their measurements, and explain the results. Remember our opening question? Even with correct calculations, a student can follow the wrong procedure. That’s why we tested the mistakes students might make, too. Thank you. We’re happy to take questions.
+Back to our first question. Two students can get different results because they timed the motion differently. PhysiX helps them repeat the experiment and compare readings. Our job is to make sure they can trust that comparison. Thank you. We’re happy to take questions.
 
 ## Slide 20 — Q&A · From requirement to test
 
 **Khôi · Q&A**
 
-**Thao tác** — Khôi • Chỉ mở khi được hỏi về truy vết yêu cầu. Tách duyệt phạm vi khỏi nghiệm thu sản phẩm.
+**Thao tác** — Khôi • Nếu được hỏi về truy vết, nêu yêu cầu, mốc 50 và 51, kết quả và quyết định. Đây là kiểm tra cục bộ.
 
 **Say**
 
-We turned a requirement into an observable test. Confirm one reading, start another, and retry. The first row must stay unchanged. We separated temporary and confirmed data in the design, then checked the table after retry. I approved the scope of 264 cases. Final release acceptance is still open.
+Students should recover every reading the app accepts. We tested that rule at the limit. After save fifty, six Guided rows and fifty Open rows came back. After save fifty-one, both tables were empty. The local report records that failure. I would ask Phúc and Linh to repeat the check on the deployed build before signing off.

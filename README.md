@@ -13,7 +13,8 @@ PhysiX targets **Grade 11 Physics — Kết nối tri thức với cuộc sống
 
 ## Quick Links
 
-- **Live application:** [physix.physix.workers.dev](https://physix.physix.workers.dev)
+- **Live application:** [physix.physix.workers.dev](https://physix.physix.workers.dev) (Cloudflare Access sign-in required)
+- **PA5 presentation, 29 December 2026:** [Slides](<Project Assignments/PA5/presentation/PhysiX_PA5_Presentation.pdf>) · [Speaking scripts and oral exam guides](<Project Assignments/PA5/presentation/talk-scripts/README.md>) · [Demo runbook](<Project Assignments/PA5/presentation/presentation-runbook.md>)
 - **Source code:** [khoixdd/CS300-PhysiX](https://github.com/khoixdd/CS300-PhysiX)
 - **Jira board:** [PhysiX / SCRUM](https://physix.atlassian.net/jira/software/projects/SCRUM/boards/1)
 - **Published release baseline:** [MVP 1.1](https://github.com/khoixdd/CS300-PhysiX/releases/tag/mvp-1.1) and [release notes](docs/release/mvp-1.1-release-notes.md)
@@ -68,9 +69,9 @@ The API runs on `http://localhost:8787`; check `/api/health` for its configured 
 
 For local configuration, copy `physix-server/.env.example` to `physix-server/.env`. To point the browser adapter at this API, copy `physix-platform/.env.dev.example` to `physix-platform/.env.local`, retain `VITE_PHYSIX_API_URL=http://localhost:8787`, and restart Vite. See the [backend guide](physix-server/README.md) for endpoints and storage.
 
-**Assistant integration status:** the backend proxy and browser adapter exist, but the current in-lab panels answer from built-in guidance. Connecting those panels to the live provider remains [SCRUM-94](https://physix.atlassian.net/browse/SCRUM-94). Configuring a key alone does not complete that UI integration.
+Both labs use the [assistant panel](physix-platform/src/features/ai-assistant/AssistantPanel.tsx) to send the question and current experiment context to `POST /api/ai/assist`. The [backend](physix-server/src/app.js) calls the configured provider. Built-in instructions remain available if the provider is unavailable.
 
-The backend can call the provider when `PHYSIX_AI_PROVIDER_URL` and `PHYSIX_AI_API_KEY` are configured. Keep private keys in the server environment or Cloudflare secrets. Every `VITE_*` value is public browser configuration.
+The protected PA5 demo uses **Google Gemini Helium**. To match [the Worker configuration](wrangler.jsonc) locally, set `PHYSIX_AI_PROVIDER=gemini` and replace the model in `physix-server/.env` with `PHYSIX_AI_MODEL=gemini-helium`. Set `PHYSIX_AI_API_KEY` on the server and restart it. The [Gemini adapter](physix-server/src/config.js) builds its own endpoint. The local template defaults to a separate Chat Completions adapter that requires `PHYSIX_AI_PROVIDER_URL` and a key for live replies. Keep secrets in the server environment or Cloudflare secrets. Every `VITE_*` value is public.
 
 ## Overview
 
@@ -89,10 +90,10 @@ The MVP uses guest access. Accounts, cloud history, class management, grading, L
 | **Ohm's Law** | A 3D circuit bench, wiring validation, ideal/realistic meter behavior, voltage sweeps, confirmed measurements and I–U graphs. |
 | **Guided workflows** | Experiment-specific steps, parameter bounds and recoverable feedback for invalid or out-of-order actions. |
 | **Open Lab** | Supported exploration within each experiment after its Guided assessment. |
-| **Trial data and session recovery** | Recorded trial snapshots and same-tab reload recovery through browser `sessionStorage`. This is not cloud history. |
+| **Trial data and session recovery** | The browser stores confirmed trials in `sessionStorage` for same-tab recovery. See [SESSION-51](#pa5-test-results) for a known limit in long Pendulum sessions. |
 | **Shared workspace and camera** | Common instruction/control panels, workspace actions and bounded camera navigation across both labs. |
-| **VI/EN interface** | Vietnamese default, a remembered language preference and localized experiment content; final language review remains tracked. |
-| **Contextual guidance** | Both labs provide built-in instructions based on experiment state. The Pendulum setting suggestion requires confirmation and validation. Live AI panel integration remains incomplete. |
+| **VI/EN interface** | The app remembers the selected language. Both Pendulum modes lock switching from Run until Stop. Students can switch after stopping, before confirming the reading. |
+| **Contextual guidance** | Both labs offer built-in instructions and a backend-connected assistant. Students must confirm supported setting changes, and the lab validates them before applying them. |
 | **Custom backend** | Health endpoint, an advisory AI proxy and content-error report endpoints. Node stores reports in JSON files; production persistence requires an optional Workers KV binding. |
 
 See the [PA5 Scope and Acceptance Matrix](<Project Assignments/PA5/PhysiX_PA5_Scope_and_Acceptance_Matrix.md>) for feature boundaries, use-case mapping and owners. Implementation does not by itself establish final acceptance.
@@ -107,11 +108,13 @@ flowchart LR
     State --> Scene[3D apparatus and instruments]
     State --> Results[Measurements, tables and graphs]
     UI --> Guidance[Built-in contextual guidance]
-    Adapter[Browser service adapter] --> API[Custom backend]
-    API --> Provider[External AI provider]
+    UI --> Panel[Assistant panel]
+    Panel <-->|Question and reply| Adapter[Browser service adapter]
+    Adapter <-->|POST /api/ai/assist| API[Custom backend]
+    API <--> Provider[Google Gemini Helium]
 ```
 
-The diagram shows the implemented boundaries. The in-lab guidance panels still need their live-provider connection. External AI cannot override the deterministic solvers or experiment validation.
+The [browser adapter](physix-platform/src/services/aiAssistantService.ts) sends the lab context to the backend. The assistant can explain a step or suggest an action. The deterministic solvers and experiment rules control the measurements and decide which actions are valid.
 
 ### Primary user journeys
 
@@ -130,7 +133,7 @@ Detailed procedures and acceptance requirements are linked from the [PA4 baselin
 | **Scientific core** | Pure TypeScript solvers and validation | Authoritative physics and measurements, independent of React and rendering. The pendulum uses a fixed 1 ms timestep. |
 | **State and results** | Zustand, browser `sessionStorage`, SVG | Workflow state, trial snapshots, same-tab recovery and graphs. |
 | **Backend** | Shared Fetch-API handler, Node.js local entry, Cloudflare Worker production entry | AI proxy, request validation, rate limits and content-error storage. |
-| **External AI** | OpenAI-compatible API, configured for `gpt-4o-mini` | Provider adapter implemented; final live assistant integration and acceptance remain open. |
+| **External AI** | Google Gemini Helium (`gemini-helium`) for the PA5 demo | The backend sends the question and lab context to Gemini. Live verification across both modes remains open under [SCRUM-94](https://physix.atlassian.net/browse/SCRUM-94). |
 | **Production hosting** | Cloudflare Workers Static Assets and `/api/*` on one Worker | SPA and backend share one origin. Configuration: [`wrangler.jsonc`](wrangler.jsonc). |
 | **Verification** | Vitest, `node:test`, Playwright, generated unit-testing agents | Scientific/unit/integration tests, browser workflows and separate unit/system coverage. |
 | **Classroom UI exercise** | Cypress | Standalone 15-case / five-feature exercise, separate from the PA5 coverage requirements. |
@@ -150,8 +153,8 @@ After `npm ci`, run these commands from **`physix-platform/`**:
 | `npm run test:scientific` | Scientific reference tests only. |
 | `npm run test:unit` | Generate, run and report unit tests for both application packages, including unit coverage. |
 | `npm run test:e2e` | Playwright browser workflows; starts a local production preview unless a deployment URL is configured. |
-| `npm run test:e2e:ai` | Live AI assistant system scenarios (SCRUM-94): builds with a backend URL, starts `physix-server` and a stub OpenAI endpoint, then runs `tests/e2e/ai-assistant-live.spec.ts`. No key needed. |
-| `npm run coverage:system` | Run Playwright against a source-mapped build and collect frontend system coverage separately from unit coverage. Includes the live AI scenarios; add `-- --no-ai` to skip them. |
+| `npm run test:e2e:ai` | Exercise the assistant UI and real backend with a simulated provider. No API key is needed. These tests do not verify live Gemini replies. |
+| `npm run coverage:system` | Run Playwright against a source-mapped build and collect frontend system coverage separately from unit coverage. Pass `-- --no-ai` to skip assistant scenarios. |
 | `npm run perf` | Measure performance after `npm run build`; record the environment when interpreting results. |
 | `npm run smoke:deploy -- --app https://physix.physix.workers.dev` | Check the deployed site and its same-origin API. |
 
@@ -173,11 +176,21 @@ npm run coverage:system
 
 Use `msedge` for installed Microsoft Edge. Set `PHYSIX_E2E_BASE_URL` to run `test:e2e` against a deployment. `coverage:system` runs its own local instrumented build.
 
-Run the backend's direct tests from **`physix-server/`** with `npm test`. To check the real GPT-4o mini through a running server (deployed or local with the key in your shell only), run `node scripts/ai-live-smoke.mjs <base URL>` from `physix-server/`; it writes a JSON evidence file. For the separate Cypress exercise, follow [its install/run guide](labs/cypress-physix/README.md).
+Run backend tests with `npm test` from **`physix-server/`**. To exercise a running local server configured with a real provider, run `node scripts/ai-live-smoke.mjs http://localhost:8787` from the same directory. This sends live requests and writes a JSON evidence file. Check the in-lab UI separately. For the Cypress classroom exercise, follow the [Cypress guide](labs/cypress-physix/README.md).
 
 **Generated reports:** `test:unit` writes `physix-platform/reports/unit/` and regenerates the tracked frontend/backend unit cases. `coverage:system` writes `physix-platform/reports/system/`. Read the [unit-agent guide](physix-platform/scripts/test-agents/README.md) and [coverage scope](docs/test/PhysiX_Code_Coverage_Scope.md) before interpreting the results.
 
-Recorded test counts and coverage belong to the commit and environment named in each report. They are not fresh results for the current checkout, and designed test cases are not automatically executed cases.
+### PA5 test results
+
+The [SCRUM-32 v0.13 report](https://physix.atlassian.net/browse/SCRUM-32) dated 28 December 2026 keeps the original case results separate from later retests. Jira attachments require project access.
+
+| Build | Scope | Recorded result |
+| --- | --- | --- |
+| `4bc5508` | [264 selected cases](docs/test/SCRUM-32_Execution_v0.12.md) | 186 passed, 38 failed and 40 were blocked. Of the 224 cases with local results, 59 require a Windows recheck. |
+| `c185b8e` | [Deployed P24 retests and separate coverage runs](docs/test/SCRUM-32_Execution_2026-12-28.md) | The last two angles of 10° then 10° kept Open Lab locked. Using 10° then 5° unlocked it. Statement coverage reached 92.02% for unit tests and 84.56% for browser system tests. |
+| `d601e01` | Local Linux retest, v0.13 rows 370–378 | Both P24 angle checks passed. **SESSION-51** still failed. Reloading after 50 Open Lab saves preserved all readings. After save 51, both the Guided and Open Lab tables were empty while Open Lab remained unlocked. |
+
+Linh recorded the local retest observations in `Retest.csv`. A session reset removed the raw logs. The team still needs to verify session recovery on the deployed candidate. The approved test scope covers 264 cases. Release acceptance remains open.
 
 ## Deployment
 
@@ -234,13 +247,15 @@ CS300-PhysiX/
 | **Automated testing report** | [Working report](<Project Assignments/PA5/PhysiX_Automated_Testing_Report.md>) |
 | **Scientific validation** | [SCRUM-97 report](docs/test/SCRUM-97_Final_Scientific_Validation_Report.md) |
 | **Unit-testing agents and coverage** | [SCRUM-100 report](docs/test/SCRUM-100_Unit_Testing_Agents_Report.md) and [coverage scope/results](docs/test/PhysiX_Code_Coverage_Scope.md) |
-| **Weekly reports and execution tracking** | [Week 9](<Project Assignments/PA5/Week09_Report.md>), [Week 10](<Project Assignments/PA5/Week10_Report.md>) and [Tracking](<Project Assignments/PA5/Project_Execution_and_Tracking.md>) |
+| **Weekly reports and execution tracking** | [Week 9](<Project Assignments/PA5/Week09_Report.md>), [Week 10](<Project Assignments/PA5/Week10_Report.md>), [Week 11](<Project Assignments/PA5/Week11_Report.md>), [Week 12](<Project Assignments/PA5/Week12_Report.md>) and [Tracking](<Project Assignments/PA5/Project_Execution_and_Tracking.md>) |
+| **Student and teacher resources** | [Student guide](docs/guides/Student.md), [teacher guide](docs/guides/Teacher.md) and [learner feedback](docs/guides/Walkthrough.md) |
+| **PA5 rehearsal based on SCRUM-32 v0.13** | [20 slides and editable sources](<Project Assignments/PA5/presentation/README.md>), [team script](<Project Assignments/PA5/presentation/talk-scripts/PhysiX_PA5_Full_Team_Script.md>) and [shared Word materials](<Project Assignments/PA5/presentation/talk-scripts/Word/>) |
 | **Submission and individual interview preparation** | [Submission Checklist](<Project Assignments/PA5/PhysiX_PA5_Submission_Checklist.md>) and [Interview Preparation](<Project Assignments/PA5/PhysiX_PA5_Individual_Interview_Preparation.md>) |
 | **Release and operations** | [MVP 1.1 release notes](docs/release/mvp-1.1-release-notes.md) and [Deployment Guide](docs/release/PhysiX_Deployment_Guide.md) |
 | **Documentation library** | [docs/README.md](docs/README.md) |
 | **Contributor guidance** | [AGENTS.md](AGENTS.md) |
 
-Existing PA0–PA4 submissions retain their history. Current repository course updates are Markdown; formatted Word/Excel submissions are prepared separately on the team's Google Drive. Drafts and published releases do not establish customer or instructor acceptance.
+PA0–PA4 submissions retain their history. The team maintains coursework in Markdown and prepares formatted submissions separately on Google Drive. The presentation folder includes the PDF slides and shared Word rehearsal materials.
 
 ## Status
 
@@ -250,12 +265,14 @@ Existing PA0–PA4 submissions retain their history. Current repository course u
 - [x] Two 3D experiment workspaces and the Build 2 / PA4 baseline.
 - [x] Published MVP 1.1, custom backend and Cloudflare deployment workflow.
 - [x] Unit-testing agents, browser automation and separate coverage tooling.
-- [ ] Complete and accept live Level 2 AI in both laboratory panels.
+- [x] Connect both assistant panels to the backend and configure Gemini for the PA5 demo.
+- [x] Prepare the slide deck, five speaking scripts and team oral exam materials.
+- [ ] Verify live requests and context (F28/F29) in Guided and Open Lab for both experiments.
 - [ ] Reconcile final use-case/scenario execution and coverage evidence on the accepted build.
-- [ ] Close or document remaining scientific/usability findings and complete the user/teacher guides.
-- [ ] Complete final presentation, individual preparation and the PA5 submission package.
+- [ ] Review outstanding scientific and usability findings, including first-time use of Help.
+- [ ] Time the team rehearsal, verify demo access and finalize the PA5 submission package.
 
-Known boundaries include incomplete live AI integration, reference-hardware performance and Firefox/Safari verification still requiring evidence, and optional production feedback persistence. See the [release limitations](docs/release/mvp-1.1-release-notes.md#known-limitations), [scientific validation findings](docs/test/SCRUM-97_Final_Scientific_Validation_Report.md) and [PA5 tracking](<Project Assignments/PA5/Project_Execution_and_Tracking.md>) for their dated context.
+The [scope matrix](<Project Assignments/PA5/PhysiX_PA5_Scope_and_Acceptance_Matrix.md>) records the provider change on 20 December. [Local Guided checks](docs/test/evidence/SCRUM-104-2026-12-19/README.md) cover both experiments. The team still needs live evidence for the full set of lab and mode combinations. See [scientific validation](docs/test/SCRUM-97_Final_Scientific_Validation_Report.md) and [PA5 tracking](<Project Assignments/PA5/Project_Execution_and_Tracking.md>) for the remaining checks.
 
 ### Historical setup audit
 

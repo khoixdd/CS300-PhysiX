@@ -1,6 +1,6 @@
 # PhysiX · Linh
 
-29 December 2026 · Group 04 · 15 minutes including the demo.
+29 December 2026 · Group 04 · SCRUM-32 v0.13 · 15 minutes including the demo.
 
 Speak the English paragraphs. Follow the Vietnamese cues silently. Use slides 19–20 only for questions. Times are rehearsal targets.
 
@@ -10,13 +10,13 @@ Speak the English paragraphs. Follow the Vietnamese cues silently. Use slides 19
 
 **Linh · 11:00–11:45**
 
-**Thao tác** — Hỏi trực tiếp trong lab. Chờ tối đa 8 giây. Chỉ dùng câu dự phòng khi dịch vụ lỗi. Tránh bấm Apply khi chưa xem thay đổi.
+**Thao tác** — Hỏi theo trạng thái thật của mạch. Chờ tối đa 8 giây. Nếu AI lỗi, mở hướng dẫn có sẵn. Chỉ bấm Apply sau khi kiểm tra.
 
 **Say**
 
 I’ll ask the assistant, “What should I check before I record this reading?” It receives the current experiment and step. Let’s compare its advice with what we see on screen.
 
-If it suggests changing a setting, I can review the suggestion first. The lab still checks whether the change is allowed. Students can also follow the built-in guide.
+I can review a suggested change before applying it. The lab checks the change again. We also test the information we send. For example, the assistant needs the cycle count the student actually chose.
 
 **Chỉ dùng nếu AI không phản hồi**
 
@@ -30,31 +30,31 @@ The live service isn’t responding right now. I’ll open the built-in guide so
 
 **Say**
 
-We started with two questions. Does the calculation work for normal inputs, limits, and invalid values? We used Vitest and Node’s test runner for that. Can a student retry a measurement and reload the page? We used Playwright to follow those steps in Chromium on Linux. We also repeated two Pendulum checks on the deployed app in Edge on Windows.
+Our ten agents generate unit tests for calculations and input limits. We used Playwright to follow student actions in Chromium on Linux. We also checked the angle fix on the deployed app in Edge on Windows. Our automated tests exercised forty of forty-three features. That includes features where a check failed.
 
 ## Slide 15 — Test results
 
 **Linh · 12:25–13:05**
 
-**Thao tác** — Chỉ cột trái rồi cột phải. 59 ca cần kiểm tra lại nằm trong 224 ca đã chạy. Không cộng hai cột.
+**Thao tác** — Chỉ cột trái là kết quả gốc, cột phải là lần thử lại riêng trong v0.13. Không cộng hai lần chạy.
 
 **Say**
 
-Of the 264 cases, 186 passed, 38 failed and 40 were blocked. We recorded 20 findings. Some need clearer requirements. We also need to repeat 59 checks on Windows.
+We selected 264 cases. We ran 224 locally. Of those, 186 passed and 38 failed. The other 40 were blocked. We grouped the failures into 20 findings.
 
-Separately, our automated tests covered 40 of 43 features, including failures. Our ten agents ran 455 unit tests. All passed. In the browser, 41 tests passed and one was skipped. Five more checks used a simulated AI service.
+In a separate retest, both angle checks passed. But after the fifty-first Open Lab save, reloading the page cleared both tables. We kept those findings separate from the original counts.
 
 ## Slide 16 — Code coverage
 
 **Linh · 13:05–14:00**
 
-**Thao tác** — Đọc hai tỷ lệ statement coverage. Minh họa hai lượt cuối 10° → 10° và 10° → 5°. Chuyển cho Khôi.
+**Thao tác** — Chỉ hai tỷ lệ trên c185b8e. Dùng ví dụ 50 và 51 của lần thử cục bộ sau đó. Chuyển cho Khôi lúc 14:00.
 
 **Say**
 
 Our unit tests reached 92.02 percent of statements across the app and backend. Our system tests reached 84.56 percent of browser statements. Both exceeded our target of 80 percent.
 
-Coverage tells us which code ran. We still need to check what the student can do. For example, the last Pendulum comparison required a change from ten degrees to five. Repeating ten degrees also unlocked Open Lab. After the fix, we tested both paths on the deployed app. The repeated angle was rejected, and the correct change worked. Khôi will close with what we learned.
+How could we still lose data? A test can reach the save function without checking what happens after a reload. So we tested the boundary. After fifty saves, all the readings came back. After one more save, both tables were empty, but Open Lab was still unlocked. We need to check the data and the access rule separately. Khôi will explain what that means for our decision.
 
 ## Slide 19 — Appendix · Coverage metrics
 
@@ -64,4 +64,4 @@ Coverage tells us which code ran. We still need to check what the student can do
 
 **Say**
 
-Statement coverage tells us which instructions ran. Branch coverage asks whether we tried different outcomes of a decision. On December 27, automated tests exercised 40 of 43 features. A failed check still counts as exercising a feature. The five simulated AI checks tell us nothing about the live provider’s availability.
+Statement coverage tells us which instructions ran. Branch coverage asks which outcomes we tried. Our automated tests exercised 40 of 43 features, including features with failed checks. In the later local retest, 472 Vitest tests and 48 backend tests passed. Separate component checks found 19 failures. These runs answer different questions, so we keep their totals separate.

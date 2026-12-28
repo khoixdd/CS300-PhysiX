@@ -1,6 +1,6 @@
 # PhysiX · Bảo
 
-29 December 2026 · Group 04 · 15 minutes including the demo.
+29 December 2026 · Group 04 · SCRUM-32 v0.13 · 15 minutes including the demo.
 
 Speak the English paragraphs. Follow the Vietnamese cues silently. Use slides 19–20 only for questions. Times are rehearsal targets.
 
@@ -22,12 +22,12 @@ For Ohm’s Law, the ammeter goes in series. The voltmeter goes across the condu
 
 **Bảo · 09:45–11:00**
 
-**Thao tác** — Đây là ví dụ lý thuyết. Chỉ lần lượt công thức, đồng hồ, bảng và đồ thị.
+**Thao tác** — Dùng ví dụ lý tưởng ở 2 V cho cả X và Y. Tách sai số dụng cụ khỏi việc app từ chối giá trị biên 1,95 V.
 
 **Say**
 
 We used reference equations to check both experiments. For a small angle, the pendulum period is two pi times the square root of length over gravity. At half a meter, with gravity around nine point eight, we expect about one point four two seconds. Timing ten cycles reduces the effect of reaction time on each period.
 
-For an ideal circuit, two volts across one hundred ohms gives twenty milliamps. That’s an example. In the lab, the meter model and rounding can affect the displayed value.
+At two volts, an ideal twenty-ohm conductor carries one hundred milliamps. A hundred-ohm conductor carries twenty. Our meter model can change those readings slightly. A different issue appeared in testing. The app rejected one point nine five volts, right at the allowed lower limit for two volts.
 
-We compare the reference with the solver, then follow the reading to the instrument, the table, and the graph. That helps us tell a calculation error from a display error. Linh will show how we test the complete workflow.
+We check the input rule separately from the calculation. Then we compare the instrument, the saved row and the graph. Linh will show how we tested the full workflow.

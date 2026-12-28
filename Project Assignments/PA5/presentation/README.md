@@ -33,7 +33,7 @@ Prefer the installed project dependency. Set PLAYWRIGHT_MODULE to its absolute p
 
 ## Evidence and revisions
 
-The screenshots show local Guided Gemini checks on 19 December. They are not a new production test. Slides 15–16 and the Q&A table use the [v0.12 register](../../../docs/test/SCRUM-32_Execution_v0.12.md) for the 264 cases and the [28 December follow-up](../../../docs/test/SCRUM-32_Execution_2026-12-28.md) for the c185b8e rerun. The [feature map](../PhysiX_Automated_Testing_Report.md) covers the earlier build 4bc5508. The team tracks live Gemini separately.
+The screenshots show local Guided Gemini checks on 19 December. They are not a new production test. Slides 15–20 use [SCRUM-32 v0.13](https://physix.atlassian.net/browse/SCRUM-32), Test Report rows 353–378. The [original 264 results](../../../docs/test/SCRUM-32_Execution_v0.12.md) and [coverage on c185b8e](../../../docs/test/SCRUM-32_Execution_2026-12-28.md) remain separate from the local retest on d601e01. The [feature map](../PhysiX_Automated_Testing_Report.md) covers the earlier build 4bc5508. The team tracks live Gemini separately.
 
 The visual reference was SOICT2026_Slides_2050_Source.zip supplied by Khôi. This deck follows its canvas, typography hierarchy and footer navigation with PhysiX cream / terracotta colors. It uses original explanatory diagrams and PhysiX screenshots, not the reference paper’s content or branding.
 
@@ -44,3 +44,4 @@ The visual reference was SOICT2026_Slides_2050_Source.zip supplied by Khôi. Thi
 | 28 December rehearsal | Updated the PA5 results, coverage figures and Linh’s part in both scripts. |
 | 28 December team handover | Aligned roles, architecture, lab controls, test environments and the closing example with the two dated builds. Synchronized five scripts, handoffs and contingency cues. |
 | 28 December · SCRUM-32 v0.12 | Revised slide 15 and Linh’s script. The 59 Windows rechecks are a subset of 224 local verdicts. |
+| 28 December · SCRUM-32 v0.13 | Added local P24 and SESSION-51 results to the slides, scripts and oral practice. The 264 original verdicts and blocked cases retain their original statuses. |
