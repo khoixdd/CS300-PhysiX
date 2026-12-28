@@ -1,6 +1,22 @@
 # SCRUM-35 · Phiếu quan sát / Walkthrough
 
-**Chưa thực hiện / Pending.** Dùng một bản riêng cho mỗi người chưa từng dùng PhysiX. Không đọc gợi ý hoặc tiêu chí chấm cho người tham gia. / Use a fresh copy per first-time reviewer. Keep the scoring criteria private during the task.
+## Tự đánh giá của Huy / Huy’s self-report
+
+Huy kể lại trải nghiệm của mình khi thực hiện bài Con lắc đơn có hướng dẫn. / Huy described his own experience completing Guided Simple Pendulum.
+
+| Nội dung / Task | Huy tự ghi nhận / Self-reported outcome |
+|---|---|
+| Tìm bài / Finding the lab | Thư viện dễ hiểu, tự tìm và mở được bài. / The library was clear and he opened the lab independently. |
+| Bấm giờ / Timing | Lần đầu vào bài, xem video và hiểu ngay khi nào bắt đầu và dừng đo. / On first entry, the video made it clear when to start and stop timing. |
+| Đếm chu kỳ / Counting | Đã biết cách phân biệt nửa chu kỳ và một chu kỳ từ trước, đếm được 10 chu kỳ. / He already knew how to distinguish half and full cycles and could count ten cycles. |
+| Tính chu kỳ / Calculation | Hiểu công thức T = t/N. / He understood T = t/N. |
+| Hoàn thành / Completion | Hoàn thành sáu lượt đo và mở được chế độ tự do. / He completed all six trials and unlocked Open Lab. |
+
+Huy là thành viên phát triển. Chưa có quan sát độc lập về cách người mới tìm minh họa khi thu gọn bảng trái, đếm từ 0 hoặc đo lại. / Huy is a developer on the team. A first-time user's ability to find the aid with the panel collapsed, count from zero and retry still needs to be observed.
+
+## Phiếu dành cho người mới / First-time user observation
+
+**Chờ quan sát / Awaiting observation.** Dùng một bản riêng cho mỗi người chưa từng dùng PhysiX. Không đọc gợi ý hoặc tiêu chí chấm cho người tham gia. / Use a fresh copy per first-time reviewer. Keep the scoring criteria private during the task.
 
 Ngày, mã người tham gia, người quan sát / Date, participant ID, observer —
 Build, URL, browser, viewport, VI/EN —
