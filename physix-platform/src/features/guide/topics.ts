@@ -11,13 +11,15 @@ export const student: Topic[] = [
         id: 'start',
         vi: [
             'Làm quen với PhysiX',
-            'Chọn Tiếng Việt hoặc English ở đầu trang. Bạn có thể đổi ngôn ngữ ngay trong bài mà vẫn giữ các lượt đã ghi.',
+            'Chọn Tiếng Việt hoặc English ở đầu trang. Đổi ngôn ngữ vẫn giữ các lượt đã ghi.',
+            'Ở cả chế độ có hướng dẫn và tự do của bài Con lắc đơn, nút đổi ngôn ngữ bị khóa từ lúc bấm Chuẩn bị đến khi bấm Dừng đo. Sau khi dừng, bạn có thể đổi ngay mà vẫn giữ số đo chưa xác nhận.',
             'Mở Thư viện thí nghiệm, chọn một bài có thể thực hiện và đọc mục tiêu ở trang giới thiệu.',
             'Chọn Bắt đầu có hướng dẫn. Đọc mục tiêu bên trái, chỉnh dụng cụ bên phải và thao tác trong khung 3D.',
         ],
         en: [
             'Getting started',
-            'Choose English or Vietnamese at the top. Switching language during a lab keeps your recorded trials.',
+            'Choose English or Vietnamese at the top. Switching languages keeps your recorded trials.',
+            'In both Guided and Open Lab for Simple Pendulum, the language selector is locked from Run until Stop timer. Once you stop, you can switch languages without losing the unconfirmed reading.',
             'Open the experiment library, pick an available experiment and read its objectives on the introduction page.',
             'Select Start Guided. Read the target on the left, adjust controls on the right and interact with the 3D scene.',
         ],

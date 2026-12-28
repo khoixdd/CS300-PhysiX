@@ -107,6 +107,11 @@ test('F40 bilingual Help describes both labs and keeps the selected filters', as
         await guide.press('Enter');
         const article = page.locator('.guide-page article');
         await expect(article).toContainText(vi ? 'Tiếng Việt' : 'English');
+        await expect(article).toContainText(
+            vi
+                ? /có hướng dẫn và tự do.*bị khóa.*Chuẩn bị.*Dừng đo.*giữ số đo chưa xác nhận/
+                : /Guided and Open Lab.*locked from Run until Stop timer.*without losing the unconfirmed reading/,
+        );
         await page.screenshot({ path: info.outputPath(vi ? 'help-vi.png' : 'help-en.png') });
         const topics = vi
             ? {
